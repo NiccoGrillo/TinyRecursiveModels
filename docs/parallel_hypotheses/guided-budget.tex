@@ -1,0 +1,23 @@
+\section*{What the search budget actually allowed}
+The fixed pivot rule chooses the blank with the fewest remaining legal values. Each attempt inherits a copy of the parent state, and exhausting a wrong subtree cannot improve that parent state. On a uniquely solvable puzzle, the correct root-to-leaf path is therefore fixed once propagation and pivot selection are fixed. Putting the true digit first at every split gives an exact lower bound on the work of every value-ordering guide in this experiment.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.88\linewidth,height=6.8cm,xmode=log,log basis x=2,
+xtick={8,16,32,64},xticklabels={8,16,32,64},xmin=7,xmax=72,ymin=0,ymax=540,
+ylabel={Exact completions (512 puzzles)},xlabel={Maximum propagation sweeps per puzzle},
+grid=major,legend pos=north west,legend style={font=\small},tick label style={font=\small}]
+\addplot+[mark=square*,color=gray,dashed] coordinates {(8,30)(16,119)(32,493)(64,512)};
+\addlegendentry{True-path ceiling}
+\addplot+[mark=*,color=ink] coordinates {(8,30)(16,112)(32,351)(64,377)};
+\addlegendentry{Two-view guide}
+\addplot+[mark=triangle*,color=orange] coordinates {(8,30)(16,113)(32,341)(64,370)};
+\addlegendentry{Serial guide}
+\addplot+[mark=x,color=black,dotted] coordinates {(8,30)(16,83)(32,135)(64,180)};
+\addlegendentry{Unguided}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+At 16 sweeps the neural guides already approach the executor's ceiling. Budgets of 32 and 64 allow a wider separation, but neither yielded a strict two-source rescue that a serial guide missed. The eight-sweep A/B portfolio at the primary budget solved 30 because it concentrated the available work near the root twice. Its deficit alone would overstate the importance of combining sources.
+
+An independent CPU exact-cover implementation found the unique solution to every puzzle, with median 8.43 ms per original including the uniqueness search. This is a practical domain-specific solver. The expensive neural tests isolate how information affects a subsequent operation; the exact solver sets a strong deployment baseline. The nearest direct algorithmic precedent is \href{https://arxiv.org/abs/2606.06518}{DiBS}, whose diffusion model ranks values under a current partial assignment. Our simpler fixed guide tests the incremental effect of a second prediction. We did not benchmark DiBS.
