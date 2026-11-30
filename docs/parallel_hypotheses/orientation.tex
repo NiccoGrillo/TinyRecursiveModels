@@ -1,0 +1,21 @@
+\section*{Whose provisional digits help the next solver?}
+On the 512-puzzle development set, the strongest neural handoff sent only B's proposed digits to a recipient operating in A's digit names. We tested a specific rival explanation on 384 new certified puzzles: perhaps B is intrinsically better, or perhaps the useful source is the one that sees the puzzle in a different labelling from the recipient. For every puzzle we ran the recipient twice, in A's and in B's coordinates. The proposed physical cells and digits were identical across recipient orientations. We translated both the temporary and restored input into each recipient's coordinates. No labels entered the policy.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Exact completions / 384 & Recipient A & Recipient B\\
+\midrule
+Empty message, twelve native updates &214&211\\
+Message from own view &235&228\\
+Message from other view &263&249\\
+Messages from both views &226&233\\
+One 28-update serial trajectory &244&226\\
+\bottomrule
+\end{tabular}
+\end{center}
+The registered primary effect averaged other-minus-own differences within each original puzzle. The gain was 6.38 percentage points (paired parent bootstrap 95\% interval 3.91 to 8.72), above the five-point criterion and positive in both orientations. Changing the recipient changed which fixed source won. Equal-work serial continuation also lost numerically in both orientations. Both sources jointly determined the disputed sites available to each policy. Exactly tied confidence went to A and accounted for 231 of its 469 writes. Recoding the recipient held that asymmetry fixed.
+
+\textbf{Where does the effect come from?} Among the 141 parents on which both raw candidates were wrong, the foreign-view write recovered 26 in each recipient. Own-view writes recovered 23 and 28, empty recovered 5 and 10, and serial recovered 19 and 13. Other-minus-own was only 0.35 points here (descriptive 95\% interval $-3.19$ to $+3.90$); the other 243 parents accounted for nearly all the all-parent interaction. An incorrect candidate can still offer useful provisional digits. These data give little reason to favor the other view specifically once both raw candidates fail.
+
+\textbf{What would we actually deploy?} Check both raw candidates against the visible givens and Sudoku constraints first. This costs 16 macros and solves 243 immediately. Spend twelve more macros only on the other 141. The two foreign-view policies each finish at 269/384, versus 266 and 271 for own-view writes, and 248 and 253 with an empty recipient. Average neural work is 20.41 macros, excluding the inexpensive validity checks. Always merging both messages finishes at 256 or 258. The practical benefit here is a sparse one-source write chosen after two-view comparison. The experiment gives no general cross-domain advantage and leaves the stronger two-source synthesis claim open.
