@@ -12,6 +12,7 @@ def main():
     p = argparse.ArgumentParser()
     for k in ("source", "train", "membership", "private", "out", "manifest"):
         p.add_argument("--" + k, type=Path, required=True)
+    p.add_argument("--exclude-evaluation", type=Path, help="Select the separate 768-parent reliability-fit/calibration sample")
     a = p.parse_args()
     root = Path(__file__).resolve().parents[1] / "parallel_hypotheses_worlds"
     prior = json.loads((root / "new-manifest.json").read_text())
@@ -34,8 +35,17 @@ def main():
     previous = sorted(inputs, key=lambda i: digest("ph5-confirm/" + i))[:prior["counts"]["parents_considered"]]
     assert set(r["id"] for r in prior["rows"]).issubset(previous)
     eligible = set(inputs).difference(previous, membership["original_ids"])
+    take, salt = 512, "ph6-guided/"
+    if a.exclude_evaluation is not None:
+        evaluation = json.loads(a.exclude_evaluation.read_text())
+        main_manifest = json.loads(Path(__file__).with_name("manifest.json").read_text())
+        assert sha256(a.exclude_evaluation.read_bytes()).hexdigest() == main_manifest["data_sha"]
+        eligible.difference_update(r["id"] for r in evaluation)
+        for r in evaluation:
+            blocked_forms.update(canonical(x) for x in (r["board"],r["solution"]))
+        take, salt = 768, "ph6-reliability-fit/"
     rows = []
-    for i in sorted(eligible, key=lambda i: digest("ph6-guided/" + i)):
+    for i in sorted(eligible, key=lambda i: digest(salt + i)):
         q, y = inputs[i]
         forms = [canonical(q), canonical(y)]
         if any(k in blocked_forms for k in forms):
@@ -45,9 +55,9 @@ def main():
             continue
         rows.append(dict(id=i, board=q, solution=y))
         blocked_forms.update(forms)
-        if len(rows) == 512:
+        if len(rows) == take:
             break
-    assert len(rows) == 512
+    assert len(rows) == take
     a.out.write_text(json.dumps(rows, separators=(",", ":")) + "\n")
     a.manifest.write_text(json.dumps(dict(ids=[r["id"] for r in rows], source_sha=prior["source_sha256"],
         excluded_prior_prefix=len(previous), eligible=len(eligible), data_sha=sha256(a.out.read_bytes()).hexdigest(),
