@@ -1,5 +1,5 @@
 \section*{Can a reasoner revise a prior answer?}
-The released Tiny Recursive Model (TRM) can solve the same ambiguous Sudoku in two different ways when it receives the deciding clue at the start. Once it has spent eight updates on the ambiguous board, it almost always fails to produce both correct solutions when we give it exactly the same clue in each branch. Reinitializing the high state $H$ while preserving the low state $L$ recovers most of the lost solves.
+The released Tiny Recursive Model (TRM) can solve the same ambiguous Sudoku in two different ways when it receives the deciding clue at the start. Once it has spent eight updates on the ambiguous board, it almost always fails to produce both correct solutions when each branch receives the clue used by its own cold control. Reinitializing the high state $H$ while preserving the low state $L$ recovers most of the lost solves.
 
 \begin{center}\small
 \begin{tabular}{lrrrr}
@@ -17,7 +17,7 @@ Restart branches that disagree at pivot & 24 & 130 & 135 & 142\\
 \bottomrule
 \end{tabular}
 \end{center}
-Counts are out of 158 original parents. Both exact requires all 81 predicted digits to match in each of the two worlds. The warm fork missed its registered threshold of ten pairs. Compared with independent 12-update solves it lost 130 pairs and gained zero. Resetting $H$ gained 127 over warm and lost zero, an 80.4 percentage-point difference (conservative paired 95\% interval 69.6 to 87.0). Against independent solves, resetting $H$ gained seven and lost ten (difference $-1.9$ points, interval $-10.5$ to $+6.9$). The evidence supports a causal bottleneck in late conditioning. Independent solves remain a strong choice at this budget.
+Counts are out of 158 original parents. Both exact requires all 81 predicted digits to match in each of the two worlds. The warm fork missed its registered threshold of ten pairs. Compared with independent 12-update solves it lost 130 pairs and gained zero. Resetting $H$ gained 127 over warm and lost zero, an 80.4 percentage-point difference (conservative paired 95\% interval 69.6 to 87.0). Against independent solves, resetting $H$ gained seven and lost ten (difference $-1.9$ points, interval $-10.5$ to $+6.9$). On a fresh 128-parent replication, exchanging only the two informed branches’ answer states transferred both complete donor grids through eight contradictory updates on 108 parents. Exchanging only their workspaces did so on zero. Independent solves remain a strong choice at this budget.
 
 \textbf{One example.} In parent \texttt{5aa797f9}, a 6 or a 7 at row 3, column 5 selects a different valid solution. Row 1, column 1 is outside the supplied clue's row, column and box. Its correct digit changes from 7 to 4. Fourteen cells differ. Independent 12-update solves recover both complete boards. Simply copying the new clue cannot produce the remote change.
 

@@ -1,0 +1,232 @@
+{
+  "discovery": {
+    "n": 158,
+    "counts": {
+      "tv": {
+        "informative": 83,
+        "both": 71
+      },
+      "entropy": {
+        "informative": 38,
+        "both": 29
+      },
+      "ensemble-17": {
+        "informative": 80,
+        "both": 66
+      },
+      "confidence-17": {
+        "informative": 36,
+        "both": 26
+      },
+      "misaligned-17": {
+        "informative": 48,
+        "both": 40
+      },
+      "ensemble-43": {
+        "informative": 79,
+        "both": 66
+      },
+      "confidence-43": {
+        "informative": 35,
+        "both": 25
+      },
+      "misaligned-43": {
+        "informative": 48,
+        "both": 40
+      },
+      "ensemble-107": {
+        "informative": 79,
+        "both": 66
+      },
+      "confidence-107": {
+        "informative": 36,
+        "both": 26
+      },
+      "misaligned-107": {
+        "informative": 49,
+        "both": 41
+      }
+    },
+    "comparisons": {
+      "tv minus entropy": {
+        "gains": [
+          51
+        ],
+        "losses": [
+          6
+        ],
+        "difference": 0.2848101265822785,
+        "interval95": [
+          0.20253164556962025,
+          0.3670886075949367
+        ]
+      },
+      "ensemble minus confidence": {
+        "gains": [
+          49,
+          50,
+          48
+        ],
+        "losses": [
+          5,
+          6,
+          5
+        ],
+        "difference": 0.27637130801687765,
+        "interval95": [
+          0.19831223628691982,
+          0.35654008438818563
+        ]
+      },
+      "ensemble minus misaligned": {
+        "gains": [
+          33,
+          33,
+          31
+        ],
+        "losses": [
+          1,
+          2,
+          1
+        ],
+        "difference": 0.1962025316455696,
+        "interval95": [
+          0.13291139240506328,
+          0.26371308016877637
+        ]
+      },
+      "ensemble minus tv": {
+        "gains": [
+          10,
+          10,
+          9
+        ],
+        "losses": [
+          13,
+          14,
+          13
+        ],
+        "difference": -0.023206751054852322,
+        "interval95": [
+          -0.08227848101265822,
+          0.035864978902953586
+        ]
+      }
+    }
+  },
+  "fresh": {
+    "n": 128,
+    "counts": {
+      "tv": {
+        "informative": 62,
+        "both": 54
+      },
+      "entropy": {
+        "informative": 23,
+        "both": 19
+      },
+      "ensemble-17": {
+        "informative": 68,
+        "both": 57
+      },
+      "confidence-17": {
+        "informative": 24,
+        "both": 17
+      },
+      "misaligned-17": {
+        "informative": 39,
+        "both": 30
+      },
+      "ensemble-43": {
+        "informative": 68,
+        "both": 57
+      },
+      "confidence-43": {
+        "informative": 22,
+        "both": 16
+      },
+      "misaligned-43": {
+        "informative": 39,
+        "both": 30
+      },
+      "ensemble-107": {
+        "informative": 68,
+        "both": 57
+      },
+      "confidence-107": {
+        "informative": 21,
+        "both": 16
+      },
+      "misaligned-107": {
+        "informative": 38,
+        "both": 29
+      }
+    },
+    "comparisons": {
+      "tv minus entropy": {
+        "gains": [
+          45
+        ],
+        "losses": [
+          6
+        ],
+        "difference": 0.3046875,
+        "interval95": [
+          0.2109375,
+          0.3984375
+        ]
+      },
+      "ensemble minus confidence": {
+        "gains": [
+          45,
+          47,
+          48
+        ],
+        "losses": [
+          1,
+          1,
+          1
+        ],
+        "difference": 0.3567708333333333,
+        "interval95": [
+          0.2734375,
+          0.4427083333333333
+        ]
+      },
+      "ensemble minus misaligned": {
+        "gains": [
+          32,
+          32,
+          33
+        ],
+        "losses": [
+          3,
+          3,
+          3
+        ],
+        "difference": 0.22916666666666666,
+        "interval95": [
+          0.1484375,
+          0.3125
+        ]
+      },
+      "ensemble minus tv": {
+        "gains": [
+          10,
+          10,
+          10
+        ],
+        "losses": [
+          4,
+          4,
+          4
+        ],
+        "difference": 0.046875,
+        "interval95": [
+          -0.0078125,
+          0.1015625
+        ]
+      }
+    }
+  }
+}

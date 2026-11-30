@@ -40,3 +40,17 @@ Aligned, shuffled, untouched: the same 163/256 solutions. Serial: 166, including
 ## Certified worlds and acquisition · 30 November 2026
 
 Native execution solved both certified worlds on 131/158 when given each admissible clue from the start, 1/158 with an eight-update shared prefix, 128/158 after resetting just the answer carry, and 2/158 after resetting just the workspace. All four spend 24 macro updates per pair. Learned tokenwise retention solved 129, 1 and 127 pairs over three seeds, below the stronger simple controls. On one-clue acquisition, the original warm policy found informative requests on 37/158 each seed. The equally expensive relabelled ensemble achieved 80, 79 and 79. See the notebook and the paired per-parent records under experiments/parallel_hypotheses_{worlds,acquisition}/results. Cluster job 8940029 used 191 s, 8940074 used 476 s and 8977064 used 144 s, each on one GH200. These are distinct studies. Constructed evaluation parents came from the public training source. Results do not estimate ordinary Sudoku benchmark performance.
+
+## Fresh confirmation and completed capabilities · 30 November 2026
+
+| Job | Source | GH200 seconds | Outcome |
+| --- | --- | ---: | --- |
+| 8977132 | e1b3f0a | 241 | H-only donor crossover 108/128, L-only 0, norm-matched H 108. All 106 initially correct donor pairs persisted. Reset-H versus warm recovered 103 versus 3 intended target pairs. |
+| 8977202 | 81dad5b | 77 | InfiLoop native certificate and depth schedule solved 316/316, both on all 158. |
+| 8977209 | 81dad5b | 310 | FPRM native stopping solved 311/316, both on 154/158. By 750 ms 297/316, both on 143/158. |
+| 8977236 | e644f5f | 112 | Fresh repaired acquisition selected 44/128 informative questions in every seed, versus warm 23/24/24 and frozen ensemble 68/68/68. |
+| 8977272 | 460d2e2 | 115 | Untrained maximum disagreement versus maximum average entropy was 62 versus 23 informative requests, with 45 gains and six losses. |
+
+All five jobs completed with exit 0:0. All result files copied here matched their remote SHA-256s before gzip compression. Eight certified-world, routing, capability and acquisition jobs together used 1,666 GH200 seconds. Including the two earlier verification and peer jobs, the project total is 1,829 seconds (0.51 GPU-hours). Maximum simultaneous outstanding was five. Sealed data were never scored. The protected raw boards and checkpoints remain outside Git. The raw metrics and reproducible parent-level summaries live in the results directories for parallel_hypotheses_worlds and parallel_hypotheses_acquisition. Source generation, exclusions and checks are in their manifests and protocols. The independent post-result reviewer checked the numerical comparisons, suggested the exact clue-only query ceiling, and identified the directly decoded H readout as a necessary interpretation constraint.
+
+The current architecture failed its fresh advancement test against the relabelled ensemble. Record the replicated memory and question-selection findings and close this fixed-work branch comparison. For any future cross-branch synthesis claim, require natural full input, independent wrong partials, a new correct output causally dependent on both and a matched serial control. There is no cluster job outstanding.

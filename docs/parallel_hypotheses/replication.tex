@@ -1,10 +1,22 @@
-\section*{Fresh tests and decision rules}
-\textbf{Does the high state carry a particular solution?} Resetting the high state could help merely by changing its scale or allowing the model to start over. On 128 additional certified parents, run each conditioned input independently for twelve updates. Give a recipient the other world's $H$, $L$, both states, or neither, while keeping its own clue on the input. Run eight more updates. Count a donor crossover only if \emph{both} recipients produce their opposite world's entire correct grid, even though it contradicts the visible clue. A further high-state swap matches each token's vector norm to the recipient. The registered contrast is high-only minus low-only donor crossovers, unconditionally over all parents. Also require fresh replication of the high-reset advantage over warm on the intended targets.
+\section*{Swapping the answer transfers the wrong world}
+On 128 fresh parents, let each conditioned branch see its own clue for twelve updates. Exchange only $H$ between the two branches. Keep each branch's input and workspace in place and run eight more updates. We registered a stringent donor outcome: \emph{both} branches must predict the opposite world's entire correct grid. Those predictions necessarily violate each recipient's visible clue.
 
-\textbf{How independent is the test?} The 128 originals come from a different part of the pinned Sudoku-Extreme training source. The acquisition and memory studies use the same 128 parents for different outcomes. We excluded the 8,192 earlier originals and overlap with earlier derivatives or solutions up to digit renaming. Exact cover independently confirmed every pair. These controls cannot exclude every Sudoku symmetry or prior checkpoint exposure. Naked and hidden singles alone solved both worlds on 65/158 discovery and 47/128 fresh parents. Full search certifies all by construction.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Intervention on informed branches & Both own grids & Both donor grids\\
+\midrule
+At update 12, before exchange &106&0\\
+Continue eight updates, same states &108&0\\
+Swap $H$ only &1&108\\
+Swap $L$ only &108&0\\
+Swap both &1&108\\
+Swap $H$, match recipient norm at each token &1&108\\
+\bottomrule
+\end{tabular}
+\end{center}
+High-only versus low-only exchange gained 108 donor crossovers and lost zero. The difference is 84.4 percentage points (conservative paired 95\% interval 72.4 to 90.9). The frozen readout decodes $H$ directly. Consequently, swapping $H$ already swaps the two instantaneous predictions. All 106 initially correct donor pairs persisted, and two additional pairs became donor-correct over the next eight updates. The novel observation is persistence through repeated contradictory inputs. It establishes neither a symbolic proof nor a new answer assembled from two incomplete answers. Matching the vector norms reproduces the effect, narrowing the simple scale explanation.
 
-\textbf{Can a repaired branch usefully choose an observation?} Freeze the earlier serial, warm-branch and relabelled-ensemble readouts. Train a new readout on the original 256 training parents for a branch that resets $H$ before each speculative continuation. Evaluate only on the fresh 128. The repaired branch must beat the ensemble by at least five points on informative requests, gain in every seed and have a positive lower paired 97.5\% bound. The outcome distinguishes an improved branch from an advantage worth paying for.
+\textbf{Fresh target recovery.} Reusing the ambiguous prefix solved both intended worlds on 3/128. Resetting $H$ solved 103 and resetting $L$ solved 4. Resetting $H$ gained 101 and lost one against warm, a difference of 78.1 points (64.8 to 86.4). Both registered confirmation criteria passed. Cold-12 and the pivot-based hard rule each solved 106. Against cold-12, answer reset gained three and lost six. The fixed-cost architecture comparison again favors independent solves numerically.
 
-\textbf{Is disagreement the active ingredient?} A second fresh test queries the cell of maximum distributional disagreement between the digit-relabelled runs. A rival maximizes their average entropy. A separately trained confidence-only head tests whether the learned policy needs pairwise disagreement. These interventions require no additional digit proposals and use the same native work.
-
-\textbf{Capability baselines.} InfiLoop runs its released depth schedule, accepting a candidate only if it satisfies every clue and Sudoku constraint. FPRM uses its native convergence and halting settings. Both get exactly the conditioned input. Their stopping policies, pretraining and cost differ from TRM's fixed-work arms. Results concern legal conditional solves on this constructed sample.
+\textbf{Cohort.} The 128 new parents came from a different slice of the pinned Sudoku-Extreme training source. We excluded the 8,192 earlier originals and matches to earlier derivative boards or solutions up to digit renaming. Exact cover independently confirmed both completions and the uniqueness of each conditioned input. These controls leave possible overlap under other symmetries and historical checkpoint exposure. Naked and hidden singles alone solved both worlds on 65/158 discovery and 47/128 fresh parents.

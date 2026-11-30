@@ -1,0 +1,90 @@
+{
+  "n": 128,
+  "counts": {
+    "cold8": {
+      "target": 105,
+      "opposing": 0
+    },
+    "cold12": {
+      "target": 106,
+      "opposing": 0
+    },
+    "same": {
+      "target": 108,
+      "opposing": 0
+    },
+    "swap_H": {
+      "target": 1,
+      "opposing": 108
+    },
+    "swap_L": {
+      "target": 108,
+      "opposing": 0
+    },
+    "swap_both": {
+      "target": 1,
+      "opposing": 108
+    },
+    "swap_H_norm": {
+      "target": 1,
+      "opposing": 108
+    },
+    "warm": {
+      "target": 3,
+      "opposing": 0
+    },
+    "reset_H": {
+      "target": 103,
+      "opposing": 0
+    },
+    "reset_L": {
+      "target": 4,
+      "opposing": 0
+    },
+    "hard": {
+      "target": 106,
+      "opposing": 0
+    }
+  },
+  "donor_swap_H_minus_L": {
+    "examples": 128,
+    "mean": 0.84375,
+    "lower": 0.7243873984370772,
+    "upper": 0.908594084945948,
+    "excess": 108,
+    "reduced": 0,
+    "confidence": 0.95,
+    "method": "Bonferroni Clopper-Pearson discordance bounds"
+  },
+  "target_reset_H_minus_warm": {
+    "examples": 128,
+    "mean": 0.78125,
+    "lower": 0.6476116093817872,
+    "upper": 0.8641713262910962,
+    "excess": 101,
+    "reduced": 1,
+    "confidence": 0.95,
+    "method": "Bonferroni Clopper-Pearson discordance bounds"
+  },
+  "donor_norm_swap_H_minus_L": {
+    "examples": 128,
+    "mean": 0.84375,
+    "lower": 0.7243873984370772,
+    "upper": 0.908594084945948,
+    "excess": 108,
+    "reduced": 0,
+    "confidence": 0.95,
+    "method": "Bonferroni Clopper-Pearson discordance bounds"
+  },
+  "target_reset_H_minus_cold12": {
+    "examples": 128,
+    "mean": -0.0234375,
+    "lower": -0.1037732912146403,
+    "upper": 0.05926840711552117,
+    "excess": 3,
+    "reduced": 6,
+    "confidence": 0.95,
+    "method": "Bonferroni Clopper-Pearson discordance bounds"
+  },
+  "donor_events_with_both_donors_initially_correct": 106
+}

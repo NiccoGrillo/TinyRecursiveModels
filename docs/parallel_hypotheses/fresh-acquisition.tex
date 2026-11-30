@@ -1,0 +1,23 @@
+\section*{Disagreement predicts which question is useful}
+On the fresh 128 parents, we froze the original learned policies. For a repaired fork, we reset $H$ in each speculative branch and trained only a new 193-parameter readout on the original 256 training parents. Every learned policy received the same 24-macro budget to select its question.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Policy & Informative / 128 & Both exact after reply / 128\\
+\midrule
+Warm hypothesis & 23 / 24 / 24 & 14 / 15 / 15\\
+Reset hypothesis & 44 / 44 / 44 & 35 / 35 / 35\\
+Serial & 25 / 20 / 25 & 16 / 16 / 16\\
+Relabelled ensemble & 68 / 68 / 68 & 57 / 57 / 57\\
+Ensemble with confidence alone & 24 / 22 / 21 & 17 / 16 / 16\\
+Maximum total variation, no fitted head & 62 & 54\\
+Maximum mean entropy, no fitted head & 23 & 19\\
+\bottomrule
+\end{tabular}
+\end{center}
+Repairing the fork improved its primary endpoint by 15.9 points versus warm (paired 97.5\% interval 6.9 to 25.3). The repaired policy still lost to the ensemble by 18.8 points (7.0 to 30.5). The registered architecture advancement criterion failed.
+
+\textbf{Do the alternative distributions change the next action?} Two predictions from differently labelled versions of the same puzzle give a distribution over digits at each blank. After undoing the relabelling, request the blank maximizing $\frac{1}{2}\sum_d |p_d-q_d|$. Against requesting the highest mean entropy from the identical two runs, disagreement gained 45 informative requests and lost six (net 30.5 points, paired 95\% interval 21.1 to 39.8). On discovery the counts were 83 versus 38. A separately fitted confidence-only head also lost to the full ensemble (fresh difference 35.7 points, 27.3 to 44.3). Spatially shifting just the agreement features cut full-head performance to 38--39. Both registered fresh disagreement comparisons passed. The fitted head's six extra informative requests over raw disagreement on fresh data have an interval spanning zero.
+
+\textbf{Interpretation.} The strongest learned policy uses disagreement to choose an observation whose answer resolves uncertainty. The procedure requires a legal query, a known input symmetry and the ability to align output labels. In an exactly symbol-equivariant model these two predictive distributions would coincide. A model can exploit the current checkpoint's sensitivity to digit names. This explains why the behavior is real while its transfer to other backbones and tasks is open.
