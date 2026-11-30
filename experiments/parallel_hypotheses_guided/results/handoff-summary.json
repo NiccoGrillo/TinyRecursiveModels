@@ -1,0 +1,196 @@
+{
+  "n": 512,
+  "raw_both_wrong": 178,
+  "both_active": 219,
+  "all": {
+    "raw_A": 292,
+    "raw_B": 288,
+    "serial28": 339,
+    "cellwise": 292,
+    "mean_probability": 247,
+    "joint": 316,
+    "only_A": 332,
+    "only_B": 365,
+    "placebo": 297,
+    "all_A": 318,
+    "all_B": 335,
+    "empty": 309
+  },
+  "both_wrong": {
+    "raw_A": 0,
+    "raw_B": 0,
+    "serial28": 24,
+    "cellwise": 0,
+    "mean_probability": 0,
+    "joint": 15,
+    "only_A": 28,
+    "only_B": 34,
+    "placebo": 15,
+    "all_A": 17,
+    "all_B": 21,
+    "empty": 8
+  },
+  "active": {
+    "raw_A": 0,
+    "raw_B": 42,
+    "serial28": 47,
+    "cellwise": 0,
+    "mean_probability": 0,
+    "joint": 26,
+    "only_A": 42,
+    "only_B": 73,
+    "placebo": 25,
+    "all_A": 28,
+    "all_B": 63,
+    "empty": 17
+  },
+  "strict": 2,
+  "strict_ids": [
+    "4d4439b7384a4c5186339b88212149b013d2ef2271b62a144e122fe484dffe62",
+    "8b0b1a0167e8d7aaaa16a7c5e246480adaa006f4d30a7609d960187d3c43c7a4"
+  ],
+  "strict_with_correct_messages_from_both": 1,
+  "both_wrong_with_exclusive_facts_each": 166,
+  "both_wrong_with_shared_blank_error": 178,
+  "strict_with_shared_blank_error": 2,
+  "strict_with_all_A_and_all_B_wrong": 1,
+  "strict_also_missed_serial": 1,
+  "strict_also_missed_empty": 2,
+  "strict_beyond_cellwise": 2,
+  "active_both_wrong": 177,
+  "source_quality": {
+    "A": {
+      "n": 528,
+      "own_correct": 222,
+      "rival_correct": 202
+    },
+    "B": {
+      "n": 439,
+      "own_correct": 235,
+      "rival_correct": 102
+    }
+  },
+  "certificate_first": {
+    "joint": 349,
+    "only_A": 362,
+    "only_B": 368,
+    "placebo": 349,
+    "all_A": 351,
+    "all_B": 355,
+    "empty": 342
+  },
+  "paired": {
+    "raw_A": {
+      "examples": 512,
+      "mean": 0.046875,
+      "lower": 0.015627786602269822,
+      "upper": 0.07665350860818876,
+      "excess": 26,
+      "reduced": 2,
+      "confidence": 0.95,
+      "method": "Bonferroni Clopper-Pearson discordance bounds"
+    },
+    "raw_B": {
+      "examples": 512,
+      "mean": 0.0546875,
+      "lower": -0.002983840376529656,
+      "upper": 0.11146051695598658,
+      "excess": 59,
+      "reduced": 31,
+      "confidence": 0.95,
+      "method": "Bonferroni Clopper-Pearson discordance bounds"
+    },
+    "serial28": {
+      "examples": 512,
+      "mean": -0.044921875,
+      "lower": -0.08661901084921908,
+      "upper": -0.0023361825687544524,
+      "excess": 12,
+      "reduced": 35,
+      "confidence": 0.95,
+      "method": "Bonferroni Clopper-Pearson discordance bounds"
+    },
+    "cellwise": {
+      "examples": 512,
+      "mean": 0.046875,
+      "lower": 0.015627786602269822,
+      "upper": 0.07665350860818876,
+      "excess": 26,
+      "reduced": 2,
+      "confidence": 0.95,
+      "method": "Bonferroni Clopper-Pearson discordance bounds"
+    },
+    "mean_probability": {
+      "examples": 512,
+      "mean": 0.134765625,
+      "lower": 0.09420723677292742,
+      "upper": 0.17223783248449998,
+      "excess": 69,
+      "reduced": 0,
+      "confidence": 0.95,
+      "method": "Bonferroni Clopper-Pearson discordance bounds"
+    },
+    "only_A": {
+      "examples": 512,
+      "mean": -0.03125,
+      "lower": -0.07158077152895004,
+      "upper": 0.009715081219304977,
+      "excess": 13,
+      "reduced": 29,
+      "confidence": 0.95,
+      "method": "Bonferroni Clopper-Pearson discordance bounds"
+    },
+    "only_B": {
+      "examples": 512,
+      "mean": -0.095703125,
+      "lower": -0.1371480343601057,
+      "upper": -0.05229048280598647,
+      "excess": 5,
+      "reduced": 54,
+      "confidence": 0.95,
+      "method": "Bonferroni Clopper-Pearson discordance bounds"
+    },
+    "placebo": {
+      "examples": 512,
+      "mean": 0.037109375,
+      "lower": -0.006743403337182485,
+      "upper": 0.08024987038185216,
+      "excess": 34,
+      "reduced": 15,
+      "confidence": 0.95,
+      "method": "Bonferroni Clopper-Pearson discordance bounds"
+    },
+    "all_A": {
+      "examples": 512,
+      "mean": -0.00390625,
+      "lower": -0.044392588609071026,
+      "upper": 0.03665902438245183,
+      "excess": 19,
+      "reduced": 21,
+      "confidence": 0.95,
+      "method": "Bonferroni Clopper-Pearson discordance bounds"
+    },
+    "all_B": {
+      "examples": 512,
+      "mean": -0.037109375,
+      "lower": -0.09119720941194842,
+      "upper": 0.017600540678088805,
+      "excess": 30,
+      "reduced": 49,
+      "confidence": 0.95,
+      "method": "Bonferroni Clopper-Pearson discordance bounds"
+    },
+    "empty": {
+      "examples": 512,
+      "mean": 0.013671875,
+      "lower": -0.02135154036412601,
+      "upper": 0.04837160620203562,
+      "excess": 18,
+      "reduced": 11,
+      "confidence": 0.95,
+      "method": "Bonferroni Clopper-Pearson discordance bounds"
+    }
+  },
+  "registered_mechanism_gate": false,
+  "registered_performance_gate": false
+}

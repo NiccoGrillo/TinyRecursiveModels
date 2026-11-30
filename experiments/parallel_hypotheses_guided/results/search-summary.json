@@ -1,0 +1,437 @@
+{
+  "parents": 512,
+  "root_propagation": 49,
+  "raw": {
+    "a": 309,
+    "b": 310,
+    "serial": 336,
+    "vote": 347
+  },
+  "neither_raw_correct": 161,
+  "valid_raw_bank": 351,
+  "both_wrong_with_exclusive_facts_each": 147,
+  "both_wrong_with_shared_blank_error": 161,
+  "budgets": {
+    "8": {
+      "exact": {
+        "a": 30,
+        "b": 30,
+        "fused": 30,
+        "portfolio": 11,
+        "unguided": 30,
+        "serial": 30,
+        "displaced": 30
+      },
+      "sweeps": {
+        "a": 4024,
+        "b": 4024,
+        "fused": 4024,
+        "portfolio": 4036,
+        "unguided": 4024,
+        "serial": 4024,
+        "displaced": 4024
+      },
+      "certificate_first": {
+        "a": 309,
+        "b": 310,
+        "fused": 351,
+        "portfolio": 351,
+        "unguided": 30,
+        "serial": 336,
+        "displaced": 351
+      },
+      "paired": {
+        "a": {
+          "examples": 512,
+          "mean": 0.0,
+          "lower": -0.008522124826344069,
+          "upper": 0.008522124826344069,
+          "excess": 0,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "b": {
+          "examples": 512,
+          "mean": 0.0,
+          "lower": -0.008522124826344069,
+          "upper": 0.008522124826344069,
+          "excess": 0,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "portfolio": {
+          "examples": 512,
+          "mean": 0.037109375,
+          "lower": 0.012318091531579256,
+          "upper": 0.060458471951404746,
+          "excess": 19,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "unguided": {
+          "examples": 512,
+          "mean": 0.0,
+          "lower": -0.008522124826344069,
+          "upper": 0.008522124826344069,
+          "excess": 0,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "serial": {
+          "examples": 512,
+          "mean": 0.0,
+          "lower": -0.008522124826344069,
+          "upper": 0.008522124826344069,
+          "excess": 0,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "displaced": {
+          "examples": 512,
+          "mean": 0.0,
+          "lower": -0.008522124826344069,
+          "upper": 0.008522124826344069,
+          "excess": 0,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        }
+      },
+      "strict": 0,
+      "strict_and_serial_missed": 0,
+      "strict_ids": []
+    },
+    "16": {
+      "exact": {
+        "a": 111,
+        "b": 110,
+        "fused": 112,
+        "portfolio": 30,
+        "unguided": 83,
+        "serial": 113,
+        "displaced": 106,
+        "prob_average": 112,
+        "max": 111
+      },
+      "sweeps": {
+        "a": 7576,
+        "b": 7573,
+        "fused": 7573,
+        "portfolio": 7880,
+        "unguided": 7676,
+        "serial": 7570,
+        "displaced": 7601,
+        "prob_average": 7573,
+        "max": 7573
+      },
+      "certificate_first": {
+        "a": 310,
+        "b": 312,
+        "fused": 352,
+        "portfolio": 351,
+        "unguided": 83,
+        "serial": 337,
+        "displaced": 352,
+        "prob_average": 352,
+        "max": 352
+      },
+      "paired": {
+        "a": {
+          "examples": 512,
+          "mean": 0.001953125,
+          "lower": -0.008497557194136363,
+          "upper": 0.012397457103171305,
+          "excess": 1,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "b": {
+          "examples": 512,
+          "mean": 0.00390625,
+          "lower": -0.008195480585182935,
+          "upper": 0.01576923785248674,
+          "excess": 2,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "portfolio": {
+          "examples": 512,
+          "mean": 0.16015625,
+          "lower": 0.11691747979579858,
+          "upper": 0.1999185372330725,
+          "excess": 82,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "unguided": {
+          "examples": 512,
+          "mean": 0.056640625,
+          "lower": 0.027545283779051744,
+          "upper": 0.08392213316894193,
+          "excess": 29,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "serial": {
+          "examples": 512,
+          "mean": -0.001953125,
+          "lower": -0.015744670220279033,
+          "upper": 0.012070812862010172,
+          "excess": 1,
+          "reduced": 2,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "displaced": {
+          "examples": 512,
+          "mean": 0.01171875,
+          "lower": -0.0048463596070789094,
+          "upper": 0.02753382823690309,
+          "excess": 6,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "prob_average": {
+          "examples": 512,
+          "mean": 0.0,
+          "lower": -0.008522124826344069,
+          "upper": 0.008522124826344069,
+          "excess": 0,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "max": {
+          "examples": 512,
+          "mean": 0.001953125,
+          "lower": -0.008497557194136363,
+          "upper": 0.012397457103171305,
+          "excess": 1,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        }
+      },
+      "strict": 0,
+      "strict_and_serial_missed": 0,
+      "strict_ids": []
+    },
+    "32": {
+      "exact": {
+        "a": 322,
+        "b": 319,
+        "fused": 351,
+        "portfolio": 112,
+        "unguided": 135,
+        "serial": 341,
+        "displaced": 244
+      },
+      "sweeps": {
+        "a": 12081,
+        "b": 12139,
+        "fused": 11843,
+        "portfolio": 13989,
+        "unguided": 14093,
+        "serial": 11908,
+        "displaced": 12848
+      },
+      "certificate_first": {
+        "a": 331,
+        "b": 331,
+        "fused": 366,
+        "portfolio": 352,
+        "unguided": 135,
+        "serial": 354,
+        "displaced": 363
+      },
+      "paired": {
+        "a": {
+          "examples": 512,
+          "mean": 0.056640625,
+          "lower": 0.02190961304106409,
+          "upper": 0.08987072170193855,
+          "excess": 32,
+          "reduced": 3,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "b": {
+          "examples": 512,
+          "mean": 0.0625,
+          "lower": 0.02670894490504594,
+          "upper": 0.09668896713703745,
+          "excess": 35,
+          "reduced": 3,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "portfolio": {
+          "examples": 512,
+          "mean": 0.466796875,
+          "lower": 0.40827503813688537,
+          "upper": 0.5172851648039138,
+          "excess": 239,
+          "reduced": 0,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "unguided": {
+          "examples": 512,
+          "mean": 0.421875,
+          "lower": 0.3584680637047697,
+          "upper": 0.4783457885448996,
+          "excess": 220,
+          "reduced": 4,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "serial": {
+          "examples": 512,
+          "mean": 0.01953125,
+          "lower": -0.018975313939893823,
+          "upper": 0.05762005758421651,
+          "excess": 23,
+          "reduced": 13,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "displaced": {
+          "examples": 512,
+          "mean": 0.208984375,
+          "lower": 0.15327641294398475,
+          "upper": 0.26105091561537463,
+          "excess": 113,
+          "reduced": 6,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        }
+      },
+      "strict": 1,
+      "strict_and_serial_missed": 0,
+      "strict_ids": [
+        "a517f167bdd207ca960500a114a8762e1e66500c2d564239d7e551ba86ae84b8"
+      ]
+    },
+    "64": {
+      "exact": {
+        "a": 351,
+        "b": 348,
+        "fused": 377,
+        "portfolio": 356,
+        "unguided": 180,
+        "serial": 370,
+        "displaced": 285
+      },
+      "sweeps": {
+        "a": 17501,
+        "b": 17696,
+        "fused": 16416,
+        "portfolio": 17873,
+        "unguided": 25389,
+        "serial": 16683,
+        "displaced": 20570
+      },
+      "certificate_first": {
+        "a": 351,
+        "b": 348,
+        "fused": 378,
+        "portfolio": 369,
+        "unguided": 180,
+        "serial": 370,
+        "displaced": 373
+      },
+      "paired": {
+        "a": {
+          "examples": 512,
+          "mean": 0.05078125,
+          "lower": 0.014476382343080019,
+          "upper": 0.08586225589403895,
+          "excess": 31,
+          "reduced": 5,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "b": {
+          "examples": 512,
+          "mean": 0.056640625,
+          "lower": 0.019256580284004343,
+          "upper": 0.09269892477315267,
+          "excess": 34,
+          "reduced": 5,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "portfolio": {
+          "examples": 512,
+          "mean": 0.041015625,
+          "lower": 0.006653508302459699,
+          "upper": 0.07432952924054703,
+          "excess": 26,
+          "reduced": 5,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "unguided": {
+          "examples": 512,
+          "mean": 0.384765625,
+          "lower": 0.3188205617258504,
+          "upper": 0.44455432071250556,
+          "excess": 205,
+          "reduced": 8,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "serial": {
+          "examples": 512,
+          "mean": 0.013671875,
+          "lower": -0.024473530965764212,
+          "upper": 0.05152316225456488,
+          "excess": 21,
+          "reduced": 14,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        },
+        "displaced": {
+          "examples": 512,
+          "mean": 0.1796875,
+          "lower": 0.12131387290320816,
+          "upper": 0.23506359588343884,
+          "excess": 104,
+          "reduced": 12,
+          "confidence": 0.95,
+          "method": "Bonferroni Clopper-Pearson discordance bounds"
+        }
+      },
+      "strict": 1,
+      "strict_and_serial_missed": 0,
+      "strict_ids": [
+        "a517f167bdd207ca960500a114a8762e1e66500c2d564239d7e551ba86ae84b8"
+      ]
+    }
+  },
+  "strict_donor_site_interventions": {
+    "a": {
+      "cases": 0,
+      "scrub_losses": 0,
+      "sham_available": 0,
+      "sham_losses": 0
+    },
+    "b": {
+      "cases": 0,
+      "scrub_losses": 0,
+      "sham_available": 0,
+      "sham_losses": 0
+    }
+  },
+  "gate_passed": false
+}

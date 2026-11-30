@@ -1,0 +1,21 @@
+\section*{Useful facts in two wrong answers}
+On 512 new, uniquely solvable Sudoku puzzles, two differently labelled views of the same puzzle often made complementary errors. With twelve updates per view, both complete grids were wrong on 161 puzzles. On 147 of those, each view got at least one blank right that the other missed. On all 161, at least one blank was wrong in both views. Any exact repair therefore had to infer a digit beyond picking between the two proposed digits cell by cell.
+
+\textbf{Did combining the views guide a later search?} A solver used the two predictions to order candidate digits at each branch. On the registered 16-sweep budget the joint guide solved 112 puzzles, either single guide solved 111 or 110, and a 24-update serial guide solved 113. No puzzle met the strict criterion of two wrong raw answers and a joint solve missed by both single guides. There was real value in neural ordering versus unguided search (83 exact), but very little room to improve the ordering at this cap. Even supplying the true digit first at every decision solved only 119. At 32 sweeps the fused guide reached 351 versus 322 and 319 with the single guides; at 64 it reached 377 versus 351 and 348. There was one strict case at each secondary cap, also recovered with the serial guide. Checking for an already legal raw answer first gave 352 exact for joint search at the primary cap; the two raw views alone supplied 351.
+
+\textbf{Did a neural recipient need both messages?} A and B each ran eight updates. From up to two disputed blanks per source, a fresh recipient got temporary digits for four updates and then eight updates with the original givens. Both raw grids were wrong on 178 puzzles. Table entries are exact whole-board solves.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Recipient or rival & All 512 & Both raw wrong (178)\\
+\midrule
+Joint message &316&15\\
+A's selected digits only &332&28\\
+B's selected digits only &365&34\\
+Opposite digits at the same sites &297&15\\
+Empty message &309&8\\
+One 28-update native trajectory &339&24\\
+\bottomrule
+\end{tabular}
+\end{center}
+The joint policy reached just two of the ten required strict successes. Parent \texttt{4d4439b7} failed with either source removed. Yet A contributed two correct digits and B contributed two incorrect digits. The success can arise through a perturbation of the trajectory. On \texttt{8b0b1a01} both sources contributed correct digits, but the serial model and both same-site single-view rivals also solved it. Neither case establishes a joint reasoning advantage over these alternatives.

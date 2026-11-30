@@ -1,0 +1,19 @@
+\section*{How much does message reliability matter?}
+We froze the exact selection of up to four provisional digits on each of the 512 parents. Only then did we inspect their correctness. A supplied digit was correct in 222 of 528 A writes and 235 of 439 B writes. The deployed joint policy consequently inserted 510 incorrect digits among 967 proposals. A check against conflicting original givens rejected zero. These errors can be locally legal.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Diagnostic policy & Digits written & Exact boards / 512\\
+\midrule
+Empty recipient &0&309\\
+Sparse joint, input-only &967&316\\
+Remove direct conflicts with givens &967&316\\
+Oracle keeps only correct A predictions &222&336\\
+Oracle keeps only correct B predictions &235&378\\
+Oracle keeps only correct predictions from either view &457&401\\
+Oracle supplies the true digit at every selected cell &967&495\\
+\bottomrule
+\end{tabular}
+\end{center}
+The oracle-clean joint policy gained 87 boards and lost two against the sparse joint policy. The 85 net gain activated a separately registered test of whether a learned gate could recognize which predictions to retain. Dropping a digit using privileged knowledge also conveys information through the choice to omit it. Supplying ground truth at every site may introduce facts neither branch predicted. These arms diagnose the cost of unreliable messages; none is a legal solver. Even in the cleaned joint condition, just eight originally double-wrong puzzles required both filtered sets under the removal test.
