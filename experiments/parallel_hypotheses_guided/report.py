@@ -13,6 +13,8 @@ def summarize(rows):
     wrong = [r for r in rows if not (r['raw']['a'] or r['raw']['b'])]
     output['neither_raw_correct'] = len(wrong)
     output['valid_raw_bank'] = len(rows)-len(wrong)
+    output['both_wrong_with_exclusive_facts_each'] = sum(all(r['exclusive_correct']) for r in wrong)
+    output['both_wrong_with_shared_blank_error'] = sum(r['shared_blank_errors']>0 for r in wrong)
     output['budgets'] = budgets = {}
     for cap in rows[0]['caps']:
         def ex(row,k):

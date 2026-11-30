@@ -54,7 +54,11 @@ def evaluate(task):
                     guide[indices] = 2*(b if k=='a' else a)[indices]
                     return solve(board,guide,cap)[0] is not None
                 attribution[k] = dict(count=len(sites),removed_exact=remove(sites),sham_exact=None if sham is None else remove(sham))
-    return dict(id=row["id"], root_solved=engine.solved(root), raw=cert, caps=caps, attribution=attribution)
+    missing = (raw['a'] != y) & (raw['b'] != y)
+    true_a = (raw['a'] == y) & (raw['b'] != y)
+    true_b = (raw['b'] == y) & (raw['a'] != y)
+    return dict(id=row["id"], shared_blank_errors=int(missing[blank].sum()),
+                exclusive_correct=[int(m[blank].sum()) for m in (true_a,true_b)], root_solved=engine.solved(root), raw=cert, caps=caps, attribution=attribution)
 
 
 def main():
