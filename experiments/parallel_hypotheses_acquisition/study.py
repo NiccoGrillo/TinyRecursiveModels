@@ -49,7 +49,7 @@ def sync(device):
 
 
 @torch.inference_mode()
-def extract(adapter, x, device, batch_size):
+def extract(adapter, x, device, batch_size, reset_only=False):
     """Input tensor is observed clues only; the parent ID, certificates, pivots and labels are absent."""
     bank={head:[] for head in HEADS[:3]}
     pivots=[]
@@ -70,12 +70,17 @@ def extract(adapter, x, device, batch_size):
             pair=a.repeat_interleave(2,0)
             pair[torch.arange(len(pair),device=device),cell.repeat_interleave(2)]=digits.reshape(-1)
             fork=State(warm.z_H.repeat_interleave(2,0),warm.z_L.repeat_interleave(2,0))
-            _,z=steps(adapter,fork,batch_for(pair),8)
+            conditioned = batch_for(pair)
+            if reset_only:
+                fork = State(adapter.initial(conditioned).z_H, fork.z_L)
+            _,z=steps(adapter,fork,conditioned,8)
             p,q=digit_probs(z).reshape(len(a),2,81,9).unbind(1)
             return features(p,q).cpu(),cell.cpu()
         f,c=timed(hypothesize,"hypothesis")
         bank["hypothesis"].append(f)
         pivots.append(c)
+        if reset_only:
+            continue
         def serial():
             st,p=steps(adapter,adapter.initial(b),b,12)
             _,q=steps(adapter,st,b,12)
@@ -88,7 +93,7 @@ def extract(adapter, x, device, batch_size):
             canon=shifted.index_select(-1,(torch.arange(9,device=device)+1)%9)
             return features(p,canon).cpu()
         bank["ensemble"].append(timed(ensemble,"ensemble"))
-    return {k:torch.cat(t) for k,t in bank.items()},torch.cat(pivots),ticks
+    return {k:torch.cat(t) for k,t in bank.items() if t},torch.cat(pivots),ticks
 
 
 class Scorer(nn.Module):
