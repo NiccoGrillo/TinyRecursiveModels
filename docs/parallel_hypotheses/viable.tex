@@ -1,0 +1,24 @@
+\section*{Can a reasoner revise a prior answer?}
+The released Tiny Recursive Model (TRM) can solve the same ambiguous Sudoku in two different ways when it receives the deciding clue at the start. Once it has spent eight updates on the ambiguous board, it almost always fails to produce both correct solutions when we give it exactly the same clue in each branch. Reinitializing the high state $H$ while preserving the low state $L$ recovers most of the lost solves.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Work per pair & Both exact & Original & Alternate\\
+\midrule
+Reuse parent, overwrite pivot in answer & 16 & 0 & 69 & 72\\
+Start each world with clue, 8 updates & 16 & 127 & 133 & 138\\
+Start each world with clue, 12 updates & 24 & 131 & 136 & 143\\
+Start each world with clue, 16 updates & 32 & 133 & 137 & 145\\
+Share 8 updates, continue both for 8 & 24 & 1 & 69 & 74\\
+Same fork, reset only answer state $H$ & 24 & 128 & 135 & 138\\
+Same fork, reset only workspace $L$ & 24 & 2 & 72 & 77\\
+Restart branches that disagree at pivot & 24 & 130 & 135 & 142\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts are out of 158 original parents. Both exact requires all 81 predicted digits to match in each of the two worlds. The warm fork missed its registered threshold of ten pairs. Compared with independent 12-update solves it lost 130 pairs and gained zero. Resetting $H$ gained 127 over warm and lost zero, an 80.4 percentage-point difference (conservative paired 95\% interval 69.6 to 87.0). Against independent solves, resetting $H$ gained seven and lost ten (difference $-1.9$ points, interval $-10.5$ to $+6.9$). The evidence supports a causal bottleneck in late conditioning. Independent solves remain a strong choice at this budget.
+
+\textbf{One example.} In parent \texttt{5aa797f9}, a 6 or a 7 at row 3, column 5 selects a different valid solution. Row 1, column 1 is outside the supplied clue's row, column and box. Its correct digit changes from 7 to 4. Fourteen cells differ. Independent 12-update solves recover both complete boards. Simply copying the new clue cannot produce the remote change.
+
+\textbf{Scope.} A unique puzzle gives no positive ground truth for a false assumption. We removed clues to create parents with precisely two viable solutions, certified by two independent algorithms. A conditioned solve gets only the parent and one admissible digit. Discovery yielded 158 qualifying parents from 2,048 reserved originals. The median pair differs at ten cells (range 4--45), and 103 involve at least three digit identities. Training used 256 other parents. These constructed samples characterize behavior inside one task family. Historical checkpoint exposure is possible. The 896-board holdout stayed sealed.

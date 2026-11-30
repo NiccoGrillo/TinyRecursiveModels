@@ -1,0 +1,21 @@
+\section*{Which part of the fork matters?}
+For a puzzle $x$, let $F_x(H,L)$ be one native recurrent macro update. First run $F_x$ eight times. In each branch replace the pivot in the input by its admissible digit and call the resulting input $x_b$. Warm execution starts with the shared $(H,L)$ and applies $F_{x_b}$ eight times. The selective reset replaces just one state by its native initializer before those same eight updates. The clue remains visible throughout. A cold rival runs $F_{x_b}$ twelve times from the initializer. We charge the shared prefix once and every child update separately.
+
+The split affects remote deductions. On cells differing between the two solutions and outside the pivot's row, column and box, warm predictions were 49.0\% correct, answer reset 87.8\%, and cold-12 88.9\%. Accuracy on invariant blanks was 95.0\%, 94.6\% and 95.4\%. On the 103 parents whose changes involved three or more digit identities, the same policies solved both on 1, 84 and 86 parents respectively. Across all 316 unique conditioned inputs the independent exact-cover checker took a median of 0.83 ms per input on the local CPU, including search. Neural work is counted separately.
+
+\textbf{Can the model learn the reset?} A tokenwise MLP reads the shared answer and workspace, the pivot embedding, its parent probability and a pivot flag. It produces two retention coefficients. Each state entering a conditioned branch is $gS_{\rm warm}+(1-g)S_{\rm init}$. Only the new parameters train. Training uses one fully differentiated macro after the fork and a class-balanced loss on changed and invariant blanks. Evaluation uses eight macros. Each content head and its independently trained global-gate rival saw 256 updates on the disjoint training parents.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Seed & Content, both exact & Global, both exact & Mean $H$ retention, content\\
+\midrule
+17 & 129 & 2 & 0.110\\
+43 & 1 & 1 & 0.888\\
+107 & 127 & 2 & 0.033\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two successful runs learned to release the answer. Seed 43 kept most of it. The simple pivot rule solved 130 and cold-12 solved 131. The learned router missed its advancement rule. A trained branch-specific policy has yet to improve performance over those controls.
+
+\textbf{Two earlier failures explain the test design.} At a budget of 64 propagation sweeps, ordinary search, cached cases and a proof-by-cases join all solved the same 96/256 boards. Only ten joins removed extra candidates, and on two the next sweep propagated a further change. A separate 113-parameter digit-equivariant recurrent model, trained with and without cases, solved just 6/256 in each arm and seed. Initialization already solved those six. That comparison lacked a competent learned baseline. The certified-world experiment supplies a capable frozen executor and both counterfactual answers.

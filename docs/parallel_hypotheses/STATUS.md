@@ -1,6 +1,6 @@
-# Parallel hypotheses · 27 November 2026
+# Parallel hypotheses · 30 November 2026
 
-Start a resumed session with notebook.pdf, this file, the registered protocols and the live user queue. The base is 2de6e27b20e3decb6f264a58966a4c8aab4d3a8a. Use research/parallel-hypotheses. The previous project's branch and sealed 896-board Sudoku split are separate.
+Start a resumed session with notebook.pdf, this file, the registered protocols and the live user queue. The base is 2de6e27b20e3decb6f264a58966a4c8aab4d3a8a. Use research/parallel-hypotheses. The latest evidence is in the dated entries below. The previous project's branch and sealed 896-board Sudoku split are separate.
 
 | Date | Decision and evidence |
 | --- | --- |
@@ -12,11 +12,11 @@ Start a resumed session with notebook.pdf, this file, the registered protocols a
 PH1 trains both recurrent arms and the older results live in experiments/parallel_hypotheses/results. The serial control is reproduced with
 `python -m experiments.parallel_hypotheses_serial.study --out runs/ph1-serial`. The predeclared serial search reached 251, 277 and 368/368 in seed order; report all three. Follow the other per-experiment READMEs for data, reproduction and run policy. Full reconstruction of the toy datasets uses only the source and the saved group memberships. The PH1, PH2 and ARC per-example outputs are under the respective results directories. No third-party checkpoints or datasets are redistributed.
 
-## Resources and continuation
+## 27 November decision and current resource policy
 
 Current authorization (28 November) is per job. Ask before a job exceeds ten hours and keep at most five jobs outstanding at any time. Track actual usage for provenance. There is no cumulative ten-hour spending cap. The tested peer write is parked. Both learned experiments used the local Apple ARM CPU with one numeric thread. A second full PH2 run peaked at 309,215,232 bytes RSS and reproduced the complete prediction ledger. PH1 peaked at 44,990,464 bytes. Peak RSS includes the interpreter, runtime, optimizer and corpus.
 
-The distinguishing evidence a new project would need is a natural full-input case where two independently specified, unsuccessful proposals each carry a different needed fact, and patching that fact changes the next operation and yields an answer outside the old candidate set. Include an equally informed serial parent, an online selection/resampling policy, and role-matched donor controls. Audit the supply of operation boundaries. This is a criterion for reopening, not an experiment in progress. The PH1/PH2 reserve groups, Sudoku holdout and ARC evaluation split stay unopened. No active jobs or monitoring.
+The distinguishing evidence a new project would need is a natural full-input case where two independently specified, unsuccessful proposals each carry a different needed fact, and patching that fact changes the next operation and yields an answer outside the old candidate set. Include an equally informed serial parent, an online selection/resampling policy, and role-matched donor controls. Audit the supply of operation boundaries. This is a criterion for reopening, not an experiment in progress. The PH1/PH2 reserve groups, Sudoku holdout and ARC evaluation split stay unopened. This entry records the state on 27 November.
 
 ## Build the notebook
 
@@ -36,3 +36,7 @@ Job 8930277 ran verification revision 44b60c4 on one GH200. Slurm reported COMPL
 Ran preregistered b35c80a892bc9f1ee7b3a38d82c2dde2b22bfd6d on one GH200, job 8935747, COMPLETED 0:0, 131 allocated seconds. The 256 development IDs exactly match an independent reconstruction from 7,192 eligible originals. Verified dataset.json against the pinned source digest, train.npz and cohort.json against recorded hashes, and local row data against remote SHA-256 8ee5a56318dde0794d7a94536c39adb9fd058a73e9c9ac8febb723696db1ee49. The holdout was not evaluated. The shared-storage run directory is parallel-hypotheses-peer-b35c80a892bc9f1ee7b3a38d82c2dde2b22bfd6d/8935747 under the project's trm-residual user directory.
 
 Aligned, shuffled, untouched: the same 163/256 solutions. Serial: 166, including five gains and two losses versus aligned. Pooling: 161. Of 51 active interventions, aligned changed first-step predictions on 35; the two post-endpoint rescues were shared with both controls. All 205 no-ops preserved control predictions. Every active dose passed the prespecified tolerance. No training or further dose search on this cohort. Per-instance outcomes and frozen analysis are in experiments/parallel_hypotheses_sudoku/intervention-gh200.json and intervention-summary.json.
+
+## Certified worlds and acquisition · 30 November 2026
+
+Native execution solved both certified worlds on 131/158 when given each admissible clue from the start, 1/158 with an eight-update shared prefix, 128/158 after resetting just the answer carry, and 2/158 after resetting just the workspace. All four spend 24 macro updates per pair. Learned tokenwise retention solved 129, 1 and 127 pairs over three seeds, below the stronger simple controls. On one-clue acquisition, the original warm policy found informative requests on 37/158 each seed. The equally expensive relabelled ensemble achieved 80, 79 and 79. See the notebook and the paired per-parent records under experiments/parallel_hypotheses_{worlds,acquisition}/results. Cluster job 8940029 used 191 s, 8940074 used 476 s and 8977064 used 144 s, each on one GH200. These are distinct studies. Constructed evaluation parents came from the public training source. Results do not estimate ordinary Sudoku benchmark performance.

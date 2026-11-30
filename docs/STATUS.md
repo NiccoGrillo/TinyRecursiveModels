@@ -1,5 +1,7 @@
 # Status
 
+The dedicated parallel-hypothesis research branch maintains its current [notebook](parallel_hypotheses/notebook.pdf) and [dated record](parallel_hypotheses/STATUS.md). The 30 November revision reports paired conditional solves and one-clue acquisition on certified two-solution Sudoku parents. The residual-training record follows.
+
 ## From-scratch native mixing result
 
 All nine Isambard jobs `8916453`–`8916461` completed with exit `0:0`. Development depth-16 solves rose by 25, 27 and 23 from steps 3,072 to 4,096 for native, scalar and directional, triggering the prespecified extension. All arms reached 8,192 updates and 6,291,456 supervised presentations. The common-checkpoint digests verified matching effective augmented examples in both stages.

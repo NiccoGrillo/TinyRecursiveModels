@@ -1,0 +1,22 @@
+\section*{Does a hypothesis identify which clue to ask for?}
+An agent sees only the ambiguous board and may ask for one missing digit. An informative request distinguishes the two certified solutions. Neither the construction pivot nor the solutions enter the decision. After the cell is chosen, a simulator gives its true digit in each world. The same frozen solver gets the revealed clue and twelve new updates. This measures the value of a question under restricted information. Standard Sudoku makes no such request available.
+
+Three matched policies spend 24 updates before the request. The hypothesis policy picks the least certain blank after eight updates, provisionally assigns each of its two most probable digits there, then continues each branch for eight updates. The serial policy reads one trajectory at updates 12 and 24. The ensemble runs twelve updates on the board and twelve on a cyclic digit relabelling, then reverses the relabelling. Each provides two digit distributions per cell to an identically sized learned scorer. The scorer sees confidence and disagreement, and trains only on the 256 training parents. All three seeds are shown in order 17, 43, 107.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Question policy & Informative / 158 & Both solved after reply / 158\\
+\midrule
+Uniform blank, fixed sample & 35 & 23\\
+Ask immediately at the model's pivot & 39 & 29\\
+Hypothesis & 37 / 37 / 37 & 25 / 25 / 25\\
+Serial & 38 / 33 / 38 & 26 / 27 / 26\\
+Digit-relabelled ensemble & 80 / 79 / 79 & 66 / 66 / 66\\
+Hypothesis, confidence features only & 36 / 35 / 34 & 27 / 27 / 25\\
+\bottomrule
+\end{tabular}
+\end{center}
+The hypothesis policy missed every primary superiority criterion. Its mean difference was $+0.4$ points against serial (paired 97.5\% interval $-2.7$ to $+3.8$), and $-26.8$ against the ensemble ($-35.9$ to $-17.9$). Bootstrap samples draw whole parents and preserve all seed outcomes. Uniform requests distinguish the worlds 22.8\% of the time in expectation. Simply asking where two relabelled runs differ merits testing as a control whenever the task has known symmetries.
+
+\textbf{What the control rules out.} The hypothesis readout moved away from its own pivot on 146--147 parents yet lost two informative requests overall versus asking there directly. Forbidding that pivot left the ensemble at 78--79 informative requests. Even a genuinely informative request need not yield two exact completions. For ensemble seed 17, 66 of 80 did. A deployed learned policy spends 36 macros including one answer, or 48 to audit both possible replies. Training requires counterfactual certificates. Digit relabelling is a task-specific symmetry, and this study establishes no transfer beyond Sudoku.

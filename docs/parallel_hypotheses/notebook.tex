@@ -15,9 +15,17 @@
 \raggedbottom
 \newcommand{\head}[1]{{\small\bfseries\color{ink} #1}\par}
 \begin{document}
-\head{RESEARCH NOTEBOOK \hfill 28 NOVEMBER 2026}
+\head{RESEARCH NOTEBOOK \hfill 30 NOVEMBER 2026}
 {\LARGE\bfseries Can one incomplete computation change the next?}\par
-\section*{The first decision}
+\input{viable}
+\newpage
+\input{conditioning}
+\newpage
+\input{active}
+\newpage
+\input{replication}
+\newpage
+\section*{Earlier experiments: a controlled lookup task}
 A model can generate different answers to a puzzle and still gain nothing from their differences. In the fork's earlier Sudoku study, two digit-conditioned paths reached one extra board, lost another, and both proposed digits were wrong on the extra solve. That makes a branch label a poor explanation of the recovery. Our primary interest is behavior: does a fresh intermediate result let the model compute something useful on a combination it has never trained on?
 \par
 \textbf{Worked case.} The visible tables are $F=(2,0,3,1)$ and $G=(1,3,0,2)$, indexed from zero. For query 0, the useful intermediate is $F(0)=2$. Reading row 2 of $G$ yields 0. Always copying the query happens to work here. Change only the second table to $(3,1,2,0)$. The same intermediate now produces 2, and copying fails. Demonstrations and query arrive together. Holding back a clue would change the problem.
