@@ -1,0 +1,120 @@
+{
+  "singleton_solver_exact": 33,
+  "learned_exact": 6,
+  "overlap": 6,
+  "examples": [
+    {
+      "id": "5efd34ba07b81b89c72f2f97c3643a2b49f465109f35ce56b4034bef9d07ecad",
+      "blanks": 47,
+      "singles_rounds": 2,
+      "singles_exact": true
+    },
+    {
+      "id": "524cbc09742c541f6c29df812821517be84617dd705cf442bd889cc399dd29e5",
+      "blanks": 48,
+      "singles_rounds": 3,
+      "singles_exact": true
+    },
+    {
+      "id": "91bd358628cc9298479449c3c006d2bce548d6eccf52fe6ef71fe81251251a12",
+      "blanks": 48,
+      "singles_rounds": 3,
+      "singles_exact": true
+    },
+    {
+      "id": "e0938f9b364063b3448747734857b2440e9b0aa547a74e933f32fda1493a2f75",
+      "blanks": 46,
+      "singles_rounds": 3,
+      "singles_exact": true
+    },
+    {
+      "id": "821e5690a05d0f9076dd60b44d7066b14c6ee89b61d31aaf145d3465dab99da6",
+      "blanks": 48,
+      "singles_rounds": 3,
+      "singles_exact": true
+    },
+    {
+      "id": "367428fc4750ed5f7aa95673955051041642be8784c9e3999313d0d1f51ea6a1",
+      "blanks": 48,
+      "singles_rounds": 2,
+      "singles_exact": true
+    }
+  ],
+  "runs": [
+    {
+      "seed": 17,
+      "mode": "case",
+      "untrained_exact": 6,
+      "untrained_overlap": 6,
+      "min_tensor_movement": 0.08178451657295227,
+      "retained_all_clues": 256,
+      "no_clamp_changed_boards": 250,
+      "no_clamp_net_blank_correct_gained": 559
+    },
+    {
+      "seed": 17,
+      "mode": "serial",
+      "untrained_exact": 6,
+      "untrained_overlap": 6,
+      "min_tensor_movement": 0.07469472289085388,
+      "retained_all_clues": 256,
+      "no_clamp_changed_boards": null,
+      "no_clamp_net_blank_correct_gained": null
+    },
+    {
+      "seed": 43,
+      "mode": "case",
+      "untrained_exact": 6,
+      "untrained_overlap": 6,
+      "min_tensor_movement": 0.06300655007362366,
+      "retained_all_clues": 256,
+      "no_clamp_changed_boards": 246,
+      "no_clamp_net_blank_correct_gained": 616
+    },
+    {
+      "seed": 43,
+      "mode": "serial",
+      "untrained_exact": 6,
+      "untrained_overlap": 6,
+      "min_tensor_movement": 0.04655234515666962,
+      "retained_all_clues": 256,
+      "no_clamp_changed_boards": null,
+      "no_clamp_net_blank_correct_gained": null
+    },
+    {
+      "seed": 107,
+      "mode": "case",
+      "untrained_exact": 6,
+      "untrained_overlap": 6,
+      "min_tensor_movement": 0.09108325839042664,
+      "retained_all_clues": 256,
+      "no_clamp_changed_boards": 249,
+      "no_clamp_net_blank_correct_gained": 655
+    },
+    {
+      "seed": 107,
+      "mode": "serial",
+      "untrained_exact": 6,
+      "untrained_overlap": 6,
+      "min_tensor_movement": 0.048000533133745193,
+      "retained_all_clues": 256,
+      "no_clamp_changed_boards": null,
+      "no_clamp_net_blank_correct_gained": null
+    }
+  ],
+  "blank_counts": {
+    "56": 48,
+    "54": 29,
+    "47": 1,
+    "55": 80,
+    "57": 46,
+    "58": 33,
+    "59": 4,
+    "48": 4,
+    "64": 4,
+    "53": 5,
+    "46": 1,
+    "60": 1
+  },
+  "independent_problem_discordance_upper_one_sided_95": 0.011633876163163248
+}

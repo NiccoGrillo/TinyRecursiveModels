@@ -1,0 +1,295 @@
+{
+  "extended": false,
+  "parameters": 113,
+  "source_sha256": "6f02366e19659b8a062b3f8a968b4b7f31dc93535812be219358560c3f902c05",
+  "protocol_sha256": "aa83298464f719b8dcd04f292206d80476daf976a69303ac12c1190dda1d2747",
+  "base": "78baa754c2e3390ee7867d1111363a9187fdcc19",
+  "torch": "2.7.0",
+  "numpy": "2.2.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "device": "cpu",
+  "threads": 1,
+  "peak_rss": 325238784,
+  "delta": 0.0,
+  "interval": [
+    0.0,
+    0.0
+  ],
+  "pairs": [
+    {
+      "seed": 17,
+      "gains": 0,
+      "losses": 0
+    },
+    {
+      "seed": 43,
+      "gains": 0,
+      "losses": 0
+    },
+    {
+      "seed": 107,
+      "gains": 0,
+      "losses": 0
+    }
+  ],
+  "runs": [
+    {
+      "mode": "case",
+      "seed": 17,
+      "step": 256,
+      "seconds": 1.6533552919863723,
+      "curve": [
+        {
+          "step": 128,
+          "blank_train": 0.4127850048957896,
+          "last_batch_loss": 1.7250332832336426
+        },
+        {
+          "step": 256,
+          "blank_train": 0.40956777171632397,
+          "last_batch_loss": 1.6325831413269043
+        }
+      ],
+      "grad": {
+        "gain": 0.3137567639350891,
+        "damp": 0.028646336868405342,
+        "cavity_gain": 1.2225455045700073,
+        "residual": 0.053741924464702606,
+        "bias": 0.1326225996017456,
+        "verify.0.weight": 0.06958126276731491,
+        "verify.0.bias": 0.02532660774886608,
+        "verify.2.weight": 0.1053982600569725,
+        "verify.2.bias": 0.05339577794075012
+      },
+      "timing_ms": {
+        "1": 0.6043750036042184,
+        "16": 6.644749984843656
+      },
+      "weights_sha256": "75104672341cd381c7bf87257d907264e2bf7e5ede67c96b18d47082f516fe1b",
+      "exact": {
+        "final": 6,
+        "pool": 6,
+        "selected": 6,
+        "first_branch": 2,
+        "second_branch": 4,
+        "no_clamp": 6,
+        "continued_selected": 6
+      },
+      "blank_accuracy": 0.4354883851105513
+    },
+    {
+      "mode": "serial",
+      "seed": 17,
+      "step": 256,
+      "seconds": 1.6011899580189493,
+      "curve": [
+        {
+          "step": 128,
+          "blank_train": 0.395160162260456,
+          "last_batch_loss": 1.670482873916626
+        },
+        {
+          "step": 256,
+          "blank_train": 0.395160162260456,
+          "last_batch_loss": 1.460202693939209
+        }
+      ],
+      "grad": {
+        "gain": 0.029114965349435806,
+        "damp": 0.010370789095759392,
+        "cavity_gain": 0.014025951735675335,
+        "residual": 0.00166658207308501,
+        "bias": 0.00836256705224514,
+        "verify.0.weight": 0.06604481488466263,
+        "verify.0.bias": 0.023686451837420464,
+        "verify.2.weight": 0.09903863072395325,
+        "verify.2.bias": 0.0531352274119854
+      },
+      "timing_ms": {
+        "1": 0.6297919899225235,
+        "16": 6.204208009876311
+      },
+      "weights_sha256": "61952a46ec3df9d5a4811e717fe9aefffd25449e1567e22be324e5fda6102830",
+      "exact": {
+        "final": 6,
+        "pool": 6,
+        "selected": 6,
+        "first_branch": 6,
+        "second_branch": 6
+      },
+      "blank_accuracy": 0.4079904841869577
+    },
+    {
+      "mode": "case",
+      "seed": 43,
+      "step": 256,
+      "seconds": 1.6709467499749735,
+      "curve": [
+        {
+          "step": 128,
+          "blank_train": 0.41488320044761506,
+          "last_batch_loss": 1.7410073280334473
+        },
+        {
+          "step": 256,
+          "blank_train": 0.4136242831165198,
+          "last_batch_loss": 1.8476219177246094
+        }
+      ],
+      "grad": {
+        "gain": 0.0955389216542244,
+        "damp": 0.01294268574565649,
+        "cavity_gain": 0.4334169030189514,
+        "residual": 0.018860794603824615,
+        "bias": 0.08968725055456161,
+        "verify.0.weight": 0.030710088089108467,
+        "verify.0.bias": 0.012360875494778156,
+        "verify.2.weight": 0.06582685559988022,
+        "verify.2.bias": 0.03890401870012283
+      },
+      "timing_ms": {
+        "1": 0.6058750150259584,
+        "16": 6.702499988023192
+      },
+      "weights_sha256": "52b40f5d49bce9263be74a09a159d76c2a9e00f5ca64bbb102d11ca002aa14dc",
+      "exact": {
+        "final": 6,
+        "pool": 6,
+        "selected": 6,
+        "first_branch": 2,
+        "second_branch": 4,
+        "no_clamp": 6,
+        "continued_selected": 6
+      },
+      "blank_accuracy": 0.4412958298348727
+    },
+    {
+      "mode": "serial",
+      "seed": 43,
+      "step": 256,
+      "seconds": 1.6038276250183117,
+      "curve": [
+        {
+          "step": 128,
+          "blank_train": 0.395160162260456,
+          "last_batch_loss": 1.7428920269012451
+        },
+        {
+          "step": 256,
+          "blank_train": 0.395160162260456,
+          "last_batch_loss": 1.797530174255371
+        }
+      ],
+      "grad": {
+        "gain": 0.04644631966948509,
+        "damp": 0.014933350495994091,
+        "cavity_gain": 0.053878284990787506,
+        "residual": 0.0030843433924019337,
+        "bias": 0.008369309827685356,
+        "verify.0.weight": 0.02937142364680767,
+        "verify.0.bias": 0.01201270055025816,
+        "verify.2.weight": 0.06971915811300278,
+        "verify.2.bias": 0.03903825581073761
+      },
+      "timing_ms": {
+        "1": 0.646792002953589,
+        "16": 6.307417002972215
+      },
+      "weights_sha256": "ef67a0e67267dff96bc3f41eed158396b82f496d9093cba8e26debe0f2d625f9",
+      "exact": {
+        "final": 6,
+        "pool": 6,
+        "selected": 6,
+        "first_branch": 6,
+        "second_branch": 6
+      },
+      "blank_accuracy": 0.4079904841869577
+    },
+    {
+      "mode": "case",
+      "seed": 107,
+      "step": 256,
+      "seconds": 1.5961391669989098,
+      "curve": [
+        {
+          "step": 128,
+          "blank_train": 0.4162819974821653,
+          "last_batch_loss": 1.8418326377868652
+        },
+        {
+          "step": 256,
+          "blank_train": 0.41530283955798014,
+          "last_batch_loss": 1.6417654752731323
+        }
+      ],
+      "grad": {
+        "gain": 0.3143886625766754,
+        "damp": 0.045061275362968445,
+        "cavity_gain": 0.8644291162490845,
+        "residual": 0.034964192658662796,
+        "bias": 0.1360502988100052,
+        "verify.0.weight": 0.05040787160396576,
+        "verify.0.bias": 0.018276294693350792,
+        "verify.2.weight": 0.06026420369744301,
+        "verify.2.bias": 0.03764145076274872
+      },
+      "timing_ms": {
+        "1": 0.6097080186009407,
+        "16": 6.704749976051971
+      },
+      "weights_sha256": "571a71cbe44b18b2cfd1b15be6ef3f695beb926420e55931935a231d78c6a5e8",
+      "exact": {
+        "final": 6,
+        "pool": 4,
+        "selected": 4,
+        "first_branch": 2,
+        "second_branch": 4,
+        "no_clamp": 6,
+        "continued_selected": 6
+      },
+      "blank_accuracy": 0.4440246291631682
+    },
+    {
+      "mode": "serial",
+      "seed": 107,
+      "step": 256,
+      "seconds": 1.601639417000115,
+      "curve": [
+        {
+          "step": 128,
+          "blank_train": 0.395160162260456,
+          "last_batch_loss": 1.6413297653198242
+        },
+        {
+          "step": 256,
+          "blank_train": 0.395160162260456,
+          "last_batch_loss": 1.5305017232894897
+        }
+      ],
+      "grad": {
+        "gain": 0.058228544890880585,
+        "damp": 0.018732672557234764,
+        "cavity_gain": 0.05388971418142319,
+        "residual": 0.0025953752920031548,
+        "bias": 0.01588551513850689,
+        "verify.0.weight": 0.05306713283061981,
+        "verify.0.bias": 0.018581585958600044,
+        "verify.2.weight": 0.06219211593270302,
+        "verify.2.bias": 0.037573687732219696
+      },
+      "timing_ms": {
+        "1": 0.6307500007096678,
+        "16": 6.2904999940656126
+      },
+      "weights_sha256": "294313a87163710bd1f27c68677b6018ceacc5da5c1607906319933137cfca57",
+      "exact": {
+        "final": 6,
+        "pool": 6,
+        "selected": 6,
+        "first_branch": 6,
+        "second_branch": 6
+      },
+      "blank_accuracy": 0.4079904841869577
+    }
+  ]
+}
