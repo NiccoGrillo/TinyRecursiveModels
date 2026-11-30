@@ -13,6 +13,7 @@ def main():
     for k in ("source", "train", "membership", "private", "out", "manifest"):
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--exclude-evaluation", type=Path, help="Select the separate 768-parent reliability-fit/calibration sample")
+    p.add_argument("--exclude-fitting", type=Path, help="Select 384 fresh orientation-confirmation puzzles outside the fit and evaluation samples")
     a = p.parse_args()
     root = Path(__file__).resolve().parents[1] / "parallel_hypotheses_worlds"
     prior = json.loads((root / "new-manifest.json").read_text())
@@ -44,6 +45,14 @@ def main():
         for r in evaluation:
             blocked_forms.update(canonical(x) for x in (r["board"],r["solution"]))
         take, salt = 768, "ph6-reliability-fit/"
+    if a.exclude_fitting is not None:
+        assert a.exclude_evaluation is not None
+        fit_manifest = json.loads(Path(__file__).with_name("training-manifest.json").read_text())
+        assert sha256(a.exclude_fitting.read_bytes()).hexdigest() == fit_manifest["data_sha"]
+        for r in json.loads(a.exclude_fitting.read_text()):
+            eligible.discard(r["id"])
+            blocked_forms.update(canonical(x) for x in (r["board"], r["solution"]))
+        take, salt = 384, "ph7-receiver-orientation/"
     rows = []
     for i in sorted(eligible, key=lambda i: digest(salt + i)):
         q, y = inputs[i]
