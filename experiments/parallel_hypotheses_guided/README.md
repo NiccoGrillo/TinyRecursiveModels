@@ -13,3 +13,5 @@ python -m experiments.parallel_hypotheses_guided.handoff_report "$NEURAL_RUN/han
 ```
 
 Sweep caps charge repeated propagation and all failed branches. The prior ensemble only reorders digits and cannot invalidate solver certificates. On each uniquely solvable original an independent board-and-clue validator and exact equality agree. A bare neural endpoint, a search-guided completion, and an immediately certified raw candidate are separate measurements.
+
+The post-registration diagnostic `ceiling.py` ranks the certified true digit first at every split. With unique solutions, deterministic propagation and a fixed variable-selection rule, each successful run must traverse the same correct root-to-leaf path. Exploring an incorrect child incurs extra sweeps and cannot change the correct child's state: each recursive call works on its own copy. This makes the true-path sweep count a lower bound on work for every ranking, solely for this executor. Only 119 of 512 originals can be solved in 16 sweeps under any value ordering; 493 can be solved in 32. It does not bound a solver with a different pivot rule, propagation scheme or direct raw-output acceptance.
