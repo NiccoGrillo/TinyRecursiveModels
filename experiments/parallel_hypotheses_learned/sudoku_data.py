@@ -15,6 +15,7 @@ def main():
     for k in ("source","training","membership","private","out","manifest"):
         p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--exclude-campaign",type=Path)
+    p.add_argument("--exclude-fresh",type=Path)
     a=p.parse_args()
     raw=a.source.read_bytes()
     assert hashlib.sha256(raw).hexdigest()=="84b5260f11d03bd79177ccdc657160a768481dee42b5bf41853aafea687f8def"
@@ -44,6 +45,16 @@ def main():
             for x,y in zip(previous_data[part+'_x'],previous_data[part+'_y']):
                 forms.update((canonical((x-1).tolist()),canonical((y-1).tolist())))
         sizes={'train':0,'cal':0,'dev':384,'ood':384};salt='ph8b-fresh/'
+    if a.exclude_fresh:
+        assert a.exclude_campaign
+        manifest=json.loads(Path(__file__).with_name('fresh-manifest.json').read_text())
+        assert hashlib.sha256(a.exclude_fresh.read_bytes()).hexdigest()==manifest['file_sha256']
+        with np.load(a.exclude_fresh,allow_pickle=False) as fresh:
+            for part in ('dev','ood'):
+                excluded.update(fresh[part+'_ids'].tolist())
+                for x,y in zip(fresh[part+'_x'],fresh[part+'_y']):
+                    forms.update((canonical((x-1).tolist()),canonical((y-1).tolist())))
+        salt='ph8c-clock/'
     splits={k:[] for k in sizes}
     for uid in sorted(set(allrows)-excluded,key=lambda i:digest(salt+i)):
         src,x,y=allrows[uid]
