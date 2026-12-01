@@ -1,0 +1,14 @@
+{
+  "calibration_parents": 32,
+  "blanks": 1806,
+  "native_steps": 10,
+  "device": "cpu",
+  "weights_sha": "533999676a1d44bdb84205461b55ecf1719f238cad2c2af699de78128e3dbf7f",
+  "config_sha": "387e1cddb3439cfbfac80ee086466f7aeb5ae760731a8ff48d6bb26037a88788",
+  "data_sha": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+  "blank_accuracy": 0.7043189406394958,
+  "softmax_ce": 6.250559329986572,
+  "stablemax_ce": 0.635491474910436,
+  "logit_gradient_cosine": 0.49104148149490356,
+  "soft_to_stable_logit_gradient_norm": 14.658957481384277
+}

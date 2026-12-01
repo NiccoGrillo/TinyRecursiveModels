@@ -14,7 +14,7 @@ from .strong import StrongReasoner
 from .train import BATCH, HERE, SEEDS, atomic, evaluate, loss, read_data
 
 
-def fit(args, data, seed, rates, steps, select):
+def fit(args, data, seed, rates, steps, select, objective_fn=loss):
     torch.manual_seed(seed)
     device = torch.device("cuda")
     fixed = load_adapter(args.weights, args.config, device)
@@ -31,7 +31,7 @@ def fit(args, data, seed, rates, steps, select):
             model.train()
             i = torch.randint(len(x), (BATCH,), generator=rng)
             out = model(x[i])
-            objective = loss(out["logits"], y[i], w[i])
+            objective = objective_fn(out["logits"], y[i], w[i])
             opt.zero_grad(set_to_none=True)
             objective.backward()
             if step == 1:
