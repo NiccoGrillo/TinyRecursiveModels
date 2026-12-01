@@ -16,7 +16,9 @@ from .train import BATCH, HERE, SEEDS, atomic, evaluate, loss, read_data
 
 def fit(args, data, seed, rates, steps, select):
     torch.manual_seed(seed)
-    model = StrongReasoner(load_adapter(args.weights, args.config, torch.device("cuda")), args.arm)
+    device = torch.device("cuda")
+    fixed = load_adapter(args.weights, args.config, device)
+    model = StrongReasoner(load_adapter(args.weights, args.config, device), args.arm, frozen_adapter=fixed)
     groups = model.parameter_groups(*rates)
     params = [p for group in groups for p in group["params"]]
     opt = torch.optim.AdamW(groups, weight_decay=.01)

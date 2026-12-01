@@ -40,7 +40,7 @@ class StrongReasoner(LearnedReasoner):
     The private copy updates every native L_level and lm_head weight, with no
     low-rank wrapper. Construct the optimizer with parameter_groups(base_lr,new_lr).
     """
-    def __init__(self, adapter, arm, warm=2, pre=2, post=2, slots=8, width=64):
+    def __init__(self, adapter, arm, warm=2, pre=2, post=2, slots=8, width=64, frozen_adapter=None):
         # The parent initializer installs low-rank wrappers. This variant trains
         # native weights directly and reuses only the execution/checkpoint API.
         nn.Module.__init__(self)
@@ -52,7 +52,8 @@ class StrongReasoner(LearnedReasoner):
         self.slots,self.width=slots,width
         self.native=adapter.model
         self.native.requires_grad_(False).eval()
-        self.frozen_native=copy.deepcopy(self.native).requires_grad_(False).eval()
+        self.frozen_native = (copy.deepcopy(self.native) if frozen_adapter is None else frozen_adapter.model)
+        self.frozen_native.requires_grad_(False).eval()
         self.frozen_adapter=Adapter(self.frozen_native)
         self.adapter=adapter
         self.adapter.inner.L_level.requires_grad_(True)
