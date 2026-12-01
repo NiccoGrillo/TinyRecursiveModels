@@ -1,0 +1,22 @@
+\section*{Does the learned channel carry an intermediate?}
+The sender sees a permutation table $F$ and a query $q$. The recipient has a separate permutation $G$. The answer is $G(F(q))$. Eight possible answers prevent two fixed terminal guesses from covering the answer space. Training sees only final answers. The controlled model uses the actual message compression and read/write module from the native architecture, wrapped in a smaller reader. Each lane's data access is restricted in this check; both natural-task lanes receive the full legal input.
+
+As a concrete example, suppose $F(q)=2$ and $G(2)=6$. A donor sender computed 5, and its own recipient would answer 7. If the original recipient's table instead has $G(5)=3$, replacing only the sender message predicts 3. An answer of 6 would retain the original computation; 7 would copy the donor's end result. We choose intervention donors such that all three answers are distinct.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Held-out queries, 2,048 per seed & 17 & 43 & 107\\
+\midrule
+Learned sender/receiver exact &2,048&2,048&2,048\\
+Peer replaced by self at inference &256&256&256\\
+Zero write at inference &256&256&256\\
+Either local answer already correct &455&445&468\\
+Recipient executes its own lookup on donor intermediate &2,048&2,048&2,048\\
+Donor result copied &0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each seed passed the registered 90\% ordinary and transplant thresholds. An equal-intermediate donor preserved every answer. The independently trained local guesses were frequently both wrong even when the joint output succeeded. A single serial reader with direct access to both tables also solved every query. This validates the implementation and a causal interpretation in this constructed task. It establishes no advantage over serial solving and offers no assumption that the natural models learn this operation.
+
+\textbf{Natural-task intervention.} Hold the trained model, input and pre-message private states fixed. Compare aligned execution to zero write, to substituting private summaries for peer summaries, and to replacing the peer summaries with those of another parent in the batch. Only the private-summary intervention cleanly retains the trained message pathway and removes cross-lane information. Natural donor substitutions measure sensitivity to unrelated inputs. They cannot on their own identify the semantic content of a message.

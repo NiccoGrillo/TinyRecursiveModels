@@ -1,0 +1,20 @@
+\section*{Did a peer improve a complete solution?}
+We measured whole-board exact answers at equal native recurrent work. Each column below uses the same parents for all four arms. Entries follow training seeds 17, 43 and 107. Sudoku uses 384 boards per split. Maze uses 256. The last row applies the common starting checkpoint for ten steps without further training.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+& Sudoku familiar & Sudoku held out & DFS maze & Kruskal maze\\
+\midrule
+Communicating &202/190/190&262/236/239&136/133/131&92/97/98\\
+Own messages &185/190/187&228/235/233&133/127/134&96/95/99\\
+Final selection &188/187/190&231/231/235&139/135/141&117/84/105\\
+Serial &191/208/207&229/262/254&129/140/131&85/99/96\\
+Common checkpoint &206&266&128&86\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Sudoku.} Against the trained serial rival the mean difference was $-0.69$ percentage points on the held-out family (95\% paired interval $[-1.82,0.43]$). Gains over the own-message and final-selection fits were 3.56 and 3.47 points. Those training contrasts leave open whether a particular peer sent useful evidence. Replacing the peer with one from another puzzle changed predictions on 67, 106 and 67 boards respectively, yet preserved every exact success and failure. Reading only one's own message cost one solve in the first seed. The common checkpoint solved more held-out boards than any communicating fit.
+ 
+\textbf{Maze.} The communicating arm gained 0.91 points over serial on Kruskal parents ($[-1.43,3.26]$) and lost 2.47 points to final selection ($[-4.56,-0.39]$). Swapping in unrelated donors gained one exact answer and lost one across all three seeds. A separate structural baseline with explicit leaf-removal operations achieved 256/256 on both generators. This limits the inference to how the tested neural architectures learned this task.
+
+\textbf{Cost and scope.} Both comparisons missed the registered gate. Bootstrap intervals resample parents jointly, conditional on the three fitted seeds. At batch eight, the median communicating and serial forward times on one GH200 were respectively 179 and 219 ms on Sudoku, and 164 and 210 ms on maze, over twelve synchronized repetitions per policy. The shallower parallel path provided a latency benefit at this operating point. The controlled lookup result establishes a causal capability when the task demands it. These natural tasks gave little evidence that final-answer supervision alone induced the same behavior.

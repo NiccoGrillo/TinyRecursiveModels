@@ -1,0 +1,634 @@
+{
+  "meta": {
+    "communicate": {
+      "task": "sudoku",
+      "arm": "communicate",
+      "seeds": [
+        17,
+        43,
+        107
+      ],
+      "lr": 0.0003,
+      "weights_sha": "533999676a1d44bdb84205461b55ecf1719f238cad2c2af699de78128e3dbf7f",
+      "data_sha": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+      "config_sha": "387e1cddb3439cfbfac80ee086466f7aeb5ae760731a8ff48d6bb26037a88788",
+      "code_sha": "4546d20e840c739f28cf2ce1d423496f4d6c44b254e24bde441354e8fc6f5385",
+      "torch": "2.8.0a0+5228986c39.nv25.05",
+      "gpu": "NVIDIA GH200 120GB",
+      "peak_bytes": 4944897024,
+      "seconds": 556.112651425181,
+      "allocated_seconds": 564
+    },
+    "disabled": {
+      "task": "sudoku",
+      "arm": "disabled",
+      "seeds": [
+        17,
+        43,
+        107
+      ],
+      "lr": 0.0003,
+      "weights_sha": "533999676a1d44bdb84205461b55ecf1719f238cad2c2af699de78128e3dbf7f",
+      "data_sha": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+      "config_sha": "387e1cddb3439cfbfac80ee086466f7aeb5ae760731a8ff48d6bb26037a88788",
+      "code_sha": "4546d20e840c739f28cf2ce1d423496f4d6c44b254e24bde441354e8fc6f5385",
+      "torch": "2.8.0a0+5228986c39.nv25.05",
+      "gpu": "NVIDIA GH200 120GB",
+      "peak_bytes": 4944897024,
+      "seconds": 488.94214814994484,
+      "allocated_seconds": 509
+    },
+    "selector": {
+      "task": "sudoku",
+      "arm": "selector",
+      "seeds": [
+        17,
+        43,
+        107
+      ],
+      "lr": 0.001,
+      "weights_sha": "533999676a1d44bdb84205461b55ecf1719f238cad2c2af699de78128e3dbf7f",
+      "data_sha": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+      "config_sha": "387e1cddb3439cfbfac80ee086466f7aeb5ae760731a8ff48d6bb26037a88788",
+      "code_sha": "4546d20e840c739f28cf2ce1d423496f4d6c44b254e24bde441354e8fc6f5385",
+      "torch": "2.8.0a0+5228986c39.nv25.05",
+      "gpu": "NVIDIA GH200 120GB",
+      "peak_bytes": 4911316992,
+      "seconds": 527.9730710610165,
+      "allocated_seconds": 536
+    },
+    "serial": {
+      "task": "sudoku",
+      "arm": "serial",
+      "seeds": [
+        17,
+        43,
+        107
+      ],
+      "lr": 0.001,
+      "weights_sha": "533999676a1d44bdb84205461b55ecf1719f238cad2c2af699de78128e3dbf7f",
+      "data_sha": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+      "config_sha": "387e1cddb3439cfbfac80ee086466f7aeb5ae760731a8ff48d6bb26037a88788",
+      "code_sha": "4546d20e840c739f28cf2ce1d423496f4d6c44b254e24bde441354e8fc6f5385",
+      "torch": "2.8.0a0+5228986c39.nv25.05",
+      "gpu": "NVIDIA GH200 120GB",
+      "peak_bytes": 5327662592,
+      "seconds": 742.2593832790153,
+      "allocated_seconds": 775
+    }
+  },
+  "dev": {
+    "n": 384,
+    "counts": {
+      "communicate": [
+        202,
+        190,
+        190
+      ],
+      "disabled": [
+        185,
+        190,
+        187
+      ],
+      "selector": [
+        188,
+        187,
+        190
+      ],
+      "serial": [
+        191,
+        208,
+        207
+      ]
+    },
+    "paired": {
+      "disabled": {
+        "mean": 0.01736111111111111,
+        "interval95": [
+          0.00954861111111111,
+          0.02690972222222222
+        ],
+        "by_seed": [
+          0.044270833333333336,
+          0.0,
+          0.0078125
+        ],
+        "gains": [
+          17,
+          0,
+          3
+        ],
+        "losses": [
+          0,
+          0,
+          0
+        ]
+      },
+      "selector": {
+        "mean": 0.014756944444444442,
+        "interval95": [
+          0.0078125,
+          0.022569444444444444
+        ],
+        "by_seed": [
+          0.036458333333333336,
+          0.0078125,
+          0.0
+        ],
+        "gains": [
+          14,
+          3,
+          0
+        ],
+        "losses": [
+          0,
+          0,
+          0
+        ]
+      },
+      "serial": {
+        "mean": -0.020833333333333332,
+        "interval95": [
+          -0.03211805555555555,
+          -0.010416666666666666
+        ],
+        "by_seed": [
+          0.028645833333333332,
+          -0.046875,
+          -0.044270833333333336
+        ],
+        "gains": [
+          11,
+          0,
+          0
+        ],
+        "losses": [
+          0,
+          18,
+          17
+        ]
+      }
+    },
+    "branch_disagreement": {
+      "communicate": [
+        0.4192708333333333,
+        0.4140625,
+        0.23177083333333334
+      ],
+      "disabled": [
+        0.2552083333333333,
+        0.3723958333333333,
+        0.34375
+      ],
+      "selector": [
+        0.3489583333333333,
+        0.3671875,
+        0.3515625
+      ],
+      "serial": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "final_candidate_bank": {
+      "communicate": [
+        204,
+        190,
+        190
+      ],
+      "disabled": [
+        185,
+        190,
+        187
+      ],
+      "selector": [
+        188,
+        188,
+        190
+      ],
+      "serial": [
+        191,
+        208,
+        207
+      ]
+    },
+    "pre_candidate_bank": {
+      "communicate": [
+        196,
+        190,
+        190
+      ],
+      "disabled": [
+        190,
+        190,
+        190
+      ],
+      "selector": [
+        189,
+        189,
+        190
+      ],
+      "serial": [
+        192,
+        198,
+        199
+      ]
+    },
+    "aligned_after_both_pre_wrong": [
+      6,
+      0,
+      0
+    ],
+    "direct_peer_necessary_for_post_rescue": [
+      0,
+      0,
+      0
+    ],
+    "posthoc_sudoku_certificate_any_pre_or_post": {
+      "communicate": [
+        204,
+        190,
+        190
+      ],
+      "disabled": [
+        190,
+        190,
+        190
+      ],
+      "selector": [
+        189,
+        189,
+        190
+      ],
+      "serial": [
+        192,
+        208,
+        207
+      ]
+    },
+    "interventions": {
+      "zero": {
+        "mean": -0.0026041666666666665,
+        "interval95": [
+          -0.006076388888888888,
+          0.0
+        ],
+        "by_seed": [
+          -0.0078125,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "losses": [
+          3,
+          0,
+          0
+        ]
+      },
+      "self": {
+        "mean": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "losses": [
+          0,
+          0,
+          0
+        ]
+      },
+      "donor": {
+        "mean": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "losses": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "intervention_changed": {
+      "zero": [
+        181,
+        171,
+        157
+      ],
+      "self": [
+        99,
+        150,
+        76
+      ],
+      "donor": [
+        94,
+        148,
+        80
+      ]
+    },
+    "pass_gate": false
+  },
+  "ood": {
+    "n": 384,
+    "counts": {
+      "communicate": [
+        262,
+        236,
+        239
+      ],
+      "disabled": [
+        228,
+        235,
+        233
+      ],
+      "selector": [
+        231,
+        231,
+        235
+      ],
+      "serial": [
+        229,
+        262,
+        254
+      ]
+    },
+    "paired": {
+      "disabled": {
+        "mean": 0.035590277777777776,
+        "interval95": [
+          0.024305555555555552,
+          0.046875
+        ],
+        "by_seed": [
+          0.08854166666666667,
+          0.0026041666666666665,
+          0.015625
+        ],
+        "gains": [
+          34,
+          1,
+          6
+        ],
+        "losses": [
+          0,
+          0,
+          0
+        ]
+      },
+      "selector": {
+        "mean": 0.03472222222222222,
+        "interval95": [
+          0.022569444444444444,
+          0.04774305555555555
+        ],
+        "by_seed": [
+          0.08072916666666667,
+          0.013020833333333334,
+          0.010416666666666666
+        ],
+        "gains": [
+          31,
+          5,
+          4
+        ],
+        "losses": [
+          0,
+          0,
+          0
+        ]
+      },
+      "serial": {
+        "mean": -0.006944444444444444,
+        "interval95": [
+          -0.018229166666666664,
+          0.004340277777777777
+        ],
+        "by_seed": [
+          0.0859375,
+          -0.06770833333333333,
+          -0.0390625
+        ],
+        "gains": [
+          33,
+          0,
+          0
+        ],
+        "losses": [
+          0,
+          26,
+          15
+        ]
+      }
+    },
+    "branch_disagreement": {
+      "communicate": [
+        0.3072916666666667,
+        0.2994791666666667,
+        0.23697916666666666
+      ],
+      "disabled": [
+        0.2265625,
+        0.2630208333333333,
+        0.24479166666666666
+      ],
+      "selector": [
+        0.2734375,
+        0.2526041666666667,
+        0.23958333333333334
+      ],
+      "serial": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "final_candidate_bank": {
+      "communicate": [
+        262,
+        236,
+        239
+      ],
+      "disabled": [
+        228,
+        235,
+        233
+      ],
+      "selector": [
+        231,
+        231,
+        235
+      ],
+      "serial": [
+        229,
+        262,
+        254
+      ]
+    },
+    "pre_candidate_bank": {
+      "communicate": [
+        253,
+        236,
+        238
+      ],
+      "disabled": [
+        238,
+        236,
+        236
+      ],
+      "selector": [
+        234,
+        231,
+        235
+      ],
+      "serial": [
+        238,
+        254,
+        251
+      ]
+    },
+    "aligned_after_both_pre_wrong": [
+      9,
+      0,
+      1
+    ],
+    "direct_peer_necessary_for_post_rescue": [
+      1,
+      0,
+      0
+    ],
+    "posthoc_sudoku_certificate_any_pre_or_post": {
+      "communicate": [
+        262,
+        236,
+        239
+      ],
+      "disabled": [
+        238,
+        236,
+        236
+      ],
+      "selector": [
+        234,
+        231,
+        235
+      ],
+      "serial": [
+        238,
+        262,
+        254
+      ]
+    },
+    "interventions": {
+      "zero": {
+        "mean": 0.0,
+        "interval95": [
+          -0.004340277777777777,
+          0.004340277777777777
+        ],
+        "by_seed": [
+          0.0078125,
+          0.0,
+          -0.0078125
+        ],
+        "gains": [
+          3,
+          0,
+          0
+        ],
+        "losses": [
+          0,
+          0,
+          3
+        ]
+      },
+      "self": {
+        "mean": 0.0008680555555555555,
+        "interval95": [
+          0.0,
+          0.0026041666666666665
+        ],
+        "by_seed": [
+          0.0026041666666666665,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          1,
+          0,
+          0
+        ],
+        "losses": [
+          0,
+          0,
+          0
+        ]
+      },
+      "donor": {
+        "mean": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "losses": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "intervention_changed": {
+      "zero": [
+        123,
+        124,
+        136
+      ],
+      "self": [
+        72,
+        107,
+        71
+      ],
+      "donor": [
+        67,
+        106,
+        67
+      ]
+    },
+    "pass_gate": false
+  }
+}
