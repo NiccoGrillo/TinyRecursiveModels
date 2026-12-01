@@ -35,6 +35,14 @@ def summarize(directory):
         idx = np.random.default_rng(8117).integers(len(ids),size=(5000,len(ids)))
         result["paired"]["native_ten"] = paired(exact-native,idx)
         result["native_ten_exact"] = int(native.sum())
+        # Partition exploratory coverage by a fixed, independently scored baseline.
+        # Preserve gains and regressions separately even when their net is zero.
+        result["native_disagreements"] = {}
+        for arm,fits in records.items():
+            answers = np.asarray([[r["exact"] for r in fit["held"][split]["rows"]] for fit in fits])
+            result["native_disagreements"][arm] = dict(
+                recovered=np.sum(answers & ~native.astype(bool),axis=1).tolist(),
+                lost=np.sum(~answers & native.astype(bool),axis=1).tolist())
         result["performance_gate"] = all(v["mean"]>=.02 and v["interval95"][0]>0 and min(v["by_seed"])>0
                                           for v in result["paired"].values())
         result["peer_use_gate"] = all(result["interventions"][i]["interval95"][0]>0 for i in ("self","donor"))
