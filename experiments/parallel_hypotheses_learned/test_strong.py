@@ -5,8 +5,8 @@ import torch
 from torch.nn import functional as F
 
 from experiments.decision_stability.model import load_model,smoke_config
-from .model import ARMS,AdaptedLinear
-from .strong import StrongReasoner
+from experiments.parallel_hypotheses_learned.model import ARMS,AdaptedLinear
+from experiments.parallel_hypotheses_learned.strong import StrongReasoner
 
 
 class StrongTests(unittest.TestCase):
