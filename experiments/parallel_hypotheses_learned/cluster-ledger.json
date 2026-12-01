@@ -1,0 +1,187 @@
+{
+  "device": "GH200",
+  "gpus_per_job": 1,
+  "slurm_seconds": 11925,
+  "rows": [
+    {
+      "study": "low-rank",
+      "arm": "sudoku-communicate",
+      "source": "e84d70d",
+      "job": "9009717",
+      "status": "completed",
+      "seconds": 564
+    },
+    {
+      "study": "low-rank",
+      "arm": "sudoku-serial",
+      "source": "e84d70d",
+      "job": "9009720",
+      "status": "completed",
+      "seconds": 775
+    },
+    {
+      "study": "low-rank",
+      "arm": "sudoku-selector",
+      "source": "e84d70d",
+      "job": "9009721",
+      "status": "completed",
+      "seconds": 536
+    },
+    {
+      "study": "low-rank",
+      "arm": "sudoku-disabled",
+      "source": "e84d70d",
+      "job": "9009722",
+      "status": "completed",
+      "seconds": 509
+    },
+    {
+      "study": "low-rank",
+      "arm": "maze-communicate",
+      "source": "e84d70d",
+      "job": "9009723",
+      "status": "completed",
+      "seconds": 509
+    },
+    {
+      "study": "low-rank",
+      "arm": "maze-serial",
+      "source": "e84d70d",
+      "job": "9011305",
+      "status": "completed",
+      "seconds": 720
+    },
+    {
+      "study": "low-rank",
+      "arm": "maze-selector",
+      "source": "e84d70d",
+      "job": "9011306",
+      "status": "completed",
+      "seconds": 475
+    },
+    {
+      "study": "low-rank",
+      "arm": "maze-disabled",
+      "source": "e84d70d",
+      "job": "9011307",
+      "status": "completed",
+      "seconds": 495
+    },
+    {
+      "study": "low-rank",
+      "arm": "sudoku-reference",
+      "source": "433a965",
+      "job": "9011315",
+      "status": "completed",
+      "seconds": 74
+    },
+    {
+      "study": "low-rank",
+      "arm": "maze-reference",
+      "source": "433a965",
+      "job": "9011316",
+      "status": "completed",
+      "seconds": 48
+    },
+    {
+      "study": "low-rank",
+      "arm": "mazebase",
+      "source": "e64394d",
+      "job": "9006245",
+      "status": "completed",
+      "seconds": 236
+    },
+    {
+      "study": "full",
+      "job": "9021690",
+      "source": "1914e15",
+      "status": "failed before optimization",
+      "seconds": 38
+    },
+    {
+      "study": "full",
+      "job": "9021692",
+      "source": "1914e15",
+      "status": "failed before optimization",
+      "seconds": 46
+    },
+    {
+      "study": "full",
+      "job": "9021693",
+      "source": "1914e15",
+      "status": "failed before optimization",
+      "seconds": 38
+    },
+    {
+      "study": "full",
+      "job": "9021695",
+      "source": "1914e15",
+      "status": "failed before optimization",
+      "seconds": 50
+    },
+    {
+      "study": "full",
+      "arm": "communicate",
+      "source": "5dfa1a0",
+      "job": "9021704",
+      "status": "completed",
+      "seconds": 1129
+    },
+    {
+      "study": "full",
+      "arm": "disabled",
+      "source": "5dfa1a0",
+      "job": "9021705",
+      "status": "completed",
+      "seconds": 1017
+    },
+    {
+      "study": "full",
+      "arm": "selector",
+      "source": "5dfa1a0",
+      "job": "9021706",
+      "status": "completed",
+      "seconds": 1053
+    },
+    {
+      "study": "full",
+      "arm": "serial",
+      "source": "5dfa1a0",
+      "job": "9021707",
+      "status": "completed",
+      "seconds": 1833
+    },
+    {
+      "study": "full",
+      "arm": "reference",
+      "source": "5834364",
+      "job": "9021805",
+      "status": "completed",
+      "seconds": 96
+    },
+    {
+      "study": "full",
+      "arm": "loss",
+      "source": "8e7ac37",
+      "job": "9021931",
+      "status": "completed",
+      "seconds": 1265
+    },
+    {
+      "study": "full",
+      "arm": "frontier",
+      "source": "da44aac",
+      "job": "9022156",
+      "status": "completed",
+      "seconds": 96
+    },
+    {
+      "study": "full",
+      "arm": "confirm",
+      "source": "ee47a69",
+      "job": "9022263",
+      "status": "completed",
+      "seconds": 323
+    }
+  ]
+}

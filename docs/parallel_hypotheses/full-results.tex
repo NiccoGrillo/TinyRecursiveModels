@@ -1,0 +1,15 @@
+\section*{Fresh-board replication}
+We locked the architecture, sample exclusions, controls, optimization rules and success thresholds before evaluating these parents. A Sudoku solve requires all 81 cells to match the certified solution. Familiar and held-out columns each cover 384 puzzles. Rows give results for seeds 17, 43 and 107 in order.
+\begin{center}\small\begin{tabular}{lrrr}\toprule
+Policy & Familiar exact & Held-out exact & Selected updates\\\midrule
+Communicating & 184/186/192 & 239/235/241 & 384/672/288\\
+Own messages & 190/172/169 & 200/244/217 & 192/96/0\\
+Final selection & 192/186/201 & 223/217/242 & 96/288/96\\
+Serial & 188/202/195 & 252/267/261 & 192/288/768\\
+Frozen ten & 199 & 266 & 0\\\bottomrule\end{tabular}\end{center}
+
+\textbf{Held-out differences.} Communicating minus each rival in percentage points, with paired 95\% intervals over puzzles conditional on the three fits: serial -5.64 [-8.33, -3.12], own messages +4.69 [+2.08, +7.29], final selection +2.86 [-0.26, +5.99], frozen ten -7.20 [-10.16, -4.25].
+
+\textbf{Sender interventions.} Keeping the fit and input fixed, aligned minus self-substituted exact was +0.09 [-0.43, +0.69] points. Aligned minus unrelated donor was -0.09 [-0.69, +0.43]. Given two incorrect pre-exchange candidates, the aligned run ultimately solved 52/58/65 boards. Of those, self-substitution broke 3/0/3.
+
+\textbf{Compute.} The communicating and serial fits respectively trained 5,418,818 and 5,122,754 parameters. At batch eight their median GH200 forward times were 124 and 205 ms. The original native model at 6/8/10/16 steps solved 219/249/266/286 held-out boards. Median batch-eight latencies were 111/148/185/294 ms. These timing benchmarks ran in separate jobs on the same accelerator type.

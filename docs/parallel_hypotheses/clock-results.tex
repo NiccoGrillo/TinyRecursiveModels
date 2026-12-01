@@ -1,0 +1,21 @@
+\section*{Latency, replication and training loss}
+\textbf{Exploratory signal.} With the seed-17 checkpoint held fixed, interleaved forward passes on the same GH200 took 111.3 ms per batch of eight. Native six and seven took 109.2 and 126.7 ms. Both the communicating network and native seven solved 239/384 held-out boards, while native six solved 219. This prompted a registered confirmation on another set of 384 puzzles from that family. All models and checkpoints were fixed before scoring. Canonical puzzles, solutions and parent IDs were disjoint from both earlier cohorts.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Fixed policy & Familiar exact & Held-out exact & Median batch ms\\
+\midrule
+Native six &197&251&201.4\\
+Native seven &209&265&235.1\\
+Communicating &204/206/205&260/263/255&205.9--206.1\\
+Same fits, own messages &204/206/207&263/265/256&205.7--205.9\\
+Trained terminal selector &211/198/214&245/211/248&203.9--204.6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Matched runtime.} Interpolate native six and seven using each seed's measured time. The resulting input-independent randomized baseline chooses seven updates on about 14\% of batches. Communicating minus this baseline was $+1.67$ points on the held-out family ($[-1.06,4.36]$), with seed differences $+1.83,+2.61,+0.55$. Familiar parents gave $+1.65$ points ($[-0.53,3.86]$). The held-out direct comparison to seven updates was $-1.48$ points ($[-4.43,1.39]$). The separate terminal-selector fits were 6.42 points behind on this family, yet replacing the learned peer with the same model's own slots improved mean exact by 0.52 points. The between-fit advantage cannot therefore identify useful sender content. Runtime varied substantially between GH200 allocations. The matched baseline uses within-job medians; the intervals condition on their estimates.
+
+\textbf{Optimization check.} The released TRM trained with StableMax cross-entropy. Our adaptation used ordinary softmax cross-entropy. On 1,806 calibration blanks the two logit gradients had cosine similarity 0.49 and a norm ratio of 14.66 (softmax to StableMax). A matched calibration-only rerun changed just the loss. At 384 updates, communicating exact moved from 61/62/62 to 64/61/62 out of 128. Serial moved from 62/64/63 to 63/63/71. This audit leaves the architecture claim unchanged. Higher learning rates selected by the short tuning sweep sometimes degraded the full model later. The protected checkpoint selection retained initialization for one private-message fit. The original checkpoint, limited adaptation corpus, choice of objective and single message exchange all delimit the inference.
+
+\textbf{Resource record.} The studies reported on these opening pages used 11,925 allocated single-GH200 seconds (3.31 GPU-hours), including 172 seconds for four startup failures before optimization. Reloading an independent frozen prefix from the released weights corrected those failures. The longest job lasted 30 minutes 33 seconds. At most five jobs were outstanding.
