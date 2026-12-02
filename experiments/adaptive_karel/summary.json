@@ -1,0 +1,384 @@
+{
+  "bank": {
+    "source": "612d8564801c80bd39d80fca306e18d76f1694d3fe98cc58215ac96452728b63",
+    "emulator": "5ff32d9e179d52e1353ff0b9a5c11f948c9ad188",
+    "n": 256,
+    "replays": 256,
+    "library": 1533,
+    "expanded": false,
+    "summary": {
+      "grid": {
+        "blind": {
+          "n": 81,
+          "covered": 17,
+          "eligible": 6,
+          "final_covered": 60,
+          "exact_without_probe": 55,
+          "wins": 0,
+          "expected": {
+            "fixed": 1.0,
+            "greedy": 1.0,
+            "goal_greedy": 1.0,
+            "adaptive": 1.0
+          },
+          "advantage_fixed": 0.0,
+          "advantage_greedy": 0.0,
+          "advantage_goal_greedy": 0.0,
+          "exact": {
+            "fixed": 0.7283950617283951,
+            "greedy": 0.7283950617283951,
+            "goal_greedy": 0.7283950617283951,
+            "adaptive": 0.7283950617283951
+          },
+          "exact_difference_ci": [
+            0.0,
+            0.0
+          ],
+          "crossings_hurt": 3,
+          "gate": false
+        },
+        "augmented": {
+          "n": 256,
+          "covered": 256,
+          "eligible": 29,
+          "final_covered": 256,
+          "exact_without_probe": 233,
+          "wins": 0,
+          "expected": {
+            "fixed": 1.0,
+            "greedy": 1.0,
+            "goal_greedy": 1.0,
+            "adaptive": 1.0
+          },
+          "advantage_fixed": 0.0,
+          "advantage_greedy": 0.0,
+          "advantage_goal_greedy": 0.0,
+          "exact": {
+            "fixed": 1.0,
+            "greedy": 1.0,
+            "goal_greedy": 1.0,
+            "adaptive": 1.0
+          },
+          "exact_difference_ci": [
+            0.0,
+            0.0
+          ],
+          "crossings_hurt": 4,
+          "gate": false
+        }
+      },
+      "pose": {
+        "blind": {
+          "n": 81,
+          "covered": 21,
+          "eligible": 6,
+          "final_covered": 60,
+          "exact_without_probe": 54,
+          "wins": 0,
+          "expected": {
+            "fixed": 1.0,
+            "greedy": 1.0,
+            "goal_greedy": 1.0,
+            "adaptive": 1.0
+          },
+          "advantage_fixed": 0.0,
+          "advantage_greedy": 0.0,
+          "advantage_goal_greedy": 0.0,
+          "exact": {
+            "fixed": 0.7283950617283951,
+            "greedy": 0.7283950617283951,
+            "goal_greedy": 0.7283950617283951,
+            "adaptive": 0.7283950617283951
+          },
+          "exact_difference_ci": [
+            0.0,
+            0.0
+          ],
+          "crossings_hurt": 3,
+          "gate": false
+        },
+        "augmented": {
+          "n": 256,
+          "covered": 256,
+          "eligible": 25,
+          "final_covered": 256,
+          "exact_without_probe": 231,
+          "wins": 0,
+          "expected": {
+            "fixed": 0.99,
+            "greedy": 0.99,
+            "goal_greedy": 0.99,
+            "adaptive": 0.99
+          },
+          "advantage_fixed": 0.0,
+          "advantage_greedy": 0.0,
+          "advantage_goal_greedy": 0.0,
+          "exact": {
+            "fixed": 0.9921875,
+            "greedy": 0.9921875,
+            "goal_greedy": 0.9921875,
+            "adaptive": 0.9921875
+          },
+          "exact_difference_ci": [
+            0.0,
+            0.0
+          ],
+          "crossings_hurt": 3,
+          "gate": false
+        }
+      }
+    }
+  },
+  "edited": {
+    "source": "612d8564801c80bd39d80fca306e18d76f1694d3fe98cc58215ac96452728b63",
+    "emulator": "5ff32d9e179d52e1353ff0b9a5c11f948c9ad188",
+    "n": 256,
+    "replays": 256,
+    "library": 1533,
+    "expanded": true,
+    "summary": {
+      "grid": {
+        "blind": {
+          "n": 140,
+          "covered": 60,
+          "eligible": 38,
+          "final_covered": 116,
+          "exact_without_probe": 98,
+          "wins": 2,
+          "expected": {
+            "fixed": 0.9754903915314133,
+            "greedy": 0.9747816472013678,
+            "goal_greedy": 0.9785863667636112,
+            "adaptive": 0.9794087351846639
+          },
+          "advantage_fixed": 0.003918343653250611,
+          "advantage_greedy": 0.00462708798329603,
+          "advantage_goal_greedy": 0.000822368421052655,
+          "exact": {
+            "fixed": 0.7928571428571428,
+            "greedy": 0.7714285714285715,
+            "goal_greedy": 0.8,
+            "adaptive": 0.7928571428571428
+          },
+          "exact_difference_ci": [
+            0.0,
+            0.0
+          ],
+          "crossings_hurt": 204,
+          "gate": false
+        },
+        "augmented": {
+          "n": 256,
+          "covered": 256,
+          "eligible": 92,
+          "final_covered": 256,
+          "exact_without_probe": 214,
+          "wins": 4,
+          "expected": {
+            "fixed": 0.9825123309586645,
+            "greedy": 0.9747152870230281,
+            "goal_greedy": 0.983563144399983,
+            "adaptive": 0.9847723835304178
+          },
+          "advantage_fixed": 0.0022600525717533237,
+          "advantage_greedy": 0.010057096507389729,
+          "advantage_goal_greedy": 0.0012092391304348027,
+          "exact": {
+            "fixed": 0.98828125,
+            "greedy": 0.984375,
+            "goal_greedy": 0.9921875,
+            "adaptive": 0.9921875
+          },
+          "exact_difference_ci": [
+            0.0,
+            0.01171875
+          ],
+          "crossings_hurt": 353,
+          "gate": false
+        }
+      },
+      "pose": {
+        "blind": {
+          "n": 140,
+          "covered": 67,
+          "eligible": 39,
+          "final_covered": 116,
+          "exact_without_probe": 99,
+          "wins": 4,
+          "expected": {
+            "fixed": 0.9163633153638151,
+            "greedy": 0.9009129717525519,
+            "goal_greedy": 0.9188497178502177,
+            "adaptive": 0.9208487183499676
+          },
+          "advantage_fixed": 0.00448540298615252,
+          "advantage_greedy": 0.019935746597415704,
+          "advantage_goal_greedy": 0.001999000499749881,
+          "exact": {
+            "fixed": 0.7785714285714286,
+            "greedy": 0.75,
+            "goal_greedy": 0.7785714285714286,
+            "adaptive": 0.7785714285714286
+          },
+          "exact_difference_ci": [
+            -0.02142857142857143,
+            0.02142857142857143
+          ],
+          "crossings_hurt": 126,
+          "gate": false
+        },
+        "augmented": {
+          "n": 256,
+          "covered": 256,
+          "eligible": 89,
+          "final_covered": 256,
+          "exact_without_probe": 215,
+          "wins": 7,
+          "expected": {
+            "fixed": 0.9372186191335772,
+            "greedy": 0.9196337416457321,
+            "goal_greedy": 0.9381870327424402,
+            "adaptive": 0.9404249331997703
+          },
+          "advantage_fixed": 0.0032063140661930944,
+          "advantage_greedy": 0.02079119155403819,
+          "advantage_goal_greedy": 0.0022379004573300776,
+          "exact": {
+            "fixed": 0.98046875,
+            "greedy": 0.95703125,
+            "goal_greedy": 0.984375,
+            "adaptive": 0.984375
+          },
+          "exact_difference_ci": [
+            0.0,
+            0.01171875
+          ],
+          "crossings_hurt": 243,
+          "gate": false
+        }
+      }
+    },
+    "probe_sensitivity": {
+      "archived": {
+        "grid": {
+          "n": 140,
+          "covered": 92,
+          "eligible": 46,
+          "final_covered": 116,
+          "exact_without_probe": 89,
+          "wins": 0,
+          "expected": {
+            "fixed": 0.8126570922668559,
+            "greedy": 0.8099397009625081,
+            "goal_greedy": 0.8126570922668559,
+            "adaptive": 0.8126570922668559
+          },
+          "advantage_fixed": 0.0,
+          "advantage_greedy": 0.0027173913043477826,
+          "advantage_goal_greedy": 0.0,
+          "exact": {
+            "fixed": 0.75,
+            "greedy": 0.75,
+            "goal_greedy": 0.75,
+            "adaptive": 0.7428571428571429
+          },
+          "exact_difference_ci": [
+            -0.02142857142857143,
+            0.0
+          ],
+          "crossings_hurt": 53,
+          "gate": false
+        },
+        "pose": {
+          "n": 140,
+          "covered": 96,
+          "eligible": 47,
+          "final_covered": 116,
+          "exact_without_probe": 87,
+          "wins": 0,
+          "expected": {
+            "fixed": 0.7592526609883833,
+            "greedy": 0.7592526609883833,
+            "goal_greedy": 0.7592526609883833,
+            "adaptive": 0.7592526609883833
+          },
+          "advantage_fixed": 0.0,
+          "advantage_greedy": 0.0,
+          "advantage_goal_greedy": 0.0,
+          "exact": {
+            "fixed": 0.75,
+            "greedy": 0.75,
+            "goal_greedy": 0.75,
+            "adaptive": 0.7357142857142858
+          },
+          "exact_difference_ci": [
+            -0.03571428571428571,
+            0.0
+          ],
+          "crossings_hurt": 25,
+          "gate": false
+        }
+      },
+      "donor": {
+        "grid": {
+          "n": 140,
+          "covered": 65,
+          "eligible": 41,
+          "final_covered": 116,
+          "exact_without_probe": 98,
+          "wins": 1,
+          "expected": {
+            "fixed": 0.969379773343188,
+            "greedy": 0.9618513335707062,
+            "goal_greedy": 0.9668123792481945,
+            "adaptive": 0.9701419684651392
+          },
+          "advantage_fixed": 0.0007621951219511924,
+          "advantage_greedy": 0.008290634894433047,
+          "advantage_goal_greedy": 0.003329589216944706,
+          "exact": {
+            "fixed": 0.7714285714285715,
+            "greedy": 0.7428571428571429,
+            "goal_greedy": 0.7642857142857142,
+            "adaptive": 0.7714285714285715
+          },
+          "exact_difference_ci": [
+            0.0,
+            0.0
+          ],
+          "crossings_hurt": 205,
+          "gate": false
+        },
+        "pose": {
+          "n": 140,
+          "covered": 71,
+          "eligible": 40,
+          "final_covered": 116,
+          "exact_without_probe": 99,
+          "wins": 4,
+          "expected": {
+            "fixed": 0.9032778890275143,
+            "greedy": 0.8914432972144741,
+            "goal_greedy": 0.9009104647850901,
+            "adaptive": 0.9069104161982724
+          },
+          "advantage_fixed": 0.0036325271707581264,
+          "advantage_greedy": 0.015467118983798267,
+          "advantage_goal_greedy": 0.005999951413182325,
+          "exact": {
+            "fixed": 0.75,
+            "greedy": 0.7285714285714285,
+            "goal_greedy": 0.7428571428571429,
+            "adaptive": 0.75
+          },
+          "exact_difference_ci": [
+            0.0,
+            0.0
+          ],
+          "crossings_hurt": 153,
+          "gate": false
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Status
 
-The dedicated parallel-hypothesis research branch maintains its current [notebook](parallel_hypotheses/notebook.pdf) and [dated record](parallel_hypotheses/STATUS.md). The 2 December revision reports the frozen-reader learning comparison, the independent critique and the feasibility check for adapting a second query on four-completion Sudoku parents. The residual-training record follows.
+The dedicated parallel-hypothesis research branch maintains its current [notebook](parallel_hypotheses/notebook.pdf) and [dated record](parallel_hypotheses/STATUS.md). The 2 December revision reports the independent critique and the Sudoku and Karel feasibility checks for choosing a second query after the first reply. The residual-training record follows.
 
 ## From-scratch native mixing result
 

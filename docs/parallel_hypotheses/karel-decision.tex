@@ -1,0 +1,19 @@
+\section*{Karel offers adaptive examples with little average headroom}
+The four-world Sudoku audit found that two fixed clues distinguished every eligible completion. We then asked whether two adaptive test inputs improve prediction for executable Karel programs that agree on their visible examples. All 1,536 stored input-output pairs on the 256 selected tasks replayed exactly. The validation mirror and emulator are pinned. The original archive endpoint was inaccessible, so identity to the official archive bytes remains unverified.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Proposal bank and replies & Covered & Eligible & Adaptive wins & Mean gain\\\midrule
+Released programs, full grid &17&6&0&0.00 pp\\
+Released programs, pose &21&6&0&0.00 pp\\
+Demo-guided edits, full grid &60&38&2&0.39 pp\\
+Demo-guided edits, pose &67&39&4&0.45 pp\\
+\bottomrule\end{tabular}\end{center}
+
+The expanded search found demo-consistent hypotheses on 140/256 tasks, up from 81. A candidate could predict the correct final grid on 116 of those 140 even when it differed from the hidden program on some probes. The table's covered counts require the full behavior signature over the probe pool and final grid. Means compare the adaptive and best fixed pair under a uniform prior over eligible candidate signatures.
+
+\textbf{What actually improved.} On the 140 tasks with an expanded bank, the adaptive and fixed policies each predicted 111 exact final grids with full-grid replies and 109 with pose replies. Goal-directed greedy solved 112 and 109. One eligible full-grid example went from 12/17 to 14/17 in expected correct predictions when the planner could change its second test. Query swaps harmed the intended branch in 18 of 72 ordered crossings in that example. The goal-directed greedy policy matched the adaptive planner there. The full-grid and pose counts rely on separate observable equivalence classes.
+
+\textbf{Independent assessment.} A prospective benchmark needs sufficient hypothesis coverage, a strong fixed comparator and a goal-directed greedy rival. The donor inputs in this audit can induce out-of-distribution executions. The hidden reference crashed or reached the run cap on 2,091 of 4,096 available probes. The full-grid and pose experiments explicitly expose the status in those cases. Supplying the reference program as an extra candidate left the mean adaptive gain under 0.33 points with either sensor. Restricting probes to the three archived inputs produced no expected adaptive wins. Using only independent donors produced four pose wins and a 0.36-point mean gain. The winning examples show that the effect is possible. The average and prevalence missed the registered gate.
+
+\textbf{Decision.} Close these two-query Karel interfaces as a basis for training. The general question survives. Look for tasks with legitimate, limited observations where different replies leave different unresolved alternatives. Measure the cost and headroom of the best precommitted and goal-directed policies before choosing a learned architecture.
