@@ -21,7 +21,7 @@ WORLD_FILES = ("worlds-private","new-worlds-private","training-worlds-private",
                "ph6-private","ph6-training-private","orientation-private")
 
 
-def select(args):
+def select(args, *, salt="adaptive-four/originals/", excluded_originals=()):
     assert sha(args.source)==SOURCE_SHA
     matched=json.loads(args.membership.read_text())
     with np.load(args.training,allow_pickle=False) as train:
@@ -50,8 +50,13 @@ def select(args):
                 excluded.update(cohort[name+"_ids"].tolist())
                 for k in ("x","y"):
                     forms.update(canonical(v.tolist()) for v in cohort[name+"_"+k]-1)
+    excluded.update(excluded_originals)
+    for uid in excluded_originals:
+        if uid in records:
+            x,y,_=records[uid]
+            forms.update((canonical(x),canonical(y)))
     selected=[]
-    for uid in sorted(set(records)-excluded,key=lambda u:digest("adaptive-four/originals/"+u)):
+    for uid in sorted(set(records)-excluded,key=lambda u:digest(salt+u)):
         x,y,family=records[uid]
         keys={canonical(x),canonical(y)}
         if keys & forms:
