@@ -1,0 +1,142 @@
+{
+  "7121": {
+    "n": 12288,
+    "train_errors": 0,
+    "optimal_pairs": 2,
+    "programs": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "counts": {
+      "exact": 12288,
+      "patch_A": 12288,
+      "patch_B": 12288,
+      "both": 12288,
+      "placebo_A": 12288,
+      "placebo_B": 12288
+    },
+    "direction_counts": {
+      "exact": [
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "patch_A": [
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "patch_B": [
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "both": [
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "placebo_A": [
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "placebo_B": [
+        3072,
+        3072,
+        3072,
+        3072
+      ]
+    },
+    "single_best_train_errors": 38400,
+    "single_ties": 32,
+    "single_correct": 3072
+  },
+  "9457": {
+    "n": 12288,
+    "train_errors": 0,
+    "optimal_pairs": 2,
+    "programs": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "counts": {
+      "exact": 12288,
+      "patch_A": 12288,
+      "patch_B": 12288,
+      "both": 12288,
+      "placebo_A": 12288,
+      "placebo_B": 12288
+    },
+    "direction_counts": {
+      "exact": [
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "patch_A": [
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "patch_B": [
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "both": [
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "placebo_A": [
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "placebo_B": [
+        3072,
+        3072,
+        3072,
+        3072
+      ]
+    },
+    "single_best_train_errors": 38400,
+    "single_ties": 32,
+    "single_correct": 3072
+  }
+}
