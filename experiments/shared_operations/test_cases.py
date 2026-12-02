@@ -40,3 +40,23 @@ def test_distinguishable_swaps_and_placebos():
             j=p[i,k]
             assert group[j]!=group[i] and cmd[j]==o
             assert val[j,k]==val[i,k] and val[j,1-k]!=val[i,1-k]
+
+
+def test_exact_expectation_and_fit_only_crosses():
+    from experiments.shared_operations.credit import Marginal, partners
+    model=Marginal()
+    rng=torch.Generator().manual_seed(999)
+    left,right=torch.randn(2,5,4,generator=rng).softmax(-1)
+    cmd=torch.tensor([0,1,0,1,0]); y=torch.tensor([1,2,3,0,2])
+    exact=model.expected_loss(left,right,cmd,y)
+    ref=0.
+    for i,j in itertools.product(range(4),repeat=2):
+        ce=torch.nn.functional.cross_entropy(model.table[cmd,i,j],y,reduction="none")
+        ref=ref+(left[:,i]*right[:,j]*ce).mean()
+    torch.testing.assert_close(exact,ref)
+    for split in (7121,9457):
+        pairs=np.asarray(list(itertools.product(range(24),repeat=2)))[np.random.default_rng(split).permutation(576)]
+        fit=set(map(tuple,pairs[:400]))
+        for (a,b),opts in zip(pairs,partners(split)):
+            assert len(opts)>0
+            assert all((a,v) in fit and (u,b) in fit for u,v in pairs[opts])

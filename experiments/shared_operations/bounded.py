@@ -10,8 +10,8 @@ from torch.nn import functional as F
 from .run import OUT, SEEDS, Solver, answer, donors, score
 
 
-def cases():
-    rng = np.random.default_rng(7121)
+def cases(split_seed=7121):
+    rng = np.random.default_rng(split_seed)
     perms = list(itertools.permutations(range(4)))
     tables = np.asarray(list(itertools.product(perms, repeat=2)))[rng.permutation(576)]
     queries = np.asarray(list(itertools.product(range(4),range(4),range(2),range(2),range(2))))
