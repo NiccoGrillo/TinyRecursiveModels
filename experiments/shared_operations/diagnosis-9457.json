@@ -1,0 +1,44 @@
+[
+  {
+    "oracle_fit": 17633,
+    "optimal_decoder_test": 3892,
+    "symbol_to_operand_best_test_accuracy": [
+      [
+        0.25439453125,
+        0.3614095052083333
+      ],
+      [
+        1.0,
+        0.25
+      ]
+    ]
+  },
+  {
+    "oracle_fit": 17633,
+    "optimal_decoder_test": 3892,
+    "symbol_to_operand_best_test_accuracy": [
+      [
+        1.0,
+        0.25
+      ],
+      [
+        0.25439453125,
+        0.3614095052083333
+      ]
+    ]
+  },
+  {
+    "oracle_fit": 17074,
+    "optimal_decoder_test": 4082,
+    "symbol_to_operand_best_test_accuracy": [
+      [
+        0.3563639322916667,
+        0.25244140625
+      ],
+      [
+        0.25439453125,
+        0.3614095052083333
+      ]
+    ]
+  }
+]

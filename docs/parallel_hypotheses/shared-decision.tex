@@ -1,0 +1,18 @@
+\section*{Can two readers learn complementary operations?}
+Given the same complete input, can two readers each work out a different quantity and combine them into an answer? Sudoku allowed a reader to disregard its peer. Here a query asks for two independent operations, one on each of two shuffled tables. For either table the model must decide whether to look up a value or find the row containing it. Only the final arithmetic answer is labelled. We can swap one learned message for a donor's and predict the new answer exactly.
+
+\textbf{Result.} Endpoints can identify the two required programs within a constrained library. Searching 1,024 ordered pairs found just two zero-error solutions, identical up to swapping the readers. Both table-pair partitions gave 12,288/12,288 on the ordinary queries and on every individual-message transplant for the selected solution. Unrestricted soft attention gave a warning: even one reader could solve a simpler version perfectly by encoding both quantities in its continuous output. We therefore constrained each reader to sending one discrete symbol.
+
+\textbf{Training the neural readers.} Entries give held-out whole-query accuracy in percent for seeds 17, 43 and 107. Each column uses a new fit and an evaluation set of 96 table pairs, 12,288 queries. Chance is 25\%. The registered behavioral gate also requires each single-message transplant and placebo to reach 90\% in every seed.
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Learning signal & Partition 1 & Partition 2\\\midrule
+Final answers & 29.9/66.8/30.1 & 70.4/30.5/34.8\\
+Crossed messages + hybrid answers & 29.8/25.2/29.7 & 78.5/60.0/33.3\\
+Complete inputs + hybrid answers & 33.5/33.9/31.7 & 30.1/78.5/33.4\\
+Inferred operand classes + endpoints & 33.0/33.7/32.9 & 32.8/33.0/33.2\\
+Shuffled classes + endpoints & 25.0/25.8/26.0 & 27.6/25.2/25.2\\
+\bottomrule\end{tabular}\end{center}
+\textbf{Interpretation.} None of the neural conditions met the gate. The strongest crossed-message fit reached 78.5\% ordinary accuracy and about 78.5\% on either individual transplant, but accuracy in its other two seeds was 60.0\% and 33.3\%. An equal-label fit also reached 78.5\%. The best result provides no reliable advantage for training with message swaps. Grouping final answers identified classes in one-to-one correspondence with the true operands, as verified independently. In four of six grouped-target fits, one reader transmitted the first operand perfectly up to symbol relabeling. In those fits the other reader conveyed the second operand with only 34--36\% symbol accuracy even under its best relabeling. Refitting the optimal answer table on the training messages gave 31--33\% held-out exact across all six fits. The information loss occurred before the final decoder.
+
+\textbf{Decision.} Keep discrete program search as the positive control and retire this version of the neural training rule. The evidence locates a tractable research problem in learning which operation to perform and emit under a shared input. It provides no performance case for increasing TRM size or for parallel execution. These CPU experiments concern a finite table task with supplied record structure, a known set of possible instructions and exhaustive training queries.

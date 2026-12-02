@@ -60,3 +60,18 @@ def test_exact_expectation_and_fit_only_crosses():
         for (a,b),opts in zip(pairs,partners(split)):
             assert len(opts)>0
             assert all((a,v) in fit and (u,b) in fit for u,v in pairs[opts])
+
+
+def test_response_patterns_and_placebo_preserve_coverage():
+    from experiments.shared_operations.signature import classes, signature_loss
+    data,_=cases()
+    y,ab=data[3],data[5]
+    t=classes(7121,y)
+    shuffled=classes(7121,y,True)
+    assert torch.equal(t>=0,shuffled>=0)
+    for k in (0,1):
+        mask=t[:,k]>=0
+        pairs=set(zip(t[mask,k].tolist(),ab[:len(t)][mask,k].tolist()))
+        assert len(pairs)==4 and len({v for _,v in pairs})==4
+    reads=torch.nn.functional.one_hot(torch.tensor(ab[:len(t)][:128]),4).float()
+    assert signature_loss(reads,t[:128]).abs()<1e-6
