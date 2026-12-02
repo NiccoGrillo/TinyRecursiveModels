@@ -1,0 +1,97 @@
+{
+  "data_sha": "612d8564801c80bd39d80fca306e18d76f1694d3fe98cc58215ac96452728b63",
+  "emulator": "5ff32d9e179d52e1353ff0b9a5c11f948c9ad188",
+  "bank": 1102,
+  "search_budget": 6000,
+  "wall_seconds": 50.51374120800756,
+  "summary": {
+    "parents": 256,
+    "topologies": 216,
+    "replay": 256,
+    "enough_probes": 163,
+    "eligible": 78,
+    "archive_exact": {
+      "raw": 72,
+      "local": 94,
+      "pass_masks": 88,
+      "mask_placebo": 89,
+      "context": 91,
+      "trace_placebo": 90,
+      "aligned": 90
+    },
+    "robust_exact": {
+      "raw": 5,
+      "local": 14,
+      "pass_masks": 12,
+      "mask_placebo": 12,
+      "context": 14,
+      "trace_placebo": 12,
+      "aligned": 12
+    },
+    "all_robust_possible": 23,
+    "best_rival": "local",
+    "oracle_recoveries_over_best": 9,
+    "strict_donor": 0,
+    "trace_changed_score": 10,
+    "trace_changed_choice": 0,
+    "median_frontier": 404.0,
+    "contrasts": {
+      "raw": {
+        "mean": 0.02734375,
+        "interval95": [
+          0.007905138339920948,
+          0.05
+        ],
+        "gains": 7,
+        "losses": 0
+      },
+      "local": {
+        "mean": -0.0078125,
+        "interval95": [
+          -0.023348583414396887,
+          0.007408095828170168
+        ],
+        "gains": 1,
+        "losses": 3
+      },
+      "pass_masks": {
+        "mean": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 0
+      },
+      "mask_placebo": {
+        "mean": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 0
+      },
+      "context": {
+        "mean": -0.0078125,
+        "interval95": [
+          -0.019232625482625484,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 2
+      },
+      "trace_placebo": {
+        "mean": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "gate": false
+  },
+  "code_revision": "4425c60fa229985839f3c7db1a318ed089f96456"
+}

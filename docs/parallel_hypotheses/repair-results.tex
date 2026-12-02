@@ -1,0 +1,20 @@
+\section*{The available one-step repairs set the ceiling}
+We tested whether the behavior of a fragment inside a failed Karel program helps choose a repair for a second failed program. Each solver saw the same five complete demonstrations and a shared list of at most 512 unique legal children. Only the evaluator saw the sixth output and additional valid reference-replaying probes. The target outcomes were fresh to the project, though their first inputs had served as probe donors on earlier tasks. The frozen source bank excludes all target program topologies.
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Policy & Archived sixth grid & Joint exact with extra probes\\\midrule
+Best starting program &72&5\\
+Local repair &94&14\\
+Complementary pass masks &88&12\\
+Permuted pass masks &89&12\\
+Execute fragment in recipient context &91&14\\
+Cached aligned donor traces &90&12\\
+Matched trace permutation &90&12\\
+\bottomrule\end{tabular}\end{center}
+
+\textbf{Evidence.} There were 256 target parents, 216 topologies, and 78 parents with eligible complementary candidate pairs. The joint metric requires the exact sixth grid, correct output on every valid extra probe, and at least three valid extra probes. The 93 parents with too few extra probes remain in the denominator. Trace alignment versus local repair was $-0.78$ points (paired 95\% interval $[-2.33,+0.74]$). The matched trace permutation changed at least one edit's score on ten parents and the chosen program on zero. No chosen repair met the strict donor-fragment intervention. This permutation had little leverage on final selection.
+
+\textbf{Ceiling.} After selection, an evaluator with the hidden answers searched the frozen in-budget edit list. The raw choice or a single edit could solve 23/256 robustly. Local repair already solved 14. Even a perfect chooser could add only nine parents, or 3.52 points across the cohort. Thirteen were required for the five-point gate. This upper bound allows any individually affordable edit regardless of its visible quality. The fixed edit family therefore closes without fitting a ranker. The decision applies to this frontier and budget.
+
+\textbf{Cost and audit.} The common retrieval cost a median 129,786 charged ticks per parent and tracing added 726. Post-retrieval policies had 6,000 ticks, including context probes for the context arm. Costs were replayed from verified executions, so the budget comparison does not estimate online latency. The independent reviewer found a gate expression and an intervention predicate that were tighter or looser than intended. We corrected them and reproduced the policy outcomes and no-go decision. The experiment ran on CPU.
