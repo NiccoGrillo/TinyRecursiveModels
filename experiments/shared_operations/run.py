@@ -111,7 +111,7 @@ def score(model, data, donor, placebo):
     idx = np.random.default_rng(8117).integers(96,size=(5000,96))
     results = {}
     for k,correct in rows.items():
-        groups = correct.reshape(96,32).mean(1)
+        groups = correct.reshape(96,-1).mean(1)
         results[k] = dict(correct=int(correct.sum()), rate=float(groups.mean()),
                           interval=np.quantile(groups[idx].mean(1),[.025,.975]).tolist())
     attention=[float((w[:,r]*target[test,k]).sum(1).mean()) for k,r in enumerate(role)]
