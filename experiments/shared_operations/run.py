@@ -87,13 +87,14 @@ def donors(parent, ab, op):
 
 
 @torch.no_grad()
-def score(model, data, donor, placebo):
+def score(model, data, donor, placebo, role=None):
     x,v,o,y,parent,ab,op,target = data
     cal = (parent>=400)&(parent<480)
     test = parent>=480
-    _,_,w = model(x[cal],v[cal],o[cal])
-    mass = torch.einsum("nrt,nkt->rk",w,target[cal].float())
-    role = (0,1) if mass.trace()>=mass.flip(1).trace() else (1,0)
+    if role is None:
+        _,_,w = model(x[cal],v[cal],o[cal])
+        mass = torch.einsum("nrt,nkt->rk",w,target[cal].float())
+        role = (0,1) if mass.trace()>=mass.flip(1).trace() else (1,0)
     pred,reads,w = model(x[test],v[test],o[test])
     o,y,ab,op = o[test],y[test],ab[test],op[test]
     def decode(z):

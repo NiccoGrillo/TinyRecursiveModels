@@ -75,3 +75,27 @@ def test_response_patterns_and_placebo_preserve_coverage():
         assert len(pairs)==4 and len({v for _,v in pairs})==4
     reads=torch.nn.functional.one_hot(torch.tensor(ab[:len(t)][:128]),4).float()
     assert signature_loss(reads,t[:128]).abs()<1e-6
+
+
+def test_collision_pairs_match_on_the_frozen_code_and_operation():
+    from experiments.shared_operations.collision import make_pairs, draw_partners
+    data,_ = cases()
+    y,parent,operands,op = data[3:7]
+    ix = parent < 400
+    first,cmd,label,group = operands[ix,0],op[ix],y[ix].numpy(),parent[ix]
+    key,pools = make_pairs(first,cmd,label,group)
+    rng = np.random.default_rng(70)
+    i = rng.integers(len(first),size=1024)
+    same = rng.integers(2,size=len(i))
+    j = draw_partners(rng,i,same,key,pools,group)
+    assert np.all((first[i]==first[j]) & (cmd[i]==cmd[j]) & (group[i]!=group[j]))
+    assert np.array_equal(label[i]==label[j],same.astype(bool))
+
+
+def test_a_conditional_code_can_satisfy_endpoints_and_fail_cross_context_swaps():
+    from experiments.shared_operations.collision_analysis import entangled_code
+    results = entangled_code(7121)
+    for k in ("exact","same_first_swap"):
+        assert results[k]["correct"]==results[k]["n"]
+    for k in ("different_first_swap","same_second_different_first_placebo"):
+        assert results[k]["correct"]==0

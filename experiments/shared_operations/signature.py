@@ -52,6 +52,22 @@ def signature_loss(z,t):
     return torch.minimum(costs[0][0]+costs[1][1],costs[0][1]+costs[1][0])/2
 
 
+def fit_grouped(seed, x, v, o, y, t):
+    torch.manual_seed(seed)
+    rng=np.random.default_rng(seed+301)
+    m=Marginal();optim=torch.optim.Adam(m.parameters(),lr=.01)
+    for step in range(2200):
+        i=rng.integers(400*128,size=128)
+        rng.random(128);rng.integers(16,size=128)  # preserve endpoint-control batch sequence
+        m.temp=1-.6*min(step/1500,1)
+        z,_=m.encode(x[i],v[i])
+        term=m.expected_loss(z[:,0],z[:,1],o[i].argmax(1),y[i])
+        loss=term+signature_loss(z,t[i])
+        optim.zero_grad(set_to_none=True);loss.backward();optim.step()
+    m.hard=True
+    return m
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--split",type=int,required=True)
@@ -70,18 +86,7 @@ def main():
     results=[]
     raw=dict(parent=parent[test],direction=direction[test],donor=changed,placebo=placebo)
     for seed in SEEDS:
-        torch.manual_seed(seed)
-        rng=np.random.default_rng(seed+301)
-        m=Marginal();optim=torch.optim.Adam(m.parameters(),lr=.01)
-        for step in range(2200):
-            i=rng.integers(400*128,size=128)
-            rng.random(128);rng.integers(16,size=128)  # preserve endpoint-control batch sequence
-            m.temp=1-.6*min(step/1500,1)
-            z,_=m.encode(x[i],v[i])
-            term=m.expected_loss(z[:,0],z[:,1],o[i].argmax(1),y[i])
-            loss=term+signature_loss(z,t[i])
-            optim.zero_grad(set_to_none=True);loss.backward();optim.step()
-        m.hard=True
+        m = fit_grouped(seed, x, v, o, y, t)
         with torch.no_grad():
             _,msg,_=m(x[test],v[test],o[test])
             assert ((msg==0)|(msg==1)).all() and (msg.sum(-1)==1).all()

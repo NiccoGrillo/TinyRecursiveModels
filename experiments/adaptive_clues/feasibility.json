@@ -1,0 +1,1584 @@
+{
+  "source_sha": "84b5260f11d03bd79177ccdc657160a768481dee42b5bf41853aafea687f8def",
+  "solver_sha": "0f3795059540032af2798dd020eeb0e7883f5ee0b0874b2cebb8d7f31023ba37",
+  "exclusion_sha256": {
+    "train.npz": "38583545328e90f2119feca72c999874b2fbe6973ad3276c0991ae1b39fb82b7",
+    "cohort.json": "2ac636f1f6834cc7eedc5ef7ee2f296add953ee188fee085fd154ac1c96874ac",
+    "ph8-sudoku.npz": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+    "ph8b-fresh.npz": "0535cac1b3a43d2defa999aed12ef3e922fc0df3bbab3d7d1f546ff89021e1a5",
+    "ph8c-clock.npz": "305f8e4ca3c910d58c5920cc645247ea8e69605472d1de2c5861ee8189cd1b7a",
+    "worlds-private.json": "b0b8fba6fddaa418d252939bf47d517559a3e3ebf8122523988db29f370c1890",
+    "new-worlds-private.json": "dd03800b84e4a22ff8bcc02d183a219d85fafbdae55e511e8be5d96511e63d8a",
+    "training-worlds-private.json": "ac3a9d2a417b8eac2aa19d4134486f247578346c163fa926e90ae1a7995d3f04",
+    "ph6-private.json": "230b66820cd3c83f594a64a2cc14cdbf6538b845e4d7e869da41f412b9da74aa",
+    "ph6-training-private.json": "7141a36f06677c751ae3a4f1d06cb163cf69ad91ea4b1056069b072584f1f370",
+    "orientation-private.json": "bedc8d9c7b1ef579ae7ac955c74a3acf3edd771b3d54169499ad0f172d979301"
+  },
+  "parents": 256,
+  "certified": 17,
+  "wins": 0,
+  "mean_gain": 0.0,
+  "gate": false,
+  "optimal_fixed": 1.0,
+  "optimal_adaptive": 1.0,
+  "greedy": 1.0,
+  "counts": {
+    "enumerations": 1378,
+    "nodes": 5191775,
+    "five_or_more": 985,
+    "independent_certifications": 17,
+    "independent_nodes": 26647
+  },
+  "rows": [
+    {
+      "id": "012e5c894344402376b71e1db1b8f707a256849fd8f0b372f36ba712cb3773cd",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "148f7d13e78fd9905a41cef03994b9a1b1161b2245643749b8bfde22f946f4e1",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "d88577a3d07e8585d99713705bcd01465a28835c74df3b83d98cc1741e0cc529",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "certified",
+      "attempt": 1,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 0,
+      "second_questions": {
+        "7": 28
+      },
+      "fixed_questions": [
+        56,
+        79
+      ],
+      "crossings": 0,
+      "crossings_hurt": 0
+    },
+    {
+      "id": "9b98b9ea65f279cfe310ba6489df8a400590a3e0cc04bd85b40f99a72b6184ad",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "1b2bed97d8a84d85ad8785e6d8d6c071acd0d8bb51b2ba430464d3d46d634b40",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "b855b7c2a3769592af31adb48c1479a590066de6c377db1023069bfc864adc6e",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "cc550d93856d8e0fc54d640b71323f8d1769be5a569ea517bd1168ffbf1e6004",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "6f27be84d04d558b458183d58527a26e69fbdc06de9f1f6a42f4b33002ab8f95",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "cb5b8422199f31feeba5651a1df67a485ebb76beb10d10decc6da7a54c58f18e",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9ed61b69958f7c697ba65e9d0c6983ca488feecf6d8fa45176188f6cdfaebb5c",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "3ac907dc24a7feff24866a3002c915adad96abb86668eae07c220e38827862aa",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "c18d5d9d620c74bf264ab2bb99fd548e74cdf057033e8f1ed004f9a5996d7d75",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "999e03a43c81f4dc3ce361f3bcd48607d04ddc9ccdb96cf275979730483bc623",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "3b6cbcb7af5450cdef411af08c44332e4b1590581ea832ee854d2540e36e8397",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "37d7ffa67907f2c5e97a7e7cf95ca17f4fe0f6bbf5d680525533cce5dfe80c6d",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "004fb3dc98c3e9e9a7f8a20df1ab36968d6bb1b75c874d21223e443f0a58f4e7",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "e2e301a7e626d393ce7c7c66a617f908b601cd35e7cdcd1ae5bd74c64be89928",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "50972da7ac7e6055aa213bb9c9c8a6269653685784cf66a549967c0a5ffc91e9",
+      "family": "puzzles5_forum_hardest_1905_11+",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "798d63fbc828ae57cc8ae73722d0647b1a810e4e7cddb6286885932d85f8ec29",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "67217b0a06b146163798b5add9f3a96639896df1abfd7b8c987deeb4ce368072",
+      "family": "puzzles1_unbiased",
+      "status": "certified",
+      "attempt": 3,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 18,
+      "second_questions": {
+        "3": 34,
+        "8": 1
+      },
+      "fixed_questions": [
+        34,
+        69
+      ],
+      "crossings": 2,
+      "crossings_hurt": 1
+    },
+    {
+      "id": "8699d753d63afa5901f0b2836b9959df41cdab6a08c6d5124615dabe697acc2e",
+      "family": "puzzles1_unbiased",
+      "status": "certified",
+      "attempt": 1,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 0,
+      "second_questions": {
+        "7": 16
+      },
+      "fixed_questions": [
+        46,
+        80
+      ],
+      "crossings": 0,
+      "crossings_hurt": 0
+    },
+    {
+      "id": "d9a085e1365b9e55668a26ef62911ecb3b279f43508140cc81f6b9433635d710",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "1c22e2c222ea7e2e3dde11050098edb10bbb919af19dca7d7af023c890e505ec",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "3905aa4062aadc7652eddff9121555eac71543c1bb9e37a9eceb981d758bd724",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "3814b83609778408a7fdf675e03b5aa3fc621f4c13b5005647c2f599d2a68c0f",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "bfd0d7c0e9be153315cfabd2fd783fcdd6c9ddea95e707025598d9db2bcc94a8",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "091c4743182a38dfbe7b48088e85c37c51074fca6a7e5518dbd1b7f30b1c25ee",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "7c797d15ccf453df55c2fda4fb2b90eebdd9c5c9d31f9f5ec9b479cdddaa987a",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "571f8046cd1e73314d5b69bc33a7487b390f2ee6061669ccccbe68ddd92a477f",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "certified",
+      "attempt": 3,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 1,
+      "second_questions": {
+        "5": 3,
+        "1": 27
+      },
+      "fixed_questions": [
+        15,
+        27
+      ],
+      "crossings": 2,
+      "crossings_hurt": 1
+    },
+    {
+      "id": "15a14c3328aae0869f6607eb06f79bd86cf32ef30943c9d46951c80f702cd754",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "249c21b5ab10e37f71350f29ccd2615dafbc7d3e3a3a9bb0a8c491bd25fb2662",
+      "family": "puzzles2_17_clue",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "b29e59ae634f52ca7e5305d267b2503e1790247044c746e2e229f3cb9c1d8fa6",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "d7e5b73bff24188d00d06fe062c7e454ede8ed840ac8b0ad23db86c9ba303de9",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "c348651e2613d10a2cb6328600224cec94f7170071e5a9c5cc9689df2ec62183",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "93de80f27597a2bb23f3ba91e83f1033c9b37a9c59f822d1f0857d6de4706c36",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "106e99d00aa95e71d2dd5108717902156ace66e857822055d9c04a9adbe8d2c2",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "103700e75fadf0fe22f3f91f3e92c625c6346f978f7fb2daa8b0263148ec2f8f",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "1137359bfd718ac1107d5737932b32cc373b3edf3f2b19e4e6f41644a3f41f83",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "093c1d6c9a694f0193323374a8f58f9a413d1cb3e5a1bcb6df09e56ea2ee6ba4",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "af01d431687e36532fb5776756c98b0e8c67026a4cde8a22b843f1e36faae439",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "4b97b1ae9b7399f591fbf8cdd6e44e8feaf189340563d7adf8ffe0b9e66e34e5",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "8de8c02e5837e35fbd2fd80e03480d056a9beafb0fef9d0e746ec383c055da9e",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "7870f34eac5ed019746571e996eec86e9c252a7d6f3a35ff30942feed4e818ea",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "d41357f1b255eac84708ca49869a9d4cdb6bff041530d6f66560f38e51dbbe00",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "a89fa71af5876163b5a516d50566a46768d4216b6067ab05502a16fa0a6f3a41",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "f555bae9ff636bfaa51cd18f1d6b4a57c93f1373e3a71373ca0b1bc01130c9bf",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "1a82c4d9a1587fc77562309f4dff1bb855ab6d28495bf42aac8ee0cc76279ffc",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "b6f1dc4f1571fcaa8d6f5c1ebcab3cbbe09d47fccfb673606f5adc1737abf72f",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "6c05b5f17f2b9f1cbb13594f84e1c0411bde55d94abc05ba86d2abab423f6d1f",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "cbcf73f59fbaa9d09c89d518a837825a8eda1c4059e9e0dc4a01faa545ae3e74",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "3f445d079fe3b984579a9b35af3f18e45b657dfc8faa79d37a77368d81221bb4",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "cc2f24f72190d2882fa6e3303f25b920bbb600ebdf13faa3b43d3da00ed3686f",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "ae8149e1e0d68f79d830716048fe7e09f46b312ea658c157f27b4d65325f958d",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "7cf5d417b5d4a7efc580ebf3771b722c4474f18f61389a1365f897e34c868f56",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "407aea42bc0377fab8d8fd4601d1a726fe9d68f3636ac889fc5339083643dbb3",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2005aa7e1ab0088944317057efb8c102f5a59701a02aaaecc2bfbf1c4200c85a",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "73608986959867367a6d8eb4e84eafda9cb054efb7b1d2b460f438e937651f68",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "a2e6186786f63627d6563b547280bc306b76d76a0622b21243ba3a151b95defb",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "79051ce58212dda12310f5ab0012ea98563c35c6afb928f60e47189dbd531522",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "1848791db4a6456b9d23b323c87d51038d3ad55b7733b0692689e94df021c534",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "8b35add278217c3136c9274472d3992966f09533ff8a6bf68bb1e5728ad755a5",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "25c9b23b513f1d7cc092e0eef24ea09c5f6532e2c3cda6304218431fff42f05e",
+      "family": "puzzles2_17_clue",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "789a77aea91ffa009585196ac20e2084cb4f6d2191dc40e19a1fbc757fcb72b4",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "c50a7fadb99b6659d78c8397ea87fbf29b4b60ce7bdbdd527685a9e9821ea153",
+      "family": "puzzles2_17_clue",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "da61a8de3d8a23ac88ca5637ebafa0a4e26cf306d837f3eba30c207c460b3003",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "a225413f0113084ad8cc0ed080e7ece71123f710f291d689e0b59494e4473db7",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "1f947248cb79d2ec6f8573aae7086b7c1724631fa0f2a5246b6ae8df7812604a",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "4a73b8e2a78d71656c5619e0671c71266abde788ef4ec324ccc233d7432fc74f",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "1e88875fa78671b0ebbb68d9c1a912b9856c32567fed505598017de53f87acdb",
+      "family": "puzzles0_kaggle",
+      "status": "certified",
+      "attempt": 2,
+      "removed": 7,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 32,
+      "second_questions": {
+        "7": 38,
+        "9": 38
+      },
+      "fixed_questions": [
+        44,
+        51
+      ],
+      "crossings": 2,
+      "crossings_hurt": 0
+    },
+    {
+      "id": "de7fb9bc5bf2e984cdca198ebaea59b41cc7c18e40eab756acf8eff7ae795c2f",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "de4a3767d944e567d34685a6c1201d17a84efd59239d95d754b408df499441ca",
+      "family": "puzzles1_unbiased",
+      "status": "certified",
+      "attempt": 4,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 0,
+      "second_questions": {
+        "7": 1,
+        "1": 17
+      },
+      "fixed_questions": [
+        17,
+        80
+      ],
+      "crossings": 2,
+      "crossings_hurt": 1
+    },
+    {
+      "id": "6a0e9e09db6d44cc0ab18281b4d08eb5153547d7d53cf0f31cd4c23767042c3c",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9a98cfc748af057eb4bbf21d74eadf965fa4528b18c77b4689e825c9407fbdf5",
+      "family": "puzzles0_kaggle",
+      "status": "certified",
+      "attempt": 3,
+      "removed": 4,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 4,
+      "second_questions": {
+        "4": 12,
+        "5": 12
+      },
+      "fixed_questions": [
+        25,
+        67
+      ],
+      "crossings": 2,
+      "crossings_hurt": 0
+    },
+    {
+      "id": "5bd79522fe1ecad0fe2c84c09d123d418a542224cfef894fae0bd97f83cefb80",
+      "family": "puzzles2_17_clue",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2ab1e461b957cce7d27f6674b84bedd8dff285f86102648fecaa2ce31117057a",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9dfffa4622ea867123e12178442ea0b6e104ac685690c342378bd67aa9fbe592",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "ec3daf4a20ad0fd99f264db78f7b5a5a23d46e87fc8c083fef270fe5b31d7f0c",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "64af1ce95ddc46ade213f7e22451bbc3ccee34e5d7a522b8c519e0ac38e95909",
+      "family": "puzzles1_unbiased",
+      "status": "certified",
+      "attempt": 4,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 0,
+      "second_questions": {
+        "6": 3,
+        "3": 37
+      },
+      "fixed_questions": [
+        37,
+        79
+      ],
+      "crossings": 2,
+      "crossings_hurt": 1
+    },
+    {
+      "id": "2a3780d02e29c5e5ad517f2e24b9fcf2df56690a95cc4d5c682bd831e883ca56",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "dcd96b0f991986ed2adfe9e293c6cf64eed1254e9f418692ac2235c6dcc6d87f",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "e0432fb5f47a5a9983fc96790e02638184d8c9e5145ce13cf53c6f80e86c5a9d",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "0473fb6c250a1e02d97b134dcfeb03cc49ec4c65f3e91ae173ba611831340bf3",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "7375e1d3d7fc91abff2e02ed3186ab067b31d883c62140ebc0225819cd241ddf",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "636de744c1c6d01f02a940b3f7c84251d42dc563ee8b0c431525c06aec7177a0",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2fe1890373daf335aa8f3cd5fe0dfaf8707047886fc67d833b853ec6454e4d90",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "ec01b76147b39235c521e849a2eabc6254b2becb61c680cef38e9606218e6b26",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "f2a55832d41cc367040bd207d1a24808bd630c17b0d4b6064cc44affd55dbf10",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "81afe34e69c877862b8248a9e323c4a94a261c6f2dac4b68391e4fde398cb6b7",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "813bcfaff623fa6afe2a19d0201e5280343f6ef6f8e0a0a9d0bb96cdc77ed314",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "5fe0a2967adaea81daa06b1f00dc93c442603cb598270af7c55e4b1d8e437ba2",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9aa09f47913270dd38fb4dfc37b40ca338e2d990a4c29ce22e541f766764dd4e",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "bc000381bee600448ad4761c59eefdd4dfd4f59ad87e69b96e6dc033daaf8e93",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "4a12335db9fffe77844ae8bfabc202cbf46749fe509186bf4089826e966cf9fb",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "f281def45acce514561a74cca946acdc7990100961c191a83a1d0c05cce5eb7b",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "08dd47c8a135af9e20698a1a5e74fd8daddf904831df625680d413e9a8c58621",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "e7e595d8fb30c912612af879e9df5964c3822cf33175d53fc626ad82971dc196",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "4d840a975efeeb8ef9d9d0e49ea004c20662b1aaaaf1e15b1ef9b9b82e1a16f6",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "54482394005abb56c41cf2e026072ddc73e3eb7bbd6906cf459f3f0072edb3b0",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "a4cd390b44e6f58a7f725b198e644ba78ed5273b11a758576c4c80c53d4092bb",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "c889ee67d1d61fdf7a55d4e3a0c6704cd0380f1d0870e32ed95430feae899c01",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "e35b1df8ea764c4e54f781e1f1f4135a47e3be72fe7d4b572f350cf30b3923fa",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "3154ee4c5b6613454c982f310b5bbab436f4a304b2567ddbefccc418b49e7bea",
+      "family": "puzzles1_unbiased",
+      "status": "certified",
+      "attempt": 3,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 3,
+      "second_questions": {
+        "7": 0,
+        "6": 24,
+        "8": 0
+      },
+      "fixed_questions": [
+        58,
+        78
+      ],
+      "crossings": 6,
+      "crossings_hurt": 2
+    },
+    {
+      "id": "cdd980e738a25a2e419f749eeb69ee19d5b5b8c0bf4cef76bd6cef8cfac214b9",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "b220a5072429ddda9392cbd9c891079616ad7f0d9106e4a973e4b66387a26434",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "b30459deafd78cc6ac366e56bcd3fa6e823c415195f38675e020d418dfaedad4",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2665ace63c1a80ebfdedeae9d6f04fb116e76e4cd131795cdf1e14aa0662acad",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "0c09e605da4dd596774073f13b2b94d2bc1e0170c7974992f96026e1752549fc",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2016c6e1a3cfdba2032b16847d4d1129467e5ac0463676bbed9ce0ff5b74f6ae",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "42fba3d1107f3912a9bbdaf7740cca5238ba31dfe4e43c1a0f8ec1f81583fa9d",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "96c41c4c67452e73e6ef5e1c817e59ec3bc78ebdeeef5cc067553a253bc02040",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "845de5e4f7ea55853140384ecdd934a52434e6ece4813d48bcb4034cd4b81cf8",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "0d745eadd5a73dba6588d5d8559741775cad171b551de236ac40655c1046a392",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "56657eb17421f37fcd07ef22e334bc1ec2f5d804e14672a6ebb0579fc29b429f",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "f7c235cfb1cd635429ba469d68efa5367d85b16f5a2c50b6624134ceedb0a798",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "ac31e8ca07464032276575dc0e293645ce0e11d0c1554891c54eafdb35b10407",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "98d3640de171602082b3d94c94d67899f953dfd5feb88d6002c80ae6bb0a2356",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "17cb64765a1c2471ff1c242474c56e842d7858fa471de65ca8f0532b558176ac",
+      "family": "puzzles2_17_clue",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "34de2e1364c22be7f7bd9fc93483412eb2cb2d0fd89e3cca1a171065086fd7c8",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "7714aa7640fd67e556ab64136925aab6e98a91f39b881b3e51d8901db28cac3d",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "6af9344265dba7045882f1d0fd6a7b514ecb2eec1e093d28f23960b33df10b36",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "e145e6952cc8aaf57e6cf8ce61e424a33875b7f5f1f1ac7a96b90fd194145c09",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "252ddcca752400e186f03d861e943c3a9e20135460e8747889a3f8a235770224",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "f615eca733a23599454cd5fbc8f3faff361e86b9f1a7b0743f0b1faec22c29d6",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "d9bcd480f49df992c48a545a16d2b454a90034834436a3df94156bb5012e77d9",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "271e73fe6c3006290ed5a4d10d0978966ad64c830866dcdf535d71950203a1ef",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "6bcce7034d2512f5abd0658197b9afc69d65e139972b1c39dda4d2aba5f5ba2c",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "0aae8af06721872289924998d698055715a58b51d6842e6d2e791124bf73074d",
+      "family": "puzzles1_unbiased",
+      "status": "certified",
+      "attempt": 1,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 0,
+      "second_questions": {
+        "4": 47,
+        "8": 1
+      },
+      "fixed_questions": [
+        47,
+        56
+      ],
+      "crossings": 2,
+      "crossings_hurt": 1
+    },
+    {
+      "id": "baa58a44defd3be3a84f2c7844d1d045b0c79ebcd26445db219c21fe5ea74ed6",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9c268fcc253782d0add1a033b6859a144d15e101a8f9b80777c869e7a4482d96",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "edbbc0f962fbe0fa9798e727fa4c092d30e4d474544185455d26db8853810f42",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "d4fd6964ee757a2c301a11f76638fa3a70e039475b32e0ebeb511dfb4fa9d0b9",
+      "family": "puzzles5_forum_hardest_1905_11+",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "18c1fa7c0288d7d298920b089afff01646f61d45115723078488c2412209dbef",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "56956747bb978b81368c0f57ba47fac68df69613572522749cf4eb98e5f93ab5",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "247ec1679c13411a4e81847a36d53854d4ef0b12f9bfafdc136e197dabdabcf0",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "7e4a1ddf43ba9fa73b4221c337edf057bb585f32e3a0b14913a2bc9b256162f4",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "3e8d1ad7a201933a5859524c54f7c58a1a418e02fd6e7f48ebe14581a46ce00f",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9b342a8d1e7722854eea1b672ce00c9e1fd8f310d5605a21840684c42288a9ad",
+      "family": "puzzles2_17_clue",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9e4e59cff1f066f35216d76527b3f10a2ac797a57c556f776d6d553e949754d0",
+      "family": "puzzles1_unbiased",
+      "status": "certified",
+      "attempt": 4,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 2,
+      "second_questions": {
+        "3": 56,
+        "7": 3
+      },
+      "fixed_questions": [
+        78,
+        80
+      ],
+      "crossings": 2,
+      "crossings_hurt": 1
+    },
+    {
+      "id": "d973f1fdbcdefde73abf80c271f9ccf5c725423663a4c30ff67752dc6ef2defb",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "236a35be45919a768f0ccdde9177c6b7f3e539eb3d5588ccd90b35901a449ce3",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "1b47edcfb59fdb08f35688a9f08cd32f8d9958fdab5b489b8f267f7b7d9536cd",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "3d339576148049a8740d8731e6389f0a34969efc40330b751304b3accddb19d2",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "5b6392f6e80a939aac6348c4fa1bdc8400789c4892fb2560938d6e2772be7943",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "d1de3f4318612a80d9e58a00d725fc321c14036491d175fc665ac683f53eaf17",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "c0ace222d3e18be2aa179caa504cca3623ebf7b99d727d04d02e5ff3e81ffcfd",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "f2e6b4bedc1b4f55baa14e8ed9c11b345691e65669a4f1209c7b6f7fa460797f",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "e7c2fcdfe24a24faa8a72a7e24872498258ba159562c2cd47d3209f937ce4bf1",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "91961d1423ccd2dfa88764e4c0c7e74505c026f9fc378c68f93936d07c268ab4",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2b8f0c03ac1a8f7f5fa4eda1aabd11ed5140c14497ac1c980a63d05dc29b44b0",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "fc9ef1f78d88949eb600278b2b1cf54050e7219d5ed67f516244a02e3b52b531",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "97f5004e4700954582e106af5a3ed7eac753ee60ebaef368ff947fe1bff76d9a",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "291a1b047602225d92eb47db228ece73c6c93d2d00f5ce5e388f115a6d558ffc",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "7dea59ec8058ee101e5fee4561ff396468341b0e6e098c7e01e2e6776458af23",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "8ce5d34ab3188d0f14c8c08a86f5d8342286eedef22add801294043fb12e6b77",
+      "family": "puzzles0_kaggle",
+      "status": "certified",
+      "attempt": 2,
+      "removed": 2,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 14,
+      "second_questions": {
+        "6": 46,
+        "9": 2
+      },
+      "fixed_questions": [
+        49,
+        53
+      ],
+      "crossings": 2,
+      "crossings_hurt": 1
+    },
+    {
+      "id": "899dec88c43612578c50b731cb27ca8eba6e76809b23f58696520c935426ef3e",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9bc1aeb7383baf5bbb8dd313db99f5377d9c2b5819b89d34e5c4a2de661ac496",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "f62098291ce5a313caeb3ac86a02e41a8ce90728952f883d36c7e79a3811fedd",
+      "family": "puzzles1_unbiased",
+      "status": "certified",
+      "attempt": 3,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 1,
+      "second_questions": {
+        "1": 18,
+        "7": 64
+      },
+      "fixed_questions": [
+        46,
+        80
+      ],
+      "crossings": 2,
+      "crossings_hurt": 2
+    },
+    {
+      "id": "ca3a095c8bf41ba31e505e16998c348d6ed4f0a3b527a01114b83287d78b31af",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "7084cb2ea2595a5fc696381c7a23aca76fded2e8661f65951b806ac6cff2ef54",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "56afa65c407d44306358496dd9c52789bafc37b87d156289e6f896989f1cdb76",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "ee6154b9849bcfafde95cc2d65964e6d806778b16d8ce5229a2cab2e62df6da0",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "d43d8e05798d0825f3585b198cda217f9f676dd39a94861a4ca98f78bbfceb32",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "795e19811bab64f029490ae37ff9dcb81141724cd7cefa1c12b003831431b9b6",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "b3dfcfc67259045379de208e47604f1ad10e3d43a39aa3626851eee147cbd251",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "89e9a8bbdecf7aef450e6f942b59029051d3039ffaa9cae0596c9391fe15ae9f",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "19e7b3e79d939b471289b086dc5f688205da2623fad1f436582a27c2d39152e8",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "de4f8666d777396088a78fa9ed50cf211291bc051db520204a41fe4a3257d801",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "4818eef1681ee1886c3d8558a6d76bcd652a8128b21aa3f5b9ac1db9879c910c",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "726405df55ba6d2a144ec1f4bc9be2e52a5260b826691432113f6e4aea10c275",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "fdfc8f9902efcb1532434782649bfaf39e0d6faeb3497637dad25b3b5c380d18",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9b6202c72ae8d6d08f3646b10dadda6ae296c63e6e5067bc51ec1268fdbfe20b",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "33f3967c14e0b24f49aabdc3e6c66dad4604358ce4c00588d6c0d539a1d0f805",
+      "family": "01_file1",
+      "status": "certified",
+      "attempt": 1,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 3,
+      "second_questions": {
+        "8": 5,
+        "2": 5
+      },
+      "fixed_questions": [
+        24,
+        79
+      ],
+      "crossings": 2,
+      "crossings_hurt": 0
+    },
+    {
+      "id": "e93378f9df3446fc01bea51c9144fd4d3f50e7150707791189c0bb2415f92d17",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "c9dc00d493b691ffef7211b18f4569743d887a0aafc110b58b570cf2b37553f6",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "8afb78d776b5b6f2d0e500f55f3e205ff56ab6c00b128ff0d27ccf51ef0c4993",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "18a78f06a53276c492b1ec24128e0533e988e75ca7b0d601a41f9767d22f996c",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "101dd90d38fcfb83e42fbe3ce7195b738ea9d04df3fa1a49c6d77f4aec17cdd3",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "certified",
+      "attempt": 3,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 18,
+      "second_questions": {
+        "8": 1,
+        "6": 47
+      },
+      "fixed_questions": [
+        29,
+        51
+      ],
+      "crossings": 2,
+      "crossings_hurt": 1
+    },
+    {
+      "id": "d0e049124f562af030cff64b2e17f7a01f5be33ebad5b6c8f3484126a220703d",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "0f52f9231dcaecc4cbd5551b9f04819543754f625294598574c545cb13b6076c",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "d0c93172d9dae530b14d63bef68572b582e2f57e9ef7f2d3ee0ddf5d844befac",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "ce33972fb9bc6a593fd165beb82efee1a2cac423d520ae2b3b7e711705028403",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "5e10def7782a14372ccf5c391d3e37f2dafee2105510b161a66404b335372c92",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "463a21591679235c31a500f8e744bbe1e512a4bf98a320f0c2677584e778e4ca",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "14b1a7b430f16aef189b92e2f4e58029399384ed246c472f5d99584b36eff37d",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "8518769c39c7ea21c25a55ee82362c9e27b92adf27b701c853588b73c5d94465",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "a9a222e2e8c5cdb2216f54bbb48d23ce4f648caf641bd689ffb57bd94975c2b4",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "0a859d8ec5d5fded0ed6d490421f3efa5ef986df1af18ec4afda0250fad72bd1",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "84fc3a3c18418065a62f40ef9df38c7d17eeb4b5d0d2df2ba4922c6d3959e1cc",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "6e4e522e71f15258576f9e5b7dcafe4dfb385c19e49ae23c9633dd6a70180efe",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "be544c9586230557a933f7f8247929fa9bd0c052cb37b8bd5252f1f5b56a4d0d",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "004a395d318577ffb6b75536a401d86d2d74297d0d39d7bbb7a2ebaef4a7a77b",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "fcea0ff8b250f5503fa4955c96d85cbf1581e2d9c485bce1ab3ffb33cf314813",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "5f5a0ae6d257dbdc7f8c3efb024708ac0c69a37a071478788f4cac3fbe5a4915",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "d2fdb19b19fe915ed5309c9d69a72551f37469a6b36ab776f2c4121d1b2fad13",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "fdc00b0e60815890b58bdc2ece0ae1bd1ad7d8633f3b7185edb3dd8270387d5f",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2c553282079a44329e275ea1b9fe7a46f8224f7096c7a6c68aaa22cb50dd4f21",
+      "family": "puzzles5_forum_hardest_1905_11+",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "c1990ef3c774e78318d835409827b40520cdff871994046f495dd937524a01ea",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "4422d2cb566e1a6b99b20a6130a8deaa963431b337cd56f8132495a56a2f44f7",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "7805e14c1243f9d491b2da5b8ca1e6062c465c25dcf1aa57823be075e668b52b",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "540f032f6c66a5122517325cebd30b2b9138c243a9ab086a78309e78338c2861",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2dc7dc539cd1f28ab9278d9536cbdb3cadc9b18231aba6fb94556aaec0c8ad9c",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "64fc47d1d2ced37ae875f0fc8f66512e7b30c6ebc7c7b6d315f028338db38fdc",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "e73ccd9bb68b0bbae1d1b5dd0e682dc5488781eb4cf2a57cdf12fb568f1afe20",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "bd77d822b84111287c1e7b6ae9314efa9c101611e7e5e5d5e4399e770b66c0f5",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "120969d1fc9e8737c1c2c95a10817decc793975e43bc74a5f5bacf4e50d447f8",
+      "family": "puzzles0_kaggle",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "5cdacd8458fa72e6cb2ac532ce2f87f1706e489f39e0c7240faa29a5ddc05880",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "6ccff350c5b4f96cb6fbb1bee9ba0c6e50a37bc122f47800735c9ee8e99cec49",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "713f85ed99fd47e13a9e7177def22ab6934d24cb455907580e1485d5ee6e4cde",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "21165e3ce5bed2dc8c7d89fc82490c52a5c27120366b64b7bb9014c20480fd9f",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "1fceb179a92838cffbc680165f40c26c6941c50ced406862a792615f8f4175ec",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "3a7293cfc5177a2bfa3886adacca4acf12a4f3f96ae599bf963ec4bf8041ec34",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9e942fa1e4f5deed3073abfd977c51b4399889b1921ee8690409d36c1f4f350f",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "ead1e3fe59a9bf04939937dc480a98641429735545c9671590d42ce083852670",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "44ebc2a2519c34fe9290df5a223c799767b2720ab71e1b3c440e57d4b437b936",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "15b45ee46bb90bd197baf08376b171eb18a8040c34a99ab98eab03d9ecdd1708",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "e7887c0ca0961f57a8da14a25c8537094a4a47b56d78f70a2fd328e994b5224b",
+      "family": "01_file1",
+      "status": "certified",
+      "attempt": 4,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 1,
+      "second_questions": {
+        "8": 2,
+        "9": 11
+      },
+      "fixed_questions": [
+        78,
+        80
+      ],
+      "crossings": 2,
+      "crossings_hurt": 1
+    },
+    {
+      "id": "67f974a98e8eccee5a696503538ce89dd2acfafbbb998fba7cc28030c06b4020",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9a1438241ddeb8f3dca35788cd7cf94f44dda9e19d56bbc3ff3b7fade90fecb4",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "46c9e7a3788c9e7a76d3dbb1ad94abb8a2bca0c357ad9bb29cb45840cc5e4a44",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "6a81c917baf505e0427921348cea9860f04c5bb3a918274485fe0f74ff7f61bb",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "14ff42ad2dc4a385c664044924cd03b6070ece64814bcb520aeabcd196d3f3cf",
+      "family": "puzzles0_kaggle",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "1e03d3e0db16945310402fdad4f4369b0ce34b3e786638b54c768eb4d58ebc33",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2fbcff79e19aef1d065e98cdb010567943ff65803bb192b503429f53ab79c617",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2d147549a2fb33e6af3d2d72938f835f36f294c520d877fa8b3d2ae1df6fe190",
+      "family": "puzzles2_17_clue",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "f9e0d160b08a8f2f03ba1369602f8255a34ccb979ac99a5f24aa9c6d0807b08a",
+      "family": "puzzles2_17_clue",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "ba87417c0c700d278cc808ad84a0a9257a536da79b3cbe7fff9970f7b1a00f3b",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2b5998bfc0ad0bb2f3fa80eed374b35387fad228549d1a43269f14968255f133",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "6759a7a1b651b857655c05682b7c306dbeb3ec65db45ce3f0c2b8640a62e2a4b",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "fd50c7f9cbc931c624fd6c61e7caf4c5663117d7f33de782e50dc4612c6b5375",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "5fa4c892b92848548296fc62cfe3b94b71bab7301a5467b0fe121dcb548c0746",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "2feb4ce15e8856a7f0949959243917e94c6cac96c87c678617c12375b69987a9",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "fde259eec15aaa2c55bff121593f43bdb442e4eb349c718d95f007d967ce0b75",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "ce92acd124770784d54c1592de1bd1a5a8b42accc8a71de91791675ecd3a41e0",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "5a251abf3b1f48821daca3c8326e974a0536130e1ac3ffb10a544171406b3973",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "a65dd649279c991429546bfa2fef2fb51331ea8b2c75a5e3d154d2312fa982bc",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "435c5653ae570b35f3e33e90b6b48a519ae1cadf8f970084cee32ca848668ca5",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "fc726437d754b4ef7ef855196e046c30f622c889c26d9a0b2acba9a850e9d9fd",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "78c05ae80bc62ef8ab00f19d7e44a2bead111b9bc011fafecb4c1092fdfc5c9e",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "56238eda936ec6034e7fb73a1686e70715a35a91351e541e7d886907ec7fbf5a",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "f745173afc5191ae2289293c3cbde86516fa06447279227d5335cd057421fc2d",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "3359147ad0fb22a5f034dcccfde3ee5db7148e404e03daa97b3306c0a3d6ab6f",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "dec48a0657230c2e7e03ddd316bf0c8b6ee794c447d6e88f3d99995963012144",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "caa9c8fbf3c4a900ab6a6cb82967117535823218d5b80ae561781ac83947952c",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "7712985c70e57c1e986a5efcdcd3b24c6db4142bce6ec27f76a876af093a033c",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "4de6df49cf07fd3c5fc5eb9684bc3aabeb3913f1abbc638123c48d328ff22cc2",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "76f468e03614e0e0ea409d8d2b231795b7f61a4e0c544a6d626a36dd2eee0b6c",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "c0c6aeb7f91d486355cd51c31564a358bbabcb973e535f29963da4c9c6149767",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "a521e0f23755f1838ac13ab8f6af07d2624cd3994266e5dc45d7ba255143e25f",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "9011d57aa928adf9372f670b14a40c56153887e45ccfb75b17c20cb2e27224b9",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "e5eca3a1eea5aad8fbcbddffd02bc2d143412105dea169e188d96c1aa8097830",
+      "family": "01_file1",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "f747493f8e92149f97cd10f9d60d0461b04e5ac4b1d0066f9e7588934155dc1b",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "ba77eec01a95cd3c98ef95cb622be7d17c3f5b243c62a7ed4decefad2cfd90f2",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "3220116fba0ee5555aca6dcd3e53d265877116c62d2309216374a81a369a0100",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "certified",
+      "attempt": 4,
+      "removed": 1,
+      "fixed": 4,
+      "adaptive": 4,
+      "greedy": 4,
+      "first_question": 0,
+      "second_questions": {
+        "4": 38
+      },
+      "fixed_questions": [
+        38,
+        80
+      ],
+      "crossings": 0,
+      "crossings_hurt": 0
+    },
+    {
+      "id": "cdfa86866e3106a27b9a81499c57ee1a3596e29bbe6323464199b91defc5c6c4",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "7d209e4d331d6578eb030d1ec79b7c6a2a6189b248b52129b5754ba32dd147ed",
+      "family": "puzzles1_unbiased",
+      "status": "no_four_completion_board"
+    },
+    {
+      "id": "e15bb6f43838833a10cd00948bede362e51a5ba43c5c62c56aa00af6c6970bd0",
+      "family": "puzzles4_forum_hardest_1905",
+      "status": "no_four_completion_board"
+    }
+  ]
+}

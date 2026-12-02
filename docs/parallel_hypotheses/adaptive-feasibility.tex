@@ -1,0 +1,18 @@
+\section*{When does a reply change the next question?}
+A complete but ambiguous Sudoku grid can admit several possible completions. Choose one hidden completion uniformly and let the policy request the digit in any blank. With two worlds, a truthful first reply either identifies the hidden world or preserves the original pair. With four worlds there can be separate unresolved pairs after different replies.
+
+\textbf{An example with headroom.} Consider four worlds whose values at three query sites are 000, 010, 100 and 101. Ask the first site. If it returns 0, the second site resolves the pair. If it returns 1, the third site resolves the pair. An adaptive tree distinguishes all four worlds. Every fixed pair of sites distinguishes only three. Crossing the two second questions removes the information gain. This example also tests the reference implementation.
+
+\textbf{Oracle audit.} Select 256 unused original Sudoku records by hash, excluding prior fit and evaluation identities and tracked digit-renaming classes. Try four fixed seeded removal orders with a twenty-removal limit. Accept the first board with precisely four solutions. Confirm each accepted solution set with reverse enumeration and independent exact cover. The two-query fixed policy maximizes the number of distinct joint reply pairs. The adaptive oracle maximizes the sum, across first replies, of the number of distinct second replies under the best legal second question for that branch. Dividing by four gives optimal exact identification under the uniform prior. A greedy planner maximizes posterior reply entropy at each query, with deterministic ties.
+
+\begin{center}\small
+\begin{tabular}{lr}\toprule
+Outcome & Count or rate\\\midrule
+Originals considered & 256\\
+Certified four-completion parents & 17\\
+Parents where the optimal tree beats the best fixed pair & 0\\
+Best fixed, greedy and adaptive exact, each & 100\%\\
+\bottomrule\end{tabular}\end{center}
+The eligible cohort fell below the registered requirement of twenty winning parents and a five-point mean oracle gain. The construction schedule bounds the prevalence estimate. We did not fit a policy. Known active-learning methods already plan queries over hypotheses \cite{golovin2011adaptive}. Demonstrating a learned advantage here would first require room above strong fixed and greedy policies.
+
+\textbf{Next benchmark.} Check whether an existing program-induction dataset yields executable hypotheses that agree on initial demonstrations and separate on legal probes. Karel provides reference programs paired with grids, and program aliasing is documented \cite{bunel2018grammar}. Fix the task and probe pools before computing the fixed/adaptive gap. Hold reference programs and unrequested answers on the evaluator side. Advance only if enough parents have adaptive headroom. Hypothesis coverage, exact prediction on unseen inputs and response-specific changes to the second probe are the relevant checks. The next benchmark has no measured result yet.

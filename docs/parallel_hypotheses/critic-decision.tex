@@ -1,0 +1,18 @@
+\section*{The second reader still misses the second operation}
+We froze a first reader and trained a fresh second reader on pairs of inputs with the same first message. Some pairs had equal final answers and others had different answers. Both candidates saw both tables. The training penalty encouraged the second messages to coincide or differ accordingly. An independent critic identified a case where this lesson can succeed while the message fails to carry the intended quantity.
+
+\textbf{A counterexample.} Let $a$ be the first operand, $b$ the second, and send $h=(a+b)\bmod 4$ as the second message. At fixed $a$, the code distinguishes all four values of $b$. The decoder computes either $h$ or $(2a-h)\bmod 4$ as requested. A receiver with $a=1,b=2$ receives donor code $h'=2$ from $a'=2,b'=0$. Reusing $b'=0$ should give 1 under addition, but it gives 2. Across both partitions the constructed code passed every ordinary query and same-$a$ swap, and failed every different-$a$ second-message swap and every same-$b$, different-$a$ placebo. This is a property of the supervision and message capacity. We did not observe a neural reader learn this code.
+
+\textbf{Matched training.} All three objectives used identical fit queries and endpoints. Of six reproduced starters, four transmitted the first operand perfectly on calibration and holdout. Their frozen messages were verified bitwise in deployment. The table shows held-out accuracy in percent on each set of 12,288 queries.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+Partition & Seed & Endpoint & Collision & Permuted labels & Collision B swap\\\midrule
+1 & 17 & 32.75 & 28.92 & 24.82 & 29.32\\
+1 & 43 & 32.85 & 33.49 & 25.07 & 32.91\\
+2 & 17 & 33.19 & 33.20 & 25.00 & 33.50\\
+2 & 43 & 33.20 & 33.43 & 24.96 & 33.53\\
+\bottomrule\end{tabular}\end{center}
+The two starters that missed the first-reader criterion are retained in the archive. No fit reached the 90\% behavior gate. Against endpoint training the best collision gain was 0.63 percentage points, with a paired parent interval of $[-1.07,2.31]$. The two partitions reuse the same finite table population. This study closes the within-message collision objective on this task.
+
+\textbf{Project decision.} Pause model scaling. The earlier native study favored the serial comparator at equal recurrent work, and its tentative latency advantage missed confirmation. The independently proposed four-world Sudoku test also found no opportunity for a learned adaptive policy on the certified cohort. The following page gives that feasibility result and the next benchmark criterion.

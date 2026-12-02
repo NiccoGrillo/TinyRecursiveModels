@@ -1,4 +1,4 @@
-// Enumerate at most three Sudoku completions. A node cap always marks a result uncertified.
+// Enumerate up to a configurable number of Sudoku completions (default three). A node cap always marks a result uncertified.
 #include <array>
 #include <algorithm>
 #include <iostream>
@@ -9,6 +9,7 @@ using Grid = std::array<int,81>;
 struct Search {
     Grid grid{};
     int mask[27]{}, limit, nodes=0;
+    std::size_t solution_limit=3;
     bool reverse, capped=false;
     std::vector<Grid> found;
     static std::array<int,3> units(int i) {
@@ -22,7 +23,7 @@ struct Search {
         for (int u: units(i)) mask[u] ^= 1<<d;
     }
     void visit() {
-        if (found.size()==3 || capped) return;
+        if (found.size()==solution_limit || capped) return;
         if (++nodes > limit) { capped=true; return; }
         int best=-1, minimum=10, choices=0;
         for (int j=0;j<81;++j) {
@@ -39,16 +40,19 @@ struct Search {
             grid[best]=d; toggle(best,d);
             visit();
             toggle(best,d); grid[best]=0;
-            if (found.size()==3 || capped) break;
+            if (found.size()==solution_limit || capped) break;
         }
     }
 };
 
-int main() {
+int main(int argc, char **argv) {
+    const int solution_limit = argc == 2 ? std::stoi(argv[1]) : 3;
+    if (argc > 2 || solution_limit < 2) return 2;
     std::string line; int reverse, limit;
     while (std::cin>>line>>reverse>>limit) {
         if (line.size()!=81 || limit<=0) return 2;
         Search state{}; state.limit=limit; state.reverse=reverse;
+        state.solution_limit=static_cast<std::size_t>(solution_limit);
         for (int i=0;i<81;++i) {
             int d=line[i]-'0';
             if (d<0 || d>9 || (d && !(state.available(i)&(1<<d)))) return 2;

@@ -13,7 +13,7 @@ for r in range(9):
         for d in range(9):
             COVERS.append((9*r+c,81+9*r+d,162+9*c+d,243+9*(3*(r//3)+c//3)+d))
 
-def solve(grid):
+def solve(grid, max_solutions=3):
     columns={c:set() for c in range(324)}
     for i,groups in enumerate(COVERS):
         if grid[i//9] in (0,i%9+1):
@@ -41,7 +41,7 @@ def solve(grid):
                     for other in COVERS[b]:
                         if other in columns:columns[other].add(b)
                 columns[k]=rows
-            if len(results)==3:break
+            if len(results)==max_solutions:break
     visit()
     return results,nodes
 
