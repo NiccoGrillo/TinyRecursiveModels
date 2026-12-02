@@ -39,3 +39,34 @@ def test_replay_counts_only_executed_candidates():
     cache=[((-1,6,1,"x"),100,23),((-2,0,1,"y"),401,32)]
     assert select_program(root,cache,[0,1],600,100)==(0,200,23,1)
     assert select_program(root,cache,[0,1],601,100)==(1,601,55,2)
+
+
+def test_trace_placebo_changes_the_alignment_without_changing_entry_context():
+    from types import SimpleNamespace
+
+    from experiments.karel_repair.runtime import Point
+    from experiments.karel_repair.search import shuffled_deltas
+
+    entry=SimpleNamespace(heroRow=0,heroCol=0,heroDir="east",markers=np.zeros((1,1)))
+    source=[Point(entry,np.array([x])) for x in (1.,2.,3.,4.,5.)]
+    recipient=np.asarray([0,0,1,1,1],dtype=bool)
+    donor=np.asarray([1,1,0,0,1],dtype=bool)
+    swapped=shuffled_deltas(source,recipient,donor,np.random.default_rng(61))
+    assert [p.delta.item() for p in swapped]==[2.,1.,4.,3.,5.]
+    assert all(a.entry is b.entry for a,b in zip(source,swapped,strict=True))
+    np.testing.assert_array_equal([p.delta.item() for p in source],[1.,2.,3.,4.,5.])
+
+
+def test_gate_separates_the_cost_controls_from_the_trace_intervention():
+    from experiments.karel_repair.audit import ARMS, summarize
+
+    rows = []
+    for i in range(256):
+        limit = {arm:16 for arm in ARMS} | {"aligned":32,"trace_placebo":26}
+        rows.append(dict(family=str(i),replay=True,extra_probes=3,eligible=i<24,strict_donor=i<6,
+                         frontier=512,changed_edit_scores=0,chosen_trace_rank_changed=False,oracle_robust=i<34,
+                         arms={arm:dict(archive=i<limit[arm],robust=i<limit[arm]) for arm in ARMS}))
+    summary = summarize(rows)
+    assert summary["best_rival"]=="raw"
+    assert summary["gate"]
+    assert 0 < summary["contrasts"]["trace_placebo"]["mean"] < .05

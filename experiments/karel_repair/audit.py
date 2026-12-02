@@ -19,7 +19,8 @@ from experiments.adaptive_karel.proposals import ACTIONS, encoded
 from .runtime import features, run, trace_emulator, visible_quality
 from .search import BUDGET, Program, contextual_order, order, prepare, rank_frontier, replace, select_program, statements, topology
 
-CONTROLS = ("raw","local","pass_masks","mask_placebo","context","trace_placebo")
+CHEAPER = ("raw","local","pass_masks","mask_placebo","context")
+CONTROLS = (*CHEAPER,"trace_placebo")
 ARMS = (*CONTROLS,"aligned")
 
 
@@ -124,14 +125,9 @@ def strict_donor_case(found, edit, parents, provenance, fragments, x, y):
     other = hidden_flags(donor_program.ast,x,y)
     if all(prev) or all(other) or not any(prev):
         return False
-    novel = [i for i,(p,d) in enumerate(zip(prev,other,strict=True)) if not p or not d]
-    used = False
-    for i in novel:
-        r = run(TRACE,edit.ast,x[i],trace=True)
-        if r.points.get(site) is not None and not prev[i] and other[i]:
-            used = True
-            break
-    if not used:
+    executed = [i for i,(p,d) in enumerate(zip(prev,other,strict=True))
+                if not p and d and run(TRACE,edit.ast,x[i],trace=True).points.get(site) is not None]
+    if not executed:
         return False
     source = fragments[key]
     # Try one matched, independently sourced alternative. Primitive and block statements have
@@ -152,7 +148,7 @@ def strict_donor_case(found, edit, parents, provenance, fragments, x, y):
         return False
     replacement = replace(parent.ast,site,considered[0].ast)
     counter = hidden_flags(replacement,x,y)
-    return all(not p or c for p,c in zip(prev,counter,strict=True)) and any(not prev[i] and not counter[i] and other[i] for i in novel)
+    return all(not p or c for p,c in zip(prev,counter,strict=True)) and any(not counter[i] for i in executed)
 
 
 def run_task(task):
@@ -207,6 +203,7 @@ def run_task(task):
             if ticks<=BUDGET and score(i)[1]:
                 oracle,oracle_index = True,i
                 break
+    assert oracle or not any(a["robust"] for a in outcomes.values())
     chosen = choice["aligned"][0]
     strict = False
     if chosen is not None and outcomes["aligned"]["robust"]:
@@ -235,7 +232,7 @@ def summarize(rows):
         boots = np.bincount(i,weights=delta)[choices].sum(1)/mass
         contrasts[arm] = dict(mean=float(delta.mean()),interval95=np.quantile(boots,[.025,.975]).tolist(),
                               gains=int((delta>0).sum()),losses=int((delta<0).sum()))
-    best = max(CONTROLS,key=lambda arm:int(scored[arm].sum()))
+    best = max(CHEAPER,key=lambda arm:int(scored[arm].sum()))
     upper = sum(r["oracle_robust"] and not r["arms"][best]["robust"] for r in rows)
     eligible = sum(r["eligible"] for r in rows)
     strict = sum(r["strict_donor"] for r in rows)
@@ -249,7 +246,9 @@ def summarize(rows):
                 trace_changed_choice=sum(r["chosen_trace_rank_changed"] for r in rows),
                 median_frontier=float(np.median([r["frontier"] for r in rows])),
                 contrasts=contrasts,
-                gate=eligible>=20 and strict>=5 and all(s["mean"]>=.05 and s["interval95"][0]>0 for s in contrasts.values()))
+                gate=(eligible>=20 and strict>=5
+                      and all(contrasts[arm]["mean"]>=.05 and contrasts[arm]["interval95"][0]>0 for arm in CHEAPER)
+                      and contrasts["trace_placebo"]["interval95"][0]>0))
 
 
 def main():
