@@ -1,0 +1,22 @@
+\section*{A common deduction can save a continuation}
+We tested whether two complete-input branches can establish a fact that the parent can use without committing to either assumption. All arms receive the full formula. In a seven-variable formula, one assumption implies $c$ and $d$. The other implies $a$ and $b$. Each pair implies $q$. Three deductions in each case produce $q$ at the common-write boundary. One parent deduction from $q$ proves the target $r$. One remaining step spent in either private branch reaches $r$ there. It leaves the other branch's certificate unfinished. Exhaustive enumeration verifies all eight satisfying assignments and confirms that both cases remain possible with $r$ true. Removing the premise for $d$ prevents the common write and admits a verified model where $r$ is false. Reversing clause order preserves the result.
+
+\textbf{Equal-work test on Sudoku.} Independently certify the unique solutions of 256 unused originals. Ask eight candidate questions per board, chosen without the answer, and require a propagation certificate for every claim. A shared singles closure answered 208 of 2,048 queries. An atomic work unit scans one Sudoku row, column or box. A common merge costs nine scans. The table counts all certificates at the primary 192-scan continuation budget.
+
+\begin{center}\small
+\begin{tabular}{lr}\toprule
+Policy & Certificates out of 2,048\\\midrule
+Direct test of the positive candidate &375\\
+Direct test alternating both signs &447\\
+Repeated smallest-domain look-ahead &310\\
+Direct then ordinary look-ahead &389\\
+Oracle pivot with shared continuation &514\\
+Same pivot continuing both cases separately &514\\
+Oracle pivot with separate continuations &528\\
+\bottomrule\end{tabular}\end{center}
+
+Relative to alternating direct testing, the oracle gained 77 certificates and lost 10, a net $+3.27$ points (parent-paired $[+1.95,+4.74]$). One source family, puzzles1\_unbiased, accounted for 62 of the 67 net recoveries. Of the 306 additional oracle certificates after root closure, 302 relied on refuting a case. Continuing both branches separately at the chosen pivot matched all shared-write outcomes. At the tighter 64-scan budget, the common write gave eight additional certificates relative to same-pivot separate continuation, including three after a genuine open-case continuation. That stricter pattern appeared on two parents. The preregistered learning gates missed.
+
+\textbf{Why the budget matters.} Let $P$ be a monotone contracting domain propagator, $S_1,S_2$ two of its fixed points, and $U=S_1\cup S_2$ their coordinatewise union. Monotonicity gives $P(U)\supseteq P(S_1)\cup P(S_2)=U$. Contraction gives $P(U)\subseteq U$. Thus the union is already closed. The remaining benefit is paying for a shared continuation under finite work. An independent critic derived this identity. The audit checked it on 39,447 distinct pivots whose two branches reached closure without a detected contradiction. Sudoku has a unique solution, so an unrefuted bounded branch can still be infeasible. The controlled formula admits both cases exactly.
+
+\textbf{Decision.} Close this singles-based shared-write configuration. Hindsight pivot choice shows a small scheduling effect, mostly case refutation in one family. Neither an independently validated learned policy nor a transferable multi-branch advantage follows from this test.

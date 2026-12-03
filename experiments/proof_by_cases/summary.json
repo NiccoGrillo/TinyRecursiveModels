@@ -1,0 +1,451 @@
+{
+  "source": "84b5260f11d03bd79177ccdc657160a768481dee42b5bf41853aafea687f8def",
+  "solver_sha": "85ef41592235ad22ac12d7ccd726102b4cbd059a728835b888d25be7f4467b8f",
+  "enumerator_sha": "0f3795059540032af2798dd020eeb0e7883f5ee0b0874b2cebb8d7f31023ba37",
+  "parents": 256,
+  "source_exclusions": {
+    "train.npz": "38583545328e90f2119feca72c999874b2fbe6973ad3276c0991ae1b39fb82b7",
+    "cohort.json": "2ac636f1f6834cc7eedc5ef7ee2f296add953ee188fee085fd154ac1c96874ac",
+    "feasibility.json": "f4cabd3b5e475714ac8f7da371601271fb5010ebf86bdc8d394de71bdb58d72f",
+    "ph8-sudoku.npz": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+    "ph8b-fresh.npz": "0535cac1b3a43d2defa999aed12ef3e922fc0df3bbab3d7d1f546ff89021e1a5",
+    "ph8c-clock.npz": "305f8e4ca3c910d58c5920cc645247ea8e69605472d1de2c5861ee8189cd1b7a",
+    "worlds-private.json": "b0b8fba6fddaa418d252939bf47d517559a3e3ebf8122523988db29f370c1890",
+    "new-worlds-private.json": "dd03800b84e4a22ff8bcc02d183a219d85fafbdae55e511e8be5d96511e63d8a",
+    "training-worlds-private.json": "ac3a9d2a417b8eac2aa19d4134486f247578346c163fa926e90ae1a7995d3f04",
+    "ph6-private.json": "230b66820cd3c83f594a64a2cc14cdbf6538b845e4d7e869da41f412b9da74aa",
+    "ph6-training-private.json": "7141a36f06677c751ae3a4f1d06cb163cf69ad91ea4b1056069b072584f1f370",
+    "orientation-private.json": "bedc8d9c7b1ef579ae7ac955c74a3acf3edd771b3d54169499ad0f172d979301"
+  },
+  "controlled": {
+    "intact": {
+      "branch_a": [
+        4,
+        5,
+        6
+      ],
+      "branch_b": [
+        2,
+        3,
+        6
+      ],
+      "common": [
+        6
+      ],
+      "continuation": [
+        7
+      ],
+      "exact_models": 8,
+      "unforced_case": false,
+      "countermodel": null,
+      "unbranched_proves": false,
+      "shared_proves": true,
+      "separate_proves": false,
+      "direct_proves": false,
+      "branch_steps": [
+        3,
+        3
+      ],
+      "parent_steps": 1
+    },
+    "crossed": {
+      "branch_a": [
+        4
+      ],
+      "branch_b": [
+        2,
+        3,
+        6
+      ],
+      "common": [],
+      "continuation": [],
+      "exact_models": 18,
+      "unforced_case": true,
+      "countermodel": [
+        -7,
+        -6,
+        -5,
+        -3,
+        -2,
+        -1,
+        4
+      ],
+      "unbranched_proves": false,
+      "shared_proves": false,
+      "separate_proves": false,
+      "direct_proves": false,
+      "branch_steps": [
+        1,
+        3
+      ],
+      "parent_steps": 0
+    },
+    "placebo": {
+      "branch_a": [
+        4,
+        5,
+        6
+      ],
+      "branch_b": [
+        2,
+        3,
+        6
+      ],
+      "common": [
+        6
+      ],
+      "continuation": [
+        7
+      ],
+      "exact_models": 8,
+      "unforced_case": false,
+      "countermodel": null,
+      "unbranched_proves": false,
+      "shared_proves": true,
+      "separate_proves": false,
+      "direct_proves": false,
+      "branch_steps": [
+        3,
+        3
+      ],
+      "parent_steps": 1
+    }
+  },
+  "summary": {
+    "64": {
+      "n": 2048,
+      "root": 208,
+      "unresolved": 1840,
+      "affirmative": 584,
+      "certified": {
+        "direct_positive": 356,
+        "direct_balanced": 379,
+        "lookahead": 244,
+        "hybrid": 285,
+        "oracle": 381,
+        "same_pivot_no_merge": 373,
+        "oracle_no_merge": 436
+      },
+      "certified_unresolved": {
+        "direct_positive": 148,
+        "direct_balanced": 171,
+        "lookahead": 36,
+        "hybrid": 77,
+        "oracle": 173,
+        "same_pivot_no_merge": 165,
+        "oracle_no_merge": 228
+      },
+      "certified_true": {
+        "direct_positive": 24,
+        "direct_balanced": 68,
+        "lookahead": 35,
+        "hybrid": 41,
+        "oracle": 82,
+        "same_pivot_no_merge": 76,
+        "oracle_no_merge": 108
+      },
+      "certified_false": {
+        "direct_positive": 332,
+        "direct_balanced": 311,
+        "lookahead": 209,
+        "hybrid": 244,
+        "oracle": 299,
+        "same_pivot_no_merge": 297,
+        "oracle_no_merge": 328
+      },
+      "oracle_routes": {
+        "common_direct": 14,
+        "open_cases_continuation": 4,
+        "case_refutation": 148,
+        "one_case_had_query": 7
+      },
+      "oracle_recoveries": {
+        "direct_positive": {
+          "mean": 0.01220703125,
+          "interval95": [
+            -0.00244140625,
+            0.02880859375
+          ],
+          "parents_gain": 26,
+          "parents_loss": 25,
+          "gains": 65,
+          "losses": 40
+        },
+        "direct_balanced": {
+          "mean": 0.0009765625,
+          "interval95": [
+            -0.00732421875,
+            0.0107421875
+          ],
+          "parents_gain": 17,
+          "parents_loss": 23,
+          "gains": 30,
+          "losses": 28
+        },
+        "lookahead": {
+          "mean": 0.06689453125,
+          "interval95": [
+            0.044921875,
+            0.09033203125
+          ],
+          "parents_gain": 46,
+          "parents_loss": 0,
+          "gains": 137,
+          "losses": 0
+        },
+        "hybrid": {
+          "mean": 0.046875,
+          "interval95": [
+            0.02880859375,
+            0.0673828125
+          ],
+          "parents_gain": 29,
+          "parents_loss": 0,
+          "gains": 96,
+          "losses": 0
+        }
+      },
+      "matched_no_merge": {
+        "mean": 0.00390625,
+        "interval95": [
+          0.00146484375,
+          0.0068359375
+        ],
+        "parents_gain": 7,
+        "parents_loss": 0,
+        "gains": 8,
+        "losses": 0
+      },
+      "strict_open_continuation": 3,
+      "strict_open_parents": 2,
+      "schedule_gate": false,
+      "shared_write_gate": false,
+      "retrospective_work": 1670528
+    },
+    "192": {
+      "n": 2048,
+      "root": 208,
+      "unresolved": 1840,
+      "affirmative": 584,
+      "certified": {
+        "direct_positive": 375,
+        "direct_balanced": 447,
+        "lookahead": 310,
+        "hybrid": 389,
+        "oracle": 514,
+        "same_pivot_no_merge": 514,
+        "oracle_no_merge": 528
+      },
+      "certified_unresolved": {
+        "direct_positive": 167,
+        "direct_balanced": 239,
+        "lookahead": 102,
+        "hybrid": 181,
+        "oracle": 306,
+        "same_pivot_no_merge": 306,
+        "oracle_no_merge": 320
+      },
+      "certified_true": {
+        "direct_positive": 24,
+        "direct_balanced": 96,
+        "lookahead": 62,
+        "hybrid": 75,
+        "oracle": 146,
+        "same_pivot_no_merge": 146,
+        "oracle_no_merge": 151
+      },
+      "certified_false": {
+        "direct_positive": 351,
+        "direct_balanced": 351,
+        "lookahead": 248,
+        "hybrid": 314,
+        "oracle": 368,
+        "same_pivot_no_merge": 368,
+        "oracle_no_merge": 377
+      },
+      "oracle_routes": {
+        "common_direct": 3,
+        "open_cases_continuation": 1,
+        "case_refutation": 302,
+        "one_case_had_query": 0
+      },
+      "oracle_recoveries": {
+        "direct_positive": {
+          "mean": 0.06787109375,
+          "interval95": [
+            0.04638671875,
+            0.09130859375
+          ],
+          "parents_gain": 41,
+          "parents_loss": 5,
+          "gains": 145,
+          "losses": 6
+        },
+        "direct_balanced": {
+          "mean": 0.03271484375,
+          "interval95": [
+            0.01953125,
+            0.04736328125
+          ],
+          "parents_gain": 34,
+          "parents_loss": 5,
+          "gains": 77,
+          "losses": 10
+        },
+        "lookahead": {
+          "mean": 0.099609375,
+          "interval95": [
+            0.06787109375,
+            0.1328125
+          ],
+          "parents_gain": 44,
+          "parents_loss": 0,
+          "gains": 204,
+          "losses": 0
+        },
+        "hybrid": {
+          "mean": 0.06103515625,
+          "interval95": [
+            0.04052734375,
+            0.08349609375
+          ],
+          "parents_gain": 33,
+          "parents_loss": 0,
+          "gains": 125,
+          "losses": 0
+        }
+      },
+      "matched_no_merge": {
+        "mean": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "parents_gain": 0,
+        "parents_loss": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "strict_open_continuation": 0,
+      "strict_open_parents": 0,
+      "schedule_gate": false,
+      "shared_write_gate": false,
+      "retrospective_work": 1759990
+    },
+    "512": {
+      "n": 2048,
+      "root": 208,
+      "unresolved": 1840,
+      "affirmative": 584,
+      "certified": {
+        "direct_positive": 375,
+        "direct_balanced": 447,
+        "lookahead": 390,
+        "hybrid": 479,
+        "oracle": 528,
+        "same_pivot_no_merge": 528,
+        "oracle_no_merge": 528
+      },
+      "certified_unresolved": {
+        "direct_positive": 167,
+        "direct_balanced": 239,
+        "lookahead": 182,
+        "hybrid": 271,
+        "oracle": 320,
+        "same_pivot_no_merge": 320,
+        "oracle_no_merge": 320
+      },
+      "certified_true": {
+        "direct_positive": 24,
+        "direct_balanced": 96,
+        "lookahead": 97,
+        "hybrid": 118,
+        "oracle": 151,
+        "same_pivot_no_merge": 151,
+        "oracle_no_merge": 151
+      },
+      "certified_false": {
+        "direct_positive": 351,
+        "direct_balanced": 351,
+        "lookahead": 293,
+        "hybrid": 361,
+        "oracle": 377,
+        "same_pivot_no_merge": 377,
+        "oracle_no_merge": 377
+      },
+      "oracle_routes": {
+        "common_direct": 2,
+        "open_cases_continuation": 0,
+        "case_refutation": 318,
+        "one_case_had_query": 0
+      },
+      "oracle_recoveries": {
+        "direct_positive": {
+          "mean": 0.07470703125,
+          "interval95": [
+            0.05224609375,
+            0.09814453125
+          ],
+          "parents_gain": 41,
+          "parents_loss": 0,
+          "gains": 153,
+          "losses": 0
+        },
+        "direct_balanced": {
+          "mean": 0.03955078125,
+          "interval95": [
+            0.0263671875,
+            0.0537109375
+          ],
+          "parents_gain": 35,
+          "parents_loss": 0,
+          "gains": 81,
+          "losses": 0
+        },
+        "lookahead": {
+          "mean": 0.0673828125,
+          "interval95": [
+            0.04248046875,
+            0.09423828125
+          ],
+          "parents_gain": 33,
+          "parents_loss": 0,
+          "gains": 138,
+          "losses": 0
+        },
+        "hybrid": {
+          "mean": 0.02392578125,
+          "interval95": [
+            0.01416015625,
+            0.03515625
+          ],
+          "parents_gain": 22,
+          "parents_loss": 0,
+          "gains": 49,
+          "losses": 0
+        }
+      },
+      "matched_no_merge": {
+        "mean": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "parents_gain": 0,
+        "parents_loss": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "strict_open_continuation": 0,
+      "strict_open_parents": 0,
+      "schedule_gate": false,
+      "shared_write_gate": false,
+      "retrospective_work": 1755854
+    }
+  },
+  "verified_two_case_fixed_points": 39447,
+  "closed_single_case_refutations": 3525,
+  "verification_seconds": 0.1790195000357926,
+  "compiled_audit_wall_seconds": 0.8211904999916442,
+  "code_revision": "820d41a9c336413333c4cadc62b7bf9f0abead23"
+}
