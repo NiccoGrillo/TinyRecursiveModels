@@ -37,18 +37,21 @@ def verify(clauses):
     b,bt,dead_b = propagate(clauses,(1,),3)
     common = a & b
     fresh,fresh_trace,parent_dead = propagate(clauses,common,1)
-    continued,_,_ = propagate(clauses,a,1)
-    direct,_,direct_dead = propagate(clauses,(-7,),7)
+    continued_a,_,_ = propagate(clauses,a,1)
+    continued_b,_,_ = propagate(clauses,b,1)
+    flat,_,flat_dead = propagate(clauses,(),7)
+    _,_,direct_dead = propagate(clauses,(-7,),7)
     solutions = models(clauses)
     assert all(any(v in model for model in solutions) for v in (1,-1))
-    assert not (dead_a or dead_b or parent_dead)
+    assert not (flat_dead or dead_a or dead_b or parent_dead)
     assert all(fresh<=model for model in solutions)
     assert all(a<=model for model in solutions if -1 in model)
     assert all(b<=model for model in solutions if 1 in model)
     return dict(branch_a=at,branch_b=bt,common=sorted(common),continuation=fresh_trace,
                 exact_models=len(solutions),unforced_case=any(-7 in m for m in solutions),
                 countermodel=next((sorted(m) for m in solutions if -7 in m),None),
-                shared_proves=(7 in fresh),separate_proves=7 in continued and 7 in b,
+                unbranched_proves=7 in flat, shared_proves=7 in fresh,
+                separate_proves=(7 in continued_a and 7 in b) or (7 in a and 7 in continued_b),
                 direct_proves=direct_dead,branch_steps=[len(at),len(bt)],parent_steps=len(fresh_trace))
 
 

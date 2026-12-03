@@ -359,6 +359,29 @@ void audit(const std::string& board,const std::array<int,CELLS>& cell_key,
         std::cout<<' '<<exhaustive_work;
         for (const auto& group : outcomes) for (const auto& r : group) write_result(r);
     }
+    // Check the fixed-point identity as an offline diagnostic, outside every policy budget.
+    int two_closed=0,refuted=0;
+    for (Literal x : pivots) {
+        auto [a,b] = assume(root,x);
+        a.run(std::numeric_limits<int>::max());
+        b.run(std::numeric_limits<int>::max());
+        if (a.conflict && b.conflict) throw std::logic_error("both exhaustive cases contradicted");
+        if (a.conflict || b.conflict) {
+            ++refuted;
+            continue;
+        }
+        State combined=root;
+        for (int cell=0; cell<CELLS; ++cell) {
+            combined.restrict(cell,a.mask[cell] | b.mask[cell]);
+        }
+        const auto instant=combined.mask;
+        combined.run(std::numeric_limits<int>::max());
+        if (combined.conflict || combined.mask!=instant) {
+            throw std::logic_error("union of two fixed-point domains was not closed");
+        }
+        ++two_closed;
+    }
+    std::cout<<' '<<two_closed<<' '<<refuted;
     std::cout<<'\n';
 }
 

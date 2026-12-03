@@ -23,7 +23,7 @@ def statements(path, rows):
     """Send only puzzles and public query keys to the planner."""
     requests = []
     for uid,board,_,_ in rows:
-        keys = [str((i+1)*2**16) for i in range(81)]
+        keys = [""]*81
         ranked = sorted(range(81),key=lambda i:digest(f"proof-cases/cell/{uid}/{i}"))
         for j,i in enumerate(ranked):
             keys[i]=str(j)
@@ -73,8 +73,12 @@ def read_row(row,line):
                 q[budget][policy]=dict(certified=verdict!=0,work=work,pivot=pivot,route=ROUTES[route])
             if q[budget]["oracle"]["certified"] and not q["root"]:
                 assert q[budget]["oracle"]["pivot"]==q[budget]["same_pivot_no_merge"]["pivot"]
+    both_closed,refuted=next(v),next(v)
+    assert both_closed+refuted==next_pivots
     assert next(v,None) is None
-    return dict(id=uid,family=family,root_work=root,legal_pivots=next_pivots,retrospective_work=retrospective,queries=queries)
+    return dict(id=uid,family=family,root_work=root,legal_pivots=next_pivots,
+                closure_identity_cases=both_closed,closed_case_refutations=refuted,
+                retrospective_work=retrospective,queries=queries)
 
 
 def summarize(rows, budget):
@@ -133,7 +137,9 @@ def main():
     bundle = dict(source=SOURCE_SHA,solver_sha=sha(a.solver),enumerator_sha=sha(a.enumerator),parents=len(ledger),
                   source_exclusions={f.name:sha(f) for f in exclusions},controlled=controlled,
                   summary={b:summarize(ledger,b) for b in BUDGETS},
-                  verification_seconds=verify_seconds,planning_cpu_seconds=runtime,rows=ledger)
+                  verified_two_case_fixed_points=sum(r["closure_identity_cases"] for r in ledger),
+                  closed_single_case_refutations=sum(r["closed_case_refutations"] for r in ledger),
+                  verification_seconds=verify_seconds,compiled_audit_wall_seconds=runtime,rows=ledger)
     a.out.write_text(json.dumps(bundle,indent=2)+"\n")
     print(json.dumps({k:v for k,v in bundle.items() if k!="rows"},indent=2))
 
