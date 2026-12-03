@@ -1,0 +1,945 @@
+{
+  "source": "84b5260f11d03bd79177ccdc657160a768481dee42b5bf41853aafea687f8def",
+  "solver_sha": "22b602d6f9158d0645d9ae0a605a9fae1f78d3ad9e0d6dc069a5146f64221ba6",
+  "enumerator_sha": "0f3795059540032af2798dd020eeb0e7883f5ee0b0874b2cebb8d7f31023ba37",
+  "exclusions": {
+    "train.npz": "38583545328e90f2119feca72c999874b2fbe6973ad3276c0991ae1b39fb82b7",
+    "cohort.json": "2ac636f1f6834cc7eedc5ef7ee2f296add953ee188fee085fd154ac1c96874ac",
+    "feasibility.json": "f4cabd3b5e475714ac8f7da371601271fb5010ebf86bdc8d394de71bdb58d72f",
+    "proof-cases-final.json": "6932f4c78b3a24ee4aceca00fcbd72264de7be6af0c32e37d09cc65d237cca60",
+    "ph8-sudoku.npz": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+    "ph8b-fresh.npz": "0535cac1b3a43d2defa999aed12ef3e922fc0df3bbab3d7d1f546ff89021e1a5",
+    "ph8c-clock.npz": "305f8e4ca3c910d58c5920cc645247ea8e69605472d1de2c5861ee8189cd1b7a",
+    "worlds-private.json": "b0b8fba6fddaa418d252939bf47d517559a3e3ebf8122523988db29f370c1890",
+    "new-worlds-private.json": "dd03800b84e4a22ff8bcc02d183a219d85fafbdae55e511e8be5d96511e63d8a",
+    "training-worlds-private.json": "ac3a9d2a417b8eac2aa19d4134486f247578346c163fa926e90ae1a7995d3f04",
+    "ph6-private.json": "230b66820cd3c83f594a64a2cc14cdbf6538b845e4d7e869da41f412b9da74aa",
+    "ph6-training-private.json": "7141a36f06677c751ae3a4f1d06cb163cf69ad91ea4b1056069b072584f1f370",
+    "orientation-private.json": "bedc8d9c7b1ef579ae7ac955c74a3acf3edd771b3d54169499ad0f172d979301"
+  },
+  "learning": {
+    "parameters": 161,
+    "attempts": [
+      {
+        "seed": 17,
+        "rate": 0.01,
+        "calibrated_proofs": 521,
+        "mse": 0.0017771372804418206
+      },
+      {
+        "seed": 17,
+        "rate": 0.03,
+        "calibrated_proofs": 521,
+        "mse": 0.001771165058016777
+      },
+      {
+        "seed": 43,
+        "rate": 0.01,
+        "calibrated_proofs": 517,
+        "mse": 0.0017723686760291457
+      },
+      {
+        "seed": 43,
+        "rate": 0.03,
+        "calibrated_proofs": 522,
+        "mse": 0.0017693520057946444
+      },
+      {
+        "seed": 107,
+        "rate": 0.01,
+        "calibrated_proofs": 521,
+        "mse": 0.0017735492438077927
+      },
+      {
+        "seed": 107,
+        "rate": 0.03,
+        "calibrated_proofs": 517,
+        "mse": 0.0017689801752567291
+      }
+    ],
+    "configuration": {
+      "seed": 43,
+      "rate": 0.03,
+      "calibrated_proofs": 522,
+      "mse": 0.0017693520057946444
+    },
+    "training_pivots": 5776,
+    "training_eligible": 361,
+    "weights": [
+      -0.09346674382686615,
+      0.1758655607700348,
+      -0.0789620578289032,
+      -0.24775725603103638,
+      0.13559067249298096,
+      -0.132365420460701,
+      -0.2373659908771515,
+      -0.12131911516189575,
+      0.1078113317489624,
+      0.21685533225536346,
+      0.38648778200149536,
+      0.24897238612174988,
+      0.016822567209601402,
+      -0.01701357215642929,
+      0.012702727690339088,
+      0.1002262532711029,
+      -0.2814584970474243,
+      0.08197126537561417,
+      -0.18461166322231293,
+      0.2588013708591461,
+      0.1278866082429886,
+      0.2499370276927948,
+      0.23927950859069824,
+      -0.05045337229967117,
+      -0.3156895041465759,
+      -0.04064401984214783,
+      -0.1016211062669754,
+      -0.4278104305267334,
+      0.1486455649137497,
+      0.09155569225549698,
+      0.12978431582450867,
+      0.1151876300573349,
+      0.24126984179019928,
+      0.30688270926475525,
+      0.21876098215579987,
+      0.04888578876852989,
+      0.3127407133579254,
+      0.13052695989608765,
+      0.002575080143287778,
+      -0.2167447954416275,
+      0.21265096962451935,
+      -0.1523781269788742,
+      0.014323724433779716,
+      -0.05014993995428085,
+      -0.1100095584988594,
+      -0.1935347467660904,
+      -0.08910960704088211,
+      0.2536824643611908,
+      -0.07470012456178665,
+      -0.409473717212677,
+      -0.22317856550216675,
+      0.03482019901275635,
+      -0.07417500019073486,
+      -0.18859346210956573,
+      0.08991429954767227,
+      -0.17175228893756866,
+      0.15309295058250427,
+      -0.16533933579921722,
+      -0.14594684541225433,
+      0.1106034442782402,
+      -0.15285156667232513,
+      -0.18772509694099426,
+      0.17047394812107086,
+      0.024420585483312607,
+      -0.28088194131851196,
+      0.006629766430705786,
+      -0.28127747774124146,
+      0.2331298291683197,
+      0.14559878408908844,
+      0.1101895421743393,
+      -0.21328423917293549,
+      -0.07373439520597458,
+      -0.1618686318397522,
+      -0.01785852015018463,
+      -0.011034144088625908,
+      -0.011809350922703743,
+      -0.11603082716464996,
+      -0.33720725774765015,
+      -0.3094782829284668,
+      0.03655226528644562,
+      -0.3224676251411438,
+      -0.0013694174122065306,
+      0.15847691893577576,
+      -0.1693013310432434,
+      0.020897990092635155,
+      0.12357185035943985,
+      0.3528069853782654,
+      0.27035337686538696,
+      -0.054198503494262695,
+      -0.2384117990732193,
+      0.32306525111198425,
+      -0.04676675423979759,
+      0.22447331249713898,
+      0.07963834702968597,
+      -0.2825540006160736,
+      -0.24025283753871918,
+      -0.045268405228853226,
+      0.09303665161132812,
+      -0.2253587543964386,
+      0.14179253578186035,
+      0.2663979232311249,
+      -0.16734851896762848,
+      0.13249820470809937,
+      -0.2501572072505951,
+      0.07856888324022293,
+      -0.35530462861061096,
+      -0.1886468082666397,
+      0.2575126886367798,
+      0.34607672691345215,
+      -0.29569515585899353,
+      -0.16749408841133118,
+      -0.1273544430732727,
+      -0.36352893710136414,
+      0.13797779381275177,
+      0.25833964347839355,
+      -0.1188829317688942,
+      -0.22702842950820923,
+      -0.28844913840293884,
+      0.016174616292119026,
+      0.2872268259525299,
+      0.14712700247764587,
+      -0.4659169316291809,
+      0.19102686643600464,
+      0.23603862524032593,
+      0.22879064083099365,
+      0.3117903172969818,
+      0.3098302185535431,
+      0.1601862907409668,
+      0.2508785128593445,
+      -0.23929868638515472,
+      0.11876030266284943,
+      -0.07239244878292084,
+      0.38248905539512634,
+      -0.054532263427972794,
+      -0.02032044529914856,
+      0.01899639330804348,
+      -0.13082584738731384,
+      0.18116967380046844,
+      -0.0881337821483612,
+      0.07550546526908875,
+      0.033885180950164795,
+      0.23030246794223785,
+      0.21460820734500885,
+      -0.3205854892730713,
+      0.01602109521627426,
+      -0.020177265629172325,
+      0.03014519438147545,
+      -0.06523489207029343,
+      0.2183678150177002,
+      0.017610743641853333,
+      -0.0017458053771406412,
+      0.10015347599983215,
+      -0.021211931481957436,
+      0.019819635897874832,
+      -0.02966124191880226,
+      0.014995199628174305,
+      -0.030943837016820908,
+      -0.0675562247633934,
+      0.09991016983985901,
+      -0.027074141427874565,
+      -0.1290213018655777
+    ],
+    "calibration_heuristic": 528,
+    "calibration_oracle": 528
+  },
+  "training_cpu_seconds": 2.251907416037284,
+  "weight_sha": "07eeaf61b5c991382e743033b676859710d609119b7455116a9fb54809760ec6",
+  "controlled": {
+    "results": {
+      "none": {
+        "contradiction": false,
+        "trail": []
+      },
+      "p_only": {
+        "contradiction": false,
+        "trail": [
+          -1
+        ]
+      },
+      "s_only": {
+        "contradiction": false,
+        "trail": [
+          1
+        ]
+      },
+      "both": {
+        "contradiction": true,
+        "trail": [
+          -1
+        ]
+      },
+      "order_placebo": {
+        "contradiction": true,
+        "trail": [
+          -1
+        ]
+      }
+    },
+    "satisfying_count": 14,
+    "removed_premise_counterexample": [
+      -7,
+      -6,
+      -5,
+      -3,
+      -2,
+      -1,
+      4
+    ]
+  },
+  "timing_seconds": {
+    "root": [
+      0.03545379202114418,
+      0.034426707949023694,
+      0.03598487499402836
+    ],
+    "direct": [
+      0.06014566699741408,
+      0.05562266701599583,
+      0.05629512498853728
+    ],
+    "serial_memory": [
+      0.0622920420137234,
+      0.05809179198695347,
+      0.06004587496863678
+    ],
+    "paired_common": [
+      0.05889462505001575,
+      0.05907979200128466,
+      0.06010533298831433
+    ],
+    "paired_memory": [
+      0.06302225001854822,
+      0.061826332996133715,
+      0.06415420898701996
+    ],
+    "learned": [
+      0.06591729196952656,
+      0.06392787501681596,
+      0.0654633340309374
+    ],
+    "learned_common": [
+      0.06128250004258007,
+      0.06226945802336559,
+      0.06041858304524794
+    ]
+  },
+  "summary": {
+    "4096": {
+      "queries": 4096,
+      "certified": {
+        "root": 480,
+        "direct": 811,
+        "serial_memory": 769,
+        "paired_common": 826,
+        "paired_memory": 786,
+        "learned": 795,
+        "learned_common": 851
+      },
+      "whole_workloads": {
+        "root": 30,
+        "direct": 46,
+        "serial_memory": 43,
+        "paired_common": 47,
+        "paired_memory": 46,
+        "learned": 46,
+        "learned_common": 49
+      },
+      "actually_used": {
+        "root": {
+          "ticks": 0,
+          "scans": 0,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "direct": {
+          "ticks": 889600,
+          "scans": 111200,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "serial_memory": {
+          "ticks": 893135,
+          "scans": 67921,
+          "checked": 109697,
+          "fired": 828,
+          "admitted": 16753,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "paired_common": {
+          "ticks": 882504,
+          "scans": 105777,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "paired_memory": {
+          "ticks": 885894,
+          "scans": 63903,
+          "checked": 99141,
+          "fired": 936,
+          "admitted": 16167,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "learned": {
+          "ticks": 884130,
+          "scans": 63756,
+          "checked": 96488,
+          "fired": 897,
+          "admitted": 15721,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "learned_common": {
+          "ticks": 879924,
+          "scans": 105495,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        }
+      },
+      "paired_learning": {
+        "direct": {
+          "gains": 34,
+          "losses": 50,
+          "mean": -0.00390625,
+          "parents_gain": 5,
+          "interval95": [
+            -0.01708984375,
+            0.00927734375
+          ]
+        },
+        "serial_memory": {
+          "gains": 58,
+          "losses": 32,
+          "mean": 0.00634765625,
+          "parents_gain": 7,
+          "interval95": [
+            -0.006103515625,
+            0.02051391601562491
+          ]
+        },
+        "paired_common": {
+          "gains": 10,
+          "losses": 41,
+          "mean": -0.007568359375,
+          "parents_gain": 4,
+          "interval95": [
+            -0.016607666015624998,
+            -0.0009765625
+          ]
+        },
+        "paired_memory": {
+          "gains": 11,
+          "losses": 2,
+          "mean": 0.002197265625,
+          "parents_gain": 4,
+          "interval95": [
+            0.0,
+            0.00537109375
+          ]
+        }
+      },
+      "memory_vs_common": {
+        "gains": 5,
+        "losses": 45,
+        "mean": -0.009765625,
+        "parents_gain": 2,
+        "interval95": [
+          -0.019287109375,
+          -0.003173828125
+        ]
+      },
+      "serial_memory_vs_direct": {
+        "gains": 10,
+        "losses": 52,
+        "mean": -0.01025390625,
+        "parents_gain": 3,
+        "interval95": [
+          -0.022216796875,
+          -0.00048828125
+        ]
+      },
+      "learned_same_pivot_cache_effect": {
+        "gains": 1,
+        "losses": 57,
+        "mean": -0.013671875,
+        "parents_gain": 1,
+        "interval95": [
+          -0.02490234375,
+          -0.005120849609375089
+        ]
+      },
+      "strict_parents": 0,
+      "joint_gate": false
+    },
+    "12288": {
+      "queries": 4096,
+      "certified": {
+        "root": 480,
+        "direct": 927,
+        "serial_memory": 913,
+        "paired_common": 927,
+        "paired_memory": 911,
+        "learned": 911,
+        "learned_common": 927
+      },
+      "whole_workloads": {
+        "root": 30,
+        "direct": 56,
+        "serial_memory": 55,
+        "paired_common": 56,
+        "paired_memory": 55,
+        "learned": 55,
+        "learned_common": 56
+      },
+      "actually_used": {
+        "root": {
+          "ticks": 0,
+          "scans": 0,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "direct": {
+          "ticks": 2552896,
+          "scans": 319112,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "serial_memory": {
+          "ticks": 2578480,
+          "scans": 167166,
+          "checked": 390236,
+          "fired": 2787,
+          "admitted": 41159,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "paired_common": {
+          "ticks": 2543968,
+          "scans": 313460,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "paired_memory": {
+          "ticks": 2563857,
+          "scans": 164054,
+          "checked": 384850,
+          "fired": 2877,
+          "admitted": 41266,
+          "audit_supported": 25,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "learned": {
+          "ticks": 2559641,
+          "scans": 163851,
+          "checked": 380810,
+          "fired": 2828,
+          "admitted": 40689,
+          "audit_supported": 28,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "learned_common": {
+          "ticks": 2538500,
+          "scans": 312817,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        }
+      },
+      "paired_learning": {
+        "direct": {
+          "gains": 0,
+          "losses": 16,
+          "mean": -0.00390625,
+          "parents_gain": 0,
+          "interval95": [
+            -0.0107421875,
+            -0.000244140625
+          ]
+        },
+        "serial_memory": {
+          "gains": 0,
+          "losses": 2,
+          "mean": -0.00048828125,
+          "parents_gain": 0,
+          "interval95": [
+            -0.00146484375,
+            0.0
+          ]
+        },
+        "paired_common": {
+          "gains": 0,
+          "losses": 16,
+          "mean": -0.00390625,
+          "parents_gain": 0,
+          "interval95": [
+            -0.0107421875,
+            -0.000244140625
+          ]
+        },
+        "paired_memory": {
+          "gains": 0,
+          "losses": 0,
+          "mean": 0.0,
+          "parents_gain": 0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "memory_vs_common": {
+        "gains": 0,
+        "losses": 16,
+        "mean": -0.00390625,
+        "parents_gain": 0,
+        "interval95": [
+          -0.0107421875,
+          -0.000244140625
+        ]
+      },
+      "serial_memory_vs_direct": {
+        "gains": 0,
+        "losses": 14,
+        "mean": -0.00341796875,
+        "parents_gain": 0,
+        "interval95": [
+          -0.00927734375,
+          -0.000244140625
+        ]
+      },
+      "learned_same_pivot_cache_effect": {
+        "gains": 0,
+        "losses": 16,
+        "mean": -0.00390625,
+        "parents_gain": 0,
+        "interval95": [
+          -0.0107421875,
+          -0.000244140625
+        ]
+      },
+      "strict_parents": 0,
+      "joint_gate": false
+    },
+    "32768": {
+      "queries": 4096,
+      "certified": {
+        "root": 480,
+        "direct": 927,
+        "serial_memory": 927,
+        "paired_common": 927,
+        "paired_memory": 927,
+        "learned": 927,
+        "learned_common": 927
+      },
+      "whole_workloads": {
+        "root": 30,
+        "direct": 56,
+        "serial_memory": 56,
+        "paired_common": 56,
+        "paired_memory": 56,
+        "learned": 56,
+        "learned_common": 56
+      },
+      "actually_used": {
+        "root": {
+          "ticks": 0,
+          "scans": 0,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "direct": {
+          "ticks": 6648896,
+          "scans": 831112,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "serial_memory": {
+          "ticks": 6678516,
+          "scans": 406093,
+          "checked": 1071866,
+          "fired": 7380,
+          "admitted": 99707,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "paired_common": {
+          "ticks": 6639968,
+          "scans": 825460,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "paired_memory": {
+          "ticks": 6665217,
+          "scans": 402621,
+          "checked": 1068021,
+          "fired": 7401,
+          "admitted": 99966,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "learned": {
+          "ticks": 6661202,
+          "scans": 402359,
+          "checked": 1063669,
+          "fired": 7370,
+          "admitted": 99402,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        },
+        "learned_common": {
+          "ticks": 6634500,
+          "scans": 824817,
+          "checked": 0,
+          "fired": 0,
+          "admitted": 0,
+          "audit_supported": 0,
+          "strict_both": 0,
+          "one_sided": 0
+        }
+      },
+      "paired_learning": {
+        "direct": {
+          "gains": 0,
+          "losses": 0,
+          "mean": 0.0,
+          "parents_gain": 0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        },
+        "serial_memory": {
+          "gains": 0,
+          "losses": 0,
+          "mean": 0.0,
+          "parents_gain": 0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired_common": {
+          "gains": 0,
+          "losses": 0,
+          "mean": 0.0,
+          "parents_gain": 0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired_memory": {
+          "gains": 0,
+          "losses": 0,
+          "mean": 0.0,
+          "parents_gain": 0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "memory_vs_common": {
+        "gains": 0,
+        "losses": 0,
+        "mean": 0.0,
+        "parents_gain": 0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      },
+      "serial_memory_vs_direct": {
+        "gains": 0,
+        "losses": 0,
+        "mean": 0.0,
+        "parents_gain": 0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      },
+      "learned_same_pivot_cache_effect": {
+        "gains": 0,
+        "losses": 0,
+        "mean": 0.0,
+        "parents_gain": 0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      },
+      "strict_parents": 0,
+      "joint_gate": false
+    }
+  },
+  "families": {
+    "01_file1": {
+      "parents": 72,
+      "confirmed": {
+        "root": 0,
+        "direct": 7,
+        "serial_memory": 7,
+        "paired_common": 7,
+        "paired_memory": 7,
+        "learned": 7,
+        "learned_common": 7
+      }
+    },
+    "puzzles0_kaggle": {
+      "parents": 5,
+      "confirmed": {
+        "root": 80,
+        "direct": 80,
+        "serial_memory": 80,
+        "paired_common": 80,
+        "paired_memory": 80,
+        "learned": 80,
+        "learned_common": 80
+      }
+    },
+    "puzzles1_unbiased": {
+      "parents": 50,
+      "confirmed": {
+        "root": 400,
+        "direct": 800,
+        "serial_memory": 790,
+        "paired_common": 800,
+        "paired_memory": 788,
+        "learned": 788,
+        "learned_common": 800
+      }
+    },
+    "puzzles2_17_clue": {
+      "parents": 1,
+      "confirmed": {
+        "root": 0,
+        "direct": 16,
+        "serial_memory": 16,
+        "paired_common": 16,
+        "paired_memory": 16,
+        "learned": 16,
+        "learned_common": 16
+      }
+    },
+    "puzzles4_forum_hardest_1905": {
+      "parents": 123,
+      "confirmed": {
+        "root": 0,
+        "direct": 23,
+        "serial_memory": 19,
+        "paired_common": 23,
+        "paired_memory": 19,
+        "learned": 19,
+        "learned_common": 23
+      }
+    },
+    "puzzles5_forum_hardest_1905_11+": {
+      "parents": 5,
+      "confirmed": {
+        "root": 0,
+        "direct": 1,
+        "serial_memory": 1,
+        "paired_common": 1,
+        "paired_memory": 1,
+        "learned": 1,
+        "learned_common": 1
+      }
+    }
+  },
+  "code_revision": "2587e33fadda83bf25b5fec4a5623c9826e016e1",
+  "diagnostic_revision": "64c9bb4ae2be0183d63960babba46cdb86c84c49",
+  "headroom": {
+    "4096_common": {
+      "oracle_certified": 881,
+      "heuristic_certified": 826,
+      "parents_improved_vs_heuristic": 8,
+      "best_measured": "learned_common",
+      "best_measured_certified": 851,
+      "mean_gain_vs_best": 0.00732421875,
+      "parents_improved_vs_best": 5,
+      "parents_lost_vs_best": 0
+    },
+    "4096_memory": {
+      "oracle_certified": 866,
+      "heuristic_certified": 786,
+      "parents_improved_vs_heuristic": 9,
+      "best_measured": "learned_common",
+      "best_measured_certified": 851,
+      "mean_gain_vs_best": 0.003662109375,
+      "parents_improved_vs_best": 4,
+      "parents_lost_vs_best": 8
+    },
+    "12288_common": {
+      "oracle_certified": 927,
+      "heuristic_certified": 927,
+      "parents_improved_vs_heuristic": 0,
+      "best_measured": "direct",
+      "best_measured_certified": 927,
+      "mean_gain_vs_best": 0.0,
+      "parents_improved_vs_best": 0,
+      "parents_lost_vs_best": 0
+    },
+    "12288_memory": {
+      "oracle_certified": 912,
+      "heuristic_certified": 911,
+      "parents_improved_vs_heuristic": 1,
+      "best_measured": "direct",
+      "best_measured_certified": 927,
+      "mean_gain_vs_best": -0.003662109375,
+      "parents_improved_vs_best": 0,
+      "parents_lost_vs_best": 5
+    },
+    "exact_reference": {
+      "parents": 256,
+      "certified_queries": 4096,
+      "verify_seconds": [
+        0.1806737909791991,
+        0.1802980409702286,
+        0.18264133401680738
+      ]
+    }
+  }
+}

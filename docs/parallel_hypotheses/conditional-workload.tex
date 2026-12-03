@@ -1,0 +1,20 @@
+\section*{Can different conditional facts pay off across a workload?}
+The previous memory retained a fact only when both branches derived it. Here one branch stores $x\Rightarrow p$ and the other stores $\neg x\Rightarrow s$. Either clause can remain useful after the split ends. For example, a later attempt to make both $p$ and $s$ false forces both signs of $x$. In a controlled formula, each implication comes from a different conjunction. The two stored clauses refute that later assumption with one unit assignment. Either clause alone leaves the refutation unfinished under the same budget. Removing a premise on one side admits a checked counterexample. A second fixture exercises the compiled Sudoku cache directly.
+
+\textbf{One complete system.} All arms see each full Sudoku board and 16 signed candidate queries. A common unit propagator starts the work. Two bounded exploratory case splits can record valid conditional clauses in a 64-entry indexed cache. Subsequent queries can use those clauses and add deductions of their own. A 161-parameter scorer learns which first pivot will certify the most later queries by imitating complete bounded searches on fit boards. The 768 independent originals split 384/128/256 for fit, calibration and final evaluation. We select the ranker before opening final outcomes. The independent enumerator checks every signed certificate. A same-pivot common-only arm and a target-directed serial arm with the same clause store expose the contributions of the ranker and the store. Identical paired snapshots give the same results under consecutive and interleaved execution. Learning implications and ranking splits have classical and learned precedents \cite{lookahead2009,gasse2019branch}.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Policy & 4,096 ticks & 12,288 ticks & 32,768 ticks\\\midrule
+Direct, no cache &811&927&927\\
+Direct with conditional cache &769&913&927\\
+Paired look-ahead, common facts &826&927&927\\
+Paired look-ahead, conditional cache &786&911&927\\
+Learned pivot and conditional cache &795&911&927\\
+Same learned pivot, common facts &851&927&927\\
+\bottomrule\end{tabular}\end{center}
+Entries count certified answers out of 4,096. At the primary budget the learned cache lost 16 certificates to the same learned pivot with common facts ($-0.39$ points, paired $[-1.07,-0.02]$). Its clauses fired 2,828 times. Of 28 audited split-removal opportunities in later proofs, none required the stored facts from both sides. The intervention holds the current parent state fixed. Conclusions previously derived using memory can persist in that state.
+
+\textbf{Where the budget went.} The learned cache cut ordinary unit scans from 319,112 to 163,851 at the primary budget. Inspecting branch states, publishing and checking clauses consumed the freed work. Median CPU time for all 256 workloads was 65.5 ms with the ranker and store and 56.3 ms for direct probing. These are complete local process times, with offline learning and checks outside measurement. Charging work by ticks is a reproducible proxy that does not imply equal elapsed time.
+
+\textbf{Decision.} Retrospective choice of any permitted first pivot gave at most 912 certificates with memory at the primary budget. At 4,096 ticks the memory oracle gave 866, while the best measured common-fact arm gave 851. The direct exact enumerator separately certified all 4,096 queries. The full learned combination missed the registered gate. This closes the tested Sudoku memory, scheduling and work-budget combination. A subsequent architecture proposal needs a task where differently scoped facts demonstrably pay for their storage and change a later decision.

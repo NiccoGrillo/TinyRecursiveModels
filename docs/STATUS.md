@@ -1,6 +1,6 @@
 # Status
 
-The dedicated parallel-hypothesis research branch maintains its current [notebook](parallel_hypotheses/notebook.pdf) and [dated record](parallel_hypotheses/STATUS.md). The 3 December revision reports the proof-by-cases opportunity audit and the evidence behind the choice to pause broad architecture search. The residual-training record follows.
+The dedicated parallel-hypothesis research branch maintains its current [notebook](parallel_hypotheses/notebook.pdf) and [dated record](parallel_hypotheses/STATUS.md). The 3 December revision reports the proof-by-cases audit and an independently scored conditional-memory workload with a trained pivot ranker. The residual-training record follows.
 
 ## From-scratch native mixing result
 
