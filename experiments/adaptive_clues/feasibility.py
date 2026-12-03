@@ -21,7 +21,7 @@ WORLD_FILES = ("worlds-private","new-worlds-private","training-worlds-private",
                "ph6-private","ph6-training-private","orientation-private")
 
 
-def select(args, *, salt="adaptive-four/originals/", excluded_originals=()):
+def select(args, *, salt="adaptive-four/originals/", excluded_originals=(), count=256):
     assert sha(args.source)==SOURCE_SHA
     matched=json.loads(args.membership.read_text())
     with np.load(args.training,allow_pickle=False) as train:
@@ -63,9 +63,9 @@ def select(args, *, salt="adaptive-four/originals/", excluded_originals=()):
             continue
         selected.append((uid,x,y,family))
         forms.update(keys)
-        if len(selected)==256:
+        if len(selected)==count:
             break
-    assert len(selected)==256
+    assert len(selected)==count
     return selected
 
 
