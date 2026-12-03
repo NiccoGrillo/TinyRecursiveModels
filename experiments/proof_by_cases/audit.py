@@ -35,8 +35,8 @@ def statements(path, rows):
     return completed.stdout.splitlines()
 
 
-def certify(path, rows):
-    requests = ["".join(map(str,board))+" 0 300000" for _,board,_,_ in rows]
+def certify(path, rows, *, node_limit=300_000):
+    requests = ["".join(map(str,board))+f" 0 {node_limit}" for _,board,_,_ in rows]
     checked = subprocess.run([str(path),"2"],input="\n".join(requests)+"\n",text=True,
                              check=True,capture_output=True)
     for (_,board,answer,_),line in zip(rows,checked.stdout.splitlines(),strict=True):

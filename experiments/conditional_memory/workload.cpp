@@ -21,7 +21,7 @@ struct Accounting {
     }
 };
 
-enum class Policy { Root, Direct, SerialMemory, PairedCommon, PairedMemory, LearnedMemory };
+enum class Policy { Root, Direct, SerialMemory, PairedCommon, PairedMemory, LearnedMemory, LearnedCommon };
 
 struct Outcome {
     State parent;
@@ -161,6 +161,7 @@ bool replay_refutation(const State& root,int assumed,const Memory& mem,int allow
 
 void measure_dependence(const State& root,int assumed,const Memory& memory,int allowance,
                         Accounting& totals) {
+    bool one_sided=false;
     for (int pair=1; pair<=2; ++pair) {
         const bool l=std::any_of(memory.clauses.begin(),memory.clauses.end(),
                                  [=](Clause c){return c.source==pair;});
@@ -171,8 +172,9 @@ void measure_dependence(const State& root,int assumed,const Memory& memory,int a
         const bool without_left=replay_refutation(root,assumed,memory.without(pair),allowance);
         const bool without_right=replay_refutation(root,assumed,memory.without(-pair),allowance);
         if (!without_left && !without_right) { ++totals.strict_both; return; }
-        if (without_left!=without_right) { ++totals.one_sided; return; }
+        one_sided |= without_left!=without_right;
     }
+    if (one_sided) ++totals.one_sided;
 }
 
 int count_certified(const State& root,const std::vector<int>& queries) {
@@ -186,7 +188,7 @@ Outcome solve(State start,const std::vector<int>& queries,int cap,Policy policy,
     auto& cost=out.cost;
     if (policy==Policy::Root || count_certified(root,queries)==QUESTIONS) return out;
     const bool store=policy==Policy::SerialMemory || policy==Policy::PairedMemory || policy==Policy::LearnedMemory;
-    const bool pair=policy==Policy::PairedMemory || policy==Policy::PairedCommon || policy==Policy::LearnedMemory;
+    const bool pair=policy==Policy::PairedMemory || policy==Policy::PairedCommon || policy==Policy::LearnedMemory || policy==Policy::LearnedCommon;
     Memory memory;
     std::bitset<CELLS> query_cells;
     for (int q : queries) query_cells[cell_of(q)]=true;
@@ -265,7 +267,7 @@ void output(const Outcome& o,const std::vector<int>& queries) {
 
 void evaluate(const State& root,const std::vector<int>& queries,int root_work,const Model* learner,
               int timing_policy) {
-    auto choices=timing_policy>=0 && timing_policy!=5 ? std::vector<Literal>{} : rank_pivots(root);
+    auto choices=timing_policy>=0 && timing_policy!=5 && timing_policy!=6 ? std::vector<Literal>{} : rank_pivots(root);
     choices.resize(std::min<std::size_t>(16,choices.size()));
     if (!learner) {
         std::cout<<choices.size();
@@ -285,7 +287,7 @@ void evaluate(const State& root,const std::vector<int>& queries,int root_work,co
     if (timing_policy>=0) {
         // The dedicated timing path applies only one policy and excludes offline interventions.
         const auto p=static_cast<Policy>(timing_policy);
-        const auto o=solve(root,queries,PRIMARY,p,p==Policy::LearnedMemory?first:0);
+        const auto o=solve(root,queries,PRIMARY,p,(p==Policy::LearnedMemory || p==Policy::LearnedCommon)?first:0);
         std::cout<<count_certified(o.parent,queries)<<'\n';
         return;
     }
@@ -293,11 +295,11 @@ void evaluate(const State& root,const std::vector<int>& queries,int root_work,co
     for (int x : queries) std::cout<<' '<<x;
     for (int cap : BUDGETS) {
         for (Policy p : {Policy::Root,Policy::Direct,Policy::SerialMemory,
-                         Policy::PairedCommon,Policy::PairedMemory,Policy::LearnedMemory}) {
-            const auto r=solve(root,queries,cap,p,p==Policy::LearnedMemory?first:0,false,
+                         Policy::PairedCommon,Policy::PairedMemory,Policy::LearnedMemory,Policy::LearnedCommon}) {
+            const auto r=solve(root,queries,cap,p,(p==Policy::LearnedMemory || p==Policy::LearnedCommon)?first:0,false,
                                cap==PRIMARY && (p==Policy::PairedMemory || p==Policy::LearnedMemory));
             if (p==Policy::PairedMemory || p==Policy::LearnedMemory) {
-                const auto twin=solve(root,queries,cap,p,p==Policy::LearnedMemory?first:0,true);
+                const auto twin=solve(root,queries,cap,p,(p==Policy::LearnedMemory || p==Policy::LearnedCommon)?first:0,true);
                 if (r.parent.mask!=twin.parent.mask || r.cost.ticks!=twin.cost.ticks ||
                     r.cost.fired!=twin.cost.fired || r.cost.admitted!=twin.cost.admitted) {
                     throw std::logic_error("identical paired schedules diverged");
@@ -316,7 +318,7 @@ int main(int argc,char** argv) {
         throw std::invalid_argument("invalid workload entry point");
     const auto learner=is_fit ? std::unique_ptr<Model>{} : std::make_unique<Model>(argv[2]);
     const int timing=argc==4 ? std::stoi(argv[3]) : -1;
-    if (timing<-1 || timing>5) throw std::invalid_argument("invalid timing policy");
+    if (timing<-1 || timing>6) throw std::invalid_argument("invalid timing policy");
     std::cout.precision(17);
     std::string text;
     while (std::cin>>text) {

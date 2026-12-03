@@ -20,7 +20,7 @@ from .controlled import audit as check_mechanism
 SEEDS = (17,43,107)
 RATES = (.01,.03)
 BUDGETS = (4096,12288,32768)
-POLICIES = ("root","direct","serial_memory","paired_common","paired_memory","learned")
+POLICIES = ("root","direct","serial_memory","paired_common","paired_memory","learned","learned_common")
 FIELDS = ("ticks","scans","checked","fired","admitted","audit_supported","strict_both","one_sided")
 
 
@@ -54,14 +54,22 @@ def labels(lines):
 
 
 def calibration(model, expert):
+    wi=model[0].weight.detach().numpy().astype(np.float64)
+    bi=model[0].bias.detach().numpy().astype(np.float64)
+    wo=model[2].weight.detach().numpy().ravel().astype(np.float64)
+    bo=float(model[2].bias.detach().item())
     counts=[]
     for group in expert:
         if not len(group):
             counts.append(16)
             continue
-        inputs=torch.tensor(group[:,:8],dtype=torch.float32)
-        with torch.no_grad():
-            pick=int(model(inputs).squeeze(-1).argmax())
+        hidden=np.tile(bi,(len(group),1))
+        for i in range(8):
+            hidden += group[:,i,None]*wi[:,i]
+        score=np.full(len(group),bo)
+        for i in range(16):
+            score += np.tanh(hidden[:,i])*wo[i]
+        pick=int(score.argmax())
         counts.append(int(group[pick,8]))
     return sum(counts)
 
@@ -140,6 +148,7 @@ def summarize(rows,budget):
                                for p in POLICIES},
                 paired_learning=comparisons,memory_vs_common=paired(outcomes["paired_memory"],outcomes["paired_common"]),
                 serial_memory_vs_direct=paired(outcomes["serial_memory"],outcomes["direct"]),
+                learned_same_pivot_cache_effect=paired(outcomes["learned"],outcomes["learned_common"]),
                 strict_parents=strict,
                 joint_gate=(strict>0 and all(v["mean"]>=.05 and v["interval95"][0]>0 and v["parents_gain"]>=20
                                              for v in comparisons.values())))
@@ -158,7 +167,7 @@ def main():
         excluded.update(r["id"] for r in json.loads(path.read_text())["rows"])
     sample=select(a,salt="conditional-memory/v1/",excluded_originals=sorted(excluded),count=768)
     train,dev,hold=sample[:384],sample[384:512],sample[512:]
-    certify(a.enumerator,sample)
+    certify(a.enumerator,sample,node_limit=3_000_000)
     begin=perf_counter()
     fit_rows=labels(run(a.solver,public_requests(train+dev),"labels"))
     assert len(fit_rows)==512
@@ -169,6 +178,8 @@ def main():
     # Publish the selection in a separate local artifact before invoking fresh test execution.
     lock=a.out.with_name("ranker-lock.json")
     lock.write_text(json.dumps(dict(learning=learning,weight_sha=sha(a.weights)),indent=2)+"\n")
+    dev_verification=run(a.solver,public_requests(dev),"evaluate",a.weights,POLICIES.index("learned"))
+    assert sum(map(int,dev_verification))==learning["configuration"]["calibrated_proofs"]
     requests=public_requests(hold)
     all_lines=run(a.solver,requests,"evaluate",a.weights)
     rows=[read_record(r,line) for r,line in zip(hold,all_lines,strict=True)]
