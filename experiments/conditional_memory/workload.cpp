@@ -266,14 +266,14 @@ void output(const Outcome& o,const std::vector<int>& queries) {
 }
 
 void evaluate(const State& root,const std::vector<int>& queries,int root_work,const Model* learner,
-              int timing_policy) {
+              int timing_policy,int label_budget=PRIMARY,bool label_memory=true) {
     auto choices=timing_policy>=0 && timing_policy!=5 && timing_policy!=6 ? std::vector<Literal>{} : rank_pivots(root);
     choices.resize(std::min<std::size_t>(16,choices.size()));
     if (!learner) {
         std::cout<<choices.size();
         for (Literal x : choices) {
             for (double f : features(root,x,queries)) std::cout<<' '<<f;
-            std::cout<<' '<<count_certified(solve(root,queries,PRIMARY,Policy::PairedMemory,x.id()+1).parent,queries);
+            std::cout<<' '<<count_certified(solve(root,queries,label_budget,label_memory?Policy::PairedMemory:Policy::PairedCommon,x.id()+1).parent,queries);
         }
         std::cout<<'\n';
         return;
@@ -314,10 +314,13 @@ void evaluate(const State& root,const std::vector<int>& queries,int root_work,co
 int main(int argc,char** argv) {
     if (argc<2 || argc>4) throw std::invalid_argument("use labels or evaluate WEIGHTS [POLICY]");
     const bool is_fit=std::string(argv[1])=="labels";
-    if ((is_fit && argc!=2) || (!is_fit && (std::string(argv[1])!="evaluate" || argc<3)))
+    if ((is_fit && argc!=2 && argc!=4) || (!is_fit && (std::string(argv[1])!="evaluate" || argc<3)))
         throw std::invalid_argument("invalid workload entry point");
     const auto learner=is_fit ? std::unique_ptr<Model>{} : std::make_unique<Model>(argv[2]);
-    const int timing=argc==4 ? std::stoi(argv[3]) : -1;
+    const int timing=!is_fit && argc==4 ? std::stoi(argv[3]) : -1;
+    const int label_budget=is_fit && argc==4 ? std::stoi(argv[2]) : PRIMARY;
+    const bool label_memory=!is_fit || argc!=4 || std::stoi(argv[3])==1;
+    if (label_budget<=0) throw std::invalid_argument("invalid retrospective cap");
     if (timing<-1 || timing>6) throw std::invalid_argument("invalid timing policy");
     std::cout.precision(17);
     std::string text;
@@ -330,6 +333,6 @@ int main(int argc,char** argv) {
         }
         int work=0;
         auto [root,queries]=setup(text,order,seed,work);
-        evaluate(root,queries,work,learner.get(),timing);
+        evaluate(root,queries,work,learner.get(),timing,label_budget,label_memory);
     }
 }
