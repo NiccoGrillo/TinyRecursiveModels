@@ -1,0 +1,12 @@
+\section*{When does a confident mistake drive the next decision?}
+A student observed late switches away from confidently wrong Sudoku digits. Does a local commitment keep other cells wrong, or is it reporting a board-wide computation that is still changing? Weakening the local state could rescue the first trajectory and disrupt the second.
+
+\textbf{One observed Sudoku.} We ran a released Fixed-Point Reasoning Model (FPRM) on 24 preselected original boards, with its normal damped updates and native halt, subject to a 400-update cap. On one board, cell r5c9 kept the same wrong digit from update 2 through 270. Its probability nevertheless drifted. At update 270 the two leading candidates had probabilities 0.493 and 0.435. At 271 the correct candidate reached 0.986, and the whole board became exact. It stayed exact through its native halt at 282. The curves use native StableMax over all eleven classes.
+
+\begin{center}\includegraphics[width=0.99\linewidth]{anchor-witness.pdf}\end{center}
+
+\textbf{What caused the switch?} We restored the full solver at step 100 on that board and edited only r5c9. Lowering the winning digit's margin reduced its immediate probability from 0.902 to 0.833. Raising it gave 0.932. An equally large change in a direction orthogonal to the readout before rounding kept it at 0.902. All three edits preserved the predicted grid. Each subsequent run still had 28 errors on other blanks at the cap of 400. The original state solved at 271. This establishes sensitivity of the trajectory to that hidden vector. More targeted edits or smaller doses could behave differently.
+
+\textbf{How often would confidence pick the right target?} Thirteen boards reached update 100. Among blank cells with an unchanged argmax throughout 81--100 and StableMax at least 0.90 at step 100, 516 predictions were correct and five were wrong. Those five came from two boards. Editing all five and five confidence-matched correct cells gave no consistent directional benefit. High confidence alone selects overwhelmingly correct cells.
+
+The next architectural test asks whether a branch can contribute a partial result that ordinary continuation or selecting a complete candidate cannot supply.

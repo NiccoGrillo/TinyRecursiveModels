@@ -1,0 +1,19 @@
+\section*{What transferred across checkpoints and tasks?}
+\textbf{Early and late cells in TRM.} A separate cohort of 24 whole Sudokus ran for 432 high-state updates, equivalent to 144 TRM macros. We defined settling retrospectively as the first correct prediction that stayed correct through that horizon. At high-state update ten, the 918 blanks settled by then had median native winning probability 0.993. The 40 blanks settling after update 300 had median 0.438. The 67 still incorrect at the end had median 0.439. Ordinary softmax on the same logits gave a median of 1.000 for all three groups. Thirty-one of the 40 late settlers were already correct at update ten and subsequently lost that answer. A first correct prediction, sustained correctness and confidence in the winner measure different things. These exploratory cell summaries are clustered within 24 boards. FPRM solver updates and TRM high-state updates use different clocks.
+
+\textbf{Could the model select a useful write prospectively?} On 768 training boards we learned to predict which currently stable TRM blank was wrong from its past probabilities, margins and changes. On 256 separate originals the risk model chose 42 wrong sites. Selecting the most confident stable blank chose ten. At macro eight we weakened the chosen top digit by editing one answer-state token, kept its workspace and input, and resumed normal recurrence. Labels were used only to fit the risk predictor and calculate outcomes. The main comparison used the same site and a norm-matched direction orthogonal to the readout before BF16 rounding.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Eight more TRM macros & Exact / 256 & Gains vs native & Losses vs native\\\midrule
+Unedited native continuation & 200 & --- & ---\\
+Risk-selected margin reduction & 203 & 4 & 1\\
+Same site, readout-null direction & 206 & 8 & 2\\
+Same site, margin increase & 202 & 3 & 1\\
+Outcome-selected wrong site, reduction & 208 & 9 & 1\\
+Same outcome-selected site, null & 207 & 8 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+The primary risk-selected reduction minus null was $-1.17$ percentage points (paired 95\% parent interval $[-3.91,+1.17]$). One risk-selected site had a tied margin and received an identity edit. BF16 produced measurable leakage in the null direction, especially on small margins. A further 256 disjoint parents tested a favorable exploratory generic perturbation against one additional unedited macro. It gained eight and lost seven, a net $+0.39$ points ($[-2.34,+3.13]$). Median batch-one edit and native-macro times were 1.41 and 25.57 ms on the local Apple GPU. Neither prespecified advancement condition held.
+
+\textbf{Maze-Hard has a different notion of wrong.} Using released FPRM Maze weights, 49 of 60 consecutive official 30$\times$30 test boards matched the reference path and 52 produced valid shortest paths. An independent graph check found multiple shortest routes in all 60. At step eight, seven of 35 persistent, high-confidence reference mismatches subsequently matched the reference and stayed there through the endpoint. Six were on a single board whose final route was a valid alternative. At step 100, all 343 persistent high-confidence reference mismatches on ten boards remained unchanged to halt or cap. Future Maze experiments need both exact-reference and valid-shortest-path endpoints. The graph check only scores predictions.

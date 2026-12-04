@@ -1,0 +1,633 @@
+{
+  "manifest": {
+    "files": {
+      "step_78120": "f7470825b3398e1cc56282e220a8aef7b33cb78cdd156ec27dee0d6f0cbd0c7d",
+      "all_config.yaml": "4ccda9ba213553fc569a26ef4091147f12adba83c5e3944cba563708a9b9cadd",
+      "test.csv": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+      "models/fixed_point_reasoning/fprm.py": "bd1dfb8f67ecd670b21d0f966098552c37c464b1cdd11224b8c37da18bb5d520",
+      "models/fixed_point_reasoning/model_utils.py": "adc505f8ad41b8877d0f5d301701f885d842c84666e730d8e720c6092e2578a7",
+      "models/transformer.py": "3626c0957a2c7a81faddb16a6d88324cd0d19611d88ed1c103eec5fb00eda7a3",
+      "models/layers.py": "b840343defa15008803fee1985ee2bcf74381096623108bcb01534776134c0e4"
+    },
+    "torch_version": "2.7.0",
+    "dtype": "bfloat16",
+    "device": "mps",
+    "seeds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ids": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "analysis": {
+    "eligibility_step": 100,
+    "argmax_stability_window": 20,
+    "steps_per_loop": 1,
+    "residual_blocks_per_map": 2,
+    "token_ids": [
+      "pad",
+      "wall",
+      "space",
+      "start",
+      "goal",
+      "route"
+    ]
+  },
+  "subset_totals": {
+    "all": {
+      "n": 1150,
+      "start_correct": 1150,
+      "start_wrong": 0,
+      "switched": 0,
+      "switches": 0,
+      "returned_to_initial": 0,
+      "correct_ever_wrong": 0,
+      "wrong_ever_correct": 0,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "durable_harm": 0,
+      "durable_rescue": 0
+    },
+    "on_path": {
+      "n": 225,
+      "start_correct": 225,
+      "start_wrong": 0,
+      "switched": 0,
+      "switches": 0,
+      "returned_to_initial": 0,
+      "correct_ever_wrong": 0,
+      "wrong_ever_correct": 0,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "durable_harm": 0,
+      "durable_rescue": 0
+    },
+    "off_path": {
+      "n": 925,
+      "start_correct": 925,
+      "start_wrong": 0,
+      "switched": 0,
+      "switches": 0,
+      "returned_to_initial": 0,
+      "correct_ever_wrong": 0,
+      "wrong_ever_correct": 0,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "durable_harm": 0,
+      "durable_rescue": 0
+    },
+    "stable20": {
+      "n": 1150,
+      "start_correct": 1150,
+      "start_wrong": 0,
+      "switched": 0,
+      "switches": 0,
+      "returned_to_initial": 0,
+      "correct_ever_wrong": 0,
+      "wrong_ever_correct": 0,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "durable_harm": 0,
+      "durable_rescue": 0
+    },
+    "stablemax_stable20_p95": {
+      "n": 1150,
+      "start_correct": 1150,
+      "start_wrong": 0,
+      "switched": 0,
+      "switches": 0,
+      "returned_to_initial": 0,
+      "correct_ever_wrong": 0,
+      "wrong_ever_correct": 0,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "durable_harm": 0,
+      "durable_rescue": 0
+    },
+    "softmax_stable20_p95": {
+      "n": 1150,
+      "start_correct": 1150,
+      "start_wrong": 0,
+      "switched": 0,
+      "switches": 0,
+      "returned_to_initial": 0,
+      "correct_ever_wrong": 0,
+      "wrong_ever_correct": 0,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "durable_harm": 0,
+      "durable_rescue": 0
+    }
+  },
+  "rows": {
+    "0": {
+      "steps": 97,
+      "stopped": true,
+      "route_cells": 586,
+      "on_path": 110,
+      "off_path": 476,
+      "walls": 312,
+      "endpoints": 2,
+      "snapshots": {
+        "1": {
+          "route_correct": 428,
+          "route_exact": false,
+          "board_exact": false,
+          "wrong_by_pred": [
+            0,
+            0,
+            96,
+            58,
+            0,
+            4
+          ],
+          "residual": 1.5703125,
+          "next_damping": 1.0
+        },
+        "20": {
+          "route_correct": 586,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.36328125,
+          "next_damping": 1.0
+        },
+        "80": {
+          "route_correct": 586,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.171875,
+          "next_damping": 0.99609375
+        },
+        "97": {
+          "route_correct": 586,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.09423828125,
+          "next_damping": 0.99609375
+        }
+      }
+    },
+    "1": {
+      "steps": 274,
+      "stopped": true,
+      "route_cells": 581,
+      "on_path": 117,
+      "off_path": 464,
+      "walls": 317,
+      "endpoints": 2,
+      "snapshots": {
+        "1": {
+          "route_correct": 438,
+          "route_exact": false,
+          "board_exact": false,
+          "wrong_by_pred": [
+            0,
+            0,
+            96,
+            42,
+            0,
+            5
+          ],
+          "residual": 1.6875,
+          "next_damping": 1.0
+        },
+        "20": {
+          "route_correct": 581,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.546875,
+          "next_damping": 1.0
+        },
+        "80": {
+          "route_correct": 581,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.54296875,
+          "next_damping": 0.9765625
+        },
+        "100": {
+          "route_correct": 581,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.494140625,
+          "next_damping": 0.96875
+        },
+        "200": {
+          "route_correct": 581,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.2197265625,
+          "next_damping": 0.9296875
+        },
+        "274": {
+          "route_correct": 581,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.09912109375,
+          "next_damping": 0.92578125
+        }
+      },
+      "last_route_switch_step": null,
+      "subsets": {
+        "all": {
+          "n": 581,
+          "start_correct": 581,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        },
+        "on_path": {
+          "n": 117,
+          "start_correct": 117,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        },
+        "off_path": {
+          "n": 464,
+          "start_correct": 464,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        },
+        "stable20": {
+          "n": 581,
+          "start_correct": 581,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        },
+        "stablemax_stable20_p95": {
+          "n": 581,
+          "start_correct": 581,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        },
+        "softmax_stable20_p95": {
+          "n": 581,
+          "start_correct": 581,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        }
+      }
+    },
+    "2": {
+      "steps": 400,
+      "stopped": false,
+      "route_cells": 569,
+      "on_path": 108,
+      "off_path": 461,
+      "walls": 329,
+      "endpoints": 2,
+      "snapshots": {
+        "1": {
+          "route_correct": 402,
+          "route_exact": false,
+          "board_exact": false,
+          "wrong_by_pred": [
+            0,
+            0,
+            91,
+            73,
+            1,
+            2
+          ],
+          "residual": 1.6015625,
+          "next_damping": 1.0
+        },
+        "20": {
+          "route_correct": 569,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 1.0,
+          "next_damping": 0.99609375
+        },
+        "80": {
+          "route_correct": 569,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.91796875,
+          "next_damping": 0.98046875
+        },
+        "100": {
+          "route_correct": 569,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.89453125,
+          "next_damping": 0.9765625
+        },
+        "200": {
+          "route_correct": 569,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.76953125,
+          "next_damping": 0.9609375
+        },
+        "400": {
+          "route_correct": 569,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.39453125,
+          "next_damping": 0.93359375
+        }
+      },
+      "last_route_switch_step": null,
+      "subsets": {
+        "all": {
+          "n": 569,
+          "start_correct": 569,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        },
+        "on_path": {
+          "n": 108,
+          "start_correct": 108,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        },
+        "off_path": {
+          "n": 461,
+          "start_correct": 461,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        },
+        "stable20": {
+          "n": 569,
+          "start_correct": 569,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        },
+        "stablemax_stable20_p95": {
+          "n": 569,
+          "start_correct": 569,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        },
+        "softmax_stable20_p95": {
+          "n": 569,
+          "start_correct": 569,
+          "start_wrong": 0,
+          "switched": 0,
+          "switches": 0,
+          "returned_to_initial": 0,
+          "correct_ever_wrong": 0,
+          "wrong_ever_correct": 0,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "durable_harm": 0,
+          "durable_rescue": 0
+        }
+      }
+    },
+    "3": {
+      "steps": 29,
+      "stopped": true,
+      "route_cells": 514,
+      "on_path": 118,
+      "off_path": 396,
+      "walls": 384,
+      "endpoints": 2,
+      "snapshots": {
+        "1": {
+          "route_correct": 388,
+          "route_exact": false,
+          "board_exact": false,
+          "wrong_by_pred": [
+            0,
+            0,
+            106,
+            14,
+            1,
+            5
+          ],
+          "residual": 1.6015625,
+          "next_damping": 1.0
+        },
+        "20": {
+          "route_correct": 514,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.1630859375,
+          "next_damping": 1.0
+        },
+        "29": {
+          "route_correct": 514,
+          "route_exact": true,
+          "board_exact": true,
+          "wrong_by_pred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": 0.09619140625,
+          "next_damping": 1.0
+        }
+      }
+    }
+  }
+}

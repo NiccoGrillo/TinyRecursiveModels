@@ -1,0 +1,71 @@
+{
+  "risk": {
+    "active": 256,
+    "tied": 1,
+    "damped_fraction": {
+      "min": 0.2,
+      "median": 0.24989149305555555,
+      "max": 1.0
+    },
+    "matched_norm_ratio": {
+      "min": 0.9466171637761551,
+      "median": 0.9999912243410787,
+      "max": 1.1790797060463147
+    },
+    "null_leak_over_margin": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.5
+    },
+    "damped_outside_20_to_30_percent": 3,
+    "null_norm_outside_5_percent": 3,
+    "null_leak_exceeds_5_percent": 4,
+    "immediate_grid_rejections": 0
+  },
+  "oracle": {
+    "active": 64,
+    "tied": 0,
+    "damped_fraction": {
+      "min": 0.24444444444444444,
+      "median": 0.249408431928012,
+      "max": 0.2692307692307692
+    },
+    "matched_norm_ratio": {
+      "min": 0.9987053042678902,
+      "median": 0.9999478648550683,
+      "max": 1.0019786689660395
+    },
+    "null_leak_over_margin": {
+      "min": 0.0,
+      "median": 0.0005788556880611014,
+      "max": 0.011204481792717087
+    },
+    "damped_outside_20_to_30_percent": 0,
+    "null_norm_outside_5_percent": 0,
+    "null_leak_exceeds_5_percent": 0,
+    "immediate_grid_rejections": 0
+  },
+  "confidence": {
+    "active": 256,
+    "tied": 0,
+    "damped_fraction": {
+      "min": 0.2462526766595289,
+      "median": 0.24988113956675584,
+      "max": 0.2535629108254319
+    },
+    "matched_norm_ratio": {
+      "min": 0.999426499416559,
+      "median": 0.9999918270006728,
+      "max": 1.0003884283034798
+    },
+    "null_leak_over_margin": {
+      "min": 0.0,
+      "median": 0.00014238244846898654,
+      "max": 0.01078167115902965
+    },
+    "damped_outside_20_to_30_percent": 0,
+    "null_norm_outside_5_percent": 0,
+    "null_leak_exceeds_5_percent": 0,
+    "immediate_grid_rejections": 0
+  }
+}

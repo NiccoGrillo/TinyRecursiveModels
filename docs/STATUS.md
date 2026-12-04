@@ -1,5 +1,9 @@
 # Status
 
+## 4 December 2026 · Parallel-hypotheses branch
+
+The [separate research notebook](parallel_hypotheses/notebook.pdf) reports released-checkpoint Sudoku and Maze trajectories, matched causal writes, and two trained symbol-memory comparisons. On the 256-board replication all fitted readouts and native eight solved 194, while native sixteen solved 210. See the [research status](parallel_hypotheses/STATUS.md) and [evidence and replay commands](../experiments/anchor_revision/README.md).
+
 The dedicated parallel-hypothesis research branch maintains its current [notebook](parallel_hypotheses/notebook.pdf) and [dated record](parallel_hypotheses/STATUS.md). The 3 December revision reports the proof-by-cases audit and an independently scored conditional-memory workload with a trained pivot ranker. The residual-training record follows.
 
 ## From-scratch native mixing result

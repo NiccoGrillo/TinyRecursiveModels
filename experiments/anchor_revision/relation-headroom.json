@@ -1,0 +1,42 @@
+{
+  "cal_n": 128,
+  "missed": 42,
+  "raw_gap": {
+    "min": 28.8125,
+    "median": 57.921875,
+    "max": 77.625
+  },
+  "log_stable_gap": {
+    "min": 1.1088387966156006,
+    "median": 2.503734588623047,
+    "max": 7.1269659996032715
+  },
+  "native_blank_softmax_ce": 4.455779552459717,
+  "native_blank_stable_ce": 0.40752312541007996,
+  "heads": {
+    "relation-17": {
+      "max_empirical_within_cell_range": 16.914363861083984,
+      "oracle_cal_misses_reachable_at_global_range": 0
+    },
+    "relation-43": {
+      "max_empirical_within_cell_range": 19.914974212646484,
+      "oracle_cal_misses_reachable_at_global_range": 0
+    },
+    "relation-107": {
+      "max_empirical_within_cell_range": 18.83130645751953,
+      "oracle_cal_misses_reachable_at_global_range": 0
+    },
+    "unary-17": {
+      "max_empirical_within_cell_range": 16.4774169921875,
+      "oracle_cal_misses_reachable_at_global_range": 0
+    },
+    "unary-43": {
+      "max_empirical_within_cell_range": 16.559099197387695,
+      "oracle_cal_misses_reachable_at_global_range": 0
+    },
+    "unary-107": {
+      "max_empirical_within_cell_range": 15.815138816833496,
+      "oracle_cal_misses_reachable_at_global_range": 0
+    }
+  }
+}

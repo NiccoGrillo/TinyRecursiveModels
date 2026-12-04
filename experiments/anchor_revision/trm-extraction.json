@@ -1,0 +1,22 @@
+{
+  "files": {
+    "fit": "0dde25c834ca7ba04fe2ef36319e8070e49e04bed1b1c5e89c99331e5cbeedd1",
+    "cal": "ac84fe66fba8165a2665b8dcf71e93957a8412e57a09c020f8c230d2ccb5b261",
+    "dev": "cc8cfc159651ac1f5a11d36422a3499cb8b2c3258d763c5fe933db4bade83df2"
+  },
+  "macros": [
+    1,
+    2,
+    4,
+    6,
+    8
+  ],
+  "source": "94f0a2f468d2b003abdfe837bea04a9da3cab909ae55ffc14bb48acbf18ea9ee",
+  "data": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+  "weights": "20e9dc7ebf83b9b41a8b3f58f5fd94ee3a7eb0b0d245bdeeb14e2f1488d1daaf",
+  "config": "811e64a1fa2e923e601791339b736bb3bab8bd350778ba116908d7965c021777",
+  "device": "mps",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "torch": "2.7.0",
+  "seconds": 67.09007558302255
+}

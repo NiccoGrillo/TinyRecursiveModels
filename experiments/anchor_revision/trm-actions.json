@@ -1,0 +1,273 @@
+{
+  "n": 256,
+  "arms": {
+    "native": {
+      "9": {
+        "exact": 195,
+        "gained": 0,
+        "lost": 0,
+        "new_correct_other": 0,
+        "new_wrong_other": 0
+      },
+      "12": {
+        "exact": 198,
+        "gained": 0,
+        "lost": 0,
+        "new_correct_other": 0,
+        "new_wrong_other": 0
+      },
+      "16": {
+        "exact": 200,
+        "gained": 0,
+        "lost": 0,
+        "new_correct_other": 0,
+        "new_wrong_other": 0
+      }
+    },
+    "confidence-dampen": {
+      "9": {
+        "exact": 196,
+        "gained": 1,
+        "lost": 0,
+        "new_correct_other": 113,
+        "new_wrong_other": 81
+      },
+      "12": {
+        "exact": 200,
+        "gained": 3,
+        "lost": 1,
+        "new_correct_other": 330,
+        "new_wrong_other": 216
+      },
+      "16": {
+        "exact": 206,
+        "gained": 7,
+        "lost": 1,
+        "new_correct_other": 408,
+        "new_wrong_other": 248
+      }
+    },
+    "confidence-null": {
+      "9": {
+        "exact": 195,
+        "gained": 0,
+        "lost": 0,
+        "new_correct_other": 75,
+        "new_wrong_other": 65
+      },
+      "12": {
+        "exact": 202,
+        "gained": 4,
+        "lost": 0,
+        "new_correct_other": 329,
+        "new_wrong_other": 196
+      },
+      "16": {
+        "exact": 207,
+        "gained": 7,
+        "lost": 0,
+        "new_correct_other": 402,
+        "new_wrong_other": 199
+      }
+    },
+    "confidence-strengthen": {
+      "9": {
+        "exact": 195,
+        "gained": 0,
+        "lost": 0,
+        "new_correct_other": 76,
+        "new_wrong_other": 98
+      },
+      "12": {
+        "exact": 200,
+        "gained": 3,
+        "lost": 1,
+        "new_correct_other": 284,
+        "new_wrong_other": 197
+      },
+      "16": {
+        "exact": 209,
+        "gained": 10,
+        "lost": 1,
+        "new_correct_other": 455,
+        "new_wrong_other": 247
+      }
+    },
+    "risk-dampen": {
+      "9": {
+        "exact": 195,
+        "gained": 0,
+        "lost": 0,
+        "new_correct_other": 35,
+        "new_wrong_other": 48
+      },
+      "12": {
+        "exact": 200,
+        "gained": 3,
+        "lost": 1,
+        "new_correct_other": 300,
+        "new_wrong_other": 195
+      },
+      "16": {
+        "exact": 203,
+        "gained": 4,
+        "lost": 1,
+        "new_correct_other": 300,
+        "new_wrong_other": 237
+      }
+    },
+    "risk-null": {
+      "9": {
+        "exact": 195,
+        "gained": 0,
+        "lost": 0,
+        "new_correct_other": 25,
+        "new_wrong_other": 45
+      },
+      "12": {
+        "exact": 198,
+        "gained": 3,
+        "lost": 3,
+        "new_correct_other": 301,
+        "new_wrong_other": 248
+      },
+      "16": {
+        "exact": 206,
+        "gained": 8,
+        "lost": 2,
+        "new_correct_other": 395,
+        "new_wrong_other": 258
+      }
+    },
+    "risk-strengthen": {
+      "9": {
+        "exact": 195,
+        "gained": 0,
+        "lost": 0,
+        "new_correct_other": 30,
+        "new_wrong_other": 50
+      },
+      "12": {
+        "exact": 198,
+        "gained": 1,
+        "lost": 1,
+        "new_correct_other": 239,
+        "new_wrong_other": 228
+      },
+      "16": {
+        "exact": 202,
+        "gained": 3,
+        "lost": 1,
+        "new_correct_other": 295,
+        "new_wrong_other": 251
+      }
+    },
+    "oracle-dampen": {
+      "9": {
+        "exact": 197,
+        "gained": 2,
+        "lost": 0,
+        "new_correct_other": 172,
+        "new_wrong_other": 94
+      },
+      "12": {
+        "exact": 201,
+        "gained": 4,
+        "lost": 1,
+        "new_correct_other": 353,
+        "new_wrong_other": 224
+      },
+      "16": {
+        "exact": 208,
+        "gained": 9,
+        "lost": 1,
+        "new_correct_other": 451,
+        "new_wrong_other": 237
+      }
+    },
+    "oracle-null": {
+      "9": {
+        "exact": 195,
+        "gained": 0,
+        "lost": 0,
+        "new_correct_other": 72,
+        "new_wrong_other": 79
+      },
+      "12": {
+        "exact": 201,
+        "gained": 4,
+        "lost": 1,
+        "new_correct_other": 324,
+        "new_wrong_other": 234
+      },
+      "16": {
+        "exact": 207,
+        "gained": 8,
+        "lost": 1,
+        "new_correct_other": 418,
+        "new_wrong_other": 229
+      }
+    },
+    "oracle-strengthen": {
+      "9": {
+        "exact": 195,
+        "gained": 0,
+        "lost": 0,
+        "new_correct_other": 79,
+        "new_wrong_other": 100
+      },
+      "12": {
+        "exact": 200,
+        "gained": 2,
+        "lost": 0,
+        "new_correct_other": 260,
+        "new_wrong_other": 216
+      },
+      "16": {
+        "exact": 205,
+        "gained": 7,
+        "lost": 2,
+        "new_correct_other": 415,
+        "new_wrong_other": 269
+      }
+    }
+  },
+  "primary_difference": -0.01171875,
+  "primary_ci": [
+    -0.0390625,
+    0.01171875
+  ],
+  "sites": {
+    "risk": {
+      "n": 256,
+      "wrong": 42,
+      "mean_stablemax": 0.8281272029271349,
+      "median_norm": 14.490287780761719,
+      "cast_failures": 0,
+      "max_null_logit_change": 0.5
+    },
+    "oracle": {
+      "n": 64,
+      "wrong": 64,
+      "mean_stablemax": 0.7670431789010763,
+      "median_norm": 11.302573204040527,
+      "cast_failures": 0,
+      "max_null_logit_change": 0.5
+    },
+    "confidence": {
+      "n": 256,
+      "wrong": 10,
+      "mean_stablemax": 0.973996992688626,
+      "median_norm": 15.349364280700684,
+      "cast_failures": 0,
+      "max_null_logit_change": 0.5
+    }
+  },
+  "seconds": 210.8200685000047,
+  "source": "35981602e1120d3b98cc81d22a3456694a788467ad26a6d9c2be8c9cf40d8e57",
+  "extraction_source": "94f0a2f468d2b003abdfe837bea04a9da3cab909ae55ffc14bb48acbf18ea9ee",
+  "weights": "20e9dc7ebf83b9b41a8b3f58f5fd94ee3a7eb0b0d245bdeeb14e2f1488d1daaf",
+  "data": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+  "torch": "2.7.0",
+  "device": "mps"
+}

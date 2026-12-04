@@ -1,0 +1,425 @@
+{
+  "post_hoc": true,
+  "rows": [
+    {
+      "id": 4,
+      "shortest_edges": 115,
+      "shortest_routes": 604800,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 5,
+      "shortest_edges": 113,
+      "shortest_routes": 2985984,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 6,
+      "shortest_edges": 114,
+      "shortest_routes": 134265600,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 7,
+      "shortest_edges": 112,
+      "shortest_routes": 1101600,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 8,
+      "shortest_edges": 116,
+      "shortest_routes": 34992000,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 9,
+      "shortest_edges": 117,
+      "shortest_routes": 22579200,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 10,
+      "shortest_edges": 110,
+      "shortest_routes": 46448640,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 11,
+      "shortest_edges": 113,
+      "shortest_routes": 19187280,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 12,
+      "shortest_edges": 114,
+      "shortest_routes": 414720,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 13,
+      "shortest_edges": 109,
+      "shortest_routes": 83980800,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 14,
+      "shortest_edges": 110,
+      "shortest_routes": 90574848,
+      "exact": false,
+      "valid": false
+    },
+    {
+      "id": 15,
+      "shortest_edges": 113,
+      "shortest_routes": 11581440,
+      "exact": false,
+      "valid": false
+    },
+    {
+      "id": 16,
+      "shortest_edges": 111,
+      "shortest_routes": 2592000,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 17,
+      "shortest_edges": 113,
+      "shortest_routes": 870912,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 18,
+      "shortest_edges": 109,
+      "shortest_routes": 540000,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 19,
+      "shortest_edges": 113,
+      "shortest_routes": 775656,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 20,
+      "shortest_edges": 117,
+      "shortest_routes": 9922176,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 21,
+      "shortest_edges": 112,
+      "shortest_routes": 115200,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 22,
+      "shortest_edges": 109,
+      "shortest_routes": 13747968,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 23,
+      "shortest_edges": 111,
+      "shortest_routes": 457228800,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 24,
+      "shortest_edges": 110,
+      "shortest_routes": 140400,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 25,
+      "shortest_edges": 116,
+      "shortest_routes": 622080000,
+      "exact": false,
+      "valid": true
+    },
+    {
+      "id": 26,
+      "shortest_edges": 109,
+      "shortest_routes": 31200,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 27,
+      "shortest_edges": 116,
+      "shortest_routes": 10886400,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 28,
+      "shortest_edges": 110,
+      "shortest_routes": 69120,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 29,
+      "shortest_edges": 116,
+      "shortest_routes": 4120320,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 30,
+      "shortest_edges": 112,
+      "shortest_routes": 32256000,
+      "exact": false,
+      "valid": false
+    },
+    {
+      "id": 31,
+      "shortest_edges": 110,
+      "shortest_routes": 8227215360,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 32,
+      "shortest_edges": 109,
+      "shortest_routes": 31610880,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 33,
+      "shortest_edges": 114,
+      "shortest_routes": 16873920,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 34,
+      "shortest_edges": 109,
+      "shortest_routes": 1497600,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 35,
+      "shortest_edges": 110,
+      "shortest_routes": 51710400,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 36,
+      "shortest_edges": 109,
+      "shortest_routes": 97044480,
+      "exact": false,
+      "valid": false
+    },
+    {
+      "id": 37,
+      "shortest_edges": 110,
+      "shortest_routes": 55296,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 38,
+      "shortest_edges": 109,
+      "shortest_routes": 345600,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 39,
+      "shortest_edges": 111,
+      "shortest_routes": 197503488,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 40,
+      "shortest_edges": 109,
+      "shortest_routes": 127234800,
+      "exact": false,
+      "valid": true
+    },
+    {
+      "id": 41,
+      "shortest_edges": 119,
+      "shortest_routes": 2654208,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 42,
+      "shortest_edges": 111,
+      "shortest_routes": 1982880,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 43,
+      "shortest_edges": 109,
+      "shortest_routes": 402361344,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 44,
+      "shortest_edges": 110,
+      "shortest_routes": 13478400,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 45,
+      "shortest_edges": 126,
+      "shortest_routes": 21083328,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 46,
+      "shortest_edges": 112,
+      "shortest_routes": 230400,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 47,
+      "shortest_edges": 109,
+      "shortest_routes": 180366264,
+      "exact": false,
+      "valid": false
+    },
+    {
+      "id": 48,
+      "shortest_edges": 112,
+      "shortest_routes": 222208,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 49,
+      "shortest_edges": 109,
+      "shortest_routes": 207360,
+      "exact": false,
+      "valid": false
+    },
+    {
+      "id": 50,
+      "shortest_edges": 110,
+      "shortest_routes": 2903040,
+      "exact": false,
+      "valid": true
+    },
+    {
+      "id": 51,
+      "shortest_edges": 111,
+      "shortest_routes": 3024000,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 52,
+      "shortest_edges": 111,
+      "shortest_routes": 30965760,
+      "exact": false,
+      "valid": false
+    },
+    {
+      "id": 53,
+      "shortest_edges": 109,
+      "shortest_routes": 552960,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 54,
+      "shortest_edges": 116,
+      "shortest_routes": 154828800,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 55,
+      "shortest_edges": 117,
+      "shortest_routes": 1341204480,
+      "exact": false,
+      "valid": false
+    },
+    {
+      "id": 56,
+      "shortest_edges": 112,
+      "shortest_routes": 12000,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 57,
+      "shortest_edges": 117,
+      "shortest_routes": 3024000,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 58,
+      "shortest_edges": 121,
+      "shortest_routes": 82944,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 59,
+      "shortest_edges": 110,
+      "shortest_routes": 71651328,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 60,
+      "shortest_edges": 109,
+      "shortest_routes": 4635648,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 61,
+      "shortest_edges": 111,
+      "shortest_routes": 3677184,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 62,
+      "shortest_edges": 112,
+      "shortest_routes": 49830144,
+      "exact": true,
+      "valid": true
+    },
+    {
+      "id": 63,
+      "shortest_edges": 112,
+      "shortest_routes": 11446272,
+      "exact": true,
+      "valid": true
+    }
+  ]
+}
