@@ -1,0 +1,24 @@
+\head{INDEPENDENT REVIEW AND DIAGNOSTICS \hfill 14 DECEMBER 2026}
+\section*{What would distinguish useful routing?}
+\textbf{The objection.} Diverting steps from easy puzzles to hard ones is an old idea. A fixed early pair plus deep fallback might give the same improvement without predicting the value of either action. Our independent architecture review recommended preserving the exact original path. The literature reviewer asked for a confidence table and a serial control that can recycle time. The skeptical review added per-step exits and shuffled decisions.
+
+\begin{center}\small
+\begin{tabular}{p{.225\linewidth}p{.335\linewidth}p{.345\linewidth}}\toprule
+Precedent & What it does & Distinction tested here\\\midrule
+\raggedright\href{https://arxiv.org/html/2610.16427v2}{Gated Answer Resampling, Algorithm 1}
+& After 16 steps a trained halt score accepts an answer or triggers a randomized restart of answer state.
+& Make two temporary choices before that deadline. Return to the unedited state with a saved candidate.\\[3pt]
+\raggedright\href{https://arxiv.org/html/2612.14915v1}{Scaling Latent Width, \S5.4}
+& Early entropy routes puzzles to one or four recurrent slots. Shared updates and local fusion combine them.
+& Regress paired future reward under alternative actions. No latent fusion. A difficulty score could suffice.\\[3pt]
+\raggedright\href{https://arxiv.org/html/2605.26849v2}{Uncertainty-Aware Budget Allocation, \S3}
+& Vote disagreement directs more samples to some questions. Initial samples count toward the vote.
+& A continuation shares its history. We retain a whole grid and test whether a temporary departure earns its cost.\\
+\bottomrule\end{tabular}
+\end{center}
+
+\textbf{Evidence standard.} Pool order is fixed by salted original ID. Resample 192 whole pools together across policies 10,000 times. Average the three fitted seeds within each pool. The 95\% intervals address puzzle variation given these fits. They cannot establish generality across arbitrary training runs. Every counterfactual at a given width uses the same physical row. Repeat at width 32 and separately time a compact solver that actually runs the purchased actions. The native wrapper checks the number of correct cells at nine and sixteen against replay.
+
+\textbf{Where the controller has agency.} The learned head decides how to use a ticket. Current parent confidence decides who gets it. Shuffle the former choices within eligible peers at the same depth in each pool. Substitute two leading guesses at different sites, or two unrelated digits at the original site. These interventions can change retirements and displace other boards. They measure effects on a whole scheduling policy. They cannot isolate the effect of one digit on one puzzle.
+
+\textbf{Separate depth test.} Before opening the primary scores we added an uninterrupted 126-step run. A second allocator can give the same parent many consecutive turns. Compare that rule to spreading turns across survivors at mean caps of nine and sixteen, with peak caps of 30 and 126. A late answer visible only in hindsight is a possibility. Whether a label-free policy can find and retain it is the useful test.
