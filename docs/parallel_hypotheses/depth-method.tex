@@ -1,0 +1,15 @@
+\head{DESIGN \hfill 13 DECEMBER 2026}
+\section*{Two private guesses or four more steps?}
+\textbf{Worked example (illustrative).} After six TRM steps, the two likeliest digits at the most ambiguous blank have probabilities 0.46 and 0.43. The current grid scores 0.86. The value head predicts 0.38 success from depth and 0.44 from trying the pair. Make two copies. In each, insert one digit for a step, remove it and run another step with all the original clues. The resulting grids score 0.90 and 0.81. Save the first. Its 0.90 is below the 0.98 exit threshold. With another four steps available the same parent resumes from six, scores 0.87, 0.93, 0.96, 0.99 and exits at ten. It spent fourteen steps. Even a bad guess cannot overwrite the original hidden state. It can still displace a better answer or consume its time.
+
+\textbf{What the numbers mean.} One step is one native macro, three high updates and 18 low updates, each using two shared blocks. TRM's high and low states each have 512 channels per token. A grid uses the largest output logit at each cell. Its score is the mean of the largest digit probabilities over the original blanks. Normalize StableMax over all eleven classes and retain the nine digit masses. Keep the highest score since six, breaking ties in arrival order. Only released trials count. Everything runs on the full puzzle. No Sudoku relation or answer checker enters the policy.
+
+\textbf{Learn a difference.} At main depth $t\in\{6,10,\ldots,26\}$ let $D$ advance four steps, $P$ spend the same work on two copies, and $R$ be exact agreement of the retained grid with the training answer. With $m=\min(3,(30-t)/4)$, the paired training target is
+\[
+ y_t=\frac1m\sum_{h=1}^m \left(R(D^h),\ R(PD^{h-1})\right)\in[0,1]^2.
+\]
+Both paths honor the exit. For each eligible unedited state, regress $y_t$ and its signed difference by squared error. The input is a vector of 40 summaries of confidence, margins, entropy, changes over two steps, movement of both states, time and the halt logit. The head has two hidden layers of sizes 64 and 32. Train only this head on 4,096 originals, select by loss on 256 others and freeze. It learns a proxy. Later reconsideration, past trial scores and competition for remaining steps are absent from this target.
+
+\textbf{Inference on a pool of 64.} Spend six steps on each board. Return a board if every blank's winner agrees at four and six and its smallest winning probability at six exceeds 0.90. With 48 four-step allocations remaining, visit each active board at most once per round in decreasing current parent confidence. Choose $P$ if its prediction is higher and the previous action was not $P$. Otherwise choose $D$. Retire at score 0.98 or 30 spent. At exhaustion return each saved answer.
+
+\textbf{Guarantee.} At most $64\cdot6+48\cdot4=576$ steps are charged. Every trial pair debits four before either result is visible. An individual receives at most six allocations. The bound is nine steps on average, with up to 30 on one board. It says nothing about latency, optimality or the correctness of an early exit.

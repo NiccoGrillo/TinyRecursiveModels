@@ -10,7 +10,7 @@ This cycle used released trained checkpoints on full-input puzzles. It also trai
 | Does a generic perturbation beat plain depth on separate boards? | [Frozen replication](REPLICATION.md) and [outcomes, paired interval and device timings](trm-replication.json.gz) |
 | Can a new model exploit relations across symbols? | [Architecture, equal-parameter control, training, replication and costs](RELATIONS.md) |
 | Can transferring a single conditional digit distinguish reuse from selecting a complete answer? | [Independent cross-context audit](crossed_transfer.md) |
-| What should a new architecture have to beat? | [Notebook](../../docs/parallel_hypotheses/notebook.pdf), pages 9–12 |
+| What should a new architecture have to beat? | [Notebook](../../docs/parallel_hypotheses/notebook.pdf), the four pages starting at “Earlier studies and decisions” |
 
 ## TRM replay
 

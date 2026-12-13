@@ -1,0 +1,12 @@
+\section*{Who should get the next four steps?}
+\textbf{The failure.} A solver can insist on a wrong digit for hundreds of updates before several cells change together. Two private guesses may help it reach a different solution quickly. But a permanent split takes depth away from exactly the puzzles that still need it. In our last replication, equal division gained 59 solves where an early candidate was already right, then lost 32 where all early candidates failed. Those groups are identifiable only with the answer key.
+
+\textbf{The experiment.} Let an easy puzzle give its unused steps to a harder one. The hard puzzle may use four steps of uninterrupted reasoning or spend the same work exploring both sides of one uncertain choice, then pick up where it left off. Our hypothesis is that the solver's motion before the choice can predict which use of the next four steps will change the final answer. No solver rule is added.
+
+\textbf{Why the simple rival could win.} A single early pair followed by depth could already capture the useful diversity. Even a single trajectory might suffice if we allow it to stop and redistribute spare compute every step. We therefore compare against both and shuffle the learned decisions among peers at equal depth. If shuffling leaves performance intact, learning when to explore has little support.
+
+\textbf{Decision fixed before evaluation.} Measure exact whole-grid solutions on 12,288 new Sudoku originals in 192 pools. At nine average steps the learned schedule must gain at least 0.5 percentage points over four-step serial and clear paired controls, including fixed early, delayed and repeated trials, confidence bins and finer serial exits. Check three training seeds and two physical batch widths. Time the executing solver separately. The early pair with protected depth is a secondary question.
+
+\textbf{Run status.} The code, assessment membership, predictions and decision rules are frozen. Isambard handles all fitting and backbone execution. The original 896-board holdout remains closed. The next decision depends on how much the learned policy adds over simpler schedules at this cost.
+
+{\small The design follows. The preceding investigations are preserved as dated evidence. See \texttt{experiments/adaptive\_depth} for the protocol, controls, test code and source review.}
