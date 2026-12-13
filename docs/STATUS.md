@@ -1,5 +1,11 @@
 # Status
 
+## 13 December 2026 · Parallel hypotheses
+
+Read the [living notebook](parallel_hypotheses/notebook.pdf) and [branch record](parallel_hypotheses/STATUS.md). The [workspace synthesis study](../experiments/workspace_synthesis/README.md) trained four equal-sized additions to the full public TRM on Isambard. In an independent 4,096-board replication, the trained writer tied its crossed-association control on average. Equal split reached 3,579 and serial 3,552. Its small aggregate advantage came from early candidate coverage. Close the tested writer and allocator. All eleven single-GH200 jobs completed, with no pending work. Future model training belongs on Isambard. The original residual study and the 896-board holdout remain separate.
+
+Verification on 13 December included the 93-test historical and new local suite before the change of training policy. After the cluster run, all ten targeted checks passed without optimizer updates. Both numerical paths reproduced their own first-fit counts. All campaign artifacts were checked against transfer digests. The prediction, allocation, synthesis, execution-shape and 4,096-parent reports were regenerated from the published records. Both LaTeX notebooks were rebuilt with cached Tectonic and inspected. No raw grid or checkpoint is committed.
+
 ## 4 December 2026 · Parallel-hypotheses branch
 
 The [separate research notebook](parallel_hypotheses/notebook.pdf) reports released-checkpoint Sudoku and Maze trajectories, matched causal writes, and two trained symbol-memory comparisons. On the 256-board replication all fitted readouts and native eight solved 194, while native sixteen solved 210. See the [research status](parallel_hypotheses/STATUS.md) and [evidence and replay commands](../experiments/anchor_revision/README.md).

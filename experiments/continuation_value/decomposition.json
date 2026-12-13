@@ -1,0 +1,693 @@
+{
+  "early_return": 742,
+  "additional_available_at_eight": 130,
+  "all_options_preserve_incumbent": 130,
+  "serial_misses_already_available": 14,
+  "serial_misses_by_exact_lane_set": {
+    "1": 5,
+    "2": 9
+  },
+  "fixed_top_vs_confidence": {
+    "gains": 11,
+    "losses": 11
+  },
+  "selection_ceiling": {
+    "invariant_successes": 878,
+    "invariant_failures": 101,
+    "guessed_options_disagree": 29,
+    "single_policy_target": 912,
+    "required_decisive_solves": 34
+  },
+  "locked_mean_macros": 9.3046875,
+  "cost_replays": [
+    {
+      "schedule": "serial",
+      "fallback": "serial",
+      "threshold": 0.9,
+      "exits_at_eight_by_lane": [
+        91,
+        0,
+        0
+      ],
+      "correct_exits_at_eight": 91,
+      "exact": 891,
+      "changed_exact_vs_fallback": 0,
+      "gains_vs_serial": 0,
+      "losses_vs_serial": 0,
+      "mean_macros": 8.416015625,
+      "peak_macros": 18,
+      "macro_histogram": {
+        "6": 742,
+        "8": 91,
+        "18": 191
+      }
+    },
+    {
+      "schedule": "parallel",
+      "fallback": "confidence",
+      "threshold": 0.9,
+      "exits_at_eight_by_lane": [
+        30,
+        55,
+        43
+      ],
+      "correct_exits_at_eight": 128,
+      "exact": 902,
+      "changed_exact_vs_fallback": 0,
+      "gains_vs_serial": 25,
+      "losses_vs_serial": 14,
+      "mean_macros": 8.5546875,
+      "peak_macros": 18,
+      "macro_histogram": {
+        "6": 742,
+        "12": 128,
+        "18": 154
+      }
+    },
+    {
+      "schedule": "parallel",
+      "fallback": "serial",
+      "threshold": 0.9,
+      "exits_at_eight_by_lane": [
+        30,
+        55,
+        43
+      ],
+      "correct_exits_at_eight": 128,
+      "exact": 905,
+      "changed_exact_vs_fallback": 14,
+      "gains_vs_serial": 14,
+      "losses_vs_serial": 0,
+      "mean_macros": 9.15625,
+      "peak_macros": 22,
+      "macro_histogram": {
+        "6": 742,
+        "12": 128,
+        "22": 154
+      }
+    },
+    {
+      "schedule": "sequential",
+      "fallback": "confidence",
+      "threshold": 0.9,
+      "exits_at_eight_by_lane": [
+        91,
+        19,
+        18
+      ],
+      "correct_exits_at_eight": 128,
+      "exact": 902,
+      "changed_exact_vs_fallback": 0,
+      "gains_vs_serial": 25,
+      "losses_vs_serial": 14,
+      "mean_macros": 8.162109375,
+      "peak_macros": 18,
+      "macro_histogram": {
+        "6": 742,
+        "8": 91,
+        "10": 19,
+        "12": 18,
+        "18": 154
+      }
+    },
+    {
+      "schedule": "sequential",
+      "fallback": "serial",
+      "threshold": 0.9,
+      "exits_at_eight_by_lane": [
+        91,
+        19,
+        18
+      ],
+      "correct_exits_at_eight": 128,
+      "exact": 905,
+      "changed_exact_vs_fallback": 14,
+      "gains_vs_serial": 14,
+      "losses_vs_serial": 0,
+      "mean_macros": 8.763671875,
+      "peak_macros": 22,
+      "macro_histogram": {
+        "6": 742,
+        "8": 91,
+        "10": 19,
+        "12": 18,
+        "22": 154
+      }
+    }
+  ],
+  "neither_available_nor_in_any_continuation": 101,
+  "successful_continuation_count_among_initial_failures": {
+    "0": 101,
+    "1": 30,
+    "2": 15,
+    "3": 6
+  },
+  "decisive_parents": 45,
+  "serial_success_inaccessible_to_menu": 3,
+  "by_method": {
+    "equal": {
+      "exact": 901,
+      "available": {
+        "n": 872,
+        "solves": 872,
+        "serial": 858,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "active_available": {
+        "n": 130,
+        "solves": 130,
+        "serial": 116,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "all_wrong": {
+        "n": 152,
+        "solves": 29,
+        "serial": 33,
+        "gains": 13,
+        "losses": 17,
+        "net": -4
+      },
+      "decisive": {
+        "n": 45,
+        "solves": 26,
+        "serial": 24,
+        "gains": 13,
+        "losses": 11,
+        "net": 2
+      },
+      "all_vs_serial": {
+        "effect": 0.009765625,
+        "ci": [
+          -0.0029296875,
+          0.0224609375
+        ],
+        "by_seed": [
+          0.009765625
+        ],
+        "gains": [
+          27
+        ],
+        "losses": [
+          17
+        ]
+      }
+    },
+    "confidence": {
+      "exact": 902,
+      "available": {
+        "n": 872,
+        "solves": 872,
+        "serial": 858,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "active_available": {
+        "n": 130,
+        "solves": 130,
+        "serial": 116,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "all_wrong": {
+        "n": 152,
+        "solves": 30,
+        "serial": 33,
+        "gains": 11,
+        "losses": 14,
+        "net": -3
+      },
+      "decisive": {
+        "n": 45,
+        "solves": 24,
+        "serial": 24,
+        "gains": 11,
+        "losses": 11,
+        "net": 0
+      },
+      "all_vs_serial": {
+        "effect": 0.0107421875,
+        "ci": [
+          -0.0009765625,
+          0.022485351562499645
+        ],
+        "by_seed": [
+          0.0107421875
+        ],
+        "gains": [
+          25
+        ],
+        "losses": [
+          14
+        ]
+      }
+    },
+    "reset": {
+      "exact": 890,
+      "available": {
+        "n": 872,
+        "solves": 858,
+        "serial": 858,
+        "gains": 4,
+        "losses": 4,
+        "net": 0
+      },
+      "active_available": {
+        "n": 130,
+        "solves": 116,
+        "serial": 116,
+        "gains": 4,
+        "losses": 4,
+        "net": 0
+      },
+      "all_wrong": {
+        "n": 152,
+        "solves": 32,
+        "serial": 33,
+        "gains": 14,
+        "losses": 15,
+        "net": -1
+      },
+      "decisive": {
+        "n": 45,
+        "solves": 18,
+        "serial": 24,
+        "gains": 5,
+        "losses": 11,
+        "net": -6
+      },
+      "all_vs_serial": {
+        "effect": -0.0009765625,
+        "ci": [
+          -0.0126953125,
+          0.0107421875
+        ],
+        "by_seed": [
+          -0.0009765625
+        ],
+        "gains": [
+          18
+        ],
+        "losses": [
+          19
+        ]
+      }
+    },
+    "unedited": {
+      "exact": 893,
+      "available": {
+        "n": 872,
+        "solves": 872,
+        "serial": 858,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "active_available": {
+        "n": 130,
+        "solves": 130,
+        "serial": 116,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "all_wrong": {
+        "n": 152,
+        "solves": 21,
+        "serial": 33,
+        "gains": 0,
+        "losses": 12,
+        "net": -12
+      },
+      "decisive": {
+        "n": 45,
+        "solves": 15,
+        "serial": 24,
+        "gains": 0,
+        "losses": 9,
+        "net": -9
+      },
+      "all_vs_serial": {
+        "effect": 0.001953125,
+        "ci": [
+          -0.0078125,
+          0.01171875
+        ],
+        "by_seed": [
+          0.001953125
+        ],
+        "gains": [
+          14
+        ],
+        "losses": [
+          12
+        ]
+      }
+    },
+    "fixed_top": {
+      "exact": 902,
+      "available": {
+        "n": 872,
+        "solves": 872,
+        "serial": 858,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "active_available": {
+        "n": 130,
+        "solves": 130,
+        "serial": 116,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "all_wrong": {
+        "n": 152,
+        "solves": 30,
+        "serial": 33,
+        "gains": 14,
+        "losses": 17,
+        "net": -3
+      },
+      "decisive": {
+        "n": 45,
+        "solves": 24,
+        "serial": 24,
+        "gains": 14,
+        "losses": 14,
+        "net": 0
+      },
+      "all_vs_serial": {
+        "effect": 0.0107421875,
+        "ci": [
+          -0.001953125,
+          0.0234375
+        ],
+        "by_seed": [
+          0.0107421875
+        ],
+        "gains": [
+          28
+        ],
+        "losses": [
+          17
+        ]
+      }
+    },
+    "fixed_runner_up": {
+      "exact": 899,
+      "available": {
+        "n": 872,
+        "solves": 872,
+        "serial": 858,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "active_available": {
+        "n": 130,
+        "solves": 130,
+        "serial": 116,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "all_wrong": {
+        "n": 152,
+        "solves": 27,
+        "serial": 33,
+        "gains": 12,
+        "losses": 18,
+        "net": -6
+      },
+      "decisive": {
+        "n": 45,
+        "solves": 21,
+        "serial": 24,
+        "gains": 12,
+        "losses": 15,
+        "net": -3
+      },
+      "all_vs_serial": {
+        "effect": 0.0078125,
+        "ci": [
+          -0.0048828125,
+          0.0205078125
+        ],
+        "by_seed": [
+          0.0078125
+        ],
+        "gains": [
+          26
+        ],
+        "losses": [
+          18
+        ]
+      }
+    },
+    "joint-17": {
+      "exact": 895,
+      "available": {
+        "n": 872,
+        "solves": 872,
+        "serial": 858,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "active_available": {
+        "n": 130,
+        "solves": 130,
+        "serial": 116,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "all_wrong": {
+        "n": 152,
+        "solves": 23,
+        "serial": 33,
+        "gains": 6,
+        "losses": 16,
+        "net": -10
+      },
+      "decisive": {
+        "n": 45,
+        "solves": 17,
+        "serial": 24,
+        "gains": 6,
+        "losses": 13,
+        "net": -7
+      },
+      "all_vs_serial": {
+        "effect": 0.00390625,
+        "ci": [
+          -0.0078125,
+          0.015625
+        ],
+        "by_seed": [
+          0.00390625
+        ],
+        "gains": [
+          20
+        ],
+        "losses": [
+          16
+        ]
+      }
+    },
+    "joint-43": {
+      "exact": 902,
+      "available": {
+        "n": 872,
+        "solves": 872,
+        "serial": 858,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "active_available": {
+        "n": 130,
+        "solves": 130,
+        "serial": 116,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "all_wrong": {
+        "n": 152,
+        "solves": 30,
+        "serial": 33,
+        "gains": 12,
+        "losses": 15,
+        "net": -3
+      },
+      "decisive": {
+        "n": 45,
+        "solves": 24,
+        "serial": 24,
+        "gains": 12,
+        "losses": 12,
+        "net": 0
+      },
+      "all_vs_serial": {
+        "effect": 0.0107421875,
+        "ci": [
+          -0.0009765625,
+          0.0234375
+        ],
+        "by_seed": [
+          0.0107421875
+        ],
+        "gains": [
+          26
+        ],
+        "losses": [
+          15
+        ]
+      }
+    },
+    "joint-107": {
+      "exact": 902,
+      "available": {
+        "n": 872,
+        "solves": 872,
+        "serial": 858,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "active_available": {
+        "n": 130,
+        "solves": 130,
+        "serial": 116,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "all_wrong": {
+        "n": 152,
+        "solves": 30,
+        "serial": 33,
+        "gains": 15,
+        "losses": 18,
+        "net": -3
+      },
+      "decisive": {
+        "n": 45,
+        "solves": 24,
+        "serial": 24,
+        "gains": 15,
+        "losses": 15,
+        "net": 0
+      },
+      "all_vs_serial": {
+        "effect": 0.0107421875,
+        "ci": [
+          -0.001953125,
+          0.0234375
+        ],
+        "by_seed": [
+          0.0107421875
+        ],
+        "gains": [
+          29
+        ],
+        "losses": [
+          18
+        ]
+      }
+    },
+    "oracle": {
+      "exact": 923,
+      "available": {
+        "n": 872,
+        "solves": 872,
+        "serial": 858,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "active_available": {
+        "n": 130,
+        "solves": 130,
+        "serial": 116,
+        "gains": 14,
+        "losses": 0,
+        "net": 14
+      },
+      "all_wrong": {
+        "n": 152,
+        "solves": 51,
+        "serial": 33,
+        "gains": 21,
+        "losses": 3,
+        "net": 18
+      },
+      "decisive": {
+        "n": 45,
+        "solves": 45,
+        "serial": 24,
+        "gains": 21,
+        "losses": 0,
+        "net": 21
+      },
+      "all_vs_serial": {
+        "effect": 0.03125,
+        "ci": [
+          0.0205078125,
+          0.04296875
+        ],
+        "by_seed": [
+          0.03125
+        ],
+        "gains": [
+          35
+        ],
+        "losses": [
+          3
+        ]
+      }
+    }
+  },
+  "source": "bc7c25a3999e0a69d6dc46a2daeab8e9b19a562f26da2f71a0b2e0517f4ef1b6",
+  "archive": "f94c08aff021916fa1b64b3858480df6e0b14b10843baa447684ee44b069e5b3",
+  "parity_check": {
+    "policy": "joint-17",
+    "active": 282,
+    "cases": [
+      {
+        "id": "bef9a23c1938d7b8fe782c78a7a2bd6a6d72945bd9e2afebacaef7c916810c3f",
+        "active_batch": 1,
+        "offline_choice": 0,
+        "live_choice": 0,
+        "changed_cells": 20,
+        "full_replay_equal": true,
+        "same_observations": true,
+        "offline_correct": 52,
+        "live_correct": 56
+      },
+      {
+        "id": "b2a50d81b8760525f2b921bbb1fbed56980a6e8c77fb17b4b94c2f02306b77a2",
+        "active_batch": 2,
+        "offline_choice": 0,
+        "live_choice": 0,
+        "changed_cells": 8,
+        "full_replay_equal": true,
+        "same_observations": true,
+        "offline_correct": 40,
+        "live_correct": 37
+      }
+    ],
+    "timing": "626131405e98c6f612309197062f46897c7082a05ef955c50cb92878e738e361",
+    "parity": "cf1a5c6a3dfc02569ac71aa63dce550f02d503991b87f10ff86b6d171c0a85fc",
+    "changed_exact": 0
+  },
+  "status": "Post-result descriptive decomposition. Work assumes reusable states and batch invariance. No live timing for the replay policies."
+}

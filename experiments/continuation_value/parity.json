@@ -1,0 +1,28 @@
+{
+  "source": "6f3381db3d85f5b7d404a62999c1eba7d3c00a09936af383fbe9068b8d7d2cdf",
+  "timing": "626131405e98c6f612309197062f46897c7082a05ef955c50cb92878e738e361",
+  "cases": [
+    {
+      "id": "bef9a23c1938d7b8fe782c78a7a2bd6a6d72945bd9e2afebacaef7c916810c3f",
+      "active_batch": 1,
+      "offline_choice": 0,
+      "live_choice": 0,
+      "changed_cells": 20,
+      "full_replay_equal": true,
+      "same_observations": true,
+      "offline_correct": 52,
+      "live_correct": 56
+    },
+    {
+      "id": "b2a50d81b8760525f2b921bbb1fbed56980a6e8c77fb17b4b94c2f02306b77a2",
+      "active_batch": 2,
+      "offline_choice": 0,
+      "live_choice": 0,
+      "changed_cells": 8,
+      "full_replay_equal": true,
+      "same_observations": true,
+      "offline_correct": 40,
+      "live_correct": 37
+    }
+  ]
+}

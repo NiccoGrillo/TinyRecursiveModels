@@ -1,0 +1,37 @@
+\section*{Independent test on 4,096 new puzzles}
+\textbf{The question fixed before running.} Does preserving the association of observations across the board help the next update? Keep all weights fixed. Exchange the trajectories at half the sites, preserving each site's two observations. Require a positive paired lower confidence bound in both execution modes and the same direction in every fit. Four disjoint blocks of 1,024 were scored once each. Every analysis resamples original puzzles, with the three fits and different execution modes treated as repeated measurements.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Same live batch width & Exact of 4,096 & Accuracy & Failed early trials (631)\\\midrule
+Serial through 18 &3,552&86.72\%&147\\
+Split remaining work equally &3,579&87.38\%&115\\
+Paired writer, mean &3,575.7&87.30\%&111.7\\
+Crossed pairing, mean &3,575.7&87.30\%&111.7\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{The primary result.} Aligned solved 3,575, 3,569 and 3,583. Crossed solved 3,573, 3,575 and 3,579. The mean advantage was exactly zero. With active puzzles regrouped in batches of 32 it was $-0.07$ points. Changing batch grouping altered 70, 56 and 61 individual outcomes for the aligned fits. The hypothesized gain did not replicate.
+
+\begin{center}
+\begin{tikzpicture}[x=3.45cm,y=0.56cm]
+\draw[gray!55] (0,0.65) -- (0,5.5);
+\foreach \y/\lo/\est/\hi/\lab in {
+5/-0.220/0/0.220/{Aligned minus crossed},
+4/-0.277/-0.065/0.155/{Same, regrouped},
+3/-0.203/0.057/0.309/{Aligned minus unordered},
+2/-0.456/-0.081/0.285/{Aligned minus equal split},
+1/-0.008/0.578/1.147/{Aligned minus serial}} {
+\node[anchor=east,font=\small] at (-0.59,\y) {\lab};
+\draw[very thick,ink] (\lo,\y) -- (\hi,\y);
+\fill[ink] (\est,\y) circle (2.4pt);
+}
+\draw[gray] (-0.55,0.35) -- (1.22,0.35);
+\foreach \x in {-0.5,0,0.5,1.0}{
+\draw[gray] (\x,0.35) -- (\x,0.2);
+\node[anchor=north,font=\footnotesize] at (\x,0.2) {\x};}
+\node[anchor=north,font=\footnotesize] at (0.32,-0.65) {Exact accuracy difference in points, paired 95\% interval};
+\end{tikzpicture}
+\end{center}
+\textbf{Where the simpler method helped.} Both policies returned at six on 3,018 puzzles and were right on 3,017. Among 447 more with any correct candidate at eight, equal division retained 447 and serial solved 388. On the other 631, equal division gained 40 and lost 72 against serial. Overall it gained 99 and lost 72, a descriptive $+0.66$ points $[0.02,1.29]$. This secondary comparison has no adjustment for multiple tests. Its subgroups use later correctness. The solver cannot use them to choose a policy.
+
+\textbf{Decision.} Short trials can find useful answers before the learned update. When all fail, ordinary depth is a strong rival. The next design should protect a successful trial and preserve enough depth for unresolved boards. It must beat a serial solver allowed the same early exits and saved compute before we invest in a larger model. On this set both policies used 9.16 backbone macros on average and at most 18. The full Isambard cycle cost 1,510 GH200 seconds including verification and timing.

@@ -1,0 +1,55 @@
+{
+  "seed": 107,
+  "arm": "unordered",
+  "chosen": 256,
+  "curve": [
+    {
+      "step": 0,
+      "cal_exact": 46,
+      "cal_loss": 0.6733232303099199,
+      "train_loss": null,
+      "dose": 0.0,
+      "seconds": 0.39641480101272464
+    },
+    {
+      "step": 128,
+      "cal_exact": 40,
+      "cal_loss": 0.7564453916116194,
+      "train_loss": 0.913122296333313,
+      "dose": 0.03384146839380264,
+      "seconds": 16.37200239399681
+    },
+    {
+      "step": 256,
+      "cal_exact": 46,
+      "cal_loss": 0.6675310189073737,
+      "train_loss": 0.9304014444351196,
+      "dose": 0.10759752243757248,
+      "seconds": 32.274985846015625
+    },
+    {
+      "step": 384,
+      "cal_exact": 45,
+      "cal_loss": 0.6662239703265104,
+      "train_loss": 0.9209123253822327,
+      "dose": 0.13746869564056396,
+      "seconds": 48.11964424001053
+    },
+    {
+      "step": 512,
+      "cal_exact": 42,
+      "cal_loss": 0.7430352622812445,
+      "train_loss": 0.9136966466903687,
+      "dose": 0.14419828355312347,
+      "seconds": 64.1485957679979
+    }
+  ],
+  "macro10_gradient": 0.030749816447496414,
+  "trainable": 234304,
+  "available": [
+    3207,
+    2258
+  ],
+  "checkpoint": "931fcc409ef1a180dab8e57f80aae5cbd4bcc1cf9629033fecafcfcac6d1624a",
+  "seconds": 64.15209103401867
+}

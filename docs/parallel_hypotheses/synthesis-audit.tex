@@ -1,0 +1,45 @@
+\section*{A numerical check that changed the interpretation}
+\textbf{The discrepancy.} In the locked evaluation we compacted the active puzzles and regrouped their cached states in batches of 32. In deployment each original batch of 32 retains only its own active puzzles. For identical seed-17 weights, live execution gave 883 rather than 880 correct. The small net shift hid 11 gains, eight losses and changed cell-correct counts on 97 boards. A model comparison smaller than that variability deserves a direct check.
+
+\textbf{Isambard replay, same 1,024.} The fork inputs, answer and workspace states, all three candidate grids and their confidences matched exactly. Repeating the regrouped execution reproduced every recorded seed-17 cell count. We then held the active width fixed within each input batch for all subsequent calculations. This reproduced every live seed-17 count and brought the zero write and unedited parent into agreement on every puzzle. The comparison implicates numerical sensitivity to the execution path. It does not isolate a particular kernel.
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Same active width after the fork & All 1,024 & No candidate correct (174)\\\midrule
+Serial &873&36\\
+Equal split &886&36\\
+Unordered writer &880 / 878 / 877&30 / 28 / 27\\
+Paired writer &883 / 887 / 883&33 / 37 / 33\\
+Same fits with crossed pairings &879 / 879 / 878&29 / 29 / 28\\\bottomrule
+\end{tabular}
+\end{center}
+Against crossing, the paired model moved from $-0.07$ points in the registered evaluation to $+0.55$ points $[0.07,1.07]$ in this replay. Its mean remained 0.16 points behind equal division. We treat the sign change as a hypothesis requiring new data.
+
+\textbf{The closest competing explanations.} \href{https://arxiv.org/html/2612.14915v1}{Wu, Li and Ning, Section 3 and Table 4}, already expand a common prefix, mix competing states, train per-board winners and fuse them locally. \href{https://arxiv.org/html/2609.36126v1}{Etcheverry et al., Appendix B.6}, prune repeated Sudoku trajectories by decoded-grid diversity. \href{https://arxiv.org/html/2606.06518v3}{DiBS, Sections 4--5}, trains on the consequences of candidate choices in a symbolic solver. The narrower question here is whether the same two locally unordered observations are more useful when their associations across sites survive until the next neural computation. The half-site exchange directly tests that distinction.
+
+These task-specific measurements cannot establish superiority over FPRM, InfiLoop or flow reasoners. Their checkpoint, training and stopping regimes differ. For a sequence application, the minimal interface would require a mutable token, a way to issue and release a provisional token and a shared recurrent state with a readout. No sequence transfer has been demonstrated here.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\titletext in {0/{Median ms per batch of eight},7.3/{Backbone work in macros}} {
+\begin{scope}[xshift=\dx cm]
+\draw[gray] (0,2.4) -- (0,0) -- (5.8,0);
+\foreach \y/\labeltext in {0.25/420,1.25/430,2.25/440}{
+\draw[gray!25] (0,\y) -- (5.8,\y);
+\node[anchor=east,font=\footnotesize] at (0,\y) {\labeltext};}
+\node[font=\footnotesize] at (2.9,-0.65) {\titletext};
+\end{scope}}
+\foreach \x/\lab in {0/600,2/700,4/800,5.6/880,7.3/12,8.7/13,10.1/14,11.5/15,12.9/16}{
+\node[font=\footnotesize] at (\x,-0.24) {\lab};}
+\foreach \x/\xx/\y in {1.06/7.3/1.15,2.16/8.7/1.35,5.5/12.9/1.85}{
+\fill[ink] (\x,\y) circle (2.1pt);
+\fill[ink] (\xx,\y) circle (2.1pt);}
+\foreach \x in {0.26,8.23}{
+\draw[ink,very thick] (\x,1.25) circle (2.6pt);
+\node[font=\footnotesize,anchor=south west] at (\x,1.30) {Select};}
+\foreach \x in {1.7,8.23}{
+\fill[orange!80!black] (\x,0.45) circle (2.4pt);
+\node[font=\footnotesize,anchor=west] at (\x,0.45) {Reset};}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Cost check on the earlier 512-board study.} Vertical axis gives exact solves. Solid blue points are native TRM. Selection and the learned reset both spent $12\tfrac23$ backbone macros. The reset used more measured time and solved fewer puzzles. These batch-eight Apple measurements belong to the response experiment on pages 7--8. GH200 results above used different inputs and batch sizes.}

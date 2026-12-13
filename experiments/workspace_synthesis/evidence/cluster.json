@@ -1,0 +1,117 @@
+{
+  "root": "/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-synthesis-13dec-567d152a",
+  "tar": "3b1a551dee137c7369591413821325f45cc256a3f4890c451142e6d3e2ca6f9c",
+  "hashes": {
+    "bank.json": "e8d9c012c8e8dc35bbf6810bea0da9641875ef212fb09fcffb88e7c4a73c1225",
+    "clock.json": "b8560cde0feef43d6a947c8b9f3018e5f5118d77e03f9d95c2628e9078429d6d",
+    "bound/seed-17.json": "5038530cc9a87f4db56558ed753d4364ae7cea6f71cac76567fe433823367192",
+    "bound/seed-43.json": "f8e8a30349554e4508c730ad904cf12b870d4db43554447e3d4ff3dd53093c40",
+    "bound/seed-107.json": "9ece8fe69f5e7b21874f2be70387646200f1bde2ad4dc57cdff0b9fbed71b281",
+    "unordered/seed-17.json": "40ff18c83e01500521a87868c1550bcec10eb2daf834e88308f06d0f44580396",
+    "unordered/seed-43.json": "b6946d02ba67b2b787cc2cb20a9e58deb29bf15aa1453d033729fdfed4d908ea",
+    "unordered/seed-107.json": "78a5ec127d501af4b19c870ffe2c15180aaefd23c319feefe304633f6b4701e7",
+    "single/seed-17.json": "df36bd650a0c7677e7283940a85c2a15ed8d96ae5756edd61333823054e76b29",
+    "single/seed-43.json": "f700281984352379a5508d92069941bdaac5ab59af9e6101fc1009066c8a15d3",
+    "single/seed-107.json": "2659e45709509385c1b9e6d5ce7c0628a866e73be4887627e78a57e28d51e3e2",
+    "history/seed-17.json": "cb6b71cede05315e1c11122c6f66b590358252dde14a6f192daa079e89e1ee29",
+    "history/seed-43.json": "e519d250bcef061f2ead3d32227d83bb8dcd407bc92a7de20488c808b1918010",
+    "history/seed-107.json": "2d1f2563e13407b3f86a623112a47a54bfb853f527ad1b67a60d1af1428a8db2",
+    "confirmation-0.json.gz": "ed03cc1c91ce9ca4c718f5301344f7ce9772ca6dfd71b0dea9fae07df0daddc5",
+    "confirmation-1.json.gz": "a23c0de8a4bf6309ec2c7488bd290b27e19b6694f0a6500a09834cd59eca16b4",
+    "confirmation-2.json.gz": "ae3533cb8a6c3a956e0d0fab4dafd51811a8a8767c1a427219c19710ae0d6cd3",
+    "confirmation-3.json.gz": "0595d58c652a782053a57e757ffb9b89db6c126b1fefe92b28f39cfcfd78dd5d",
+    "replay.json.gz": "eac6019b9fccb7bca675e98f352b5eadb1148f6ea10f8fb210721e2ec43b4331",
+    "bound/result.json.gz": "4c555b1c987d3215608e9dde73dde3027d337f86b9fd53ca536dbda7a7703825",
+    "single/result.json.gz": "2f13c38bd749de4df888fec2ff999105bdb67d5788e8a0582dc3ceda9bd34d90",
+    "unordered/result.json.gz": "175176bada9fbe632e8cb81bc8121519c1effcc297559fcfdd1b53492a936f1c",
+    "history/result.json.gz": "f65c71cec22d8f8850fc67bf6f22799f7564c0c6ea790e3ed325d99a25226f7d"
+  },
+  "jobs": {
+    "bank": {
+      "job": "9343548",
+      "state": "COMPLETED",
+      "allocated_seconds": 114,
+      "code": "0:0"
+    },
+    "bound": {
+      "job": "9343601",
+      "state": "COMPLETED",
+      "allocated_seconds": 221,
+      "code": "0:0"
+    },
+    "unordered": {
+      "job": "9343604",
+      "state": "COMPLETED",
+      "allocated_seconds": 222,
+      "code": "0:0"
+    },
+    "single": {
+      "job": "9343605",
+      "state": "COMPLETED",
+      "allocated_seconds": 190,
+      "code": "0:0"
+    },
+    "history": {
+      "job": "9343606",
+      "state": "COMPLETED",
+      "allocated_seconds": 198,
+      "code": "0:0"
+    },
+    "clock": {
+      "job": "9343645",
+      "state": "COMPLETED",
+      "allocated_seconds": 84,
+      "code": "0:0"
+    },
+    "replay": {
+      "job": "9347971",
+      "state": "COMPLETED",
+      "allocated_seconds": 128,
+      "code": "0:0"
+    },
+    "confirm-0": {
+      "job": "9348259",
+      "state": "COMPLETED",
+      "allocated_seconds": 90,
+      "code": "0:0",
+      "raw": "548db6ddb8664ff2ab3fdb8cbe9c665928faa1aea4d1bbcfad41494bb2410785"
+    },
+    "confirm-1": {
+      "job": "9348262",
+      "state": "COMPLETED",
+      "allocated_seconds": 87,
+      "code": "0:0",
+      "raw": "f7a021843ddc443fb3df9d5505ea84798d3cbcc6dba3aed62506efd123de868f"
+    },
+    "confirm-2": {
+      "job": "9348266",
+      "state": "COMPLETED",
+      "allocated_seconds": 88,
+      "code": "0:0",
+      "raw": "3fb20c0a15a82b8bafda0f427e500ea3b3636a989f545aab4477f2bc299b0428"
+    },
+    "confirm-3": {
+      "job": "9348268",
+      "state": "COMPLETED",
+      "allocated_seconds": 88,
+      "code": "0:0",
+      "raw": "3f8ac448d75e369bf1969cd3e869fd702c228057cc4a2cd6b004fe6543de0ca7"
+    }
+  },
+  "packages": {
+    "bank": "567d152aba7bd57e5ebad05255af0bf8311f04a75c4a956e6d7f2197871e284f",
+    "fits": "f983a86d66f0b456070e30957ca6ab667eb7e0580817916912d8cbd8c21b31c2",
+    "clock": "bb407c1986bc6ac8eab2848ca73e462d34779a1e3ba02b523eef5d57c8f6db34",
+    "replay": "a2c922434033581adf4a7042bf5981164f64a5c6574b65cc561d08507972d718",
+    "confirm": "63952a90bddb71baf4ddbd6568582df408bc53a53be63de35443a4cfdbe03e99"
+  },
+  "allocated_gpu_seconds": 1510,
+  "confirm_archive": "f6d8285d24135012720570d60b7d5e84150a31a58bcc5f89822de953c54d61b0",
+  "raw_hashes": {
+    "replay.json": "fce47eb8649d2c15aa7c15584b68ae5fc593ad9d976bdfb7598d7f6b757df1b2",
+    "bound/result.json": "2a4a7484cb597b2adea70950e1e6b48b7ddab4ff23366a806f5c4207b6232ad6",
+    "single/result.json": "508772ea96e1808489f2490d264811ff8b287b3a7a6191cf4005963b10ac1ee7",
+    "unordered/result.json": "2efe0eecb2b5422767848a62fe7e0c147d2859f9d41e9cf5134a0bcf3783257e",
+    "history/result.json": "30f5a1286d012e7a6a1e71fbd2863e98c86f2f403dddcfb9e89e6aca74ace8b5"
+  }
+}

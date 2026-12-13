@@ -1,0 +1,22 @@
+\section*{Can a solver learn which unfinished path to extend?}
+\textbf{Why the target changed.} A good forecast of what will change need not tell us which change helps. The second experiment trains directly on whether an extra six macros given to a particular lane will yield an exact puzzle. It uses another 1,024 originals. Comparisons across these pages concern the methods on each common population.
+
+\textbf{Worked trace.} On parent \texttt{71bf6adadb50} the three initial answers at eight were wrong. We let each saved state continue independently to fourteen, keeping the most confident answer from the initial three and the new outputs. In order of parent, top guess and runner-up the resulting grids had 39, 81 and 39 correct cells. Only the top guess succeeds. The confidence rule found it. Every joint fit chose a failure. Exchanging the alternatives' off-pivot observations made every joint fit succeed. That is a counterexample to treating a changed decision as a useful one.
+
+\textbf{Training.} For each active training board cache the three states. For each possible continuation $k\in\{0,1,2\}$ record exact success $Y_k\in\{0,1\}$ and fraction correct. Give each lane a shared 6,274-parameter network. At each position it sees 63 features including current probabilities, prior motion, pivot identity, agreement with the saved answer and mean behavior across lanes. Pool learned site vectors by mean, maximum and pivot. Train the score with binary cross-entropy, a pairwise logistic loss on choices with unequal outcomes, and a small fraction-correct loss. All four models used the same batch sequence, 512 updates and calibration opportunities per fit. Only 223 of 4,096 training parents and ten of 256 calibration parents had choices with distinct outcomes.
+
+\textbf{Inference.} Keep the original clues, run six macros and apply the common early exit. Otherwise run three paths to eight. Save the answer with highest mean winning digit probability over original blanks. Choose one lane using the fitted score. Run it for six more macros and replace the saved answer only when confidence increases. A fixed split instead gives each lane two extra macros. No output label enters selection.
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Policy & Exact of 1,024 & Exact among 152 initial failures\\\midrule
+Serial through 18 &891&33\\
+Equal division &901&29\\
+Highest confidence at eight &902&30\\
+Always extend the top guess (retrospective)&902&30\\
+Independent learned scores &899 / 903 / 901&27 / 31 / 29\\
+Joint scores &895 / 902 / 902&23 / 30 / 30\\
+Hindsight best continuation &923&51\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Where the apparent gain came from.} Of 742 early exits all were correct. A further 130 had a correct proposal at eight, including 14 that serial missed. Within the remaining 152, all continuations failed on 101 and all succeeded on six. The choice mattered on only 45. To beat serial by two points would require at least 34 of those 45. Joint achieved 17, 24 and 24. Mean joint minus serial was $+0.85$ points $[-0.26,1.99]$. Close this allocator. Compact execution on the Apple GPU changed two final grids in the first fit. Neither became exact.

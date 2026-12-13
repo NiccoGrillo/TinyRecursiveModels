@@ -1,0 +1,34 @@
+{
+  "protocol": "72ab69c6dfc9f05b67f2fc88bf6622f87d9337548a3c22a451a23faa9e33fe36",
+  "source": "4e0e6dc8b2d85657a71fadded6fc1d7d4e40486ca1fc41d08eeed6e7ef715459",
+  "data": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+  "fresh": {
+    "sha": "022a348af77514b50879462e90a671afb255927a84376f6350dfea1b0afc5b5c",
+    "index": "fd22f9834235b2da007a61f40e373eedc5a8fce9eab65f96700aa48a95878e04",
+    "count": 1024,
+    "active": 292,
+    "bytes": 232994065,
+    "seconds": 16.68286586299655
+  },
+  "config": "811e64a1fa2e923e601791339b736bb3bab8bd350778ba116908d7965c021777",
+  "weights": "20e9dc7ebf83b9b41a8b3f58f5fd94ee3a7eb0b0d245bdeeb14e2f1488d1daaf",
+  "device": "NVIDIA GH200 120GB",
+  "torch": "2.8.0a0+5228986c39.nv25.05",
+  "cal": {
+    "sha": "ebfb1bcb8f47b1f5b1cd2efef333fa43613b991a451b38f34b2dbbdf64c34c4e",
+    "index": "22ed8c60c233e153a96627c9568edbb5a87989347963f96fa875189ebaf9ebfc",
+    "count": 256,
+    "active": 88,
+    "bytes": 70216333,
+    "seconds": 1.9847131699789315
+  },
+  "train": {
+    "sha": "9b41567d62b44447fd75f2e06af4dcf70d71d1192c4186b89b5978324f962e5e",
+    "index": "284d6db38bb8da3ca7ff8a06c4f53a71b1eb0a93b60868c37551648dc28cbea4",
+    "count": 16384,
+    "active": 5465,
+    "bytes": 4360401263,
+    "seconds": 85.8696315829875
+  },
+  "peak_cuda": 217096704
+}

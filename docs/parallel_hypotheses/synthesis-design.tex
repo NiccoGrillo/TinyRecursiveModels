@@ -1,0 +1,31 @@
+\section*{How the branches can affect later computation}
+A macro of the frozen TRM contains three high-state updates. Each high update follows six low-state computations. All 81 input positions are visible. After six macros return early only when every blank keeps its winning digit from four to six and every winning digit has StableMax probability above $0.90$ at six. Otherwise choose the blank with smallest first-versus-second gap. Keep an unmodified parent and two copies of its complete state. Supply each copy one of these digits for macro seven. Restore the original input at eight.
+
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},box/.style={draw=ink,rounded corners=2pt,inner sep=5pt,align=center}]
+\node[box] (s) at (0,0) {Original\\step 6};
+\node[box] (a) at (3.15,0.93) {Try digit $a$, release};
+\node[box] (b) at (3.15,-0.93) {Try digit $b$, release};
+\node[box] (p) at (3.15,0) {Ordinary updates};
+\node[box,fill=ink!6] (r) at (7.2,0) {Compare at 8\\Write to $L$};
+\node[box] (e) at (10.55,0) {Continue\\through 14};
+\foreach \z in {a,p,b}{
+\draw[->,ink] (s.east) -- (\z.west);
+\draw[->,ink] (\z.east) -- (r.west);}
+\draw[->,ink] (r) -- (e);
+\end{tikzpicture}
+\end{center}
+\textbf{Concrete example.} Suppose two tentative values change features at sites $i$ and $j$. For clarity take one scalar feature per site. The values for the two trials at $i$ are $(0.8,0.2)$, and at $j$ they are $(0.7,0.1)$. Their signed differences multiply to $0.36$. Reverse the pairing only at $j$ and the product becomes $-0.36$. Both sites still see the same unordered pairs. If the operation took only local averages and absolute gaps, these two situations would be indistinguishable.
+
+\textbf{Representations.} Write $H,L$ for the answer and workspace arrays at eight. Each position has 512 coordinates in each. For trial $k\in\{a,b\}$, subtract the parent's concatenated vectors from that trial's concatenated vectors and apply a shared learned map $1024\to64\to64$ to produce $u_{ik}$. For original blank set $B$, let
+\[
+d_i=u_{ia}-u_{ib},\quad
+g_i=\frac{\sum_{j\in B,\,j\ne i}d_j}{|B|-1},\qquad
+r_i=d_i\odot g_i\quad(i\in B).
+\]
+Here $\odot$ is coordinatewise multiplication. A shared decoder receives a 64-dimensional parent code, trial mean, $|d_i|$ and $r_i$. Its 512 outputs pass through $0.20\tanh$. The resulting vector is added to $L_i$ after the first six ordinary low updates of macro nine, just before the native update of $H$. Givens, prefix and the rest of the computation remain untouched.
+
+\textbf{What is guaranteed.} Global interchange of the trials negates both $d_i$ and $g_i$ and preserves their product. The matched unordered control pools $|d_j|$ instead and multiplies it by $|d_i|$. It is invariant to swapping trials at \emph{any} subset of sites. The proposed model can detect different pairing because its product includes cross-site signs. This is a representational guarantee. A network can still ignore the product. Both sums can be computed once per board and adjusted by subtracting each local term.
+
+\textbf{Training and use.} Cache four digit renamings including the identity per training parent. Use 12 active examples lacking an exact candidate at eight and four with one per batch. Differentiate through two complete frozen macros, weighting blank StableMax losses at nine and ten by $1/3$ and $2/3$. Select by full continuation on calibration. At inference run six macros after eight and keep the most confident of the initial and later grids. Labels affect training and assessment only. An active board spends $6+3(2)+6=18$ macros, width three, serial depth fourteen, plus the 234,304-parameter update.

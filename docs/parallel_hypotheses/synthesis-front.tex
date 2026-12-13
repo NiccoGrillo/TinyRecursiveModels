@@ -1,0 +1,23 @@
+\section*{When a confident mistake finally breaks}
+On one hard Sudoku a trained solver kept a wrong digit for 269 consecutive updates. At update 271 that digit reversed and the whole puzzle became correct. What if the delay reflects the need to change many linked decisions together? One way to test this is to let the model explore two guesses privately, then give the original computation a chance to use what changed elsewhere.
+
+\textbf{The simple solution to beat.} On a fresh set of 1,024 Sudoku boards, reserving two guesses alongside the ordinary trajectory gave 14 puzzles a correct candidate that ordinary depth 18 missed. Just continuing the top guess while preserving the best existing answer solved 902. A learned judge using all three paths averaged 899.7. On 101 boards every continuation available to that judge failed. Picking better cannot solve any of those 101 with that menu.
+
+\textbf{The missing operation.} Could the model use partial results from both guesses to create a different next state? We trained a network that can tell whether changes at distant sites came from the same alternative. It writes once to the original solver's workspace. The answer can change only through subsequent native computation. A matched control can compare the two observations at each site but loses their identities across sites. The prediction is that losing those identities should hurt, particularly when none of the early grids solves the puzzle.
+
+\begin{center}\small
+\begin{tabular}{p{0.43\linewidth}rp{0.34\linewidth}}\toprule
+Evidence on complete puzzles & Parents & Result\\\midrule
+Forecast a later response, reset 16 sites &512 &422 solved vs 431 serial\\
+Learn which path to continue &1,024 &895 / 902 / 902 vs 891 serial\\
+Train a new workspace update on Isambard &1,024 &880 / 878 / 884 vs 880 serial and 888 equal split\\
+Frozen confirmation, same weights &4,096 &87.30\% paired and crossed, 87.38\% equal split\\
+Separate Maze-Hard forecast &64 scored &Parent history beat the signed probe\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What changed our judgment.} Swapping path identities at half the sites changed every proposed update in the first Isambard study. An apparent benefit of keeping the correct association depended on how we batched the computation. On 4,096 new puzzles, the mean advantage over a swap was exactly zero. The simple equal split solved 27 more puzzles than serial overall, yet solved 32 fewer when all three early candidates failed. The evidence favors useful early alternatives. Joint deduction remains unproven.
+
+\textbf{Next decision.} Retire this writer and the continuation selector at this budget. The main open question is whether short, conditional alternatives earn their cost compared with an equally adaptive single trajectory. An architecture needs to create useful outcomes absent from a strong independent set of paths. Numerical stability under changes in execution batch is now part of that test.
+
+{\small Each Sudoku row uses a different, disjoint assessment cohort. All use a released full-size TRM backbone. Only added modules were fitted. The original 896-board holdout remains closed. The following pages give the intervention, checks and uncertainty before the earlier experiments.}

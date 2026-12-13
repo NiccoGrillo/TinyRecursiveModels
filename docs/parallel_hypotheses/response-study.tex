@@ -1,0 +1,49 @@
+\section*{What does a tentative choice predict?}
+\textbf{The observation that changed our direction.} The late reversal at r5c9 on a released FPRM checkpoint is real. But an edit that left that digit unchanged also disrupted recovery. In a separate TRM replay, all 16 puzzles recovered between eight and sixteen macros had 25--40 wrong blanks at eight. Even selecting the correct member of each cell's top two with hindsight could repair zero of the 62 misses at eight. Four further long-running recoveries on a different sample settled 29, 34, 33 and 29 blanks within their final three high-state updates. A confident cell can report a broader transition. Weakening that cell may fail to cause it.
+
+\textbf{A measurable target for a false assumption.} A unique puzzle has no correct completion under a false digit. A trained solver still has a measurable response. On a private copy after macro four, supply a provisional digit for one macro, then restore the original input for one. A macro contains three high-state updates. For each of the top two digits at the least separated blank, the cheap observation is the first update. Let $r_a,r_b\in\mathbb R^{m\times9}$ be the digit probabilities on the other $m$ blanks after six updates. Train a shared predictor for $D=r_a-r_b$ using the cheap observations. No answer label enters this target. Every original clue is visible.
+
+An action-blind prediction $u$ for the two response tensors has average squared error
+\[
+\tfrac12(\|u-r_a\|^2+\|u-r_b\|^2)
+ = \|u-\tfrac12(r_a+r_b)\|^2+\tfrac14\|D\|^2 .
+\]
+This follows by expanding the squares. Different responses force an action-blind error even when both branches are wrong. Predicting a response still gives no guarantee that it is useful for solving. A stronger control learns one shared function $f$ of each action and its own early response. Differences $f_a-f_b$ automatically sum to zero around a triangle of actions. Conversely, picking a reference $c$ recovers $f_a=D_{ac}$ whenever antisymmetric differences obey this cycle identity. A constant function obeys it too.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Forecast skill in percent & All 512 & Both wrong (110) & Third digit pairs\\\midrule
+No executed trial, learned & 0.11 & 0.30 & 0.04\\
+First difference times one fitted scalar & 6.85 & 7.71 & 3.61\\
+Separate action potentials & 6.38 & 13.14 & 4.35\\
+Joint antisymmetric predictor & 5.72 & 12.03 & 3.90\\\bottomrule
+\end{tabular}
+\end{center}
+Skill is $1-\sum\|\widehat D-D\|^2/\sum\|D\|^2$. The joint fit missed the 10\% requirement on all parents. Its gain over the scalar was $-1.13$ percentage points (paired 95\% interval $[-3.72,1.36]$). For two wrong branches the gain was $+4.32$ points $[0.64,9.25]$. That prespecified subset takes labels and long runs to recognize. The simpler separate fits did better there. The largest 52 targets supplied 91.85\% of total squared signal. We took training and calibration originals from PH8 (2,048 and 256), fitted each neural method three times and scored fresh originals. This is a checkpoint study. Public pretraining overlap is unknown.
+\newpage
+\section*{Why the first learned intervention is closed}
+\textbf{From forecast to action.} Split eligible blanks into two fixed sets $A,B$. Let $m_i\in\mathbb R^9$ denote the unedited parent's probability change between macros four and six. For a position $j$ in $B$ whose current winner is $w_j$, rank the need to reconsider that winner by
+\[
+s_j=-\widehat D_{j,w_j}\sum_{i\in A}\langle \widehat D_i,m_i\rangle .
+\]
+Reverse the halves for positions in $A$. For example, if the dot products sum to $0.30$ and the predicted effect on a current winner is $-0.40$, the conflict score is $+0.12$. Reset the 16 highest-scoring answer vectors to initialization and keep the remaining state. Continue six ordinary macros. Skip the edit on stable, high-confidence parents or with zero signal. No solver rule is used.
+
+\textbf{A critic's reduction.} This is multiplication by a rank-one cross-position matrix. Exchanging both labels preserves the scores. Exchanging one half negates all scores. Multiplying the whole prediction by any nonzero constant multiplies every score by its square. Thus even a much better scale estimate leaves the write unchanged.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Method on the same 512 & Exact & Work in macros & Batch ms\\\midrule
+Native continuation &429&12&653\\
+Select one independently continued answer &430&$12\tfrac23$&613\\
+Learned signed edit &422&$12\tfrac23$&685\\
+Unsigned magnitude edit &430&$12\tfrac23$& ---\\
+Native continuation &431&13&708\\
+Use measured later effects for the edit &432&16& ---\\
+Native continuation &436&16&875\\\bottomrule
+\end{tabular}
+\end{center}
+The signed intervention gained six and lost fifteen versus native 13. Even perfect switching between them gives at most 437, below the required 442. Five of those gains were unavailable from ordinary depth 16 or either continued branch. Reversing the ranking also produced five such rescues. A minimum-confidence reset produced six. Different perturbations can rescue different instances. On parent \texttt{7193eecf5c} the edit recovered the board while native 13 got 42 cells right. On \texttt{30059d72cc} it got 57 while all the other resets solved. The new forecast is dispensable as an explanation.
+
+\textbf{Maze-Hard.} A second test used separate PATH and SPACE perturbations in a released FPRM. All 128 opposed pairs changed the selected output and preserved immediate off-site logits. Using 64 inputs to fit and 64 to score a predictor of the model's later movement, signed minus unsigned error reduction was $0.44\times10^{-6}$ $[-1.11,1.88]\times10^{-6}$. The parent's history performed better. Only nine mazes had any of the 59 later switches. Separately, among 60 archived runs, 52 ended shortest-valid and 49 matched the reference. Five achieved then lost validity before recovering. Route tests are offline only.
+
+{\small Apple M6 GPU, BF16, median of 12 timed batches of eight with CPU readback. The learned path includes diagnostic mask construction. Raw puzzle data stay private.}

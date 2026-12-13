@@ -1,0 +1,25 @@
+\section*{What happened on the GH200s?}
+\textbf{Registered comparison.} All four methods started with a zero write, saw identical draws and trained for 512 AdamW updates per seed on Isambard. We tested at step zero and every 128 steps on 256 calibration boards. Select by exact solves, then lower terminal blank loss. All three proposed fits selected trained weights at steps 512, 128 and 128. Calibration kept initialization for every history fit and one fit each of the unordered and single-source controls. Every tested solver used the same frozen public checkpoint. Each of the 1,024 assessment parents was selected and certified before training.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+State used to compute the next update & Seed 17 & 43 & 107\\\midrule
+Serial through 18 &880&880&880\\
+Three paths, two more macros each &888&888&888\\
+Continue the most confident path &885&885&885\\
+Trained history only &878&878&878\\
+Trained single alternative &882&878&878\\
+Trained unordered alternatives &878&878&877\\
+\textbf{Trained paired alternatives} &\textbf{880}&\textbf{878}&\textbf{884}\\
+Same fits, exchange half the associations &883&877&884\\
+Same fits, unrelated donor batch &880&874&882\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What the numbers resolve.} The learned update gained 18, 15 and 22 boards over serial and lost 18, 17 and 18. The mean advantage was $+0.07$ percentage points with a 95\% interval of $[-0.94,1.04]$. Versus equal division it was $-0.72$ points $[-1.53,0.03]$. The target was two points over serial and consistent wins over every specified control. The intervals resample complete puzzles 10,000 times and average the three fits within each puzzle. They do not measure variation across possible training runs beyond these seeds.
+
+\textbf{Why the apparent gains are fragile.} The full computation took 732 early exits, all correct. Of 118 further puzzles with an exact answer available at eight, equal division retained 118 and serial solved 110. On 174 where none of the three guesses was exact, equal division and serial had 24 shared solves and 14 unique solves each. These subsets are for analysis only.
+
+\textbf{Critic's counterexample.} A proposed rescue on \texttt{ba55ed4d353727} failed in both one-source substitutions and in the recorded independent trajectories. Yet a zero write with a different execution batch also solved it. Both proposed seed-17 witnesses failed on live replay. This breaks a strong interpretation of isolated examples. The next page quantifies this issue.
+
+\textbf{Cost.} Mean backbone work was 9.42 macros including early exits. On a GH200 with 32 inputs the median times were 371 ms for serial, 289 ms for the learned writer, 289 ms for confidence and 206 ms for equal division. These are end-to-end implementation measurements including transfers on calibration batches. The accuracy table uses saved states. The timing comparison uses live execution.
