@@ -1,0 +1,26 @@
+\head{PRIMARY EXPERIMENT \hfill 12,288 NEW SUDOKU ORIGINALS}
+\section*{The network learned difficulty better than choice}
+\textbf{What it learned.} At the first choice on 3,240 active puzzles, predicted serial reward correlated 0.594--0.600 with the observed training-style target. For the \emph{difference} between trial and serial rewards, the correlations were just 0.044--0.046. Always probing yielded 44.62\% average horizon reward. The heads gave 44.68\%, 44.56\% and 44.81\%. A label-aware choice could reach 50.33\%. This diagnostic ignores subsequent competition across puzzles. It shows room to choose, and little evidence that the head identifies when.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Width 64, nine-step mean cap & Exact & Work & Learned minus row, pp & Paired 95\% interval\\\midrule
+Serial, exit every four &10,784&8.865&$+0.627$&$[+0.282,+0.977]$\\
+Serial, every two &10,815&8.815&$+0.374$&$[+0.038,+0.719]$\\
+Serial, every step &10,833&8.783&$+0.228$&$[-0.111,+0.575]$\\
+Serial, learned priority &10,790&8.865&$+0.578$&$[+0.258,+0.903]$\\
+One early pair &10,832&8.859&$+0.236$&$[-0.027,+0.505]$\\
+One pair at ten &10,844&8.867&$+0.138$&$[-0.122,+0.399]$\\
+Repeat at each new depth &10,867&8.856&$-0.049$&$[-0.228,+0.125]$\\
+Confidence table &10,866&8.860&$-0.041$&$[-0.233,+0.155]$\\
+Shuffle decisions &10,858&8.863&$+0.024$&$[-0.152,+0.193]$\\
+Two different sites &10,860&8.871&$+0.008$&$[-0.255,+0.271]$\\
+Unrelated digits &10,776&8.879&$+0.692$&$[+0.410,+0.966]$\\
+Learned, three-fit mean &10,861&8.861& & \\\bottomrule
+\end{tabular}
+\end{center}
+Work is mean charged steps. Exact counts average 17, 43 and 107 where appropriate. The learned fits solved 10,854, 10,861 and 10,868. The depth-only mean reward favors trials at every checkpoint, exactly reproducing repetition.
+
+\textbf{Decision.} The learned policy cleared the predeclared half-point threshold against four-step serial. It failed against finer exits, fixed schedules and shuffling. Against per-step serial the three fits gained 211/203/226 and lost 190/175/191. The secondary early-pair policy gained 128 and lost 111 against two-step serial, $+0.14$ points $[-0.14,+0.42]$. Close both registered claims. Useful perturbations remain plausible. These outcomes do not identify a special benefit from mutually exclusive guesses at one site.
+
+\textbf{Optimization check.} Training produced 4,882 eligible states, of which 1,082 had unequal returns. All initial gradient norms were positive. Validation selected steps 256, 384 and 448 of 512, with losses 0.1709, 0.1709 and 0.1692. Held-out trial counts varied across fits. The first-decision advantage error exceeded that of a constant by a small amount in every fit. Better prediction of overall solvability need not improve action choice.

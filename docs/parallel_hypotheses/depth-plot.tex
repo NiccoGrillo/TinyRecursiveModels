@@ -1,0 +1,30 @@
+\begin{center}\small
+\begin{tikzpicture}
+\begin{axis}[width=.48\linewidth,height=4.75cm,tick label style={font=\scriptsize},axis line style={black!40},ylabel={Exact (\%)},ylabel style={font=\scriptsize},xlabel={Mean steps per puzzle, fixed width},xlabel style={font=\scriptsize},ymajorgrids=true,grid style={black!9},scaled ticks=false,enlarge x limits=0.11,enlarge y limits=0.17,yticklabel style={/pgf/number format/fixed},
+xtick={8,9,10},]
+\addplot+[ink,semithick,mark=square*,mark size=2.2pt,mark options={solid,fill=ink}] coordinates {(7.985,86.0026) (8.865,87.7604) (9.475,88.6149)};
+\addplot+[black!50,semithick,mark=triangle*,mark size=2.2pt,mark options={solid,fill=black!50}] coordinates {(7.967,86.5316) (8.783,88.1592) (9.251,88.6882)};
+\addplot+[orange!85!black,semithick,mark=diamond*,mark size=2.2pt,mark options={solid,fill=orange!85!black}] coordinates {(7.982,86.1328) (8.859,88.1510) (9.456,89.0788)};
+\addplot+[teal!85!black,semithick,mark=pentagon*,mark size=2.2pt,mark options={solid,fill=teal!85!black}] coordinates {(7.978,86.2874) (8.856,88.4359) (9.427,89.5508)};
+\addplot+[red!75!black,semithick,mark=*,mark size=2.2pt,mark options={solid,fill=red!75!black}] coordinates {(7.978,86.2684) (8.861,88.3870) (9.438,89.4857)};
+\end{axis}
+\end{tikzpicture}%
+\begin{tikzpicture}
+\begin{axis}[width=.48\linewidth,height=4.75cm,tick label style={font=\scriptsize},axis line style={black!40},ylabel={Exact (\%)},ylabel style={font=\scriptsize},xlabel={Median ms per 64, executed},xlabel style={font=\scriptsize},ymajorgrids=true,grid style={black!9},scaled ticks=false,enlarge x limits=0.11,enlarge y limits=0.17,yticklabel style={/pgf/number format/fixed},
+xticklabel style={/pgf/number format/fixed},]
+\addplot+[ink,only marks,mark=square*,mark size=2.2pt,mark options={solid,fill=ink}] coordinates {(492.528,87.6790)};
+\addplot+[black!50,only marks,mark=triangle*,mark size=2.2pt,mark options={solid,fill=black!50}] coordinates {(513.580,87.9639)};
+\addplot+[orange!85!black,only marks,mark=diamond*,mark size=2.2pt,mark options={solid,fill=orange!85!black}] coordinates {(454.967,88.1104)};
+\addplot+[teal!85!black,only marks,mark=pentagon*,mark size=2.2pt,mark options={solid,fill=teal!85!black}] coordinates {(384.152,88.5905)};
+\addplot+[red!75!black,only marks,mark=*,mark size=2.2pt,mark options={solid,fill=red!75!black}] coordinates {(618.333,88.7505)};
+\addplot+[violet,only marks,mark=x,mark size=2.2pt,mark options={solid,fill=violet}] coordinates {(190.821,82.2591) (338.827,86.0514)};
+\end{axis}
+\end{tikzpicture}%
+\par\footnotesize
+\tikz[baseline=-.5ex]\draw[ink,thick] plot[mark=square*,mark size=2pt] coordinates {(0,0)}; Four steps\enspace
+\tikz[baseline=-.5ex]\draw[black!50,thick] plot[mark=triangle*,mark size=2pt] coordinates {(0,0)}; One step\enspace
+\tikz[baseline=-.5ex]\draw[orange!85!black,thick] plot[mark=diamond*,mark size=2pt] coordinates {(0,0)}; Early pair\enspace
+\tikz[baseline=-.5ex]\draw[teal!85!black,thick] plot[mark=pentagon*,mark size=2pt] coordinates {(0,0)}; Repeated\enspace
+\tikz[baseline=-.5ex]\draw[red!75!black,thick] plot[mark=*,mark size=2pt] coordinates {(0,0)}; Learned\enspace
+\tikz[baseline=-.5ex]\draw[violet,thick] plot[mark=x,mark size=2pt] coordinates {(0,0)}; Native 9 and 16\enspace
+\end{center}

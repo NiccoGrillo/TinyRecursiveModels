@@ -133,6 +133,17 @@ def summarize(data,parts):
               kept=int((sub&exact[ix,best]).sum()),never_again=int((sub&(first==latest)).sum()),
               stable_after_first=int((sub&((exact.sum(1)+first)==127)).sum()))
     report = dict(trajectory=time,windows=groups,first_action=predict(data),budgets={})
+    # Post hoc description of overlap with the original 9-mean, peak-30 experiment.
+    overlap = {}
+    for arm in ("early","cycle","learn-17","learn-43","learn-107"):
+        runs = np.concatenate([r["fixed"]["64"]["tables"]["48"][arm] for r in parts])
+        off = (runs[:,0]==81)&~exact[:,:25].any(1)
+        overlap[arm] = dict(missed_to_30=int(off.sum()),
+                       recovered_later=int((off&exact[:,25:].any(1)).sum()),
+                       absent_to_126=int((off&~exact.any(1)).sum()))
+    report["post_hoc_overlap"] = overlap
+    report["losses_after_exact"] = int((exact[:,:-1]&~exact[:,1:]).sum())
+    report["extra_comparisons"] = {}
     counts = np.concatenate((data["counts"],data["pair"]),1)
     for average,tickets in ((9,48),(16,160)):
         outcomes,stats = {},{}
@@ -159,6 +170,11 @@ def summarize(data,parts):
             comparison["late_new_vs_same"] = int((yes&~capped&(index>24)&(index<121)&(first>30)).sum())
             comparison["late_new_vs_round"] = int((yes&~base&(index>24)&(index<121)&(first>30)).sum())
         report["budgets"][average] = stats
+        base = outcomes["serial-round-126"]
+        once = outcomes["early-round-126"]
+        report["extra_comparisons"][average] = dict(serial_native=contrast(base,exact[:,10]),
+            early_native=contrast(once,exact[:,10]),early_serial=contrast(once,base),
+            round_focus=contrast(base,outcomes["serial-focus-126"]))
     return report
 
 

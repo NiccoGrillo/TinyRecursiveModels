@@ -1,0 +1,22 @@
+\head{SYSTEMS CHECK \hfill 12,288 ORIGINALS}
+\section*{Backbone work and elapsed time can disagree}
+\input{depth-plot}
+{\small Left, the three allowed pool budgets at fixed physical width 64. Lines connect measured policies at mean caps of eight, nine and ten. Right, synchronized median milliseconds on GH200 per group of 64. Only the nine-step cap was run live, alongside uniform native nine and sixteen. The learned point averages accuracy across fits. Native timing uses separate blocks.}
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Execution & Solved & Mean work & Median ms & p95 ms & Mean calls\\\midrule
+Native nine &10,108&9.00&191&191&9.0\\
+Native sixteen &10,574&16.00&339&339&16.0\\
+Serial, exit every four &10,774&8.88&493&569&25.2\\
+Serial, every step &10,809&8.79&514&575&25.8\\
+One early pair &10,827&8.86&455&532&23.4\\
+Repeated trials &10,886&8.85&384&461&20.3\\
+Learned &10,905.7&8.86&618&804&33.4\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Why the learned version takes longer.} All active puzzles in a fixed schedule can execute the same action together. When the head splits them into two groups, both groups need dispatches. Compact batches and CPU decisions add overhead. Trials run their two lanes together. Runtimes include scheduling and output transfers. A call means one batched TRM macro regardless of active width.
+
+\textbf{Numerical sensitivity.} Repetition versus per-step serial moved from $+0.28$ points $[-0.10,+0.67]$ at width 64, to $+0.29$ at width 32, to $+0.63$ $[+0.24,+1.02]$ compacted. Compaction changed 425 individual exact indicators for repetition and 465--490 for the learned variants. The live learned advantage over repetition was $+0.16$ $[-0.02,+0.35]$. The primary decision remains tied to width 64. A change in execution can affect the recurrence and the next allocation. It cannot be treated as an independent replication.
+
+\textbf{Budget dependence.} Repetition versus per-step serial gave $-30$, $+34$ and $+106$ solves across the three caps. At the high cap it spent 9.43 steps versus 9.25. This motivated a separate test on new inputs at the native mean ceiling. No selection among these budgets changes the original verdict.

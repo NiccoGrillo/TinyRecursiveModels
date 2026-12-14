@@ -1,0 +1,31 @@
+\head{DEEPER REASONING \hfill SEPARATE DIAGNOSTIC ON THE SAME ORIGINALS}
+\section*{What eventually happens without a fork?}
+A full-width run traced every puzzle, including the easy ones, for 126 native macros with no stopping. At each step we recorded confidence and the number of correct cells. Once a board became exact at or after six, we saw no reversion on any later recorded step. This is a property of the measured run. Wrong cells can still have high confidence for a long time.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Main depth &6&9&16&30&62&126\\\midrule
+Exact out of 12,288 &9,656&10,108&10,574&10,932&11,202&11,413\\
+First seen since previous column & &452&466&358&270&211\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Which trial wins were just faster?} Repeated trials under the earlier nine-step cap solved 212 boards the width-64 parent missed through 30. Of those, 120 appeared on the original path by 126. The other 92 still had no exact grid anywhere from six to 126. The overlap analysis is retrospective. It shows that the two paths can reach different correct answers across puzzles. It says nothing about whether one path understands the other.
+
+\textbf{Should we give the next turn to the most confident survivor?} Compare round robin to letting the most confident active puzzle claim the next four steps repeatedly. Use the same exit and score in both. The cap applies to each 64-board pool, and some stop before using it. These are fixed-width simulations. The ledger charges the full run.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+Mean cap & Policy & Peak allowed & Mean spent & Past depth 30 & Solved\\\midrule
+9 & Serial, round robin &30&8.86&0&10,784\\
+9 & Serial, round robin &126&8.99&122&10,795\\
+9 & Serial, confidence first &126&8.99&346&10,305\\
+16 & Uniform native &16&16.00&0&10,574\\
+16 & Serial, round robin &30&9.79&0&10,932\\
+16 & Serial, round robin &126&15.12&1,349&11,304\\
+16 & Serial, confidence first &126&15.12&1,060&11,115\\
+16 & Early pair, round robin &126&15.03&1,254&11,344\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Two different effects.} Under the sixteen-step ceiling, raising the serial cap from 30 to 126 added 372 solves and used 5.33 additional mean steps. Spreading turns fairly beat concentrating by confidence at the same work by 189 solves, $+1.54$ points $[1.23,1.87]$. Adding one initial pair to round robin gained 57 and lost 17, $+0.33$ points $[0.18,0.48]$. Most of the gain over uniform computation is already available without a branch. Giving a hard puzzle a chance at many turns helps. Letting it monopolize the pool risks delaying others.

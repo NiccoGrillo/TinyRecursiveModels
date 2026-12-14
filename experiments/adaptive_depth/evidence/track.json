@@ -1,0 +1,27 @@
+{
+  "data": {
+    "device": "NVIDIA GH200 120GB",
+    "torch": "2.8.0a0+5228986c39.nv25.05",
+    "sources": {
+      "roll.py": "e4be97736c464a79c0c36975e86f908f2c9ccf0bc72e8023f9977bfef9b45ddd",
+      "PROTOCOL.md": "f6c2613ac0c998bd261ef1b0f5fa4faaaf97ee1b31344ee4915684de4a556bd5",
+      "cohort.json": "a5ec74c9450b9376fb27be827b78f2d09b550e321920ae64ef054b96748d10d0"
+    },
+    "data": "aa7538c424e234e4cc6385c07b42db3e3bf432c84d4281926133839e34aa2bfd",
+    "weights": "20e9dc7ebf83b9b41a8b3f58f5fd94ee3a7eb0b0d245bdeeb14e2f1488d1daaf",
+    "config": "811e64a1fa2e923e601791339b736bb3bab8bd350778ba116908d7965c021777",
+    "fresh": "c66c0c01d061f296ecfeca2456ce52df7555f73c616f9670100d4f4029f88a84"
+  },
+  "outcome": "9c0e454b161f3b3455a212fdc5b3290b26acf6945811015f01af5f3f162fd87b",
+  "fit": "cc6b907bc89762376def3f9931db1bb39ca3cbdf67e93afd0e206ad9fcaca26a",
+  "sources": {
+    "TAIL.md": "d637dbbe007cf87e063a9568d09216094971b3fd7399168c9af1c54c1fabd13e",
+    "tail.slurm": "1ea701cd26793d799f2b0ca55c45e80c79241e7aae195ce8078c8bdb9afd017a",
+    "long_run.py": "4c5adde388ff65b78fa46883ad495a44510892923d80be5ad1482e8ff8a4e84a",
+    "fit.py": "11524360e5b43086f69876ff8badf00716a437eedf38c8d8190f7e3f2e563a72",
+    "roll.py": "e4be97736c464a79c0c36975e86f908f2c9ccf0bc72e8023f9977bfef9b45ddd"
+  },
+  "n": 12288,
+  "elapsed": 531.7910807559965,
+  "peak_cuda": 258960896
+}

@@ -1,0 +1,100 @@
+{
+  "root": "/projects/u6aag/trm-residual/niccogrillo.u6aag/adaptive-depth-13dec-c66c0c01",
+  "execution_revision": "db7675bb50c707c8a0895095ccd355260c0bb657",
+  "packages": {
+    "bank": "20711051fce029a0bd87b5ee39c2c264e8359b57cf551a1d3169dfdb1cfa5a52",
+    "fit": "9c7dbb9a52347a8df1ffe5f3e0bd2dbfb86a872f828a3ca425e91d266956e322",
+    "score": "60358b4ed97df3098b69bf7d4cb91148286dc7b5098ab76125b8f6299f38b820",
+    "tail": "d3a5e5ff603f0d33991025887ef1ec07ce16ef3ade1023595f11879144b81ff1"
+  },
+  "raw": {
+    "9361406/bank.json": "bank.json",
+    "9361626/fit.json": "fit.json",
+    "9362147/outcomes.json.gz": "shard-0.json.gz",
+    "9362148/outcomes.json.gz": "shard-1.json.gz",
+    "9362149/outcomes.json.gz": "shard-2.json.gz",
+    "9362150/outcomes.json.gz": "shard-3.json.gz",
+    "9362359/track.json": "track.json",
+    "9362359/track.npz": "track.npz"
+  },
+  "tar": "68be7875ad6ffe819a782fa35506d85abd24b9481eda3c91c761f583d92ac44b",
+  "jobs": {
+    "9361406": {
+      "state": "COMPLETED",
+      "allocated_seconds": 92,
+      "code": "0:0",
+      "cap_minutes": 12,
+      "start_utc": "2026-12-13T22:54:12",
+      "end_utc": "2026-12-13T22:55:44",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9361626": {
+      "state": "COMPLETED",
+      "allocated_seconds": 33,
+      "code": "0:0",
+      "cap_minutes": 10,
+      "start_utc": "2026-12-13T22:55:51",
+      "end_utc": "2026-12-13T22:56:24",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9362147": {
+      "state": "COMPLETED",
+      "allocated_seconds": 545,
+      "code": "0:0",
+      "cap_minutes": 40,
+      "start_utc": "2026-12-13T22:59:25",
+      "end_utc": "2026-12-13T23:08:30",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9362148": {
+      "state": "COMPLETED",
+      "allocated_seconds": 545,
+      "code": "0:0",
+      "cap_minutes": 40,
+      "start_utc": "2026-12-13T22:59:25",
+      "end_utc": "2026-12-13T23:08:30",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9362149": {
+      "state": "COMPLETED",
+      "allocated_seconds": 553,
+      "code": "0:0",
+      "cap_minutes": 40,
+      "start_utc": "2026-12-13T22:59:25",
+      "end_utc": "2026-12-13T23:08:38",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9362150": {
+      "state": "COMPLETED",
+      "allocated_seconds": 545,
+      "code": "0:0",
+      "cap_minutes": 40,
+      "start_utc": "2026-12-13T22:59:25",
+      "end_utc": "2026-12-13T23:08:30",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9362359": {
+      "state": "COMPLETED",
+      "allocated_seconds": 571,
+      "code": "0:0",
+      "cap_minutes": 30,
+      "start_utc": "2026-12-13T23:01:46",
+      "end_utc": "2026-12-13T23:11:17",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "allocated_gpu_seconds": 2884,
+  "peak_concurrent": 5,
+  "hashes": {
+    "bank.json": "00b29f824fecc4b0b1e32982b3ace09fa9bdd271666cd69c5ee0501993815d35",
+    "fit.json": "cc6b907bc89762376def3f9931db1bb39ca3cbdf67e93afd0e206ad9fcaca26a",
+    "shard-0.json.gz": "28723926a91f73a7d486783ee93e76ebb3c2e4add603fa623347606a7bd19be0",
+    "shard-1.json.gz": "3074d84638201b87776763a62fe2ae7b248e97b2c8b9d5674a8670d594ac7a1a",
+    "shard-2.json.gz": "8e106be644d7406b8dff69769092be826597d000f6a84143178221641f50a98a",
+    "shard-3.json.gz": "2a9401d7e5f639cb32a7dfa23f4d77f5c770a8e406fcfb1fab856165b2b2a1d1",
+    "track.json": "c45858f15407b6bd38d21b105828ab205853c002b711ad18ed5ef63ee8fcaeb8",
+    "track.npz": "9c0e454b161f3b3455a212fdc5b3290b26acf6945811015f01af5f3f162fd87b"
+  },
+  "tail_revision": "d452e77316c601ca95f53240861c251c1526265f",
+  "tail_tar": "911870a786e0feeb851289a1f57d4e05a9b4be4b831e256425da66527b0c7d56"
+}
