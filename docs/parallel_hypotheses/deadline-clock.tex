@@ -1,0 +1,22 @@
+\head{COMPUTE AND REPLICATION \hfill ISAMBARD}
+\section*{What happened when retries could run longer?}
+The first comparison allowed up to sixteen retries. A critic pointed out that even the slowest wide restart call stopped 365 ms before the deadline. We ran a second race on the same inputs. Double the maximum to 32 independent retries in four waves of eight. Repeat the packed trial policy alongside it. Stop giving credit at 1,600 ms as before.
+
+\textbf{Why the restart is strong.} Among 4,096 initial native answers the learned gate accepted all 3,531 correct grids and only one incorrect grid. It reopened the other 564. Those figures are measured after scoring. At run time it sees a learned halt logit. This checkpoint has an effective way to tell when to try again, even without a puzzle verifier.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+At 1,600 ms & Exact & Delivered steps & Through next & Calls\\\midrule
+Packed pair, repeated &3,947&17.19&17.32&82.25\\
+Wide, up to 16 retries &3,954&39.29&39.29&47.08\\
+Wide, up to 32 retries &3,981&44.58&46.57&66.00\\
+\bottomrule\end{tabular}
+\end{center}
+
+\textbf{The stronger rival wins this clock.} At the earlier retry ceiling every per-board correct-cell count and charge matched. All 192 such snapshots arrived within 1,257 ms. The packed rerun gained one and lost one compared with its earlier measurement. The extra waves added 22, 26 and 33 solves and lost none. Packed minus extended restarts was $-0.83$ points $[-1.26,-0.42]$ or 34 fewer solves on average. This difference is exploratory. The original registered comparison remains inconclusive.
+
+\textbf{What the deadline measures.} Only the last full host answer counts. The third column of numbers includes the next action if it crossed the deadline. The longer restart policy did this 86 times out of 192, with maximum overrun 229 ms. Packed trials crossed in 58 of 64 with maximum 37.3 ms. This measures answer availability under speculative execution. A service requiring the GPU to be free at the deadline would need a different controller. The largest delivered physical batches had 128 and 75 rows, respectively.
+
+\textbf{Execution.} Frozen public TRM at step 16,275. Each shard used one NVIDIA GH200 120 GB, PyTorch 2.8.0a0 nv25.05, BF16 and 16 pools of 64. No new training. Jobs 9380026--9380029 and 9395396--9395399 took 2,786 and 1,488 GPU-seconds, 1.187 GPU-hours total. Peak allocated tensor memory was 483 MiB. At most four jobs ran at once. Clock tests include input transfer, random draws, scheduling, selection, the complete host copy and synchronization. Label scoring, warm-up, data generation and queuing are excluded. Both job ledgers include allocated time. The paired intervals use 10,000 resampled pools at seed 14126, with restart seeds averaged within pool. These intervals address puzzle variation given the measured runs.
+
+\textbf{Reproduction.} The registered source and split are pinned in \texttt{ca04c19}. See \href{https://github.com/NiccoGrillo/TinyRecursiveModels/tree/research/parallel-hypotheses/experiments/clocked_trials}{the experiment directory} for protocols, references, job ledgers, file hashes, per-original scores and analysis. We excluded earlier original IDs. Unknown overlap with public pretraining and geometric symmetries remain possible. The old 896-board holdout is sealed.

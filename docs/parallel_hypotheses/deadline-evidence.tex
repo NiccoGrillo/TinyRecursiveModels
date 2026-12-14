@@ -1,0 +1,25 @@
+\head{REGISTERED RESULTS \hfill 4,096 NEW SUDOKU ORIGINALS}
+\section*{Less recurrent work can still take longer}
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Policy & Exact & \% & Steps & Calls & Median ms\\\midrule
+\multicolumn{6}{l}{\textit{Last host answer within 1,600 ms per 64}}\\
+Packed pair &3,947&96.36&17.22&82.8&1,583\\
+Packed single &3,936&96.09&17.46&81.8&1,584\\
+Adaptive serial &3,765&91.92&14.85&86.3&1,592\\
+Sequential GAR &3,833.3&93.59&22.16&79.6&1,459\\
+Wide GAR &3,954.0&96.53&39.29&47.1&1,019\\\midrule
+\multicolumn{6}{l}{\textit{At most 1,024 active steps per 64, no deadline}}\\
+Pair &3,883&94.80&14.45&79.8&1,482\\
+Alternating single &3,890&94.97&14.44&106.8&2,057\\
+Adaptive serial &3,760&91.80&14.96&98.3&1,794\\
+Pooled GAR &3,826.3&93.42&14.84&92.0&1,704\\
+Native sixteen &3,531&86.21&16.00&16.0&336\\
+\bottomrule\end{tabular}
+\end{center}
+\input{deadline-plot}
+{\footnotesize Steps are mean active row-steps per puzzle. Calls count successive batched macros per pool. The red crosses show sequential GAR on the left and its pooled adaptation on the right. Paired and single overlap at the work ceiling. The lines join four measured deadlines.}
+
+\textbf{Primary.} Pairs minus wide GAR averaged $-0.17$ percentage points, 95\% interval $[-0.63,+0.28]$. Gains/losses were 57/67, 52/57 and 58/64. Pairs beat sequential GAR by $2.78$ points and serial by $4.44$. Wide GAR finished by 1,235 ms on every run. Completing sequential GAR took a median 4,813 ms and averaged 3,945.7 exact at 30.69 steps.
+
+\textbf{Matched ceiling.} Pairs gained 145 and lost 22 against serial, $+3.00$ points $[2.37,3.66]$. Against pooled GAR the net was $+59,+62,+49$, or $+1.38$ points $[0.82,1.94]$. Against the alternating single the pair gained 38, lost 45 and scored $-0.17$ points $[-0.63,+0.29]$. We retain the work result and reject a preference for simultaneous guesses on accuracy.

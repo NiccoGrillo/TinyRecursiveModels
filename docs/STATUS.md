@@ -1,6 +1,10 @@
 # Status
 
-## 14 December 2026 · Parallel hypotheses
+## 14 December 2026 · Timed trials and restarts
+
+See the [notebook](parallel_hypotheses/notebook.pdf), [current decision](parallel_hypotheses/STATUS.md) and [experiment](../experiments/clocked_trials/README.md). On another 4,096 certified Sudoku originals, repeated pairs reached 3,883 vs 3,760 for adaptive serial and 3,826 on average for pooled restarts under the same sixteen-step mean ceiling. Alternating single trials reached 3,890. At the registered 1.6 seconds per 64, packed trials scored 3,947 vs 3,954 for parallel restarts. The deadline advantage failed. Using disagreement between released trials to choose the next location also failed against simpler controls. A same-input follow-up found that plausible digits beat lower-ranked ones by 1.68 points. With up to 32 retries the parallel restart baseline reached 3,981 vs 3,947 for packed trials. Keep the positive fixed-work result distinct from joint inference. All eight jobs completed on Isambard. The 896-board holdout stays sealed.
+
+## 14 December 2026 · Earlier depth study
 
 See the [updated research notebook](parallel_hypotheses/notebook.pdf), [branch decisions](parallel_hypotheses/STATUS.md) and [adaptive-depth evidence](../experiments/adaptive_depth/README.md). On 12,288 Sudoku originals the fitted timing head failed against simple schedules. On 4,096 new puzzles under a sixteen-macro mean ceiling, repeated trial pairs with protected depth solved 3,856 versus 3,745 for per-step adaptive serial and 3,505 for native TRM. The benefit survived compact execution. Median live time was lower than adaptive serial and substantially higher than native sixteen. This tests search with a frozen checkpoint. No evidence of communication between incomplete paths, cross-model superiority or Maze transfer is claimed. A post hoc test on the same inputs found that alternating the rank of one guess every two main steps also reached 3,856 at fixed width. Favor repeated attempts as the working explanation. The two-copy schedule ran faster than that denser single-copy comparator. All fifteen one-GPU Isambard jobs in this study completed in 5,383 GPU-seconds in total. The original 896-board holdout stays sealed.
 

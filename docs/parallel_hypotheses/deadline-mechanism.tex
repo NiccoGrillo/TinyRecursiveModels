@@ -1,0 +1,23 @@
+\head{SAME-INPUT CHALLENGE \hfill EXPLORATORY FOLLOW-UP}
+\section*{Does it matter which digit we try?}
+A critic proposed that any disturbance to an ambiguous position could break the solver's commitment. We changed the intervention and kept the two copies, their starting point, the duration, the restored clues, the answer reader and the work ceiling. The following comparisons were specified after the preceding results and use the same puzzles.
+
+\textbf{Three replacements.} First, sample two different digits from the other seven. This leaves even the encoding path unchanged. Second, let $\delta_1,\delta_2\in\mathbb R^{512}$ be the changes in the input embedding induced by the two leading digits. Draw a diagonal matrix $D$ with independent entries $\pm1$ and apply it to both displacements. Since $D^\top D=I$, dot products and hence lengths and distances are preserved before casting. This changes their alignment with the trained model. Third, randomize only the private answer vector at that position, retaining its norm and the entire low state. This last control uses a different channel.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Intervention & First, of 867 & Final, of 4,096 & Mean steps & Top two minus row, pp\\\midrule
+Top two digits &197&3,883&14.45&---\\
+Two of the other seven &152.0&3,814.3&14.96&$+1.68\ [1.14,2.21]$\\
+Signed displacements &124.3&3,717.0&15.36&$+4.05\ [3.40,4.71]$\\
+Local answer reset &132.3&3,735.3&15.27&$+3.61\ [2.99,4.22]$\\
+\bottomrule\end{tabular}
+\end{center}
+
+\textbf{The cleanest comparison.} Of 1,100 continuing parents, 867 had an incorrect answer at step six. With identical histories at that first fork, the leading guesses bought $+5.19$ points $[2.76,7.70]$ over lower-ranked digits. Later exits, batch shapes and allocations can differ. The final paired gains/losses over the three seeds were 102/28, 93/36 and 109/34. Even the lower-ranked digits beat adaptive serial by $1.33$ points $[0.81,1.84]$. Randomized internal edits both trailed serial. Relative errors after rounding stayed below $0.00079$ for displacement lengths and separation, and $0.00058$ for reset norms.
+
+\textbf{Where the gains came from.} Of 304 wins counted across puzzle--seed comparisons against the other seven digits, 39 ended with an answer saved from the first pair and 255 from a later pair. Only ten ended on the parent. Puzzles can count more than once. This locates the winning answers but cannot isolate later selection effects. The reference work schedule reproduced the original step charges, main depths and correct-cell counts on every puzzle.
+
+\textbf{A counterexample.} On \texttt{5d24928eb3cecd1f}, all three lower-ranked runs solved in 34 charged steps. The leading pair still had only 42 correct cells after 110. Across the cohort, 56 puzzles favored the leading pair against every seed and 15 went the other way. The model's ranking helps choose useful interventions. Its two private copies never had to communicate to produce this gain.
+
+\textbf{A lower bound on recovery.} On \texttt{2c7fe2cea098342d}, the parent started with 79 cells correct. Both leading and lower-ranked pairs saved an exact grid immediately after release. This happened with at least one lower-ranked draw on 107 of the 197 immediate leading-pair successes, and with all three on 73. The two sets of tried digits at this first site are disjoint. Only one digit matches the reference. Since the saved parent was incorrect, at least one successful copy on each of those 107 puzzles must have been given a wrong digit. This proves recovery after a misleading input. It leaves open whether the disturbance helped or the solver would have recovered anyway.

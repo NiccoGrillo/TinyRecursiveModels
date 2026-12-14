@@ -1,0 +1,60 @@
+{
+  "root": "/projects/u6aag/trm-residual/niccogrillo.u6aag/clocked-trials-14dec-54660b07",
+  "execution_revision": "ca04c1975fbe595d86737844b20a100759c51f9f",
+  "packages": {
+    "score": "309d209bfd7504b4366ed078150912dd01260959fe944618b8e5f4cf56f2b94a"
+  },
+  "raw": {
+    "9380026/observations.json.gz": "shard-0.json.gz",
+    "9380027/observations.json.gz": "shard-1.json.gz",
+    "9380028/observations.json.gz": "shard-2.json.gz",
+    "9380029/observations.json.gz": "shard-3.json.gz"
+  },
+  "tar": "060cfe996cde57ffc543165a3db85579b2b2f9c728c24bf0c506c10809ee4d07",
+  "jobs": {
+    "9380026": {
+      "state": "COMPLETED",
+      "allocated_seconds": 696,
+      "code": "0:0",
+      "cap_minutes": 55,
+      "start_utc": "2026-12-14T09:34:45",
+      "end_utc": "2026-12-14T09:46:21",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9380027": {
+      "state": "COMPLETED",
+      "allocated_seconds": 692,
+      "code": "0:0",
+      "cap_minutes": 55,
+      "start_utc": "2026-12-14T09:34:45",
+      "end_utc": "2026-12-14T09:46:17",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9380028": {
+      "state": "COMPLETED",
+      "allocated_seconds": 702,
+      "code": "0:0",
+      "cap_minutes": 55,
+      "start_utc": "2026-12-14T09:34:45",
+      "end_utc": "2026-12-14T09:46:27",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9380029": {
+      "state": "COMPLETED",
+      "allocated_seconds": 696,
+      "code": "0:0",
+      "cap_minutes": 55,
+      "start_utc": "2026-12-14T09:34:45",
+      "end_utc": "2026-12-14T09:46:21",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "allocated_gpu_seconds": 2786,
+  "peak_concurrent": 4,
+  "hashes": {
+    "shard-0.json.gz": "bbc1e3b450ba7bf1cd4d782275c925a319187715abb0502bd99d117c3c55465e",
+    "shard-1.json.gz": "d1c8a6d6ba025089a75d2bd6042a891beff704f0d0d9dc758cfc88f9cf7b039b",
+    "shard-2.json.gz": "eceea24daf38ce9d4458e207b11f5d7a791fc58b4f6479d7a47b4c9abcc61e90",
+    "shard-3.json.gz": "93d319323c530cd8b4b82544171fb9faea8b510872430ba0a3ccd316e16fe345"
+  }
+}

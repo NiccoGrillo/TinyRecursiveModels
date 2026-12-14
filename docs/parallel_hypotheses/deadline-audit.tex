@@ -1,0 +1,22 @@
+\head{INTERVENTION AND REVIEW \hfill WHAT SURVIVED?}
+\section*{A change of location is insufficient evidence}
+\textbf{An actual failure.} On \texttt{763509581527f61a} the four shortlisted sites in order of increasing margin gave 47, 57, 47 and 81 correct cells when tested from the very same history. Disagreement chose the first. The parent's movement chose the fourth. In the separate live run, the disagreement policy finished with 47 after 106 steps. Simple repetition reached 81 after 34. A large response may locate a sensitive cell while overlooking a productive choice.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Location rule & At fork, of 582 & Live, of 4,096 & Response minus live row, pp\\\midrule
+Released disagreement &78&3,893&---\\
+Parent movement &90&3,898&$-0.12\ [-0.68,+0.44]$\\
+Exclude last site &81&3,880&$+0.32\ [-0.17,+0.81]$\\
+Permute ranks &88.17&3,882&$+0.27\ [-0.22,+0.76]$\\
+Ordinary repetition &---&3,883&$+0.24\ [-0.24,+0.73]$\\
+\bottomrule\end{tabular}
+\end{center}
+
+\textbf{Fixed history.} Of 588 funded second decisions, six had an earlier exact candidate. On the other 582, the response rule changed 423 choices versus parent motion, gaining 35 solves and losing 47. Its deficit against expected rank permutation was $1.75$ points, interval for the signed difference $[-3.52,+0.15]$. Permuting across all funded histories instead gave 87.77 expected, with difference $-1.68$ $[-3.45,+0.23]$. Live shuffling is a separate randomized trajectory. No solution information entered any live decision.
+
+\textbf{A critic's counterexample.} Always choosing each rank in turn across the 582 would give 81, 96, 94 or 88 correct. The second rank alone looks better than the proposed rule. This comparison was suggested after scoring. An oracle that knows which choice succeeds could reach 223. Exactly 139 puzzles had one successful choice, 48 had two, 20 had three and 16 had four. No choice worked on 359.
+
+\textbf{Why 223 overstates the opportunity.} Fixed-width and compact evaluation funded 588 and 583 second decisions with only 559 in common. Numerical changes can alter the entire allocation. Of the 223 with an immediate success available, only 30 were missed by the live repeated pair and just 17 by both live pair and single. This overlap is descriptive. It cannot predict how a new policy would redistribute the budget.
+
+\textbf{Decision.} Close the disagreement rule. A learned model would have to extract useful information beyond what a single path, independently scored copies and a simple change of site provide. The strongest rival explanation remains repeated perturbation and selection.

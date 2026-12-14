@@ -1,0 +1,29 @@
+\begin{center}\small
+\begin{tikzpicture}
+\begin{axis}[width=.485\linewidth,height=5.1cm,enlarge x limits=.1,enlarge y limits=.14,tick label style={font=\scriptsize},scaled ticks=false,ylabel={Exact (\%)},ymajorgrids=true,grid style={black!9},axis line style={black!40},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},xticklabel style={/pgf/number format/1000 sep={}},xlabel={Deadline per 64 (ms)},
+xtick={800,1200,1600,2000}]
+\addplot[ink,semithick,mark=square*,mark size=2.1pt,mark options={solid,fill=ink}] coordinates {(800.000,94.3848) (1200.000,95.8008) (1600.000,96.3623) (2000.000,96.7529)};
+\addplot[teal!85!black,semithick,mark=triangle*,mark size=2.1pt,mark options={solid,fill=teal!85!black}] coordinates {(800.000,94.0674) (1200.000,95.4590) (1600.000,96.0938) (2000.000,96.6797)};
+\addplot[black!50,semithick,mark=diamond*,mark size=2.1pt,mark options={solid,fill=black!50}] coordinates {(800.000,89.9170) (1200.000,91.0156) (1600.000,91.9189) (2000.000,92.4316)};
+\addplot[orange!85!black,semithick,mark=*,mark size=2.1pt,mark options={solid,fill=orange!85!black}] coordinates {(800.000,92.9362) (1200.000,96.5169) (1600.000,96.5332) (2000.000,96.5332)};
+\addplot[red!75!black,semithick,mark=x,mark size=2.1pt,mark options={solid,fill=red!75!black}] coordinates {(800.000,90.1042) (1200.000,92.6025) (1600.000,93.5872) (2000.000,94.1895)};
+\end{axis}
+\end{tikzpicture}%
+\begin{tikzpicture}
+\begin{axis}[width=.485\linewidth,height=5.1cm,enlarge x limits=.1,enlarge y limits=.14,tick label style={font=\scriptsize},scaled ticks=false,ylabel={Exact (\%)},ymajorgrids=true,grid style={black!9},axis line style={black!40},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},xticklabel style={/pgf/number format/1000 sep={}},xlabel={Charged steps per original},
+]
+\addplot[ink,only marks,mark=square*,mark size=2.1pt,mark options={solid,fill=ink}] coordinates {(14.450,94.7998)};
+\addplot[teal!85!black,only marks,mark=triangle*,mark size=2.1pt,mark options={solid,fill=teal!85!black}] coordinates {(14.444,94.9707)};
+\addplot[black!50,only marks,mark=diamond*,mark size=2.1pt,mark options={solid,fill=black!50}] coordinates {(14.957,91.7969)};
+\addplot[red!75!black,only marks,mark=x,mark size=2.1pt,mark options={solid,fill=red!75!black}] coordinates {(14.837,93.4163)};
+\addplot[violet,only marks,mark=star,mark size=2.1pt,mark options={solid,fill=violet}] coordinates {(16.000,86.2061)};
+\end{axis}
+\end{tikzpicture}%
+\par\footnotesize
+\tikz[baseline=-.5ex]\draw[ink,thick] plot[mark=square*,mark size=2pt] coordinates {(0,0)}; Paired\enspace
+\tikz[baseline=-.5ex]\draw[teal!85!black,thick] plot[mark=triangle*,mark size=2pt] coordinates {(0,0)}; Single\enspace
+\tikz[baseline=-.5ex]\draw[black!50,thick] plot[mark=diamond*,mark size=2pt] coordinates {(0,0)}; Serial\enspace
+\tikz[baseline=-.5ex]\draw[orange!85!black,thick] plot[mark=*,mark size=2pt] coordinates {(0,0)}; Wide GAR\enspace
+\tikz[baseline=-.5ex]\draw[red!75!black,thick] plot[mark=x,mark size=2pt] coordinates {(0,0)}; Sequential or pooled GAR\enspace
+\tikz[baseline=-.5ex]\draw[violet,thick] plot[mark=star,mark size=2pt] coordinates {(0,0)}; Native\enspace
+\end{center}

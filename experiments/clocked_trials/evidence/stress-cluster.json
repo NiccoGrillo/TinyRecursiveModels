@@ -1,0 +1,61 @@
+{
+  "root": "/projects/u6aag/trm-residual/niccogrillo.u6aag/clocked-trials-14dec-54660b07",
+  "source_base_revision": "ca04c1975fbe595d86737844b20a100759c51f9f",
+  "packages": {
+    "base": "309d209bfd7504b4366ed078150912dd01260959fe944618b8e5f4cf56f2b94a",
+    "extension": "f1679b86b02494a637729629da6a6d2fefbec40a3f7c226bd6101016852fcf20"
+  },
+  "raw": {
+    "9395396/stress.json.gz": "stress-0.json.gz",
+    "9395397/stress.json.gz": "stress-1.json.gz",
+    "9395398/stress.json.gz": "stress-2.json.gz",
+    "9395399/stress.json.gz": "stress-3.json.gz"
+  },
+  "tar": "0155f4dbc163e7beafb7e0e389e190377e55217c810816271a9fbb912839f53f",
+  "jobs": {
+    "9395396": {
+      "state": "COMPLETED",
+      "allocated_seconds": 332,
+      "code": "0:0",
+      "cap_minutes": 30,
+      "start_utc": "2026-12-14T14:24:46",
+      "end_utc": "2026-12-14T14:30:18",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9395397": {
+      "state": "COMPLETED",
+      "allocated_seconds": 388,
+      "code": "0:0",
+      "cap_minutes": 30,
+      "start_utc": "2026-12-14T14:24:46",
+      "end_utc": "2026-12-14T14:31:14",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9395398": {
+      "state": "COMPLETED",
+      "allocated_seconds": 382,
+      "code": "0:0",
+      "cap_minutes": 30,
+      "start_utc": "2026-12-14T14:24:46",
+      "end_utc": "2026-12-14T14:31:08",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9395399": {
+      "state": "COMPLETED",
+      "allocated_seconds": 386,
+      "code": "0:0",
+      "cap_minutes": 30,
+      "start_utc": "2026-12-14T14:24:46",
+      "end_utc": "2026-12-14T14:31:12",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "allocated_gpu_seconds": 1488,
+  "peak_concurrent": 4,
+  "hashes": {
+    "stress-0.json.gz": "ff43661c0b27074136d7a2f4894571211786236871f21f86d38be2cc1128dce8",
+    "stress-1.json.gz": "af56a73a3e9e8d27f5a16e895f7663e4c98e97d2bace3875e63abe267b77adbf",
+    "stress-2.json.gz": "0a9f749470038c7fb35601b7b93fe06094e0bbc2f6230bd5e946f81670a38764",
+    "stress-3.json.gz": "ad492db8385f23e27c4aeeb3dbf51194b775af0d93750d63b1ae13a349f7e8ff"
+  }
+}
