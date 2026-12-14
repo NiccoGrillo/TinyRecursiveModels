@@ -1,0 +1,10 @@
+\section*{Can a failed trial point to the next useful step?}
+The solver can commit to the wrong digit for hundreds of internal updates. Our last study found two useful responses. Recycle computation from easy puzzles to give harder ones a longer uninterrupted path. Periodically test a tentative digit on a private copy, then release it and check the resulting whole answer. Repeated trials beat adaptive serial by 111 solves on 4,096 puzzles. A single copy tested frequently matched the pair. Both cost substantial wall time.
+
+\textbf{First decision.} Does that behavior survive a stronger baseline under a real deadline? A competing solver can discard its current internal computation and restart rejected cases many times in parallel. We now compare both approaches at 1.6 seconds per group of 64, then separately at 1,024 charged steps. The original 896-board holdout remains closed.
+
+\textbf{New operation.} A trial can be incorrect and still reveal something useful. If two guesses cause a large change at a different position, that position may deserve the next trial. Store only the locations and magnitudes of these responses, then let the ordinary solver continue. Later it can revisit one of those sites with a different context. We test this against ordinary repetition and matched controls that remove the information about where a previous trial mattered.
+
+\textbf{What would change our minds.} If independent restarts win at matched time, use them as the baseline for any future architecture. If shuffling the location signals works equally well, simple diversification can explain the apparent information gain. The two questions are separate. Success at one cannot rescue failure at the other.
+
+The comparisons use a fresh, disjoint sample of 4,096 certified originals, entirely on the full-size frozen public TRM. No new weights were fitted. The following two pages specify the locked methods. The earlier studies follow with their original decisions.

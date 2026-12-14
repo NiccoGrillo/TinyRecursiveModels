@@ -1,0 +1,15 @@
+\head{ARCHITECTURE TEST \hfill CAN ONE UNSUCCESSFUL TRIAL DIRECT ANOTHER?}
+\section*{Passing a location signal between trials}
+\textbf{What was missing.} Retrying a plausible digit can release a stalled solver. The previous branch grids could be kept as candidate answers, yet neither affected the next question. Here a pair of trials determines which part of the input will be tested later. The high and low recurrent states of the parent remain untouched.
+
+\textbf{Worked example.} Imagine that neither guess solves the puzzle. After removing the guesses, compare the two released digit distributions at every blank. The parent meanwhile advances four ordinary steps. Exclude the previous provisional site. At the four currently most ambiguous sites, suppose the gaps between the two leading digits are $(.02,.04,.05,.09)$. Their previous responses were $(.01,.02,.56,.05)$. A margin rule tests the first site. The new rule tests the third, using its current leading digits. The values illustrate the mechanism.
+
+\textbf{The interface.} Let $p^+,p^-\in[0,1]^{81\times9}$ be the digit masses after release, using StableMax normalized over all eleven classes. Save one scalar per site
+\[
+ r_i=\tfrac12\sum_{d=1}^9 |p^+_{id}-p^-_{id}|,\qquad i=1,\ldots,81.
+\]
+Let $S$ contain the four eligible blanks with smallest current top-two margin. Choose $\arg\max_{i\in S}r_i$ with ties broken by margin order. Replace $r$ after the next pair. The rule has no learned parameters. It needs a set of mutable positions and per-symbol probabilities. No Sudoku relation enters. Neither a reference solution nor a signal identifying failure is available online.
+
+\textbf{The shortcut to beat.} Any change of site could help. Compare ordinary repetition, excluding only the previous site, the parent's own two-step probability motion, and permuting the chosen margin ranks among eligible peers each round. Each policy incurs its own future cost. Shuffling can change who exits, so it tests the whole policy.
+
+\textbf{A controlled intervention.} Separately freeze the history at the second funded fork and run every shortlisted pair at the same physical width. For each eligible board $i$, record whether rank $j$ returns an exact saved answer, $Y_{ij}\in\{0,1\}$. If fraction $f_j$ of a pool chooses rank $j$, the exact expected solve total after permuting ranks is $\sum_i\sum_j f_jY_{ij}$. This follows by linearity since every row has marginal probability $f_j$. Filter only for diagnosis to histories without an earlier exact candidate. The rule must beat this control and all policy rivals. Even a gain would establish where to look next, leaving the stronger claim of joint deduction open.
