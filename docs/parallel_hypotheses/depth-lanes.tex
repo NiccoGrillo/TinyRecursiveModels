@@ -1,0 +1,30 @@
+\head{SINGLE-COPY TEST \hfill FOLLOW-UP ON THE SAME 4,096 ORIGINALS}
+\section*{Does the second guess earn its place?}
+\textbf{Why ask?} Each pair costs four steps. One copy costs two. We can spend the difference on deeper reasoning, or revisit the parent twice as often. Compare the most likely digit, the next most likely, and a policy alternating those ranks starting with the leader. All use the same uncertain site, inputs, stopping and answer rule. Repetition and the singles compete under the same cap. The choice of this test followed the high-budget result.
+
+\begin{center}\small
+\begin{tabular}{llr}\toprule
+Policy & One stretch of work & Steps\\\midrule
+Pair & Both guesses from one state, four main steps &8\\
+Single, spacing four & One guess, four main steps &6\\
+Single, spacing two & One guess, two main steps, repeat once &8\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\small
+\begin{tabular}{lccccc}\toprule
+& \multicolumn{2}{c}{Fixed width 64} & \multicolumn{3}{c}{Live, active rows only}\\
+Action & Solved & Pair minus row, pp & Solved & Steps & Median ms\\\midrule
+Pair &3,856& -- &3,848&14.67&1,654\\
+Leader, four &3,820&$+0.88\ [0.44,1.32]$&3,826&14.83&2,175\\
+Runner-up, four &3,833&$+0.56\ [0.20,0.95]$&3,827&14.82&2,135\\
+Alternate, four &3,819&$+0.90\ [0.42,1.39]$&3,820&14.88&2,113\\
+Leader, two &3,851&$+0.12\ [-0.46,0.71]$&3,866&14.50&2,164\\
+Runner-up, two &3,866&$-0.24\ [-0.73,0.24]$&3,852&14.48&2,251\\
+Alternate, two &3,856&$0.00\ [-0.56,0.59]$&3,861&14.43&2,144\\
+\bottomrule\end{tabular}
+\end{center}
+\textbf{What the second guess contributes.} Among 1,107 active puzzles and the 4,885 pairs actually purchased at fixed width, only the leading lane ever solved 218, only the second solved 219, both did on 281 and neither solved 389. These are counts on the pair's visited states. A single lane can visit different states. Alternating one trial every two steps gained 46 and lost 46 relative to the pair. Frequent single trials removed the evidence that two simultaneous hypotheses are necessary for accuracy.
+
+\textbf{Where parallelism helps.} Both policies could spend eight steps on two guesses and four ordinary steps. Two guesses sharing a parent can run together. The pair took 82.1 dispatches per pool on average versus 105.7 for the dense alternating rule. It ran faster in 59 of 64 pools. This follow-up reproduced the original paired outputs, saved indices, depth and work on every board in each execution mode. Its independent timing sample explains the slight change in median. These timings include scheduling and readout.
+
+\textbf{Next test.} Compare trial schedules to independent restarts at equal measured time and backbone work on untouched puzzles. A learned model would need to exploit information from a failed trial that an equally informed candidate selector cannot use. Until then, regard this as evidence for repeated search with a protected parent.

@@ -1,0 +1,60 @@
+{
+  "root": "/projects/u6aag/trm-residual/niccogrillo.u6aag/adaptive-depth-13dec-c66c0c01",
+  "execution_revision": "879b2655ccaa8163d2ca0fec239416d4146467d2",
+  "packages": {
+    "score": "19aaa08c16cb28daae4dc1335d31e32b944c5162f52067e0c6927b3a5c0a7e2d"
+  },
+  "raw": {
+    "9379382/lanes.json.gz": "lanes-0.json.gz",
+    "9379383/lanes.json.gz": "lanes-1.json.gz",
+    "9379384/lanes.json.gz": "lanes-2.json.gz",
+    "9379385/lanes.json.gz": "lanes-3.json.gz"
+  },
+  "tar": "c7d3b86a31239c964b208ff456828fbd5919ddb7796a5f3cadc26f133b318f21",
+  "jobs": {
+    "9379382": {
+      "state": "COMPLETED",
+      "allocated_seconds": 308,
+      "code": "0:0",
+      "cap_minutes": 24,
+      "start_utc": "2026-12-14T09:00:40",
+      "end_utc": "2026-12-14T09:05:48",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9379383": {
+      "state": "COMPLETED",
+      "allocated_seconds": 321,
+      "code": "0:0",
+      "cap_minutes": 24,
+      "start_utc": "2026-12-14T09:00:40",
+      "end_utc": "2026-12-14T09:06:01",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9379384": {
+      "state": "COMPLETED",
+      "allocated_seconds": 316,
+      "code": "0:0",
+      "cap_minutes": 24,
+      "start_utc": "2026-12-14T09:00:40",
+      "end_utc": "2026-12-14T09:05:56",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9379385": {
+      "state": "COMPLETED",
+      "allocated_seconds": 301,
+      "code": "0:0",
+      "cap_minutes": 24,
+      "start_utc": "2026-12-14T09:00:40",
+      "end_utc": "2026-12-14T09:05:41",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "allocated_gpu_seconds": 1246,
+  "peak_concurrent": 4,
+  "hashes": {
+    "lanes-0.json.gz": "a84a7e33df54531c628265dfb9e24365c44d6a821cad8523771f68e95a09ff4f",
+    "lanes-1.json.gz": "cb934ce14221b17a5288ddb04afc3802f4ae7a52c6de5832aa5ff4a33a8463ad",
+    "lanes-2.json.gz": "0f117deade30b3b49c1a21cd62463e196b308c07771d3c4c9ff0a90bac2c1776",
+    "lanes-3.json.gz": "86e985c8dc596fda6bd9b8ab7c3a2215d903b2a2de5322a344f096e174ea47a8"
+  }
+}

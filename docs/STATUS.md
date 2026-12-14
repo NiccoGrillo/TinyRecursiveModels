@@ -1,5 +1,9 @@
 # Status
 
+## 14 December 2026 · Parallel hypotheses
+
+See the [updated research notebook](parallel_hypotheses/notebook.pdf), [branch decisions](parallel_hypotheses/STATUS.md) and [adaptive-depth evidence](../experiments/adaptive_depth/README.md). On 12,288 Sudoku originals the fitted timing head failed against simple schedules. On 4,096 new puzzles under a sixteen-macro mean ceiling, repeated trial pairs with protected depth solved 3,856 versus 3,745 for per-step adaptive serial and 3,505 for native TRM. The benefit survived compact execution. Median live time was lower than adaptive serial and substantially higher than native sixteen. This tests search with a frozen checkpoint. No evidence of communication between incomplete paths, cross-model superiority or Maze transfer is claimed. A post hoc test on the same inputs found that alternating the rank of one guess every two main steps also reached 3,856 at fixed width. Favor repeated attempts as the working explanation. The two-copy schedule ran faster than that denser single-copy comparator. All fifteen one-GPU Isambard jobs in this study completed in 5,383 GPU-seconds in total. The original 896-board holdout stays sealed.
+
 ## 13 December 2026 · Parallel hypotheses
 
 Read the [living notebook](parallel_hypotheses/notebook.pdf) and [branch record](parallel_hypotheses/STATUS.md). The [workspace synthesis study](../experiments/workspace_synthesis/README.md) trained four equal-sized additions to the full public TRM on Isambard. In an independent 4,096-board replication, the trained writer tied its crossed-association control on average. Equal split reached 3,579 and serial 3,552. Its small aggregate advantage came from early candidate coverage. Close the tested writer and allocator. All eleven single-GH200 jobs completed, with no pending work. Future model training belongs on Isambard. The original residual study and the 896-board holdout remain separate.

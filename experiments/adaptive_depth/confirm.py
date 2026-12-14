@@ -151,6 +151,11 @@ def analyze(parts):
     report["diagnostics"]["overlap"] = dict(
         gain=int((gained["fixed"]&gained["live"]).sum()),
         loss=int((lost["fixed"]&lost["live"]).sum()))
+    unique = gained["fixed"]&gained["live"]
+    for table in tables.values():
+        for arm in ("sites","other"):
+            unique &= table[arm][:,0]!=81
+    report["diagnostics"]["overlap"]["beats_sites_and_other"] = int(unique.sum())
     report["diagnostics"]["depth_shortfall_fixed"] = int((lost["fixed"]&
         (tables["fixed"]["cycle"][:,2]<first)).sum())
     dt = np.concatenate([r["ms"]["cycle"] for r in parts])-np.concatenate([r["ms"]["every"] for r in parts])

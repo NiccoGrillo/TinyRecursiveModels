@@ -1746,7 +1746,8 @@
     },
     "overlap": {
       "gain": 57,
-      "loss": 0
+      "loss": 0,
+      "beats_sites_and_other": 1
     },
     "depth_shortfall_fixed": 14,
     "cost": {
