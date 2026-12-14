@@ -1,0 +1,28 @@
+{
+  "shard": 0,
+  "parts": {
+    "test": {
+      "first": 0,
+      "n": 12288,
+      "stages": [
+        0,
+        1820
+      ],
+      "paid": 540928,
+      "sha": "1ad13872d1ea25e61cdc74da1f979a3f091c0ac4f74e0a093a6c323aad44752e",
+      "source": "515a9474f9634a36d002101780e2c818b6dff9edc30651a98450c1734c2cdad8"
+    }
+  },
+  "sources": {
+    "bank.py": "7855472b0239913b7e8942b11bbd697865b2f0772f0b191499dd33b274a10a4e",
+    "bank.slurm": "1314e3f6baa028b9cf74e988d00dd6dcc32b1d48b1fa0862b44153602c912348",
+    "audit.py": "9461f7d2ea38e51e4a3335c548d8496c93039d7cac2c9f4d145b70fd91de4f7e",
+    "cohort.json": "90691401532fb75ce32fe68785c7865161f9ea5bfe55cc7dcb2b9400080df021",
+    "DESIGN.md": "88b6d05598342b1477cb8faeeb057751ac60a57bd95b6e45a670f49be85107eb"
+  },
+  "checkpoint": "20e9dc7ebf83b9b41a8b3f58f5fd94ee3a7eb0b0d245bdeeb14e2f1488d1daaf",
+  "torch": "2.8.0a0+5228986c39.nv25.05",
+  "device": "NVIDIA GH200 120GB",
+  "seconds": 179.55544649701915,
+  "peak_cuda": 293061120
+}

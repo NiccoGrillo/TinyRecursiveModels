@@ -1,0 +1,19 @@
+\head{LEARNED TRIAL CHOICES \hfill 14 DECEMBER 2026}
+\section*{Can a model learn which digits belong together?}
+\textbf{The missing operation.} The previous rule discarded the direction of a trial's response. If supplying a 4 at one cell makes the solver favor a 3 at a second cell and a 9 at a third, perhaps the latter two values should be tested together. An alternative explanation is that the solver already knew their relation. A parent-only policy gets access to the same actions and the same training outcomes.
+
+\textbf{One loop.} Use the usual two probes at step six. Score their answers only after removing the temporary digit. Advance the original path four steps. If a board still needs work at step ten, identify the four most ambiguous blanks. Suppose two have respective leaders and runners-up $(3,7)$ and $(1,9)$. The table shows three choices in a sixteen-action menu. Each costs four row-steps, with one provisional and one released step per copy.
+
+\begin{center}\small
+\begin{tabular}{lccr}\toprule
+Action & Copy A & Copy B & Number available\\\midrule
+Try one site & $(3,\cdot)$ & $(7,\cdot)$ & 4\\
+Try two, aligned & $(3,1)$ & $(7,9)$ & 6\\
+Try two, crossed & $(3,9)$ & $(7,1)$ & 6\\\bottomrule
+\end{tabular}
+\end{center}
+The dot leaves the other blank untouched. For a given pair of sites the last two actions try exactly the same four digits. Only the associations differ. This is a more precise intervention than letting a controller choose any location and then crediting it for better pairings.
+
+\textbf{What reaches the chooser.} Let $p_t\in[0,1]^{81\times9}$ be the nine digit masses on the unedited path at macro $t$. Let $p^A,p^B$ be the two released predictions at $t-2$. For the decision at $t$ the model sees the three parent views $p_{t-4},p_{t-2},p_t$ and signed changes $p^A-p_{t-2},p^B-p_{t-2}$. The 81 cell tokens also identify blanks, the previous site, the shortlist and the stage. Eight query tokens describe two candidate symbols at each of the four sites, including their equality to other candidates. No Sudoku relation, puzzle ID, target, archive score or future readout is supplied.
+
+\textbf{Architecture.} Three attention blocks of width 128 with four heads process the 89 tokens. A shared network scores a proposed copy from two query vectors, their product and absolute difference. Duplicate a query for single-site copies. A second network reads the two copy representations' mean and absolute difference. Average logits across both orders of the old trials. The 621,060 trained parameters include a digit head for auxiliary supervision. Only the next action can change. Every arm retains the same earlier answers and unaltered recurrent states.

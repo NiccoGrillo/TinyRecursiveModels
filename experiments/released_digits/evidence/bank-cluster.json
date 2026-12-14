@@ -1,0 +1,61 @@
+{
+  "root": "/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-nine-14dec-5f3a0d37",
+  "base_revision": "77d224b66c7f2b0daa60964112a36f9e176a5bfa",
+  "packages": {
+    "base": "309d209bfd7504b4366ed078150912dd01260959fe944618b8e5f4cf56f2b94a",
+    "experiment": "c9e41203c069939bcd740c08bb3b752820d3a033812b8fc3565e01e9ad39d692"
+  },
+  "raw": {
+    "9399323/bank.json": "bank-0.json",
+    "9399324/bank.json": "bank-1.json",
+    "9399325/bank.json": "bank-2.json",
+    "9399326/bank.json": "bank-3.json"
+  },
+  "tar": "a751b859c360a80e89dab814ca016a060331bde116501617e425ec5444318ace",
+  "jobs": {
+    "9399323": {
+      "state": "COMPLETED",
+      "allocated_seconds": 358,
+      "code": "0:0",
+      "cap_minutes": 45,
+      "start_utc": "2026-12-14T15:46:38",
+      "end_utc": "2026-12-14T15:52:36",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9399324": {
+      "state": "COMPLETED",
+      "allocated_seconds": 361,
+      "code": "0:0",
+      "cap_minutes": 45,
+      "start_utc": "2026-12-14T15:46:38",
+      "end_utc": "2026-12-14T15:52:39",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9399325": {
+      "state": "COMPLETED",
+      "allocated_seconds": 369,
+      "code": "0:0",
+      "cap_minutes": 45,
+      "start_utc": "2026-12-14T15:46:38",
+      "end_utc": "2026-12-14T15:52:47",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9399326": {
+      "state": "COMPLETED",
+      "allocated_seconds": 357,
+      "code": "0:0",
+      "cap_minutes": 45,
+      "start_utc": "2026-12-14T15:46:38",
+      "end_utc": "2026-12-14T15:52:35",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "allocated_gpu_seconds": 1445,
+  "peak_concurrent": 4,
+  "hashes": {
+    "bank-0.json": "ac5f2bfcb68957cbecae5bb994542c72a270ac1809433a40f6fe931633bb28cb",
+    "bank-1.json": "41abbdb23633f4992908f23656d287a6f3d53b94a6787a49e731506c97a1128d",
+    "bank-2.json": "927741837ea40497b5d24db04a839225ab68f88614ea7da687cfe18c928876ba",
+    "bank-3.json": "c89b6dfe4ed2c4861ad8986ae6cb175022e7897add6f353cb570eca2b309627c"
+  }
+}

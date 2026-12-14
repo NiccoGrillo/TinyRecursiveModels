@@ -1,0 +1,12 @@
+\head{LEARNING CURVES AND COST \hfill 13 ISAMBARD JOBS}
+\section*{Was the added model trained enough to judge?}
+The seven models each had 18,267 training histories, 620 calibration histories, three matched seeds and 1,440 updates per seed. The 7,279, 5,930 and 5,058 training decisions at successive depths include repeated originals. The 620 calibration and 1,820 evaluation decisions each use at most one history per original. Each model saw two orders or views per example.
+
+\input{digits-plot}
+{\footnotesize Left, centered calibration error including the orientation term, averaged across seeds. The vertical range is narrow. Right, exact saved answers at each post-decision allowance for the selected checkpoints. The curves almost coincide. These are individual budgets after a common history.}
+
+\textbf{Optimization.} AdamW, batch 256, weight decay 0.02, gradient norm cap one. Warm up for one epoch to $3\cdot10^{-4}$ then decay by cosine to $3\cdot10^{-5}$. All models completed the planned extension from 12 to 20 epochs. Joint was selected at epochs 8, 9 and 8. Its average calibration error went from 0.096295 before training to 0.096257 at selection and 0.096645 at epoch 20. The input, attention, return and digit weights had nonzero initial gradients and changed after BF16 casting. Swapping the two views preserved the outputs exactly. More epochs on the same examples are a poor next bet.
+
+\textbf{Compute ledger.} Each job used one NVIDIA GH200 120 GB, PyTorch 2.8 development build nv25.05, BF16 computation and FP32 trainable weights. The nine-digit audit, training and calibration tables, fitting, test table and scoring took 373, 1,445, 481, 239 and 71 allocated GPU-seconds. Total 2,609 seconds or 0.725 GPU-hours. Peak four concurrent jobs, maximum request 45 minutes, longest actual 369 seconds. Peak allocated tensor memory was 1.90 GiB.
+
+\textbf{What was timed.} The complete nine-digit table took a median 951 ms per 64 including parity checks. Producing the learning tables cost 4,423,552 recurrent row-steps including padding. Reading all 1,820 cached histories with the joint model took 14.3 ms at the median across seeds. This excludes the execution of the trials. The registered comparison failed before a live scheduler test, so there is no end-to-end speed claim for this learned policy. See the preceding timed study, reproduced later in this notebook, for actual solver latency.

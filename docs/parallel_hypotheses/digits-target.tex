@@ -1,0 +1,20 @@
+\head{DESIGN CHECK \hfill TRAINING DATA ONLY}
+\section*{Would knowing the right pairing actually help?}
+Even if a model could tell which digits belonged together, the frozen solver might benefit more from an incorrect nudge. Before changing the learning objective, we checked the training tables. We excluded histories with any previous exact grid and kept the six site pairs at each decision. We did not fit a model or use another evaluation set for this check.
+
+\textbf{Construct the label.} Write $r_i=+1$ if the first candidate at site $i$ is correct, $-1$ if the second is correct and zero otherwise. For two sites, $t_{ij}=r_i r_j$ is $+1$ if an aligned copy has both correct digits, $-1$ if a crossed copy does, and zero if neither can. For example, with $(3,7)$ and $(1,9)$ as candidate lists, the true pair $(3,9)$ has $t_{ij}=-1$. The crossed action tests $(3,9)$ and $(7,1)$ together. Releasing both and saving the more confident answer can still fail.
+
+\textbf{Measure the value of the target.} With $R_0,R_1$ the mean exact returns of aligned and crossed, $t_{ij}(R_0-R_1)/2$ is the gain over a coin from following the true pairing whenever it exists and flipping a coin otherwise. The best possible gain from seeing outcomes is $|R_0-R_1|/2$. Both require privileged information.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+Depth & Site pairs & Both lists hit & Truth (pp) & Best (pp) & Trial signs (pp)\\\midrule
+10 &43,344&18,682&4.79&6.79&0.24\\
+14 &35,184&14,902&4.53&6.46&0.12\\
+18 &30,048&12,431&4.35&6.01&0.10\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What the first row means.} At depth ten, 9,340 site pairs had an aligned true assignment and 9,342 had a crossed one. On 6,063 the true orientation yielded more success. The opposite was better on 466. The other 12,153 tied. This makes correctness a useful but imperfect training signal. The extra examples at later depths can refer to the same puzzles.
+
+\textbf{A cheap competing rule.} For each site subtract runner-up probability from leader probability in each old trial, using the current shortlist in both. Subtract the two margins. Pair the leaders together when the changes at the two sites have the same sign, cross them when opposite, and give ties half credit. This predicts 53.80\% of the available true pairings at ten. Using the last two parent snapshots instead yields 53.02\%. Their gains on all pairs were $+0.24$ and $-0.07$ points. These are exploratory training measurements. The large gap to the oracle is a reason to test prediction, never an estimate of achievable improvement.

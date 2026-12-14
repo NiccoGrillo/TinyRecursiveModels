@@ -1,0 +1,119 @@
+{
+  "train": {
+    "9399323": "b6951448d1507cbc17dd3673bdbc86dd0c12d5f1a882c36209a93111ed910e9b",
+    "9399324": "9961469edbfc05b58e5583f7ebc19317ee3f20014867f6d9c3726761da9fdfc4",
+    "9399325": "237b23a7b676cac10433a6b2145af355d799ae692112addc0e895e5260675acb",
+    "9399326": "607497389ff4127aeee5769877f0d638c6088a0029893454e5b2453dc37074c0"
+  },
+  "numpy": "1.17.3",
+  "by_stage": {
+    "1": {
+      "histories": 7224,
+      "pairs": 43344,
+      "aligned": 9340,
+      "crossed": 9342,
+      "prefer_correct": 6063,
+      "prefer_opposite": 466,
+      "ties_both_present": 12153,
+      "oracle_units": 17671,
+      "oracle_units_both": 14482,
+      "truth_units": 12446,
+      "trial": {
+        "correct": 10041,
+        "wrong": 8622,
+        "units": 624,
+        "pp": 0.23994093761535623,
+        "accuracy": 0.5379777325768119
+      },
+      "parent": {
+        "correct": 9870,
+        "wrong": 8741,
+        "units": -174,
+        "pp": -0.06690660760428202,
+        "accuracy": 0.5302162509367305
+      },
+      "always_aligned": {
+        "correct": 9340,
+        "wrong": 9342,
+        "units": -289,
+        "pp": -0.11112649194044542,
+        "accuracy": 0.49994647254041324
+      },
+      "oracle_units_pp": 6.794865879168205,
+      "oracle_units_both_pp": 5.568629260489725,
+      "truth_units_pp": 4.785745047372954
+    },
+    "2": {
+      "histories": 5864,
+      "pairs": 35184,
+      "aligned": 7476,
+      "crossed": 7426,
+      "prefer_correct": 4397,
+      "prefer_opposite": 394,
+      "ties_both_present": 10111,
+      "oracle_units": 13630,
+      "oracle_units_both": 11416,
+      "truth_units": 9560,
+      "trial": {
+        "correct": 7892,
+        "wrong": 6990,
+        "units": 246,
+        "pp": 0.11653024101864484,
+        "accuracy": 0.5302643940410683
+      },
+      "parent": {
+        "correct": 8004,
+        "wrong": 6839,
+        "units": 155,
+        "pp": 0.07342352584508109,
+        "accuracy": 0.5390887129244397
+      },
+      "always_aligned": {
+        "correct": 7476,
+        "wrong": 7426,
+        "units": -178,
+        "pp": -0.08431862968015764,
+        "accuracy": 0.501677627164139
+      },
+      "oracle_units_pp": 6.456533272699712,
+      "oracle_units_both_pp": 5.407761103531908,
+      "truth_units_pp": 4.528573594057905
+    },
+    "3": {
+      "histories": 5008,
+      "pairs": 30048,
+      "aligned": 6194,
+      "crossed": 6237,
+      "prefer_correct": 3422,
+      "prefer_opposite": 272,
+      "ties_both_present": 8737,
+      "oracle_units": 10827,
+      "oracle_units_both": 9164,
+      "truth_units": 7846,
+      "trial": {
+        "correct": 6633,
+        "wrong": 5780,
+        "units": 176,
+        "pp": 0.09762158324458645,
+        "accuracy": 0.5343093878207706
+      },
+      "parent": {
+        "correct": 6454,
+        "wrong": 5928,
+        "units": -64,
+        "pp": -0.03549875754348598,
+        "accuracy": 0.5211567854557155
+      },
+      "always_aligned": {
+        "correct": 6194,
+        "wrong": 6237,
+        "units": -25,
+        "pp": -0.01386670216542421,
+        "accuracy": 0.49827045290000804
+      },
+      "oracle_units_pp": 6.005391373801917,
+      "oracle_units_both_pp": 5.0829783457578985,
+      "truth_units_pp": 4.351925807596734
+    }
+  }
+}

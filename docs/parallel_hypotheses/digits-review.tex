@@ -1,0 +1,19 @@
+\head{REVIEW AFTER THE RUN \hfill DIAGNOSTICS}
+\section*{Did we lose good answers or fail to ask for them?}
+\textbf{The archive was unusually reliable.} In the 1,812 histories without an earlier correct candidate we measured $1{,}812\times16=28{,}992$ possible actions. Of these, 4,010 released at least one correct grid. The confidence rule saved 4,009 immediately. There were 1,083 distinct puzzles with at least one such action. The joint policy found one on 245, 271 and 261 puzzles in the three runs. All three runs missed the opportunity on the same 648 of those 1,083 puzzles. The archive retained every exact release the policy actually selected.
+
+\textbf{The two faces of action 15.} Number actions from zero. Action 15 crosses the candidates at the third and fourth most ambiguous blanks. Action 0 tries just the most ambiguous blank. The first example below is the first unanimous loss against the usual action. The second is the only unanimous loss against separate scores on this subset. The arrows give the saved exact indicator at 4, 12 and 20 steps.
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+Puzzle prefix & Successful actions & Joint choices & Result in each run\\\midrule
+\texttt{339d5c9cda003884} &0, 3, 5, 9 &15, 15, 15 &$0\to0\to0$\\
+\texttt{ceeda8a9bfe396d6} &15 &12, 10, 10 &$0\to0\to0$\\\bottomrule
+\end{tabular}
+\end{center}
+Every listed successful action gave $1\to1\to1$. Joint chose action 15 on 1,596 of 5,460 decisions overall. An attractive default can be exactly right on one puzzle and disastrous on another.
+
+\textbf{Did it actually use trial identity?} A reviewer requested paired counts. Reassigning the two responses independently across positions changed 384 of 5,460 actions. The original model gained 38 and lost 44 among those changes. The remaining 302 did not change return. On the fixed-site comparisons without prior success only 767 of 32,616 choices changed, with 67 gains and 65 losses. Scrambling and zeroing can create unfamiliar inputs. The controls retrained without that information address this concern.
+
+\textbf{A limitation in the question itself.} When we compare only actions releasing no exact grid, later success varied across such actions on just one of 1,812 histories. The unedited parent and all later proposals were identical by design. Only the saved confidence and stopping rule could transmit a difference. Thus this experiment nearly reduces to predicting an immediate solve. It supplies little information about learning reusable partial progress.
+
+\textbf{Review outcome.} Two independent agent reviews checked the paired comparisons and challenged the interpretation. The small forced advantage over parent does not survive the stronger controls. The data support closing this policy while leaving the broader question open.

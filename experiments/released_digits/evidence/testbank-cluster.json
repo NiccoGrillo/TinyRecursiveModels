@@ -1,0 +1,28 @@
+{
+  "root": "/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-nine-14dec-5f3a0d37",
+  "base_revision": "77d224b66c7f2b0daa60964112a36f9e176a5bfa",
+  "packages": {
+    "base": "309d209bfd7504b4366ed078150912dd01260959fe944618b8e5f4cf56f2b94a",
+    "experiment": "5119a6f2ce6bfe15b7af33c6c35f527cd118dfceadab01c5cba5d35f3530d8da"
+  },
+  "raw": {
+    "9411970/bank.json": "testbank-0.json"
+  },
+  "tar": "93d97207c394e7750b446945fc04820ac62aeff80fb2bf700e0a85b28fc6eed1",
+  "jobs": {
+    "9411970": {
+      "state": "COMPLETED",
+      "allocated_seconds": 239,
+      "code": "0:0",
+      "cap_minutes": 45,
+      "start_utc": "2026-12-14T20:50:11",
+      "end_utc": "2026-12-14T20:54:10",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "allocated_gpu_seconds": 239,
+  "peak_concurrent": 1,
+  "hashes": {
+    "testbank-0.json": "b65a8083e25bd484b593e114b879ba8cd3f35b07848aa82269979b5514156ff5"
+  }
+}

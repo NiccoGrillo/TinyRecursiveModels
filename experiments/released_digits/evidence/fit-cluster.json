@@ -1,0 +1,50 @@
+{
+  "root": "/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-nine-14dec-5f3a0d37",
+  "base_revision": "77d224b66c7f2b0daa60964112a36f9e176a5bfa",
+  "packages": {
+    "base": "309d209bfd7504b4366ed078150912dd01260959fe944618b8e5f4cf56f2b94a",
+    "experiment": "5119a6f2ce6bfe15b7af33c6c35f527cd118dfceadab01c5cba5d35f3530d8da"
+  },
+  "raw": {
+    "9411966/fit.json": "fit-0.json",
+    "9411967/fit.json": "fit-1.json",
+    "9411968/fit.json": "fit-2.json"
+  },
+  "tar": "fb648f390424bed133824b52919c25255714bc142f8952aa40674605054f15c7",
+  "jobs": {
+    "9411966": {
+      "state": "COMPLETED",
+      "allocated_seconds": 151,
+      "code": "0:0",
+      "cap_minutes": 45,
+      "start_utc": "2026-12-14T20:50:02",
+      "end_utc": "2026-12-14T20:52:33",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9411967": {
+      "state": "COMPLETED",
+      "allocated_seconds": 166,
+      "code": "0:0",
+      "cap_minutes": 45,
+      "start_utc": "2026-12-14T20:50:02",
+      "end_utc": "2026-12-14T20:52:48",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9411968": {
+      "state": "COMPLETED",
+      "allocated_seconds": 164,
+      "code": "0:0",
+      "cap_minutes": 45,
+      "start_utc": "2026-12-14T20:50:02",
+      "end_utc": "2026-12-14T20:52:46",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "allocated_gpu_seconds": 481,
+  "peak_concurrent": 3,
+  "hashes": {
+    "fit-0.json": "2c28e4dd0e1afa158ff713c53c9daef0842eede4172097d353cc142d98d968af",
+    "fit-1.json": "251de55d50a05e1fd7bbdc1287fb5c41e1db4877b45dac520ac80631173a4415",
+    "fit-2.json": "f4555948cff16e2bcc6073861a5b0dd0e1e79b6bb089f5e965e999856d96b9e8"
+  }
+}

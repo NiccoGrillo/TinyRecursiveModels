@@ -1,0 +1,22 @@
+\begin{center}\small
+\begin{tikzpicture}
+\begin{axis}[width=.48\linewidth,height=5.1cm,enlarge x limits=.08,enlarge y limits=.13,tick label style={font=\scriptsize},scaled ticks=false,ymajorgrids=true,grid style={black!10},axis line style={black!40},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},
+xlabel={Epoch},ylabel={Calibration error $\times 10^3$},xtick={1,5,10,15,20}]
+\addplot[teal!85!black,semithick,mark=*,mark size=1.2pt] coordinates {(1,96.31161) (2,96.27573) (3,96.27599) (4,96.27811) (5,96.28225) (6,96.27180) (7,96.28517) (8,96.26991) (9,96.27978) (10,96.31357) (11,96.29526) (12,96.30806) (13,96.35013) (14,96.37021) (15,96.41759) (16,96.42304) (17,96.44735) (18,96.47843) (19,96.52481) (20,96.56085)};
+\addplot[orange!85!black,semithick,mark=triangle*,mark size=1.2pt] coordinates {(1,96.30940) (2,96.27296) (3,96.27337) (4,96.27243) (5,96.28324) (6,96.27057) (7,96.28378) (8,96.27435) (9,96.29336) (10,96.30620) (11,96.31156) (12,96.32182) (13,96.36458) (14,96.39074) (15,96.42656) (16,96.46091) (17,96.47942) (18,96.52127) (19,96.56704) (20,96.60978)};
+\addplot[ink,semithick,mark=square*,mark size=1.2pt] coordinates {(1,96.30950) (2,96.26823) (3,96.26527) (4,96.27055) (5,96.27317) (6,96.26303) (7,96.27061) (8,96.26110) (9,96.26802) (10,96.28231) (11,96.27062) (12,96.27378) (13,96.32948) (14,96.34548) (15,96.38982) (16,96.39563) (17,96.45387) (18,96.49491) (19,96.56133) (20,96.64508)};
+\end{axis}
+\end{tikzpicture}%
+\begin{tikzpicture}
+\begin{axis}[width=.48\linewidth,height=5.1cm,enlarge x limits=.08,enlarge y limits=.13,tick label style={font=\scriptsize},scaled ticks=false,ymajorgrids=true,grid style={black!10},axis line style={black!40},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},
+xlabel={Extra step allowance},ylabel={Exact (\%)},xtick={4,12,20}]
+\addplot[teal!85!black,semithick,mark=*,mark size=1.2pt] coordinates {(4,15.10989) (12,29.34066) (20,37.49084)};
+\addplot[orange!85!black,semithick,mark=triangle*,mark size=1.2pt] coordinates {(4,14.96337) (12,29.24908) (20,37.32601)};
+\addplot[ink,semithick,mark=square*,mark size=1.2pt] coordinates {(4,14.67033) (12,28.91941) (20,36.73993)};
+\end{axis}
+\end{tikzpicture}%
+\par\footnotesize
+\tikz[baseline=-.5ex]\draw[ink,thick] plot[mark=square*,mark size=2pt] coordinates {(0,0)}; Joint\enspace
+\tikz[baseline=-.5ex]\draw[orange!85!black,thick] plot[mark=triangle*,mark size=2pt] coordinates {(0,0)}; Parent\enspace
+\tikz[baseline=-.5ex]\draw[teal!85!black,thick] plot[mark=*,mark size=2pt] coordinates {(0,0)}; Magnitude\enspace
+\end{center}

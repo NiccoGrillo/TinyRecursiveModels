@@ -1,0 +1,22 @@
+\head{ALL NINE DIGITS \hfill 8,192 NEW SUDOKU ORIGINALS}
+\section*{What happened at the other blanks?}
+\textbf{The question.} In the previous cohort, at least 107 puzzles had a successful release after a wrong assumption. A wrong guess can be harmless on a puzzle about to solve anyway. Here every comparison starts from the same recurrent states, macro depth and batch position. We know which guess was wrong only after measuring the outcomes.
+
+\textbf{One controlled fork.} Run the frozen TRM for six macros. Each step includes 18 low and three high updates. At the blank with smallest top-two probability gap, supply one of the nine digits for step seven. Restore the original input at eight. Repeat for every digit and with no edit. Also test keeping the digit through eight. No other clue changes. Record the ordinary path at seven through ten and sixteen. Require bitwise equality of the repeated untouched state and logits at eight. All variants run on every puzzle, in fixed batches of 64.
+
+\textbf{Who could benefit?} Return early when every blank has the same winner at four and six and its winning mass exceeds $0.90$ at six. Of 2,285 still active, 494 already had the right grid and all retained it after either leading guess. The primary analysis concerns the other 1,791. Each receives equal weight regardless of how many choices it has in each category.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Treatment at seven & Other blanks correct & Fixed & Spoiled & Full exact\\\midrule
+Untouched &30.32&---&---&13.12\%\\
+Correct digit &35.04&8.04&3.32&28.64\%\\
+Wrong digit among top two &27.97&3.85&6.20&5.70\%\\
+Wrong digit among remaining seven &30.07&4.55&4.80&12.11\%\\\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize Fixed and spoiled are changes relative to the ordinary answer at eight, excluding the edited blank and all givens. We average within a puzzle over the named digits before averaging puzzles. Choosing digits by their correctness is possible only for this audit.}
+
+\textbf{The primary prediction failed in both comparisons.} A wrong leading digit cost 2.35 correct cells relative to continuation, signed 95\% interval $[-2.80,-1.89]$, and 2.10 relative to a lower wrong digit $[-2.45,-1.74]$. The first deficit was 1.67 even outside the edited row, column and box. Restricting to visible-clue-compatible choices left 1,667 puzzles and deficits of 2.39 and 1.22. Sudoku relations entered only those offline checks. Holding a wrong leading digit for both steps left just 25.31 other blanks correct. Releasing it reduced the damage.
+
+\textbf{Implication.} Keep the original trajectory insulated from trial writes. Giving a high-probability wrong alternative more influence can reinforce the very error we wanted to correct.

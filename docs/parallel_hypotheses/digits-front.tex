@@ -1,0 +1,27 @@
+\section*{Two failed trials, one decision}
+\textbf{The failure.} On Sudoku \texttt{ceeda8a9bfe396d6} the solver had seen every clue, spent ten ordinary steps and tried two alternative digits. None of its answers was right. Of sixteen possible next actions, exactly one solved the puzzle immediately. It paired the first choice at one blank with the second choice at another. A model trained to read both earlier trials missed it in all three training runs. A simpler model scoring each trial separately found it every time.
+
+\textbf{Why the pair might matter.} Imagine that under one assumption two cells favor 3 and 9, and under the other they favor 7 and 1. Looking at the cells separately leaves two ways to put the digits together. Keeping track of which assumption produced each change might distinguish $(3,9)$ and $(7,1)$ from $(3,1)$ and $(7,9)$. Both decisions cost the same. We trained a small transformer on the actual results of trying every action, keeping the underlying recursive solver frozen.
+
+\begin{center}\small
+\begin{tikzpicture}[font=\footnotesize,box/.style={draw=ink!65,rounded corners=2pt,align=center,inner sep=5pt,fill=ink!4}]
+\node[box] (s) at (0,0) {Original\\step 6};
+\node[box] (p) at (3.4,0) {Continue untouched\\to step 10};
+\node[box] (a) at (3.4,1.05) {Try A, then release};
+\node[box] (b) at (3.4,-1.05) {Try B, then release};
+\node[box] (r) at (7.2,0) {Read changes\\score 16 actions};
+\node[box] (f) at (10.45,0) {Buy one pair\\save best grid};
+\foreach \branch in {p,a,b}{
+\draw[->,ink] (s.east) -- (\branch.west);
+\draw[->,ink] (\branch.east) -- (r.west);}
+\draw[->,ink,thick] (r.east) -- (f.west);
+\end{tikzpicture}
+\end{center}
+
+\textbf{The strongest alternative.} Most of the benefit might come from simply including a right digit. In a separate experiment on 8,192 new puzzles, a wrong leading guess occasionally solved a board that nothing else solved. On average, it cost 2.35 correct cells elsewhere. Once we matched how often the correct digit was tried, the apparent advantage of the two leaders reversed.
+
+\textbf{What the learner achieved.} We generated training histories from 49,152 puzzles. Of 12,288 separate evaluation puzzles, 1,820 reached the decision. Averaging exact answers at three later budgets, the joint model scored 26.78\%, the parent alone 27.18\% and a model seeing only how much each cell moved in addition to the parent 27.31\%. These percentages describe difficult decisions. They cannot be read as whole-benchmark scores.
+
+\textbf{The decisive check.} On fixed pairs of sites there was real room to improve. Across three seeds on the cases where pairing mattered and no prior answer was correct, the model picked the better pairing 2,999 times and the worse one 3,004 times. Scrambling trial identity across cells preserved 97.65\% of the forced choices on histories without an earlier solution.
+
+\textbf{Decision.} Close this chooser. Keep the unedited path and the inexpensive trial schedules as baselines. The next question is whether preserving the same symbol across the whole board and explicitly learning which two guesses can both be true can change a future action. The last page of this study defines a test that can separate that ability from recognizing two individually likely digits.

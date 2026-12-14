@@ -1,0 +1,21 @@
+\head{LEARNING AND CONTROLS \hfill A COMMON DECISION AT STEP TEN}
+\section*{Teaching action differences on identical histories}
+\textbf{Offline construction.} Freeze the public TRM and checkpoint the parent's path. Use the existing rule before the decision, including step-six stability, retirement at saved confidence $0.98$ and a 1,024-step pool. Train on eligible histories at depths 10, 14 and 18. Evaluation uses only depth ten. Generate all sixteen actions at width 64, check the ordinary action against the reference exactly and charge all padding. The model never reads the table of outcomes.
+
+\textbf{The target.} For each action $a$ retain the best complete answer, with earlier answers winning ties. At four additional steps, score the two private releases. To reach twelve, take four parent steps and buy the usual pair. Repeat to reach twenty. Hold a retired answer fixed. Define $Y_{ah}$ as exact agreement at horizon $h\in\{4,12,20\}$. Every action sees the same later parent and default candidate sequence. A longer-term gain can come from retaining a useful answer or exiting early. This test cannot show a changed future recurrent state.
+
+\textbf{Training.} For each history predict a $16\times3$ probability matrix $P$. Center both $P$ and $Y$ across actions at each horizon and call the difference $E$. Train on mean $E^2$ plus $0.25$ times the mean squared difference of the two orientation errors at each site pair. Add binary cross-entropy terms of weight $0.10$ each for the uncentered returns and eight candidate-digit labels. Pick the epoch with lowest centered plus orientation error on calibration. At inference choose the largest mean of the three predicted probabilities and execute only that action.
+
+\textbf{Seven matched fits per seed.} The joint model receives both responses. The parent control receives two zeros. Two other fits repeat only the old leading or runner-up trial. The additive control evaluates each separately and averages logits before sigmoid. The unordered fit receives elementwise minima and maxima, which erase associations both within and across cells. The scalar fit receives the sum and scaled product of two local response magnitudes. Use identical initial weights, permutations, optimizer and 20 epochs for every arm within seeds 17, 47 and 83. Additional tests zero the joint inputs or independently swap trial identities at a subset of cells.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+During training & At a funded decision\\\midrule
+Freeze one shared parent history. & Read the parent and previous trials.\\
+Execute all 16 actions and label returns. & Score all actions without executing them.\\
+Update the chooser on batches of histories. & Execute only the highest scoring action.\\
+Freeze the best calibration checkpoint. & Save by confidence and resume the parent.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Why these comparisons.} \href{https://arxiv.org/html/2610.18547v2\#A4.SS5}{Input-Conditioned Search, Appendix D.5} already tested temporary conditioning and release. \href{https://proceedings.neurips.cc/paper_files/paper/2019/file/d14c2267d848abeb81fd590f371d39bd-Paper.pdf\#page=4}{Gasse et al., Sections 3--4} learn from expensive branching decisions. \href{https://proceedings.neurips.cc/paper/2017/file/9e82757e9a1c12cb710ad680db11f6f1-Paper.pdf\#page=3}{Weber et al., Sections 2--3} learn to interpret rollouts. Our question is narrower. Once the trials have already been paid for, can their joint signed changes improve the next intervention?

@@ -1,0 +1,27 @@
+\head{HELD-OUT DECISIONS \hfill 1,820 OF 12,288 ORIGINALS}
+\section*{What did the next computation buy?}
+At each budget count a puzzle only if the saved answer is correct on all 81 cells. Average the three binary results per puzzle, then average the trained seeds on the same puzzle. Each of the 1,820 funded histories has equal weight. The 10,468 other puzzles never enter this comparison. The table shows a positive difference when the joint model does better.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Information used & Exact (\%) & Joint minus row (pp) & 95\% interval\\\midrule
+Both trials, joint &26.78&---&---\\
+Parent alone &27.18&$-0.40$&$[-1.14,+0.33]$\\
+Leading trial &27.20&$-0.43$&$[-1.10,+0.24]$\\
+Runner-up trial &26.83&$-0.05$&$[-0.69,+0.60]$\\
+Separate scores &26.90&$-0.12$&$[-0.79,+0.55]$\\
+Unordered changes &27.03&$-0.25$&$[-0.69,+0.18]$\\
+Magnitude only &27.31&$-0.54$&$[-1.27,+0.22]$\\\midrule
+Joint, identities scrambled &26.88&$-0.10$&$[-0.34,+0.14]$\\
+Joint, changes zeroed &27.25&$-0.48$&$[-1.08,+0.10]$\\
+Original digit masses &27.22&$-0.44$&$[-1.58,+0.74]$\\
+Fitted digit scores &26.76&$+0.02$&$[-1.10,+1.19]$\\
+Usual one-site action &26.01&$+0.77$&$[-0.53,+2.08]$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Decision rule.} Require all eleven lower bounds above zero and positive differences in each seed against each trained rival. None of the eleven intervals clears zero. At 4, 12 and 20 steps joint reached 14.67, 28.92 and 36.74\%. Parent reached 14.96, 29.25 and 37.33\%. Against parent, joint gained and lost 63/82, 102/86 and 67/81 histories across seeds 17, 47 and 83. The corresponding differences were $-0.57,+0.27,-0.92$ points. Against magnitude alone, the differences were $-1.04,-0.42,-0.15$.
+
+\textbf{A shortcut with a constraint.} For top probabilities $(x_0,x_1)$ and $(y_0,y_1)$ at two sites, an independence score for the aligned pair is $x_0y_0+x_1y_1\le x_0+x_1$. The same bound holds after exchanging $y_0,y_1$. Either product rule therefore always picks one site, with earlier actions winning ties. Its strong performance cannot support a claim about grouping digits.
+
+\textbf{How much could change?} On 1,069 histories the sixteen actions had different returns. Always taking one fixed action gave 25.40--27.45\% across the sixteen choices. Using the true outcomes to choose per puzzle could reach 62.67\%. This ceiling uses unavailable information. It gives no guarantee that a model can identify the winning action from its inputs.

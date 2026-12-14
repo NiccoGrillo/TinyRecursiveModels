@@ -1,0 +1,27 @@
+\head{FIX THE SITES \hfill 1,812 HISTORIES WITH NO EARLIER SOLUTION}
+\section*{Can the learner tell which digits go together?}
+\textbf{Hold everything else constant.} Force a choice between aligned and crossed for each of the six pairs of sites. The horizon-averaged returns for a given pair are $R_0,R_1\in[0,1]$. A model choosing $b\in\{0,1\}$ earns $R_b-(R_0+R_1)/2$ over a fair coin. Average the six numbers within the puzzle. A model that knew the outcomes could earn $|R_1-R_0|/2$ per pair.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Method & Gain over coin (pp) & Joint minus row & 95\% interval for difference\\\midrule
+Joint & $+0.034$ &---&---\\
+Parent alone & $-0.187$ & $+0.221$ & $[+0.046,+0.395]$\\
+Separate scores & $+0.113$ & $-0.080$ & $[-0.273,+0.115]$\\
+Unordered changes & $+0.052$ & $-0.018$ & $[-0.149,+0.110]$\\
+Scrambled identities & $+0.031$ & $+0.003$ & $[-0.054,+0.061]$\\\bottomrule
+\end{tabular}
+\end{center}
+The joint advantage over parent alone would be misleading in isolation. We required an advantage over separate scores too. Joint's own interval over a coin was $[-0.225,+0.292]$. On 2,001 of 10,872 pairs the outcomes differed. With the size of those differences taken into account, the oracle advantage was 6.73 points.
+
+\textbf{Where the opportunity was, examined after the test.} Partition the pairs by the number of sites for which the truth was among the two candidates. This information was withheld from the learner at test time. The last column divides by all 10,872 pairs so the contributions add.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Lists containing truth & Pairs & Unequal outcomes & Oracle contribution (pp)\\\midrule
+Neither &1,401&41&0.12\\
+One &4,890&386&1.22\\
+Both &4,581&1,574&5.38\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{A useful distinction.} In 5,355 two-site decisions across seeds, both lists contained truth 46.89\% of the time versus 42.12\% for uniformly chosen sites on the same rows, a gain of 4.77 points $[3.33,6.26]$. On the 5,344 rows where parent and joint both chose two sites, the counts were 2,505 and 2,504. Averaging out the two orientations, joint's selected sites earned just $+0.14$ points $[-0.35,+0.65]$ over uniform sites. Locating plausible digits and testing them together are different problems.

@@ -1,0 +1,26 @@
+\head{WHERE THE GAIN CAME FROM \hfill PAIRED COMPARISONS}
+\section*{A useful pair can contain a harmful guess}
+\textbf{A puzzle where the wrong guess won.} On \texttt{48d6c46ba3b33b7a} the correct digit ranked third. Ordinary inference got 60 cells right at six and eight, 59 at ten and 54 at sixteen. Giving the leading, incorrect digit for one step and releasing it solved all 81 cells. None of the eight other releases solved it. On \texttt{b4193522efec0ca0}, the correct digit also ranked third. Ordinary inference solved by seven. The two leaders returned 54 and 69 correct cells. All seven lower-ranked releases solved it.
+
+\textbf{An exact accounting.} Let $T$ be the success indicator for the two leading guesses. Retain the grid with highest mean winning digit mass on original blanks, including the saved answer at six. Let $h=1$ if the leading pair contains the true digit, and zero otherwise. For each puzzle, compute two reference success rates from the same table of nine released answers.
+\begin{itemize}
+\item $C_0$ averages all pairs of distinct wrong lower-ranked digits.
+\item $C_1$ averages pairs of the true digit and one wrong lower-ranked digit.
+\end{itemize}
+Average both orderings for ties in these references. A uniform pair from the seven lower ranks includes truth with probability $q=(1-h)2/7$. Its expected outcome is $L=(1-q)C_0+qC_1$. Adding and subtracting $C_h$ gives
+\[
+  T-L=\underbrace{T-C_h}_{\text{same truth inclusion}}+
+       \underbrace{(h-q)(C_1-C_0)}_{\text{change in inclusion}}.
+\]
+The right-hand side is a decomposition under these particular replacements. No branch is told the truth at run time.
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Reader contrast on 1,791 histories & Percentage points & 95\% interval\\\midrule
+Leading versus random lower pair & $+4.01$ & $[2.35,5.72]$\\
+Change in truth inclusion & $+6.45$ & $[5.16,7.80]$\\
+Remaining difference & $-2.44$ & $[-3.31,-1.54]$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Coverage and cost.} The reader retained all 391 top-pair successes. In 334 the true lane solved, in eight only its wrong partner solved, and in 49 the truth was absent. The unedited path through ten solved 386 at the same four-step ceiling. The pair gained 186 and lost 181, $+0.28$ points $[-1.80,2.31]$. Across all nine choices an oracle could reach 668. This is a reason to improve what is proposed. It supplies no evidence that one failed trial can teach the next.

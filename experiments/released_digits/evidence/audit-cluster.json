@@ -1,0 +1,61 @@
+{
+  "root": "/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-nine-14dec-5f3a0d37",
+  "base_revision": "77d224b66c7f2b0daa60964112a36f9e176a5bfa",
+  "packages": {
+    "base": "309d209bfd7504b4366ed078150912dd01260959fe944618b8e5f4cf56f2b94a",
+    "experiment": "5d0b1719d558354ba419b60c0e61e2472a3702367dc0374bc63bcce6da32efd9"
+  },
+  "raw": {
+    "9399209/audit.json.gz": "audit-0.json.gz",
+    "9399210/audit.json.gz": "audit-1.json.gz",
+    "9399211/audit.json.gz": "audit-2.json.gz",
+    "9399212/audit.json.gz": "audit-3.json.gz"
+  },
+  "tar": "362ecfab690ab41596674b68de4e359132cfbf19f8c776d5f3de7d55350281ae",
+  "jobs": {
+    "9399209": {
+      "state": "COMPLETED",
+      "allocated_seconds": 94,
+      "code": "0:0",
+      "cap_minutes": 20,
+      "start_utc": "2026-12-14T15:41:46",
+      "end_utc": "2026-12-14T15:43:20",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9399210": {
+      "state": "COMPLETED",
+      "allocated_seconds": 94,
+      "code": "0:0",
+      "cap_minutes": 20,
+      "start_utc": "2026-12-14T15:41:46",
+      "end_utc": "2026-12-14T15:43:20",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9399211": {
+      "state": "COMPLETED",
+      "allocated_seconds": 90,
+      "code": "0:0",
+      "cap_minutes": 20,
+      "start_utc": "2026-12-14T15:41:46",
+      "end_utc": "2026-12-14T15:43:16",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9399212": {
+      "state": "COMPLETED",
+      "allocated_seconds": 95,
+      "code": "0:0",
+      "cap_minutes": 20,
+      "start_utc": "2026-12-14T15:41:46",
+      "end_utc": "2026-12-14T15:43:21",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "allocated_gpu_seconds": 373,
+  "peak_concurrent": 4,
+  "hashes": {
+    "audit-0.json.gz": "baa00036ea6007fc236e0661cabc10158e37b6b25a6c018b7f7d48478f39aa62",
+    "audit-1.json.gz": "dd554726f201b6a669ca7ec5e237271f9d3817e38a56d2658597ba81a6fa4d2d",
+    "audit-2.json.gz": "e7fe2ddf2acf097baee23c0fa76ae574bad43541013e70716cfe13b3445bdde8",
+    "audit-3.json.gz": "7c4ae8ac4e319e0fea8f77410899518c2fb23f0166ee6d313935a08e875c08a5"
+  }
+}

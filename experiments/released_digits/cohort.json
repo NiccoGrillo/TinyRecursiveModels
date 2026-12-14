@@ -1,0 +1,82 @@
+{
+  "source": "9e131b2df1724a68e47b185d50217881e14db96799dc3df086540472cdf74ae5",
+  "source_commit": "58942f96baeb572ca3127e2a9e9c70f330783d6b",
+  "excluded_prefix": "84b5260f11d03bd79177ccdc657160a768481dee42b5bf41853aafea687f8def",
+  "cut": 44832,
+  "training": "38583545328e90f2119feca72c999874b2fbe6973ad3276c0991ae1b39fb82b7",
+  "membership": "2ac636f1f6834cc7eedc5ef7ee2f296add953ee188fee085fd154ac1c96874ac",
+  "previous": {
+    "adaptive_depth/cohort.json": "a5ec74c9450b9376fb27be827b78f2d09b550e321920ae64ef054b96748d10d0",
+    "adaptive_depth/replication.json": "48c3912fb57f3af0941d420490a552ee7db099784d24fc32dd639a712ce6f2de",
+    "clocked_trials/cohort.json": "8b6d8c3b9c104efe661a84a83808819b2481147fc7ec5328aa1d23e5014fb562",
+    "conditional_response/cohort.json": "a63b38b2f4cbc5791a6b39d85f3da5090c6284317e7e4ecf4ca7b073017cbbd9",
+    "continuation_value/cohort.json": "982ef3f0c5f6905de6fa1ff67c25f28b3bc9d1a11543a894616ae6718140d491",
+    "workspace_synthesis/cohort.json": "b4b5ecb7515b788f77dc7c9717ffcc7c005b62865d59fe5ed66a3debe8a75a6b",
+    "workspace_synthesis/confirmation.json": "ee9c46202a5a4ac52d2ab328918ce112492ca122a3c56624ff3f2f79eda514ec"
+  },
+  "salt": "nine-release/v1/",
+  "enumerator": "0f3795059540032af2798dd020eeb0e7883f5ee0b0874b2cebb8d7f31023ba37",
+  "generator": "49f4c5ef7f03666474592bdd6e16d2c419bfaa9487f2f7ec0084a9cf58006293",
+  "parts": {
+    "audit": {
+      "n": 8192,
+      "sha": "5f3a0d372ce4a98d1cd3d2843e8dcfbed9d0ee72db206165fc74471ba5b0f94f",
+      "ids": "5ebc879f7e1b96ce9ab701b93d7689834dc894d9dac97543a4383bfe00ca1b6c",
+      "families": {
+        "01_file1": 1960,
+        "puzzles4_forum_hardest_1905": 3939,
+        "puzzles1_unbiased": 1898,
+        "puzzles0_kaggle": 190,
+        "puzzles5_forum_hardest_1905_11+": 98,
+        "puzzles2_17_clue": 103,
+        "puzzles6_forum_hardest_1106": 2,
+        "puzzles3_magictour_top1465": 2
+      }
+    },
+    "train": {
+      "n": 49152,
+      "sha": "4b995a91bcc0872b16119b695a2b069bf12cac5aa186f06ca7aaf4310f1de528",
+      "ids": "5cb0a47ab523d7547839aa23aba3d10037484be5fc99d5c8a3ea1103a5a62b88",
+      "families": {
+        "puzzles4_forum_hardest_1905": 23614,
+        "puzzles1_unbiased": 11242,
+        "01_file1": 12034,
+        "puzzles5_forum_hardest_1905_11+": 591,
+        "puzzles0_kaggle": 1107,
+        "puzzles2_17_clue": 545,
+        "puzzles6_forum_hardest_1106": 9,
+        "puzzles3_magictour_top1465": 10
+      }
+    },
+    "cal": {
+      "n": 4096,
+      "sha": "693f40083bda5db4b7402dd752a44a34de07e5c55e943e6cd7ea88d97c5ab370",
+      "ids": "4041f9a6925f0fed62c51a9465f448dc34e869c10c9b21df8afcc48759931ccd",
+      "families": {
+        "puzzles1_unbiased": 958,
+        "01_file1": 992,
+        "puzzles4_forum_hardest_1905": 1952,
+        "puzzles3_magictour_top1465": 3,
+        "puzzles2_17_clue": 42,
+        "puzzles0_kaggle": 95,
+        "puzzles5_forum_hardest_1905_11+": 54
+      }
+    },
+    "test": {
+      "n": 12288,
+      "sha": "515a9474f9634a36d002101780e2c818b6dff9edc30651a98450c1734c2cdad8",
+      "ids": "622adc1d39fdfa149cccc0e0e72aded53bfa172599a2f6ef9c34c94af3fe9853",
+      "families": {
+        "puzzles4_forum_hardest_1905": 5832,
+        "puzzles1_unbiased": 2904,
+        "01_file1": 3004,
+        "puzzles0_kaggle": 273,
+        "puzzles2_17_clue": 145,
+        "puzzles5_forum_hardest_1905_11+": 127,
+        "puzzles3_magictour_top1465": 2,
+        "puzzles6_forum_hardest_1106": 1
+      }
+    }
+  },
+  "all_ids": "b8e6c34ddb4850c7332f1a9bd1dd9e9e3c08205120ed90f404aefd89a550be81"
+}
