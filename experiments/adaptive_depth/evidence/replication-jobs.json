@@ -1,0 +1,60 @@
+{
+  "root": "/projects/u6aag/trm-residual/niccogrillo.u6aag/adaptive-depth-13dec-c66c0c01",
+  "execution_revision": "dec34cb9000ec682ce81743e24bfecd6e72e497f",
+  "packages": {
+    "score": "3a266304f84f9bbe4560975f402313b52b59b55e46b558526cbe198101a4560a"
+  },
+  "raw": {
+    "9378775/replication.json.gz": "confirm-0.json.gz",
+    "9378776/replication.json.gz": "confirm-1.json.gz",
+    "9378777/replication.json.gz": "confirm-2.json.gz",
+    "9378778/replication.json.gz": "confirm-3.json.gz"
+  },
+  "tar": "434df0cfc4546369e585c1f6a8fa58e3e802af825e0339c8c57f2cf4e61ba194",
+  "jobs": {
+    "9378775": {
+      "state": "COMPLETED",
+      "allocated_seconds": 290,
+      "code": "0:0",
+      "cap_minutes": 28,
+      "start_utc": "2026-12-14T08:38:34",
+      "end_utc": "2026-12-14T08:43:24",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9378776": {
+      "state": "COMPLETED",
+      "allocated_seconds": 341,
+      "code": "0:0",
+      "cap_minutes": 28,
+      "start_utc": "2026-12-14T08:38:34",
+      "end_utc": "2026-12-14T08:44:15",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9378777": {
+      "state": "COMPLETED",
+      "allocated_seconds": 311,
+      "code": "0:0",
+      "cap_minutes": 28,
+      "start_utc": "2026-12-14T08:38:34",
+      "end_utc": "2026-12-14T08:43:45",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9378778": {
+      "state": "COMPLETED",
+      "allocated_seconds": 311,
+      "code": "0:0",
+      "cap_minutes": 28,
+      "start_utc": "2026-12-14T08:38:34",
+      "end_utc": "2026-12-14T08:43:45",
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "allocated_gpu_seconds": 1253,
+  "peak_concurrent": 4,
+  "hashes": {
+    "confirm-0.json.gz": "a24f4dd2fc00b4ae1e1e23808672df89b45e35ac4fad92ce659e2b89b83e10c4",
+    "confirm-1.json.gz": "98b792d67f69b4517ca1222291c31bc8549f50524ff8c6e8b0c01c08b904c780",
+    "confirm-2.json.gz": "ade2cb1fecbde521f8786818cc70a02098a45e29229cca8ae3d3f9dbc95d4fb3",
+    "confirm-3.json.gz": "f574117620b68974e25db9e8861424b9144f7ce3550f05cda926e0eb637cc284"
+  }
+}

@@ -14,7 +14,11 @@
 
 ## Independent higher-budget test
 
-[Additional protocol](REPLICATION.md) and [4,096 new input IDs](replication.json) recorded separately. Test alternating exploration against adaptive serial, one early pair, different sites, unrelated digits and unedited copies under an average ceiling of 16 and peak of 126. The new comparison runs both at fixed width and with live compaction.
+The [additional protocol](REPLICATION.md) and [4,096 new input IDs](replication.json) were frozen at [dec34cb](https://github.com/NiccoGrillo/TinyRecursiveModels/commit/dec34cb9000ec682ce81743e24bfecd6e72e497f). The learned controller was retired. This test compares the fixed repetition policy to strong adaptive serial at mean work capped at 16 and individual work capped at 126. Identical pool size, input, parent score and post-action threshold. The [replication report](evidence/replication-report.json) and [four additional jobs](evidence/replication-jobs.json) are separate from discovery.
+
+**Repeated exploration passed the practical test.** On fixed rows the paired policy solved 3,856 versus 3,745 for per-step adaptive serial. It gained 125 and lost 14, +2.71 points [2.12, 3.37]. It also beat four-step serial by 114 and the single early pair by 94. On actual compact execution, repetition solved 3,848 versus 3,741 (+2.61 points [1.95, 3.32]). Median time on a pool was 1,615 ms versus 1,878 for adaptive serial but 337 for native 16. The native checkpoint solved 3,505. The number of per-puzzle steps and the number of GPU calls are different measures.
+
+**Narrow interpretation.** Repeated guesses at one site beat two different sites by 21 in replay but lost by 12 in compact execution, failing the specificity test. Unrelated digits still beat per-step serial by 61 in replay. In a retrospective check, 105 of 125 replay gains came from a later pair. The unedited path never solved 102 of those 125 through 126. All 14 losses ended before the main track could reach its first exact step. Only 57 wins and no losses versus per-step serial are shared between the two execution modes. No partial consequence is transferred. A separate [single-lane reduction](LANES.md) uses these same inputs to distinguish repeated attempts from the need for simultaneous alternatives.
 
 ## What was frozen
 
@@ -45,6 +49,7 @@ export PYTHONPATH=.:scripts
 python -m pytest -q experiments/adaptive_depth
 python -m experiments.adaptive_depth.report
 python -m experiments.adaptive_depth.deep
+python -m experiments.adaptive_depth.confirm
 ```
 
 [report.py](report.py) verifies the campaign hashes, original IDs, checkpoint provenance and work constraints. Per-original score files are compressed JSON with columns for correct cells, work, main depth, the six-bit trial history and the saved answer's index. Indices 0–24 refer to main steps 6–30. For trial outputs use 25 + five times checkpoint index + lane index. Scores never include full grids. [deep.py](deep.py) re-implements the scheduler from the long track, checks exact agreement of both common 30-cap schedules against the earlier run and computes the late recoveries. The long-track NPZ contains only correct-cell counts, confidence, stop flags and controller estimates. The analysis treats the 192 pools as independent units. Uncertainty uses paired percentile intervals from 10,000 resamples, with fixed training seeds averaged within pool, independent of any post hoc subsets.
@@ -80,3 +85,5 @@ submit_depth_study 00:30:00 tail tail
 ```
 
 Keep each job's separate outputs. The [ledger](evidence/cluster.json) maps job-relative path names to analysis inputs and records original source bundles, elapsed allocations and digests. Source bundles included all experiment modules available at submission. The model weights, training bank and certified puzzles remain on the authorized storage. Reproduction requires those inputs. Do not mix a fresh fit with existing score files.
+
+For the 4,096 follow-up originals, use `experiments.adaptive_depth.replicate_data` in the input generation command, set the basename to `replication.npz` and verify against `replication.json`. With the same exports and maximum outstanding queue size, submit shards 0 through 3 with `submit_depth_study 00:28:00 replicate "$shard"`. The post hoc reduction uses `submit_depth_study 00:24:00 lanes "$shard"` after the previous wave completes. The higher-budget outputs use index 0 through 120 for original states. For trial answers subtract 121 and divide by six to find the checkpoint, retaining the remainder as lane ID. A sham has lane index five. In the single-lane reduction the saved index is 121 plus the number of parent updates after six plus the trial rank (zero or one). The fourth column is a trial count in that reduction. All confidence intervals retain entire 64-parent pools and use 10,000 paired resamples at seed 1416.

@@ -1,0 +1,21 @@
+\head{MECHANISM AUDIT \hfill 4,096 ORIGINALS}
+\section*{Different guesses, or another chance to escape?}
+\textbf{The case for repetition.} Of 125 fixed-width wins over per-step serial, 20 were first-pair answers and 105 were answers from a later pair. In 102 of those wins the original trajectory had no exact output anywhere from six through 126, even if we gave it the full allowance. Conversely, in each of the 14 losses the repeated policy stopped its parent before the depth where the serial solver first succeeded.
+
+\textbf{A concrete failure.} On \texttt{42aaf6aa31e6}, per-step serial solved at 85. The repeated rule spent its full 126 on 66 main steps and 15 pairs, returning just 38 correct cells. The single early pair left enough depth and succeeded. Under compaction all three failed. The aggregate advantage reproduced across execution modes, but only 57 individual wins and none of the losses repeated in both. These examples illustrate choices and numerical sensitivity.
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Repeated top two minus comparator & Fixed difference, pp & Compact difference, pp\\\midrule
+Per-step serial & $+2.71\ [2.12,3.37]$ & $+2.61\ [1.95,3.32]$\\
+Two unedited copies & $+4.98\ [4.30,5.69]$ & $+4.91\ [4.15,5.69]$\\
+Unrelated digits & $+1.22\ [0.66,1.81]$ & $+1.10\ [0.49,1.73]$\\
+Top guesses at different sites & $+0.51\ [0.05,1.03]$ & $-0.29\ [-0.85,0.22]$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The skeptical reading.} Even unrelated digits gained 61 solves over per-step serial at fixed width. Repeated perturbations may release a stuck state. Model-guided alternatives do better, but the sign reversal against two sites defeats the claim that contradictory guesses at one site are essential. Among the 57 repeated wins, only one board also defeated both the unrelated and two-site rules in both modes. That retrospective intersection is descriptive. All substitutions can change exits and redistribute work.
+
+\textbf{The cheaper rival.} The reviewer proposed testing one copy. Keep the highest ranked digit, the runner-up or alternate ranks. Spend the saved steps on greater depth or ask again after two ordinary steps. Two rounds of one short trial and two main steps equal the eight-step cost of a pair and four main steps. These schedules differ in when a guess is formed. A win for the pair must survive this comparison before we say the second simultaneous alternative is necessary. We use the same inputs for this follow-up and keep the original comparison separate.
+
+{\small\textbf{Resources so far.} The primary study, training and 126-step audit used 2,884 GH200 seconds across seven jobs. The four-job independent comparison used 1,253 more. Each job used one GPU. All network execution was on Isambard. Analysis uses released counts and digests, with the input and model archives held separately.}

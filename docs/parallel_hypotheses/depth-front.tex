@@ -1,12 +1,24 @@
-\section*{Give the hard cases time. When should we branch?}
-\textbf{The failure.} A wrong digit can remain almost certain until a late reversal. The solver could need more uninterrupted steps, or it could need to try another assumption. Spending the same number of steps on every puzzle leaves little room for either. In a new set of 12,288 originals, a simple stability check returned 9,048 puzzles at step six. Only six of those returns were wrong.
+\section*{Give the hard cases time. Keep a way back.}
+\textbf{The failure.} A solver can stay confident in a wrong digit until a late reversal. Some boards need an uninterrupted run. Others benefit from testing a different assumption. How can we afford both without knowing which puzzle we face?
 
-\textbf{A useful detour.} On puzzle \texttt{9a7487d2adb4}, 55 cells were correct at six. We made two copies, tried the leading digits at one uncertain site and removed the temporary inputs. The first copy got 51 cells right. The second solved all 81. The unedited path never solved it from six to 126. The fixed repeated policy spent ten steps in total. The trial success and serial failure through 30 survived both batch widths and compact execution.
+\textbf{A real case.} On \texttt{c2eda4bfb61e}, the full TRM got 53 of 81 cells right at step six. Neither of the first guesses solved it. We restored the original path, took four more steps and tried again. At main depth 18 the fourth pair finally produced an exact grid, after 34 steps of total work. The original path never solved it through 126. With GPU compaction the third pair solved it. Two different sites also worked. The useful act was trying again.
 
-\textbf{An expensive detour.} On \texttt{bdae82fb90f8}, the original path first solved at 17. With 22 steps to spend, trying one pair left 18 ordinary steps and solved it. Trying two pairs left only 14 and failed. All three learned controllers bought both pairs. This contrast survived all three execution modes.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\foreach \x/\d/\w in {0/6/10,3.55/10/18,7.10/14/26,10.65/18/34}{
+\node[draw=ink,rounded corners=3pt,fill=ink!6,minimum width=2.1cm,minimum height=.61cm] at (\x,0) {Parent \d};
+\draw[ink,->] (\x,-.32)--(\x,-.71);
+\node[text=ink] at (\x,-.91) {Two trials};
+\node[font=\footnotesize] at (\x,-1.35) {Work \w};}
+\foreach \x in {0,3.55,7.10}{
+\draw[thick,ink,->] (\x+1.06,0)--(\x+2.49,0) node[midway,above,font=\footnotesize] {+4};
+\node[font=\footnotesize] at (\x,-1.8) {Continue};}
+\node[font=\small\bfseries,text=teal!70!black] at (10.65,-1.8) {Solved};
+\end{tikzpicture}
+\end{center}
 
-\textbf{The simple solution to beat.} Give every survivor a turn and recycle unused steps. At a mean ceiling of 16, adaptive serial solved 11,304 in fixed-width replay versus 10,574 with native 16. A single early pair lifted that to 11,344. Deep reasoning accounts for most of this improvement. These figures measure backbone work. Longer individual paths can make a batch slower.
+\textbf{What changed.} Let easy boards finish early and share their unused time within a group of 64. At each new checkpoint, briefly test the two most plausible digits at an uncertain site on private copies. Preserve the parent and save the best whole answer. The next four ordinary steps run on the original state. No Sudoku constraint, reference label or hidden verifier guides the choices.
 
-\textbf{What the learned policy added.} We trained the model to predict when the next four steps would be better spent trying both guesses. At the registered nine-step mean ceiling it solved 10,861 on average. A repeated pair with protected fallback solved 10,867. Shuffling learned decisions among peers solved 10,858. The network predicted difficulty far better than it predicted the value of exploring. We close the personalization claim for this controller.
+\textbf{Measured on 4,096 new puzzles.} Under a mean ceiling of 16 steps, native TRM solved 3,505. Giving the unresolved boards more turns raised this to 3,745. Repeated trials reached \textbf{3,856}, gaining 125 and losing 14 versus that adaptive serial policy. The incremental gain was $+2.71$ percentage points $[2.12,3.37]$. It survived actual compact execution. This is a result about accuracy at bounded backbone work. Native sixteen remained much faster per batch.
 
-\textbf{Next decision.} Does repetition still help once a strong serial baseline can reach 126 steps under the normal sixteen-step mean budget? A locked test on 4,096 additional originals compares both approaches, one early detour, two sites, unrelated digits and unedited copies. The separate 896-board holdout remains closed.
+\textbf{What remains open.} On a separate 12,288 originals a learned controller predicted solvability much better than it predicted which action would help. Simple repetition matched it. The copies here contribute candidate grids. They never write a shared deduction. The next decision is whether the same gain survives a stronger independent restart policy and a matched time limit before adding a mechanism for communication.

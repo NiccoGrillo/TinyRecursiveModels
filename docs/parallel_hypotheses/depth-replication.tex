@@ -1,0 +1,23 @@
+\head{INDEPENDENT TEST \hfill 4,096 NEW ORIGINALS}
+\section*{Revisiting an assumption earns its cost}
+\textbf{Design fixed before scoring.} The larger study later in this notebook suggested that the benefit of exploring depends on how much depth remains. We drew 4,096 additional puzzles, excluding all earlier original IDs. Use 64 disjoint pools of 64. Spend six steps on each board, then at most 640 more per pool. Cap individual work at 126. Use the same score, retirement rule and input throughout. Every eight additional steps buy one pair and four more original steps, unless the board exits earlier. No controller was fitted for this test.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+&\multicolumn{2}{c}{Fixed width 64}&\multicolumn{3}{c}{Actual compact execution}\\
+& Solved & Steps & Solved & Steps & Median ms\\\midrule
+Native sixteen &3,505&16.00&3,505&16.00&337\\
+Four-step serial &3,742&15.40&3,740&15.45&1,641\\
+Per-step serial &3,745&15.29&3,741&15.38&1,878\\
+One early pair &3,762&15.26&3,761&15.29&1,781\\
+Repeated unedited copies &3,652&15.70&3,647&15.77&1,121\\
+Repeated unrelated digits &3,806&15.14&3,803&15.09&1,342\\
+Repeated leading digits at two sites &3,835&14.57&3,860&14.74&1,641\\
+Repeated top two at one site &\textbf{3,856}&14.76&\textbf{3,848}&14.67&1,615\\\bottomrule
+\end{tabular}
+\end{center}
+Steps are actual mean charged work. The native wrapper runs the full 64 and serves as the same reference for both columns. The fixed table uses identical physical rows to isolate counterfactual choices. Compact execution pays for only the scheduled trajectories and measures synchronized time per pool, including selection. The two active copies are batched together.
+
+\textbf{Paired tests.} Resampling all 64 pools together 10,000 times gave a fixed-width advantage of $+2.71$ points $[2.12,3.37]$ over per-step serial, $+2.78$ $[2.20,3.44]$ over four-step serial and $+2.29$ $[1.73,2.91]$ over one early pair. The live comparison to per-step serial gained 128, lost 21 and yielded $+2.61$ $[1.95,3.32]$. Repeated trials used fewer mean steps than that comparator and finished faster in 58 of 64 pools. Compared with native sixteen, they took about 4.8 times the median time per group. No elapsed-time victory over native TRM follows.
+
+\textbf{Scope.} The same trained full-size Sudoku TRM underlies all arms. These certified originals come from a pinned source subset. Public pretraining overlap remains unknown. The tests do not rank published models on an official test set, establish Maze transfer or demonstrate a learned search algorithm. The original 896-board holdout remains closed.
