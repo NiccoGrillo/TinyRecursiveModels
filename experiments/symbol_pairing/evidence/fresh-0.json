@@ -1,0 +1,24 @@
+{
+  "shard": 0,
+  "first": 0,
+  "n": 12288,
+  "paid": 542336,
+  "histories": 1848,
+  "source": "f7cc0c5f5553a5bb2ec3876262478a5a5091ca8b1e477af4dc3d5a07d919a56c",
+  "sha": "903a64ecd7e5308306a51efdb803dde8335bf61dacdd634ef77eda636a11acd9",
+  "checkpoint": "20e9dc7ebf83b9b41a8b3f58f5fd94ee3a7eb0b0d245bdeeb14e2f1488d1daaf",
+  "sources": {
+    "DESIGN.md": "76063b89c3ed8c0925693daeed3a0beac3ee0450d539989a61e34a1d3cedf69b",
+    "generate.py": "f53767784eb1204fbc80943623d373fa5dc1037c9913c9e987963179288c2de4",
+    "cohort.py": "37e886ae50db33fd8c8357716e67306ed3676946ce85f9ad984a9df3e0b2c595",
+    "cohort.json": "153be8ba946a8b1c4b488ac684da2934bb12a1ccff3844e915af95e66300c92f",
+    "ids.json.gz": "772e183ecfb62894b59574a6f7d4cee6a8ccdd1735b1163d3f506b83d34ab43a",
+    "run.slurm": "1efe70e55af5140e7203e6a40f634bf898eb7fd89a03d279bef3dfabcddd55d4",
+    "../released_digits/bank.py": "7855472b0239913b7e8942b11bbd697865b2f0772f0b191499dd33b274a10a4e",
+    "../released_digits/audit.py": "9461f7d2ea38e51e4a3335c548d8496c93039d7cac2c9f4d145b70fd91de4f7e"
+  },
+  "seconds": 180.09743629395962,
+  "peak_cuda": 293209088,
+  "device": "NVIDIA GH200 120GB",
+  "torch": "2.8.0a0+5228986c39.nv25.05"
+}

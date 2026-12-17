@@ -1,0 +1,19 @@
+\head{MECHANISM AUDIT \hfill WHAT DOES A FAILED TRIAL LEAVE BEHIND?}
+\section*{Information in a pair of earlier guesses}
+\textbf{Keep the association, even with no training.} There is a cheap way to erase which changes occurred together. Average the two earlier margins at each cell, then multiply across cells. This gives $+0.123$ points over a coin. Multiplying within each earlier attempt first, then averaging, gives $+0.273$. The two rules differ only by one quarter of the product of the two between-trial differences (page 5). They change 15.98\% of decisions. In an exploratory paired comparison the second rule gains $0.150$ points $[0.022,0.278]$ with 504 puzzle wins and 434 losses. The rules were fixed in advance. This direct comparison was chosen after seeing the results, among many possible contrasts.
+
+\textbf{Is a separate relation for every pair necessary?} For each puzzle let $s_1,\ldots,s_4$ be arbitrary signs. Form all six pairings by $s_i s_j$. Reversing all four signs preserves all products, leaving only eight assignments to check. A triangle with an odd number of crossed edges is impossible under this construction, since $(s_i s_j)(s_j s_k)(s_k s_i)=1$. All six edges are evaluated against the same history.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Privileged way to choose the pairing & Gain over coin (pp)\\\midrule
+Use the correct digits when both are available, else flip a coin & $+4.793$\\
+Choose the best four signs using future returns & $+6.617$\\
+Choose the better future return for each pair independently & $+6.848$\\\bottomrule
+\end{tabular}
+\end{center}
+Only 158 puzzles require inconsistent pair signs to achieve the maximum. The original joint model issued inconsistent signs on 57.4\% of histories averaged over fits, versus 39.2\% for the untrained mixture. Flexible interactions could help estimate the four signs. These ceilings bound the benefit of relaxing consistency given perfect information. They say little about how learnable the signs are.
+
+\textbf{The crucial limitation.} Of 12,239 two-site actions with an immediate exact candidate, the confidence archive retained 12,238. On the 33,568 site pairs for which neither grouping produced an exact release, only four pairs ever differed in mean later return. The two alternatives feed the same future parent trajectory. A change can persist through the confidence archive or retirement, but the model cannot use an unsuccessful release to change the next state of that trajectory. The eligible histories for this diagnostic already exclude prior successes.
+
+\textbf{Consequence.} A gain here is evidence about choosing a new intervention from earlier observations. To study durable revision we need to follow an altered state past the next release and keep access to the original answers matched.

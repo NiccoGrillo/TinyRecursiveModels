@@ -1,0 +1,23 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-symbol-f7cc0c5f",
+  "base_revision": "38fc9efc904ee5a6ace893d4be7842aba9c2dbc1",
+  "package": "shared1.tgz",
+  "package_sha": "a73472e1980ca0aa10e48f3cb55645b880a8cae1eb398f62918c54d01b54f296",
+  "jobs": {
+    "9517524": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 38,
+      "start_utc": "2026-12-17T10:36:04",
+      "end_utc": "2026-12-17T10:36:42",
+      "cap_minutes": 10,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9517524/predictions.json.gz": "tied-0.json.gz"
+  },
+  "hashes": {
+    "tied-0.json.gz": "7abbfa81ebbf86c7a2e1f4a008c06a9f0ae41295f927bcc2596e9e4570d4658a"
+  }
+}

@@ -1,0 +1,16 @@
+\head{CALIBRATION LED TO A SECOND TEST \hfill 17 DECEMBER 2026}
+\section*{What if the position matrices memorize the puzzles?}
+\textbf{Observation before test scoring.} Every one of the first 24 fits chose epoch two or three of 24. Across seeds, the joint model's conditional log loss on calibration started at 0.6934 and reached 0.6768 at the selected checkpoints. It ended at 15.46, even as the training objective fell from 2.26 at epoch two to 1.38. This is strong evidence of growing overconfidence on unseen errors. The choice at inference uses a sign. Loss alone cannot say how often the sign is correct.
+
+\textbf{A second architecture.} The twelve position matrices account for 78,732 of the 137,487 parameters. Their entries also reach the pairing head directly. They could act as a lookup table. Instead, estimate how often positions $i,j$ have the same symbol across the $N=7{,}279$ unique training solutions that reached step ten. Count each puzzle once, even if it qualified for further decisions. Write $y_{ki}$ for the correct digit on training puzzle $k$ at position $i$. Use one neutral pseudo-observation,
+\[
+ f_{ij}=\frac{1/9+\sum_{k=1}^N \mathbf 1\{y_{ki}=y_{kj}\}}{N+1},
+ \qquad L_{ij}=\log(9 f_{ij}).
+\]
+Use four frozen maps in every block. The first is $L$ with diagonal removed and each row normalized to unit length. The second, $K$, centers each off-diagonal row of $L$ before normalization. The third applies the same centering and normalization to $K^2$. The fourth averages all other positions. Channel maps remain trainable, leaving 58,755 adjustable parameters. There is no reference grid at inference.
+
+\textbf{What the frequencies reveal.} In an offline training audit, every one of the 810 position pairs sharing a row, column or box had zero matches. Each of the other 2,430 pairs matched at least 708 times. The data therefore reveal the full exclusion graph, even though the architecture receives no Sudoku rules. This makes the symbol-aware parent an especially strong competitor.
+
+\textbf{The objection.} A simple rival scores a proposed assignment $(d,e)$ by its two parent masses multiplied together and by $9f_{ij}$ for $d=e$ or $9(1-f_{ij})/8$ otherwise. Sum the two assignments per orientation. On disjoint lists the factor cancels. All eight refitted models use the same maps. Two extra controls randomly permute both position axes together or withhold both trials and non-query correspondence.
+
+\textbf{What would convince us?} This secondary test was fixed before opening the new outcomes. It requires positive paired lower bounds and positive differences in all seeds against the original joint model and the model with misaligned maps. A claim about trials additionally requires the original comparisons within the new family and success against the frequency rule. Both tests share evaluation puzzles.

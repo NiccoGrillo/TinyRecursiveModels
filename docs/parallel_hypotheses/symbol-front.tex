@@ -1,0 +1,36 @@
+\section*{Can two wrong attempts guide the next guess?}
+A Sudoku solver can spend hundreds of updates defending one wrong digit. A temporary alternative can dislodge it. When two alternatives both fail, can a model use the changes they produced elsewhere to decide which guesses to try together?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},box/.style={draw=ink!60,rounded corners=3pt,align=center,minimum height=0.85cm,inner sep=5pt,fill=ink!4},ln/.style={->,thick,draw=ink!80}]
+\node[box] (p) at (0,0) {Parent at six};
+\node[box] (a) at (3.45,.95) {Trial A, released};
+\node[box] (b) at (3.45,-.95) {Trial B, released};
+\node[box,fill=teal!8] (h) at (7.4,0) {Which digits\\go together?};
+\node[box] (q) at (11.4,0) {Two new copies\\one pairing};
+\draw[ln](p)--(a.west);
+\draw[ln](p)--(b.west);
+\draw[ln](a.east)--(h.north west);
+\draw[ln](b.east)--(h.south west);
+\draw[ln](p)--node[above,font=\scriptsize]{parent through ten}(h);
+\draw[ln](h)--(q);
+\end{tikzpicture}
+\end{center}
+
+\textbf{What changed.} Our previous reader sorted the digits independently at each ordinary cell. This obscured whether two cells reacted to the \emph{same} digit. We kept each digit's identity across the board and taught the reader which pair of guesses belongs together. A simple rival multiplies the evidence at the two cells within each earlier attempt, then averages. Both readers use the same positions, digits and two attempts. We score the complete grids that result.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+On 7,301 puzzles with no earlier success & Pairing correct & Whole grid exact\\\midrule
+Random grouping & 50.00\% & 26.92\%\\
+Average of products, no training & 56.28\% & 27.20\%\\
+Joint model with learned position weights & 56.70\% & 27.23\%\\
+Joint model with shared position maps & 58.81\% & 27.23\%\\
+Separate trial scores with shared maps & 59.26\% & 27.28\%\\\bottomrule
+\end{tabular}
+\end{center}
+{\small Pairing accuracy uses decisions where both correct digits are available. Exactness averages all six site pairs and three budgets on the selected puzzles. These are conditional results from 49,152 fresh Sudoku originals.}
+
+\textbf{Why the distinction matters.} The revised joint model made 398 more correct pairings on balance, averaged across seeds. In 357 of those net corrections the grouping could not change the return. The remaining improvement was too uncertain to establish a benefit. The positive interaction between trials and symbol identity holds even in a striking case where only the scrambled parent solved the puzzle.
+
+\textbf{Decision.} Close this joint reader. Trying two cells at once is still promising when the reader gets to choose the cells. Test whether that action pays for itself under the live work limit against the strongest one-cell policies. Keep the parent protected. There is no evidence here of a persistent change to the original trajectory.

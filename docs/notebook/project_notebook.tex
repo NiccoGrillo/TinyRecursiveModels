@@ -37,7 +37,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\sffamily\small\color{muted}TRM \textbar\ Living project guide}
-\fancyhead[R]{\sffamily\small\color{muted}14 December 2026}
+\fancyhead[R]{\sffamily\small\color{muted}17 December 2026}
 \fancyfoot[L]{\sffamily\footnotesize Version 3.1 \textbar\ Evidence and hypotheses kept separate}
 \fancyfoot[R]{\sffamily\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -51,7 +51,7 @@
 {\Large Learning residuals and coordinating their influence on recurrent reasoning\par}
 \vspace{8mm}
 \textbf{Version 3.1 --- design dated 20 November 2026.}\\
-Mixing study through 27 November 2026. Related studies updated 14 December 2026.\\
+Mixing study through 27 November 2026. Related studies updated 17 December 2026.\\
 Repository: \href{https://github.com/NiccoGrillo/TinyRecursiveModels}{NiccoGrillo/TinyRecursiveModels}.\\
 Previous guide \code{ff7c125}. Historical pilot report \code{98689fb}.
 
@@ -624,7 +624,7 @@ The previous self-contained 60-page document is preserved as
 
 Detailed run commands remain in \repo{docs/EXPERIMENTS.md}{EXPERIMENTS.md} and \repo{docs/PILOT.md}{PILOT.md}. The optional clock protocol remains in \repo{docs/NEXT_EXPERIMENT.md}{NEXT\_EXPERIMENT.md}. The evidence log is \repo{docs/STATUS.md}{STATUS.md}. Source/data hashes and raw-result caveats are retained there and in the archive. The upstream MIT attribution is unchanged.
 
-\textbf{Related studies, 14 December 2026.} Repeated private trials beat adaptive serial on two independent Sudoku cohorts at the same work ceiling. On 4,096 originals, pairs solved 3,883 versus 3,760 for serial. Parallel restarts led at the longer retry setting. Testing all nine digits on new puzzles showed that wrong leading guesses cost 2.35 correct cells elsewhere on active errors. On 1,820 separate decisions, a trained joint reader averaged 26.78\% exact over three budgets versus 27.18\% from parent history alone. Keep the parent protected. Close this reader.
+\textbf{Related studies, 17 December 2026.} Repeated private trials beat adaptive serial at fixed work on two Sudoku cohorts. At the second fork, could earlier failed guesses tell us which two digits to try together? On 7,301 fresh eligible puzzles a learned joint reader scored 27.23\% exact versus 27.20\% for an untrained average of products. Sharing training-derived position maps improved pairing accuracy from 56.70\% to 58.81\%. Of 398 net additional correct signs, 357 could not change success. Close this reader and test the two-cell action separately.
 
 \textbf{Related study, 4 December 2026.} Released FPRM and TRM checkpoints showed late Sudoku revisions. Editing a confidently wrong FPRM cell disrupted its natural recovery. A trained symbol-conditioned readout matched native eight-macro TRM on 194 of 256 replication boards, while sixteen native macros solved 210. See the \href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/research/parallel-hypotheses/docs/parallel_hypotheses/notebook.pdf}{parallel-hypotheses notebook} for the probability trace, Maze-Hard evidence and paired controls.
 

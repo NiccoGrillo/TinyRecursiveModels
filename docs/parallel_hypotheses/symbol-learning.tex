@@ -1,0 +1,19 @@
+\head{SUPERVISION AND EVALUATION \hfill 17 DECEMBER 2026}
+\section*{Teach the pairing, then measure solver success}
+\textbf{One label per pair.} For site $i$ define $r_i=+1,-1,0$ when its true digit ranks first, second or lower. Then $t_{ij}=r_i r_j$ identifies an aligned correct assignment, a crossed correct assignment, or neither. Learn the probability $h$ that both lists contain truth and, conditional on that event, the probability $p$ of alignment. Their three class probabilities are $(hp,h(1-p),1-h)$. Labels are used for training, calibration and offline scoring only.
+
+\textbf{Matched training.} Reuse the earlier 49,152 training originals, yielding 18,267 funded histories at depths 10, 14 and 18. There are 7,279 distinct training puzzles among those histories. The 4,096 calibration originals yield 620 decisions. Each fit gets 24 epochs, 2,304 AdamW updates, batch 192 and gradient clipping at one. Use two warmup epochs to 0.001 then cosine decay to 0.0001, decay coefficient 0.02. Match initialization, permutations and learning opportunity across conditions within seeds 17, 47 and 83.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+For every training batch & At each fixed evaluation pair\\\midrule
+Encode the five readouts in two orders. & Supply the same parent and action menu.\\
+Predict hit, orientation and cell digits. & Average the two orientation logits.\\
+Compute losses with the reference answer. & Buy the indicated pairing.\\
+Backpropagate through the new reader. & Assess the saved whole grid at 4, 12, 20.\\\bottomrule
+\end{tabular}
+\end{center}
+
+Minimize conditional orientation log loss on covered pairs plus half the sum of three losses for coverage, digits at all original blanks and digits at the four queried sites. Select the epoch with least calibration orientation loss. The marginal-only fit optimizes and selects by the two digit terms. The backbone stays frozen. This isolates the information needed for a decision on the very same histories.
+
+\textbf{Primary endpoint.} The 49,152 fresh certified originals produced 7,356 funded histories. Include every pair on histories without a correct earlier recorded answer from step six onward. Let $R_A,R_C$ be the fractions of the three horizons with an exact answer after aligned and crossed, respectively. If the chosen sign is $s\in\{-1,0,1\}$, its gain over a fair coin is $s(R_A-R_C)/2$. Average the six gains within a puzzle, then the three seeds. Resample 768 complete pools of 64 with replacement 10,000 times at seed 15120. Use resampled counts in the denominator. The intervals condition on the trained seeds. Subgroups weight eligible pairs equally. These are controlled interventions after a common history, with individual allowances after the fork.

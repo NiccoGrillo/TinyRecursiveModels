@@ -1,0 +1,17 @@
+\head{WHAT COULD EXPLAIN A WIN? \hfill ADVERSARIAL CONTROLS}
+\section*{A model can pair digits without combining trials}
+\textbf{Independent estimates.} Suppose a reader predicts the correct digit at each site separately. Write $m_i$ for probability of its first candidate minus probability of its second. Multiplying the marginal probabilities for each assignment and summing the two copies gives an aligned-minus-crossed score of $m_i m_j$. This uses the same symbol-aware encoder. We evaluate the joint model's own digit outputs and a model trained exclusively on digit targets.
+
+\textbf{One latent choice is enough for some correlations.} Let $a_i,b_i$ denote probability margins in the earlier trials evaluated at today's two candidates. A mixture of independent products differs from using the average marginal at each site.
+\[
+  \tfrac12(a_i a_j+b_i b_j)=
+  \tfrac{a_i+b_i}{2}\tfrac{a_j+b_j}{2}+
+  \tfrac14(a_i-b_i)(a_j-b_j).
+\]
+The rightmost product preserves which trial favored which candidates. No learned interaction is required. We run both rules, the sign of the last product alone, and a mixture from trained independent views. The joint model is explicitly given signed differences. It can learn when to trust this cue without inventing it.
+
+\textbf{Eight matched models.} Besides joint and marginal-only, one sees only parent history. Two receive one trial each. A fourth scores each trial separately against the intermediate parent and averages logits. A fifth permutes digit identity independently in each ordinary cell, preserving its entire history and permuting its dense target with it. All four queried cells stay intact. A sixth independently swaps the two trial vectors at each cell. The latter two corruptions are also applied to the trained joint model. These altered inputs can be unfamiliar, which is why the retrained comparisons matter.
+
+\textbf{Position and equality.} The orientation with fewer within-copy duplicate digits might do well on its own. We score this rule, parent motion and always taking the leaders together. On disjoint candidate lists the duplicate count is identically zero. A claim beyond equality cues requires a positive paired lower bound against the parent on these pairs.
+
+\textbf{Decision rule.} Require positive paired 95\% lower bounds against the coin, all seven trained rivals, both test-only corruptions, the two additional trained marginal rules and all six inexpensive rules. Also require positive differences against each retrained rival in each seed. A failure to clear every required comparison keeps the broader claim open.

@@ -1,0 +1,12 @@
+\head{LEARNING AND RESOURCES \hfill 54 FITS ON ISAMBARD}
+\section*{What changed when we shared the position maps?}
+With shared maps, joint calibration loss fell from 0.6934 to 0.6599 at the selected epochs (17, 11 and 9) and ended at 0.6639. Calibration exact gain over random grouping averaged $-0.491$ points at those checkpoints. On the larger fresh cohort the sign reversed. Selection used the prespecified loss. The 620 calibration decisions were a poor guide to small changes in solver success.
+
+\input{symbol-plot}
+{\footnotesize Left, conditional log loss averaged over seeds. Right, gain over random grouping at each post-fork allowance. The coin itself reaches 13.97\%, 28.88\% and 37.92\%. The original joint gain falls from 0.380 to 0.210 points. The shared joint gain falls from 0.431 to 0.213. The two families share the same test puzzles.}
+
+\textbf{Numerics.} Each model saw both input orders or matched views, BF16 training with FP32 parameters, then full-precision scoring of the cached BF16 features. The audited parameter groups had nonzero gradients and changed after casting. Complete trial exchange preserved joint logits exactly. A fixed global digit permutation changed no decision signs across the six joint fits. The maximum absolute logit difference was below $4\cdot 10^{-6}$.
+
+\textbf{Resource ledger.} Twelve one-GPU jobs on NVIDIA GH200 120 GB, PyTorch 2.8 development build nv25.05. Fresh tables cost 1,053 allocated seconds for 2,166,912 row-steps including padded alternatives. Original fits and scoring used 888 and 29 seconds. Shared fits and scoring used 929 and 38. Total 2,937 seconds or 0.816 GPU-hours, excluding the existing training tables. Maximum four running and five outstanding. Longest allocation 319 seconds, maximum requested wall time 45 minutes. Peak allocated tensor memory 2.05 GiB.
+
+\textbf{Time measured.} For all 7,356 histories, including feature preparation and copying decisions back, median joint reader times were 149.4 ms and 149.0 ms across seeds, in batches up to 192. Solver execution and loading were excluded. The frozen table generator uses width 64. There is no live latency comparison for this reader. The earlier timed-search study gives separate end-to-end measurements.

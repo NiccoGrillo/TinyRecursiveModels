@@ -1,0 +1,26 @@
+{
+  "indices": "cf657133722eed273afc577bab7cbbc18234f466e2f0e7ef2cfcec9d5f112591",
+  "hashes": {
+    "9399323": "b6951448d1507cbc17dd3673bdbc86dd0c12d5f1a882c36209a93111ed910e9b",
+    "9399324": "9961469edbfc05b58e5583f7ebc19317ee3f20014867f6d9c3726761da9fdfc4",
+    "9399325": "237b23a7b676cac10433a6b2145af355d799ae692112addc0e895e5260675acb",
+    "9399326": "607497389ff4127aeee5769877f0d638c6088a0029893454e5b2453dc37074c0"
+  },
+  "n": 7279,
+  "counts": {
+    "same_unit": {
+      "n": 810,
+      "never": 810,
+      "minimum": 0,
+      "median": 0.0,
+      "maximum": 0
+    },
+    "different_units": {
+      "n": 2430,
+      "never": 0,
+      "minimum": 708,
+      "median": 834.0,
+      "maximum": 1314
+    }
+  }
+}

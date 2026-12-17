@@ -1,0 +1,56 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-symbol-f7cc0c5f",
+  "base_revision": "38fc9efc904ee5a6ace893d4be7842aba9c2dbc1",
+  "package": "generation.tgz",
+  "package_sha": "c72a650a1194a7c7a73c6095f7aa096d7e766a2737570020c1f7c53c0139cbe9",
+  "jobs": {
+    "9414892": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 283,
+      "start_utc": "2026-12-14T22:13:17",
+      "end_utc": "2026-12-14T22:18:00",
+      "cap_minutes": 45,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9414893": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 284,
+      "start_utc": "2026-12-14T22:13:17",
+      "end_utc": "2026-12-14T22:18:01",
+      "cap_minutes": 45,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9414894": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 283,
+      "start_utc": "2026-12-14T22:13:17",
+      "end_utc": "2026-12-14T22:18:00",
+      "cap_minutes": 45,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9414895": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 203,
+      "start_utc": "2026-12-14T22:13:17",
+      "end_utc": "2026-12-14T22:16:40",
+      "cap_minutes": 45,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9414892/fresh.json": "fresh-0.json",
+    "9414893/fresh.json": "fresh-1.json",
+    "9414894/fresh.json": "fresh-2.json",
+    "9414895/fresh.json": "fresh-3.json"
+  },
+  "hashes": {
+    "fresh-0.json": "9380c80501f292fefd6b9ab908828ce4e551be8ec38ba7357e0872273f59086b",
+    "fresh-1.json": "3e756902743187c4a31e5605ec3a984815253eb93b882bd2c3865d1a6c905ff7",
+    "fresh-2.json": "8d521bb3c4c473f953e7944a0e9156dc55718fd7431e002f9fb42680ccb0d911",
+    "fresh-3.json": "e8fc0acabf4e1a53ba4390b5cf50fbac2b9e12c21171394f9236864261ca0dfa"
+  }
+}

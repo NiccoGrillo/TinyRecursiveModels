@@ -1,0 +1,19 @@
+\head{ARCHITECTURE \hfill THE SAME OPERATION FOR EVERY DIGIT}
+\section*{How do two candidate lists become one decision?}
+Let $p_6,p_8,p_{10},a,b\in[0,1]^{81\times9}$ denote three untouched readouts and the two earlier released readouts. At each position and digit the input contains these five masses, changes from the parent, direct differences between trials, the sign of a difference, and blank, query, previous-site and stage indicators. The two ordered presentations exchange $a$ and $b$. We average their output logits. Each presentation has a separate hidden field $H\in\mathbb R^{9\times81\times32}$.
+
+\textbf{Three residual blocks.} Normalize $H$ and apply one learned channel map at each entry. Split the resulting 32 components into four groups of eight. For each group $g$, let $V_{d,i,g}\in\mathbb R^8$ denote the values for digit $d$ at position $i$. Use a learned matrix $W_g\in\mathbb R^{81\times81}$, shared by every digit, to form
+\[
+  U_{d,i,g}=\sum_{j=1}^{81}W_g[i,j]\,V_{d,j,g},\qquad
+  M_{i,g}=\tfrac19\sum_d V_{d,i,g}.
+\]
+A shared two-layer network reads the normalized local field, $U$ and $M$ and adds a residual to $H$. Each block has its own channel maps. There is no prescribed adjacency. For $n$ positions and $s$ symbols the position transform takes work proportional to $s n^2$ at fixed width.
+
+\textbf{Pairing head.} Read the two candidate embeddings at each queried site. Denote their difference, augmented by input differences and a trial sign, by $d_i\in\mathbb R^{49}$. The signed input $z_{ij}\in\mathbb R^{50}$ concatenates the elementwise product $d_i\odot d_j$ with the difference in the number of repeated digits under the two pairings. Context $c_{ij}\in\mathbb R^{77}$ includes symmetric candidate summaries, shared-symbol counts and the two positions' mixing coefficients. For a common two-output network $F$, compute
+\[
+ \ell_{\rm hit}=\tfrac12\big[F_1(c,z)+F_1(c,-z)\big],\qquad
+ \ell_{\rm align}=\tfrac12\big[F_2(c,z)-F_2(c,-z)\big].
+\]
+Choose aligned for positive $\ell_{\rm align}$ averaged over views, crossed for negative. Ties receive half credit. Reversing one candidate list reverses $z$ and the decision sign while preserving the hit score.
+
+\textbf{What is guaranteed?} Relabeling every digit axis and candidate together permutes hidden fields and preserves the selected embeddings and equality indicators. The pairing score is invariant in exact arithmetic. This argument assumes an unchanged shortlist. It does not impose equivariance on the frozen TRM or its tie handling.

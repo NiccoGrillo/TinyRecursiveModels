@@ -1,0 +1,20 @@
+\head{THE OPERATION \hfill A FIXED SET OF CANDIDATES}
+\section*{What information did we restore?}
+\textbf{Earlier failure.} Consider a blank with probability 0.57 on 3, 0.15 on 7 and smaller masses elsewhere. In the previous reader, exchanging 3 and 7 throughout this blank's history could leave every input unchanged, provided it was outside the four queried sites. It sorted the symbols separately at each blank. The new model keeps the same index for 3 everywhere. Renaming 3 and 7 throughout the \emph{whole} puzzle is a symmetry we do want.
+
+\textbf{One complete decision.} Run the frozen public TRM for six macros with all clues present. At the most ambiguous blank, temporarily suggest the leader in copy A and the runner in B. Release both for a step. Keep the parent moving independently to ten. On histories still eligible to spend four steps, identify the four original blanks with smallest current top-two margins. Pick two of them for the following comparison. The numbers are illustrative.
+
+\begin{center}\small
+\begin{tabular}{lccr}\toprule
+Source & Site $i$, candidates $(3,7)$ & Site $j$, candidates $(1,9)$ & Margin product\\\midrule
+Parent at ten & $(.46,.42)$ & $(.45,.43)$ & $+.0008$\\
+Released A & $(.72,.12)$ & $(.08,.72)$ & $-.3840$\\
+Released B & $(.18,.68)$ & $(.63,.19)$ & $-.2200$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Two plausible computations.} Taking the leading parent digits together produces $(3,1)$ and $(7,9)$. The two earlier copies each favor one of the opposite assignments, $(3,9)$ and $(7,1)$. A cheap reader can therefore recommend crossing just by averaging the last two products. An expressive model must improve on that shortcut. We supply the pairing as the only choice, so it cannot change the site or buy extra guesses.
+
+\textbf{Executor.} Temporarily impose the two chosen assignments on two private copies of the step-ten parent. Advance each for one conditional and one released macro. Save the complete answer with the highest average winning mass on original blanks, retaining the earliest on ties. The two copies use four recurrent row-steps at serial depth two. Neither can overwrite the parent's state. At the two later allowances, spend up to four more parent steps and try the usual pair at one site each time. Retire when saved confidence reaches 0.98 at an action boundary.
+
+\textbf{Scope.} A successful choice could show that earlier responses change what to try next. With the parent protected, this test cannot establish that the copies rewrite the subsequent recurrent trajectory.

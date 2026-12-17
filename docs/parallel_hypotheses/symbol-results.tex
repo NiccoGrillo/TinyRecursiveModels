@@ -1,0 +1,26 @@
+\head{CONFIRMATION \hfill ORIGINAL TEST}
+\section*{The earlier attempts help. What did learning add?}
+Of the 7,356 puzzles that could pay for another trial, 55 already had an exact recorded answer. The other 7,301 furnish 43,806 pairs. Only 8,241 pairs give different returns for the two groupings. We count them all, including ties. No solver sees the earlier correctness flag.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Fixed-pair policy & Exact (\%) & Correct sign (\%) & Joint advantage (pp)\\\midrule
+Fair coin & 26.922 & 50.00 & $+0.305\ [0.160,0.450]$\\
+Keep leaders together & 26.820 & 49.42 & $+0.407\ [0.198,0.622]$\\
+Parent history & 27.055 & 54.29 & $+0.173\ [0.028,0.319]$\\
+Marginal-only training & 27.089 & 52.98 & $+0.139\ [-0.020,0.303]$\\
+Retrained cellwise swaps & 27.120 & 55.35 & $+0.108\ [-0.015,0.231]$\\
+Retrained local symbols & 27.183 & 56.71 & $+0.045\ [-0.023,0.112]$\\
+Mean of trial products & 27.196 & 56.28 & $+0.032\ [-0.108,0.171]$\\
+Separate scores & 27.208 & 56.54 & $+0.020\ [-0.076,0.116]$\\
+\textbf{Joint} & \textbf{27.228} & 56.70 & reference\\
+Local symbols at test & 27.234 & 56.73 & $-0.006\ [-0.075,0.062]$\\\bottomrule
+\end{tabular}
+\end{center}
+{\small Exact averages complete saved grids over three horizons. Correct sign uses the 18,872 pairs containing both true digits. Intervals are paired 95\% intervals over pools. Differences use unrounded scores.}
+
+\textbf{A narrow positive result.} Relative to parent history the joint gains were $+0.153,+0.125,+0.242$ points in seeds 17, 47 and 83. Averaging the six paired differences on each puzzle gives 888/824, 780/704 and 916/813 wins/losses. The advantage over separate scores was negative in two seeds. The joint model agreed with the simple mixture on 79.16\% of decisions. The required comparisons fail.
+
+\textbf{Where the errors matter.} On covered pairs the joint gain over a coin was $+0.931$ points. When either list missed, the gain was $-0.168$ $[-0.275,-0.061]$. The latter group comprises 56.92\% of pairs. Predicting \emph{neither} every time even exceeds the joint model's 56.50\% three-class accuracy. No training label identifies a preferred grouping when both are wrong.
+
+\textbf{An individual failure.} On puzzle \texttt{9a3a2e2f8be43764}, pair six has disjoint lists. Every joint seed chose aligned and missed all three deadlines. The parent, separate scores and simple mixture all chose crossed, solving by the first deadline and retaining the answer. This is the first unanimous joint loss against separate scores in archive order.

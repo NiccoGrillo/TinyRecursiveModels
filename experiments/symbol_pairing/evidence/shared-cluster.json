@@ -1,0 +1,45 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-symbol-f7cc0c5f",
+  "base_revision": "38fc9efc904ee5a6ace893d4be7842aba9c2dbc1",
+  "package": "shared1.tgz",
+  "package_sha": "a73472e1980ca0aa10e48f3cb55645b880a8cae1eb398f62918c54d01b54f296",
+  "jobs": {
+    "9517491": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 319,
+      "start_utc": "2026-12-17T10:30:04",
+      "end_utc": "2026-12-17T10:35:23",
+      "cap_minutes": 20,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9517492": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 317,
+      "start_utc": "2026-12-17T10:30:30",
+      "end_utc": "2026-12-17T10:35:47",
+      "cap_minutes": 20,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9517493": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 293,
+      "start_utc": "2026-12-17T10:30:30",
+      "end_utc": "2026-12-17T10:35:23",
+      "cap_minutes": 20,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9517491/train.json": "shared-0.json",
+    "9517492/train.json": "shared-1.json",
+    "9517493/train.json": "shared-2.json"
+  },
+  "hashes": {
+    "shared-0.json": "a4bfc14295a583bcc0bb14c165eab17cee09dac97ba051d45fb3d9164c270151",
+    "shared-1.json": "4e1c88ec24acc98e51306dc511ca30b87a88b2d94e7d9b3d682989265b08f932",
+    "shared-2.json": "92f21b080f63b22f10854e3fbee6b5f619024dc2cc5fc1ba169d33d8d4878065"
+  }
+}

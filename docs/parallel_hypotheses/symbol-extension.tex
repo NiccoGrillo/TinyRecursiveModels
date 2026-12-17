@@ -1,0 +1,32 @@
+\head{CONFIRMATION \hfill SEPARATELY DECLARED EXTENSION}
+\section*{Better at predicting truth, no better at solving}
+The shared maps stabilize training. The joint model identifies the true grouping 58.81\% of the time on covered pairs, up 2.109 points $[1.418,2.797]$. Its change in exact return against the original joint model was $-0.002$ points $[-0.159,0.150]$. Against the model with misaligned maps it gained $0.073$ $[-0.060,0.202]$. Neither requirement for the structural claim was met.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Policy & Exact (\%) & Correct sign (\%) & Joint advantage (pp)\\\midrule
+Static frequency rule & 27.158 & 54.92 & $+0.068\ [-0.106,0.241]$\\
+Misaligned maps & 27.153 & 56.78 & $+0.073\ [-0.060,0.202]$\\
+Parent history & 27.130 & 57.96 & $+0.097\ [-0.027,0.221]$\\
+First trial only & 27.173 & 58.57 & $+0.053\ [-0.055,0.160]$\\
+Second trial only & 27.204 & 58.66 & $+0.023\ [-0.086,0.133]$\\
+Cellwise trial swaps & 27.179 & 58.56 & $+0.048\ [-0.055,0.149]$\\
+Local symbols & 27.214 & 58.56 & $+0.012\ [-0.066,0.091]$\\
+\textbf{Joint} & \textbf{27.226} & 58.81 & reference\\
+Separate scores & 27.283 & 59.26 & $-0.057\ [-0.163,0.048]$\\
+Local symbols, parent & 27.283 & 57.86 & $-0.057\ [-0.192,0.077]$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Where the extra correct signs occurred.} Compare decisions by the two joint models on the same pair. A correction counts $+1$, a newly wrong answer $-1$ and ties contribute proportionally. The following breakdown was chosen after seeing the results. The rows use knowledge of future outcomes and cannot serve as a policy.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Covered pairs & Pairs & Net correct & Accuracy change (pp)\\\midrule
+Both groupings yield equal returns & 12,225 & $+357$ & $+2.920\ [2.098,3.780]$\\
+Grouping changes the return & 6,647 & $+41$ & $+0.617\ [-0.535,1.759]$\\\midrule
+Total & 18,872 & $+398$ & $+2.109\ [1.418,2.797]$\\\bottomrule
+\end{tabular}
+\end{center}
+The true pairing did better on 6,141 of those 6,647 and worse on 506. Pairing accuracy also ignores the 24,934 decisions with a missing digit. There the shared joint model lost $0.154$ points against a coin. Its overall three-class accuracy rose to 57.76\%.
+
+\textbf{Does the gain extend to different symbols?} Overlapping lists account for $+439$ net correct signs and disjoint lists for $-41$. Across all 22,990 disjoint pairs, shared joint minus parent was $+0.147$ points $[-0.071,0.357]$ in exact return. A benefit beyond shared-symbol cues remains unestablished.

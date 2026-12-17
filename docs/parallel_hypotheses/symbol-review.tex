@@ -1,0 +1,23 @@
+\head{ADVERSARIAL REVIEW \hfill AN INTERACTION WITHOUT A WIN}
+\section*{How a positive interaction can mislead}
+Two independent analysis passes reproduced the four relevant scores directly from archived decisions. We had specified a difference of differences. Does adding the two earlier trial responses help more when symbol identity is consistent across cells? All four readers use the same training-derived maps. Local permutations leave all four query positions intact.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Identity outside queries & Parent only & With both trials & Trial gain (pp)\\\midrule
+Intact & 27.130\% & 27.226\% & $+0.097\ [-0.027,0.221]$\\
+Locally permuted & 27.283\% & 27.214\% & $-0.069\ [-0.205,0.069]$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{A genuinely positive contrast.} Let $J,P$ denote joint and parent exact scores in percent, with subscript $l$ for local permutations. The registered contrast was $+0.166$ percentage points $[0.050,0.283]$, positive on each seed ($+0.228,+0.173,+0.097$). Regrouping the same four terms shows why this can happen.
+\[
+ (J-P)-(J_l-P_l)
+ =\underbrace{(J-J_l)}_{+0.012}
+  +\underbrace{(P_l-P)}_{+0.154}.
+\]
+Restoring non-query symbol identity helped the joint reader by $0.012$ points $[-0.066,0.091]$. \emph{Removing} identity helped the parent by $0.154$ $[0.057,0.252]$. The interaction chiefly reflects the change on the parent side. Even the separate reader's $+0.153$ points over the intact parent become $-0.0005$ $[-0.137,0.141]$ against the locally permuted parent. These last comparisons are diagnostic. We have no evidence for why the parent benefited from the corruption.
+
+\textbf{One actual puzzle.} On \texttt{52f87691d7f34730}, the first and fourth site lists are disjoint. The correct assignment is aligned. Joint, parent and locally permuted joint all pick crossed and miss at every horizon in every seed. The locally permuted parent alone picks aligned and solves immediately. This pair contributes $(0-0)-(0-1)=+1$ to the interaction in fractions, even though neither joint model succeeds.
+
+\textbf{What remains unidentified.} Co-occurrence statistics can supply a direct compatibility lookup through the head or move a representation between positions inside a block. Before scoring we specified independent permutations at these two interfaces if the structural comparison passed. It failed. We left that conditional study unrun. There is no attribution to spatial propagation, learned communication or compositional generalization.
