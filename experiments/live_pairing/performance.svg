@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="380" viewBox="0 0 950 380">
+<title>Final Sudoku exactness by active TRM work and elapsed GPU time</title>
+<rect width="950" height="380" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#163349" font-size="14">
+<text x="255.00" y="26.00" text-anchor="middle" font-size="16">Whole grids solved (%)</text>
+<path d="M85.00,259.00 L425.00,259.00" stroke="#d3dfe4"/>
+<path d="M85.00,49.00 L85.00,259.00" stroke="#d3dfe4"/>
+<text x="75.00" y="264.00" text-anchor="end" font-size="14">94.313</text>
+<text x="85.00" y="283.00" text-anchor="middle" font-size="14">14.522</text>
+<path d="M85.00,206.50 L425.00,206.50" stroke="#d3dfe4"/>
+<path d="M170.00,49.00 L170.00,259.00" stroke="#d3dfe4"/>
+<text x="75.00" y="211.50" text-anchor="end" font-size="14">94.362</text>
+<text x="170.00" y="283.00" text-anchor="middle" font-size="14">14.566</text>
+<path d="M85.00,154.00 L425.00,154.00" stroke="#d3dfe4"/>
+<path d="M255.00,49.00 L255.00,259.00" stroke="#d3dfe4"/>
+<text x="75.00" y="159.00" text-anchor="end" font-size="14">94.411</text>
+<text x="255.00" y="283.00" text-anchor="middle" font-size="14">14.610</text>
+<path d="M85.00,101.50 L425.00,101.50" stroke="#d3dfe4"/>
+<path d="M340.00,49.00 L340.00,259.00" stroke="#d3dfe4"/>
+<text x="75.00" y="106.50" text-anchor="end" font-size="14">94.460</text>
+<text x="340.00" y="283.00" text-anchor="middle" font-size="14">14.654</text>
+<path d="M85.00,49.00 L425.00,49.00" stroke="#d3dfe4"/>
+<path d="M425.00,49.00 L425.00,259.00" stroke="#d3dfe4"/>
+<text x="75.00" y="54.00" text-anchor="end" font-size="14">94.509</text>
+<text x="425.00" y="283.00" text-anchor="middle" font-size="14">14.698</text>
+<text x="255.00" y="311.00" text-anchor="middle" font-size="16">Active TRM steps per puzzle</text>
+<circle cx="124.23" cy="234.77" r="6" fill="#995026" stroke="white"/>
+<circle cx="385.77" cy="197.66" r="6" fill="#325F91" stroke="white"/>
+<circle cx="263.73" cy="73.23" r="6" fill="#00766C" stroke="white"/>
+<text x="723.00" y="26.00" text-anchor="middle" font-size="16">Whole grids solved (%)</text>
+<path d="M553.00,259.00 L893.00,259.00" stroke="#d3dfe4"/>
+<path d="M553.00,49.00 L553.00,259.00" stroke="#d3dfe4"/>
+<text x="543.00" y="264.00" text-anchor="end" font-size="14">94.313</text>
+<text x="553.00" y="283.00" text-anchor="middle" font-size="14">5.911</text>
+<path d="M553.00,206.50 L893.00,206.50" stroke="#d3dfe4"/>
+<path d="M638.00,49.00 L638.00,259.00" stroke="#d3dfe4"/>
+<text x="543.00" y="211.50" text-anchor="end" font-size="14">94.362</text>
+<text x="638.00" y="283.00" text-anchor="middle" font-size="14">6.012</text>
+<path d="M553.00,154.00 L893.00,154.00" stroke="#d3dfe4"/>
+<path d="M723.00,49.00 L723.00,259.00" stroke="#d3dfe4"/>
+<text x="543.00" y="159.00" text-anchor="end" font-size="14">94.411</text>
+<text x="723.00" y="283.00" text-anchor="middle" font-size="14">6.113</text>
+<path d="M553.00,101.50 L893.00,101.50" stroke="#d3dfe4"/>
+<path d="M808.00,49.00 L808.00,259.00" stroke="#d3dfe4"/>
+<text x="543.00" y="106.50" text-anchor="end" font-size="14">94.460</text>
+<text x="808.00" y="283.00" text-anchor="middle" font-size="14">6.214</text>
+<path d="M553.00,49.00 L893.00,49.00" stroke="#d3dfe4"/>
+<path d="M893.00,49.00 L893.00,259.00" stroke="#d3dfe4"/>
+<text x="543.00" y="54.00" text-anchor="end" font-size="14">94.509</text>
+<text x="893.00" y="283.00" text-anchor="middle" font-size="14">6.315</text>
+<text x="723.00" y="311.00" text-anchor="middle" font-size="16">Seconds per 1,024 puzzles</text>
+<circle cx="853.77" cy="234.77" r="6" fill="#995026" stroke="white"/>
+<circle cx="596.48" cy="197.66" r="6" fill="#325F91" stroke="white"/>
+<circle cx="592.23" cy="73.23" r="6" fill="#00766C" stroke="white"/>
+<circle cx="172" cy="351" r="6" fill="#995026"/>
+<text x="184.00" y="356.00" text-anchor="start" font-size="15">Alternating single</text>
+<circle cx="397" cy="351" r="6" fill="#325F91"/>
+<text x="409.00" y="356.00" text-anchor="start" font-size="15">Repeated pair</text>
+<circle cx="622" cy="351" r="6" fill="#00766C"/>
+<text x="634.00" y="356.00" text-anchor="start" font-size="15">Two cells once</text>
+</g></svg>

@@ -1,239 +1,229 @@
+% Reader's edition. The full technical history through 5c6becd is in technical_record.tex.
 \documentclass[11pt]{article}
-\usepackage[margin=0.88in]{geometry}
+\usepackage[paperwidth=7.65in,paperheight=10in,left=.66in,right=.66in,top=.57in,bottom=.58in]{geometry}
 \usepackage{fontspec}
-\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
-\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
-\setmonofont{lmmono10-regular.otf}[Scale=0.87]
-\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
-\usepackage{unicode-math,xurl,pgfplots}
-\pgfplotsset{compat=1.17}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf]
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,tikz,hyperref}
+\setmonofont{lmmono10-regular.otf}
+\usepackage{unicode-math}
 \setmathfont{latinmodern-math.otf}
-\definecolor{ink}{RGB}{28,65,86}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{163349}
+\definecolor{ocean}{HTML}{006964}
+\definecolor{mint}{HTML}{E8F4F0}
+\definecolor{ochre}{HTML}{A54422}
+\definecolor{peach}{HTML}{FDF0E9}
+\definecolor{quiet}{HTML}{496171}
+\definecolor{mist}{HTML}{EEF3F6}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,pdftitle={Can a solver learn from a failed guess?},pdfauthor={Parallel hypotheses research}}
+\pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\raggedbottom
-\newcommand{\head}[1]{{\small\bfseries\color{ink} #1}\par}
+\setlength{\parskip}{7pt}
+\linespread{1.045}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\startpage}[2]{%
+{\sffamily\bfseries\small\color{ocean} PARALLEL HYPOTHESES\hfill #1\quad\textcolor{quiet}{\thepage\,/\,6}}\par
+\vspace{4pt}{\color{ocean!50}\hrule height .7pt}\vspace{13pt}
+{\sffamily\bfseries\fontsize{22}{24}\selectfont\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{ink}#1\par}\vspace{-4pt}}
+\newcommand{\note}[2]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\textcolor{ocean}{\sffamily\bfseries #1}\enspace #2}}\par\endgroup}
+\newcommand{\pagefoot}[1]{\par\vfill{\color{quiet!45}\hrule}\vspace{4pt}{\sffamily\small\color{quiet}17 December 2026\hfill #1\par}}
+\newcommand{\evidence}[2]{\href{https://github.com/NiccoGrillo/TinyRecursiveModels/tree/research/parallel-hypotheses/experiments/#1}{#2}}
+\newcommand{\recordfile}[2]{\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/research/parallel-hypotheses/experiments/#1}{#2}}
+\newcommand{\ok}[1]{\textbf{\textcolor{ocean}{#1}}}
+\newcommand{\bad}[1]{\textbf{\textcolor{ochre}{#1}}}
 \begin{document}
-\head{RESEARCH NOTEBOOK \hfill 17 DECEMBER 2026}
-{\LARGE\bfseries Can one incomplete computation change the next?}\par
-\input{symbol-front}
-\newpage
-\input{symbol-mechanism}
-\newpage
-\input{symbol-model}
-\newpage
-\input{symbol-learning}
-\newpage
-\input{symbol-rivals}
-\newpage
-\input{symbol-shared}
-\newpage
-\input{symbol-results}
-\newpage
-\input{symbol-diagnostic}
-\newpage
-\input{symbol-extension}
-\newpage
-\input{symbol-review}
-\newpage
-\input{symbol-compute}
-\newpage
-\input{symbol-prior}
-\newpage
-\input{symbol-decision}
-\newpage
-\head{PREVIOUS STUDY \hfill 14 DECEMBER 2026}
-\input{digits-front}
-\newpage
-\input{digits-audit}
-\newpage
-\input{digits-decomposition}
-\newpage
-\input{digits-architecture}
-\newpage
-\input{digits-training}
-\newpage
-\input{digits-results}
-\newpage
-\input{digits-orientation}
-\newpage
-\input{digits-review}
-\newpage
-\input{digits-compute}
-\newpage
-\input{digits-target}
-\newpage
-\input{digits-decision}
-\newpage
-\head{PREVIOUS STUDY \hfill 14 DECEMBER 2026}
-\input{deadline-front}
-\newpage
-\input{deadline-method}
-\newpage
-\input{deadline-evidence}
-\newpage
-\input{deadline-transfer}
-\newpage
-\input{deadline-audit}
-\newpage
-\input{deadline-mechanism}
-\newpage
-\input{deadline-clock}
-\newpage
-\input{deadline-decision}
-\newpage
-\head{PREVIOUS STUDY \hfill 14 DECEMBER 2026}
-\input{depth-front}
-\newpage
-\input{depth-replication}
-\newpage
-\input{replication-audit}
-\newpage
-\input{depth-lanes}
-\newpage
-\input{depth-method}
-\newpage
-\input{depth-results}
-\newpage
-\input{depth-long}
-\newpage
-\input{depth-cost}
-\newpage
-\input{depth-audit}
-\newpage
-\head{PREVIOUS STUDY \hfill 13 DECEMBER 2026}
-\input{synthesis-front}
-\newpage
-\input{synthesis-confirmation}
-\newpage
-\input{synthesis-design}
-\newpage
-\input{synthesis-evidence}
-\newpage
-\input{synthesis-audit}
-\newpage
-\head{WHY WE CHANGED THE LEARNING OBJECTIVE \hfill 13 DECEMBER 2026}
-\input{allocation-study}
-\newpage
-\input{response-study}
-\newpage
-\head{EARLIER STUDIES AND DECISIONS \hfill FROM 4 DECEMBER 2026}
-\input{anchor-observation}
-\newpage
-\input{anchor-studies}
-\newpage
-\input{anchor-model}
-\newpage
-\input{anchor-decision}
-\newpage
-\input{conditional-workload}
-\newpage
-\input{proof-cases-results}
-\newpage
-\input{phase-decision}
-\newpage
-\input{repair-results}
-\newpage
-\input{repair-direction}
-\newpage
-\input{karel-decision}
-\newpage
-\input{karel-design}
-\newpage
-\input{critic-decision}
-\newpage
-\input{adaptive-feasibility}
-\newpage
-\input{shared-decision}
-\newpage
-\input{shared-task}
-\newpage
-\input{shared-training}
-\newpage
-\input{decision}
-\newpage
-\input{full-adaptation}
-\newpage
-\input{full-results}
-\newpage
-\input{clock-results}
-\newpage
-\input{learned-design}
-\newpage
-\input{learned-check}
-\newpage
-\input{learned-results}
-\newpage
-\input{orientation}
-\newpage
-\input{guided-findings}
-\newpage
-\input{guided-channel}
-\newpage
-\input{guided-budget}
-\newpage
-\input{guided-design}
-\newpage
-\input{viable}
-\newpage
-\input{conditioning}
-\newpage
-\input{active}
-\newpage
-\input{replication}
-\newpage
-\input{fresh-acquisition}
-\newpage
-\input{capability}
-\newpage
-\section*{Earlier experiments: a controlled lookup task}
-A model can generate different answers to a puzzle and still gain nothing from their differences. In the fork's earlier Sudoku study, two digit-conditioned paths reached one extra board, lost another, and both proposed digits were wrong on the extra solve. That makes a branch label a poor explanation of the recovery. Our primary interest is behavior: does a fresh intermediate result let the model compute something useful on a combination it has never trained on?
-\par
-\textbf{Worked case.} The visible tables are $F=(2,0,3,1)$ and $G=(1,3,0,2)$, indexed from zero. For query 0, the useful intermediate is $F(0)=2$. Reading row 2 of $G$ yields 0. Always copying the query happens to work here. Change only the second table to $(3,1,2,0)$. The same intermediate now produces 2, and copying fails. Demonstrations and query arrive together. Holding back a clue would change the problem.
-\par
-\textbf{Cheapest explanation.} A single four-valued scratch register and two indexed reads solve every input exactly. The first experiment asks a narrower question. Given the same dense recurrent model and two updates, is sending an updated peer state better than sending the peer's original encoding? Each slot sees everything. A positive result can identify a benefit of a pathway under this training regime. It cannot establish that either slot represents a belief.
-\par
-\textbf{What changed our choice.} Conditional proof by cases has a direct constraint-programming ancestor. A dense recurrent parent can exactly implement two communicating slots. Both observations argue for measuring a rival before spending cluster time. We registered a paired CPU study and a separate fixed-bank check on the public training tasks of ARC-AGI-1. A learned single-register reader tests whether a small architectural prior already solves the diagnostic.
-\par
-\input{snapshot}
-\newpage
-\section*{Two rounds of computation}
-Let $x\in\{0,1\}^{36}$ concatenate the eight one-hot four-symbol rows of $F,G$ and the one-hot query. For slot $k\in\{1,2\}$ let $h^0_k=\tanh(E_kx+b_k)\in\mathbb R^{32}$. The encoders $E_k\in\mathbb R^{32\times36}$ and biases $b_k$ identify the two slots. With peer $j=3-k$, both slots update in parallel:
-\[
-h^{t+1}_k=\tanh(Uh_k^t+V m_j^t+b),\qquad t=0,1.
-\]
-Here $U,V$ are shared $32\times32$ matrices and $b$ has 32 entries. The live arm uses $m_j^t=h_j^t$; the static arm uses $m_j^t=h_j^0$. Only the second round differs. A learned four-way classifier reads both final states. All examples supply both complete tables. Only the final answer is supervised. There are no branch labels, conditional masks or access selectors.
-\par
-\textbf{Training.} Draw an ordered pair of permutations and query from the training groups; run the two encoders and both rounds; compute categorical loss on the final answer; update all parameters. Initial weights and the example stream are paired across arms. Repeat for each of three seeds. \textbf{Inference.} Encode one input, run both parallel updates twice, and return the label-free argmax. To intervene, substitute the first encoder state for the fresh message only at round two. Each branch continues to update. Training a static model from scratch helps interpret damage from an unexpected inference-time substitution.
-\par
-\textbf{Exact reduction.} Stack $h_1^t,h_2^t$ into a 64-vector. One dense recurrent map with blocks $[U,V;V,U]$, elementwise $\tanh$ and repeated bias produces the identical live update. Induction from the same initial states proves equality for all rounds and inputs. This leaves sample efficiency and optimization open. Width, clock time and the availability of role-specific encoders must be reported.
-\par
-\textbf{A stronger single trajectory.} Let $T_i\in\{0,1\}^{4\times4}$ give one-hot output rows for table $i$, $s\in\Delta^3$ the current symbol distribution. A shared learned address matrix $A\in\mathbb R^{4\times4}$ maps $s$ to four row probabilities $p=s\,\mathrm{softmax}_{\rm row}(A)$. Step $t$ has learned table probabilities $w_t\in\Delta^1$. Update $s\gets \sum_i w_{ti}pT_i$, starting from the query. Predict the most likely final symbol. Only the endpoint trains the address and routing logits. This model spends its prior on indexing and reuses the same reader twice. Multi-hop memory networks already use this principle \cite{mem}.
-\newpage
-\section*{What would change the decision?}
-\textbf{Primary prediction, registered at 71a689d.} On unseen ordered table pairs with nonidentity second operation, a fresh peer message should increase exact query accuracy over an independently trained stale-peer model because the second update can condition on the intermediate. There are 24 permutations. Within each second table, reserve four first tables for development, four for a locked characterization partition and sixteen for training. Keep the four queries for a pair together. The primary development set has 92 groups and 368 queries. There are four identity-second-table groups. This small negative control asks whether any advantage persists when one lookup suffices.
-\par
-\textbf{Stopping rule.} Require at least five percentage points of mean gain, a positive gain for all three training seeds, a positive lower paired group-bootstrap bound, and a drop under the stale-message intervention. Match examples, updates, initial conditions, width and arithmetic. Extend both arms together if the registered training-curve rule fires. Report grouped task uncertainty separately from the three seed differences. A missed gate parks this mechanism at this budget. The diagnostic has no pre-message branch answer heads, so it cannot establish success beyond selecting pre-message answers.
-\par
-\textbf{Two discarded shortcuts in the argument.} In the seed memo, if answer vectors $b_k$ are fixed and a parent merely accumulates $\sum_k(w^{t+1}_k-w^t_k)b_k$, summing over $t$ cancels intermediate weights. The entire write equals $\sum_k(w^T_k-w^0_k)b_k$. A nonlinear parent that uses the message to select a new operation escapes this algebraic reduction, but a single recurrent parent may still learn the same function. The memo's toy accuracy was author-reported; it did not guide model selection here.
-\par
-A second design splits a variable into exhaustive cases, infers consequences independently, and returns their common implications. For example, $u=x$, $v=1-x$ imply $u\lor v=1$ under either binary value of $x$. An unresolved case can thereby determine a later lookup. Constructive disjunction already unions supported domains across cases \cite{cc}. With two scalar branch scores even $\max(a,b)=(a+b+|a-b|)/2$. Max fusion alone cannot distinguish proof by cases from an ordinary mean-and-disagreement feature. We deferred training this design.
-\par
-\textbf{Peer review record.} Independent proposals emphasized case analysis and role binding. The former's architect then challenged the latter: for geometry $g$ and a global recoloring $c$, $g(c(X))=c(g(X))$; successful recombination may reflect fixed roles. The literature reviewer independently identified multi-hop reads as a serious rival. Generalizing across held-out tables cannot identify semantic roles. A more specific future intervention would swap sender states across inputs sharing exactly one factor, check donor-consistent predictions, and include a same-factor placebo.
-\newpage
-\input{results}
-\newpage
-\input{cases}
-\newpage
-\input{evidence}
-\newpage
-\input{sudoku}
-\newpage
-\input{fresh}
-\newpage
-\input{literature}
-\newpage
-\bibliographystyle{plain}
-\bibliography{references}
+\color{ink}
+\startpage{THE ORIGINAL QUESTION}{Can a solver learn from a failed guess?}
+A Sudoku solver gives every blank a probability for each digit. As it works, those probabilities change. Sometimes a wrong digit stays on top for almost the entire solve. That observation led us to ask whether a temporary guess somewhere else could help the model change its mind.
+
+\sub{One cell, 269 updates with the same wrong answer}
+We saw this on a real puzzle using a trained Fixed-Point Reasoning Model (FPRM). Watch row 5, column 9. The orange line tracks the wrong digit. The blue line tracks the correct one. The chart on the right enlarges the moment they cross.
+
+\begin{center}\includegraphics[width=.98\linewidth]{anchor-witness.pdf}\end{center}
+\vspace{-6pt}
+At update 100 the solver gave the wrong digit 90\% probability. By update 270 it was down to 49\%, still just ahead of the correct digit at 43\%. One update later the correct digit jumped to 99\%. The whole grid was right.
+
+\textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
+
+\note{Where we are now.}{A small change to the next guess helped. On 49,152 puzzles, trying two cells together once gave us 57 more solves on average than repeating a one-cell trial. A rule using only the original solver's probabilities did just as well within uncertainty. We still need to show what the failed attempts can teach the solver.}
+\pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
+\newpage
+\startpage{THE SOLVER}{What does it mean to try a guess?}
+For the experiments that follow we use the Tiny Recursive Model (TRM). It sees all the clues, keeps a working memory and repeatedly revises an answer. One \emph{step} here means one complete round of that revision. FPRM on the previous page uses a different clock.
+
+\sub{Keep the original calculation running}
+After six steps we find the blank where the two most likely digits are closest. On a real puzzle these were 5 and 9 at row 1, column 5. We copy the solver's entire state twice. Each copy gets a temporary extra clue for one step. Then we give it the original puzzle again for one step and read its answer.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth,
+ b/.style={rounded corners=3pt,align=center,minimum height=.86cm,inner sep=5pt,fill=mist},
+ a/.style={->,semithick,draw=quiet}]
+\node[b] (p) at (1.15,0) {Original\\step 6};
+\node[b,fill=mint] (x) at (4.00,1.05) {Copy A\\supply 5};
+\node[b,fill=peach] (y) at (4.00,-1.05) {Copy B\\supply 9};
+\node[b,fill=mint] (xr) at (7.00,1.05) {Remove 5\\revise again};
+\node[b,fill=peach] (yr) at (7.00,-1.05) {Remove 9\\revise again};
+\node[b,fill=mint] (xo) at (10.45,1.05) {Read answer A};
+\node[b,fill=peach] (yo) at (10.45,-1.05) {Read answer B};
+\node[b] (po) at (10.45,0) {Original at step 10};
+\draw[a] (p.east)--(x.west);\draw[a] (p.east)--(y.west);
+\draw[a] (x)--(xr);\draw[a] (y)--(yr);\draw[a] (xr)--(xo);\draw[a] (yr)--(yo);
+\draw[a] (p)--node[above,font=\sffamily\footnotesize,fill=white]{four ordinary steps}(po);
+\end{tikzpicture}
+\end{center}
+At step 10, the original has spent ten steps and the copies four more. From step 6 we save the grid with the highest average confidence across the blanks, considering the original and the copies after their clues are removed. Only the original keeps running. The correct grid stays hidden.
+
+\sub{Does the extra search earn its cost?}
+In an earlier test, each group of 64 puzzles shared 1,024 steps of work. Finishing an easy puzzle early freed steps for a harder one.
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+How the solver spent its steps & Solved out of 4,096 & Accuracy\\\midrule
+Keep revising the original & 3,760 & 91.80\%\\
+Try two guesses every four steps & 3,883 & 94.80\%\\
+Try one guess every two steps, alternating ranks & 3,890 & 94.97\%\\\bottomrule
+\end{tabular*}
+\end{center}
+\note{A real gain, with a limit.}{The paired strategy solved 123 more puzzles than continuing the original. The seven-puzzle difference between paired and single trials was too small to distinguish the two reliably. This establishes a benefit from search. It leaves open what the two copies could teach each other.}
+\pagefoot{\evidence{clocked_trials}{Work limits, timing and comparison with restarts}}
+\newpage
+\startpage{ONE REAL DECISION}{Which guesses belong together?}
+Neither copy solved our example. But each left behind a probability for every digit in every blank. Could those probabilities tell us what to try next?
+
+\sub{Look at the same two cells in all three answers}
+At step 10, consider two blanks where the original solver is uncertain. Call them X and Y. At X the two leading digits are now 2 and 1. At Y, where we tried 5 and 9 earlier, they are now 9 and 7. We look up those same four digits in the two earlier answers.
+
+\begin{center}
+\begin{minipage}{.274\linewidth}
+\centering
+\begin{tikzpicture}[x=.395cm,y=.395cm,font=\sffamily\bfseries\small]
+\fill[mint] (6,3) rectangle (7,4);
+\fill[peach] (4,8) rectangle (5,9);
+\draw[step=.395cm,thin,quiet!30] (0,0) grid (9,9);
+\foreach \i in {0,3,6,9} {
+\draw[quiet,semithick] (\i,0)--(\i,9);
+\draw[quiet,semithick] (0,\i)--(9,\i);}
+\node[ocean] at (6.5,3.5) {X};
+\node[ochre] at (4.5,8.5) {Y};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.69\linewidth}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{\ok{X, row 6 col 7}} & \multicolumn{2}{c}{\bad{Y, row 1 col 5}}\\
+ & 2 & 1 & 9 & 7\\\midrule
+Original & \textbf{35.3} & 34.9 & \textbf{32.4} & 29.8\\
+A after 5 & \textbf{42.6} & 34.3 & 23.9 & \textbf{28.6}\\
+B after 9 & 20.9 & \textbf{53.0} & \textbf{51.3} & 17.1\\\bottomrule
+\end{tabular*}
+\par\vspace{4pt}\raggedright\footnotesize Probabilities in percent. Bold marks the larger of the two shown. Other digits still carry probability. The sketch shows cell locations only.
+\end{minipage}
+\end{center}
+
+\sub{Same four digits, two ways to try them}
+We make two more copies at step 10. This time we supply \emph{two} temporary digits to each one. Both plans use the same four digits and cost four more steps. We check the saved answer after 4, 12 and 20 extra steps of total work, including those four.
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
+Plan & Copy 1 $(X,Y)$ & Copy 2 $(X,Y)$ & Result after release\\\midrule
+Keep the leaders together & $(2,9)$ & $(1,7)$ & \ok{Solved}\\
+Cross the lists & $(2,7)$ & $(1,9)$ & \bad{Missed}\\\bottomrule
+\end{tabular*}
+\end{center}
+Among the displayed digits, A favors 2 with 7. B favors 1 with 9. Both point toward crossing. The model we trained to read both attempts together also chose to cross in all three runs. That choice was still unsolved 20 steps later. Keeping the leaders together solved the entire puzzle immediately.
+
+\note{What this example tells us.}{The two earlier attempts agreed about a relationship and were wrong. The open question is when to trust that agreement. We chose this case to show a failure. The comparison across thousands of puzzles comes on page 5.}
+\pagefoot{\recordfile{live_pairing/evidence/example.json}{Saved values for puzzle 52f87691d7f34730}}
+\newpage
+\startpage{THE ARCHITECTURE}{What did we teach the model?}
+We kept TRM fixed and trained a second, smaller network. Call it the \emph{reader}. Its job is to choose a new experiment for TRM to run. The two copies never exchange hidden states. The reader can compare what they predicted.
+
+\sub{1\quad Give a digit the same meaning everywhere}
+Suppose two cells both give 60\% to their favorite digit. If we store only the sorted probabilities, we lose whether they both favor 3 or one favors 3 and the other 8. Our earlier reader lost that distinction in most cells.
+
+The new reader keeps nine aligned maps, one per digit. Every map has 81 positions. At each position it sees the probabilities from the original at steps 6, 8 and 10 and from the two earlier copies. It can track where support for the \emph{same digit} moved after each guess.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,x=1cm,y=1cm,>=Stealth,
+ f/.style={rounded corners=3pt,align=center,inner sep=6pt,minimum height=1.22cm,fill=mist}]
+\node[f] (p) at (1.3,0) {Five readings\\of each cell};
+\node[f,fill=mint] (q) at (5.00,0) {Mix across cells\\for each digit};
+\node[f,fill=mint] (r) at (8.35,0) {Compare digits\\within a cell};
+\node[f] (o) at (11.8,0) {Score the\\two plans};
+\draw[->,semithick] (p)--(q);\draw[->,semithick] (q)--(r);\draw[->,semithick] (r)--(o);
+\draw[ocean,thick] (3.55,-.77)--(3.55,-.90)--(9.80,-.90)--(9.80,-.77);
+\node[ocean,font=\sffamily\footnotesize] at (6.675,-1.20) {Repeat three times with the same operation for each digit};
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\sub{2\quad Learn which other cells matter}
+In the first version, every pair of positions could learn its own weight. It overfit quickly. Training improved while predictions on new puzzles grew increasingly overconfident. For the revision we counted how often two positions shared a digit in 7,279 training solutions. We used those counts to decide how information moves between positions. This recovered every pair of cells that Sudoku forbids from matching. We supplied solved examples without coding any Sudoku rules. We have yet to show it transfers to another task.
+
+\sub{3\quad Predict a pairing, then let TRM try it}
+Training answers tell us whether the lists contain both correct digits. If they do, we can teach the reader whether keeping the leaders together or crossing puts both correct digits in one copy. We also train it to predict individual digits. At test time it sees the solver's predictions, the candidate lists and the positions involved. It receives no solution.
+
+\note{The potential mismatch.}{The reader learns which guesses are correct. What we actually want is the next guess that makes TRM solve the whole puzzle. Sometimes both guesses lead to the same result.}
+\pagefoot{\recordfile{symbol_pairing/model.py}{Reader equations and implementation}}
+\newpage
+\startpage{THE EVIDENCE}{Did the reader learn something useful?}
+We took 49,152 fresh Sudoku puzzles. On 7,301 of them, earlier attempts had failed and the solver still had enough work left for another pair of guesses. We gave every method the four most uncertain cells. That makes six pairs, which we tested separately.
+
+\sub{What would count as learning from both trials?}
+A simple rule multiplies the probabilities of the two digits in each proposed copy, adds the two products for each plan and averages across the two trials. On page 3 that gives 0.199 for keeping the leaders together and 0.255 for crossing. A stronger rival learns to score each trial separately, then averages the scores. Can a reader that sees both at once beat them?
+
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+How the grouping was chosen & Right pairing & Whole grid solved\\\midrule
+Flip a coin & 50.00\% & 26.92\%\\
+Average the evidence from the two trials & 56.28\% & 27.20\%\\
+First joint reader & 56.70\% & 27.23\%\\
+Revised joint reader & 58.81\% & 27.23\%\\
+Score each trial separately & 59.26\% & 27.28\%\\\bottomrule
+\end{tabular*}
+\par\raggedright\footnotesize The first column uses pairs containing both right digits. The second includes every pair, averaging answers after 4, 12 and 20 extra steps. Page 2 includes all puzzles. This comparison includes only those still struggling.
+\end{center}
+
+\sub{Where did the extra correct predictions go?}
+The revised model got 398 more pairings right on balance, averaged across three training runs. We replayed both possible groupings on each case.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\fill[quiet!18] (0,0) rectangle (10.76,.59);
+\fill[ocean] (10.76,0) rectangle (12,.59);
+\node[anchor=west,font=\sffamily\bfseries\small] at (.1,.30) {357\quad Either choice gave the same result};
+\node[white,font=\sffamily\bfseries\small] at (11.38,.30) {41};
+\draw[ocean,semithick] (11.38,0)--(11.38,-.24)--(11.14,-.24);
+\node[anchor=east,ocean] at (11.11,-.27) {Net corrections where the choice mattered};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+Both joint readers solved 27.23\% after rounding. The revised joint reader trailed separate scoring by 0.057 percentage points. The 95\% interval for that difference runs from a loss of 0.163 points to a gain of 0.048.
+
+\note{Our decision.}{Retire the joint reader. Keep one promising idea separate. When the simpler reader could also \emph{choose the cells}, trying two cells solved 28.15\% versus 26.40\% for repeating a one-cell trial. Does that help a complete solver?}
+\pagefoot{\evidence{symbol_pairing}{Paired results, controls and reviewer checks}}
+\newpage
+\startpage{THE LIVE TEST}{Does the second cell help?}
+\textbf{Yes, a little.} We ran the complete solver on another 49,152 puzzles. Every group of 64 shared the same limit of 1,024 TRM steps. This time we counted the final answers on \emph{all} puzzles, including those solved early.
+
+\sub{We changed one decision}
+We ran the paired strategy from page 2. At step 10, the 7,298 puzzles still eligible for another trial got a different choice. The reader scored each earlier answer separately, averaged the scores and chose two cells and how to group their digits. After this one trial, the solver returned to its usual one-cell strategy.
+
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Strategy & Solved & Accuracy & Steps per puzzle\\\midrule
+Alternate single guesses & 46,368 & 94.34\% & 14.54\\
+Repeat one-cell pairs & 46,385 & 94.37\% & 14.68\\
+\ok{Two cells once, learned reader} & \ok{46,442} & 94.49\% & 14.61\\
+Two cells once, simple rule & 46,446 & 94.49\% & 14.62\\\bottomrule
+\end{tabular*}
+\par\raggedright\footnotesize The learned result averages three runs with different training seeds. Each used one reader. Steps count active TRM work. The reader also takes time. Repeated pairs and the learned strategy both took about six seconds per 1,024 puzzles on one GPU.
+\end{center}
+
+The learned strategy solved 62, 59 and 50 more grids than repeating one-cell pairs. That averages to 57 extra solves, or 0.116 percentage points. The paired 95\% interval was $+0.031$ to $+0.203$ points. It also beat trying either chosen cell on its own.
+
+\sub{Could we do without the reader?}
+Yes. Look at the original solver's probabilities at step 10. For each of the six possible pairs, multiply the two leading probabilities and add the product of the two second choices. Choose the pair with the largest sum. Try both leaders together in one copy and both runners-up in the other. This rule never consults what the earlier copies predicted. It chose the same action as the reader less than a quarter of the time and solved four more grids on average. That difference is well within uncertainty.
+
+\note{What to build on.}{Keep the simple two-cell rule as the benchmark. The deeper question is whether two failed attempts can change a later calculation in a way that solves a puzzle neither could solve alone. Our current copies leave the original memory untouched. That is the next limitation to address.}
+\pagefoot{\evidence{live_pairing}{Full comparison, uncertainty and code}}
 \end{document}

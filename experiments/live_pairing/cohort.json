@@ -1,0 +1,27 @@
+{
+  "n": 49152,
+  "source_commit": "58942f96baeb572ca3127e2a9e9c70f330783d6b",
+  "source": "3660ec62d59fcb4bf016cc5eb2208f9eeefb1d5e51943b346aae1771b9321824",
+  "cut": 179131,
+  "prefix": "9e131b2df1724a68e47b185d50217881e14db96799dc3df086540472cdf74ae5",
+  "symbol": "153be8ba946a8b1c4b488ac684da2934bb12a1ccff3844e915af95e66300c92f",
+  "symbol_ids": "772e183ecfb62894b59574a6f7d4cee6a8ccdd1735b1163d3f506b83d34ab43a",
+  "previous": "90691401532fb75ce32fe68785c7865161f9ea5bfe55cc7dcb2b9400080df021",
+  "prior_ids": "b8e6c34ddb4850c7332f1a9bd1dd9e9e3c08205120ed90f404aefd89a550be81",
+  "generator": "3623ce69b37e1fa53293f87f2e98b3bff9739e077a07181299cf87269e28c674",
+  "salt": "live-pair/v1/",
+  "enumerator": "0f3795059540032af2798dd020eeb0e7883f5ee0b0874b2cebb8d7f31023ba37",
+  "ids": "04746ac1b4d7d04ef519901c5086d249f5a4eec98904ba4da561c5adc7f8aa13",
+  "order": "b79a11672cf207c41b1bf67c13c3e249df4a2c609212d0b72181001beefa2a35",
+  "sha": "0e74572dce47ef694d795f179f64b4522b21bc3511400b05093db6b104cb7fb3",
+  "families": {
+    "puzzles0_kaggle": 1131,
+    "01_file1": 11788,
+    "puzzles4_forum_hardest_1905": 23795,
+    "puzzles5_forum_hardest_1905_11+": 529,
+    "puzzles1_unbiased": 11353,
+    "puzzles2_17_clue": 540,
+    "puzzles3_magictour_top1465": 11,
+    "puzzles6_forum_hardest_1106": 5
+  }
+}
