@@ -1,0 +1,1000 @@
+{
+  "exact": {
+    "current": [
+      30688,
+      30688,
+      30688
+    ],
+    "change": [
+      30709,
+      30709,
+      30709
+    ],
+    "map8": [
+      30582,
+      30582,
+      30582
+    ],
+    "double": [
+      31302,
+      31315,
+      31266
+    ],
+    "repeat": [
+      31299,
+      31290,
+      31212
+    ],
+    "power": [
+      31290,
+      31291,
+      31291
+    ],
+    "cache": [
+      31285,
+      31278,
+      31260
+    ],
+    "single": [
+      31120,
+      31143,
+      31105
+    ]
+  },
+  "details": {
+    "current": {
+      "exact": 30688,
+      "work": 491100,
+      "start": {
+        "n": 9724,
+        "a": 2987,
+        "b_only": 707,
+        "prior": 1953,
+        "post": 3694,
+        "new": 1741,
+        "lost": 0,
+        "new_with_errors": 172,
+        "given_errors": [
+          5116,
+          7197
+        ]
+      },
+      "trial": {
+        "n": 5334,
+        "a": 427,
+        "b_only": 382,
+        "prior": 39,
+        "post": 833,
+        "new": 794,
+        "lost": 0,
+        "new_with_errors": 222,
+        "given_errors": [
+          6766,
+          6744
+        ]
+      }
+    },
+    "change": {
+      "exact": 30709,
+      "work": 494260,
+      "start": {
+        "n": 9724,
+        "a": 2571,
+        "b_only": 415,
+        "prior": 1953,
+        "post": 2986,
+        "new": 1033,
+        "lost": 0,
+        "new_with_errors": 431,
+        "given_errors": [
+          23383,
+          25629
+        ]
+      },
+      "trial": {
+        "n": 5476,
+        "a": 327,
+        "b_only": 220,
+        "prior": 43,
+        "post": 573,
+        "new": 530,
+        "lost": 0,
+        "new_with_errors": 213,
+        "given_errors": [
+          14672,
+          14909
+        ]
+      }
+    },
+    "map8": {
+      "exact": 30582,
+      "work": 498872,
+      "start": {
+        "n": 9724,
+        "a": 2626,
+        "b_only": 336,
+        "prior": 1953,
+        "post": 2962,
+        "new": 1009,
+        "lost": 0,
+        "new_with_errors": 598,
+        "given_errors": [
+          20039,
+          22184
+        ]
+      },
+      "trial": {
+        "n": 5629,
+        "a": 306,
+        "b_only": 148,
+        "prior": 38,
+        "post": 478,
+        "new": 440,
+        "lost": 0,
+        "new_with_errors": 257,
+        "given_errors": [
+          15330,
+          15432
+        ]
+      }
+    },
+    "double-17": {
+      "exact": 31302,
+      "work": 462180,
+      "start": {
+        "n": 9724,
+        "a": 3379,
+        "b_only": 684,
+        "prior": 1953,
+        "post": 4062,
+        "new": 2109,
+        "lost": 0,
+        "new_with_errors": 809,
+        "given_errors": [
+          15605,
+          18780
+        ]
+      },
+      "trial": {
+        "n": 4677,
+        "a": 554,
+        "b_only": 302,
+        "prior": 39,
+        "post": 880,
+        "new": 841,
+        "lost": 0,
+        "new_with_errors": 327,
+        "given_errors": [
+          9793,
+          10505
+        ]
+      }
+    },
+    "double-47": {
+      "exact": 31315,
+      "work": 460876,
+      "start": {
+        "n": 9724,
+        "a": 3421,
+        "b_only": 701,
+        "prior": 1953,
+        "post": 4121,
+        "new": 2168,
+        "lost": 0,
+        "new_with_errors": 809,
+        "given_errors": [
+          15123,
+          18271
+        ]
+      },
+      "trial": {
+        "n": 4646,
+        "a": 548,
+        "b_only": 312,
+        "prior": 44,
+        "post": 884,
+        "new": 841,
+        "lost": 1,
+        "new_with_errors": 325,
+        "given_errors": [
+          9577,
+          10176
+        ]
+      }
+    },
+    "double-83": {
+      "exact": 31266,
+      "work": 463064,
+      "start": {
+        "n": 9724,
+        "a": 3378,
+        "b_only": 635,
+        "prior": 1953,
+        "post": 4013,
+        "new": 2060,
+        "lost": 0,
+        "new_with_errors": 805,
+        "given_errors": [
+          15945,
+          18980
+        ]
+      },
+      "trial": {
+        "n": 4713,
+        "a": 535,
+        "b_only": 296,
+        "prior": 45,
+        "post": 854,
+        "new": 809,
+        "lost": 0,
+        "new_with_errors": 341,
+        "given_errors": [
+          10102,
+          10760
+        ]
+      }
+    },
+    "repeat-17": {
+      "exact": 31299,
+      "work": 461408,
+      "start": {
+        "n": 9724,
+        "a": 3295,
+        "b_only": 698,
+        "prior": 1953,
+        "post": 3989,
+        "new": 2036,
+        "lost": 0,
+        "new_with_errors": 807,
+        "given_errors": [
+          15676,
+          18707
+        ]
+      },
+      "trial": {
+        "n": 4690,
+        "a": 524,
+        "b_only": 325,
+        "prior": 43,
+        "post": 874,
+        "new": 831,
+        "lost": 0,
+        "new_with_errors": 293,
+        "given_errors": [
+          9797,
+          10392
+        ]
+      }
+    },
+    "repeat-47": {
+      "exact": 31290,
+      "work": 462476,
+      "start": {
+        "n": 9724,
+        "a": 3274,
+        "b_only": 676,
+        "prior": 1953,
+        "post": 3950,
+        "new": 1997,
+        "lost": 0,
+        "new_with_errors": 787,
+        "given_errors": [
+          15835,
+          18808
+        ]
+      },
+      "trial": {
+        "n": 4715,
+        "a": 549,
+        "b_only": 318,
+        "prior": 43,
+        "post": 892,
+        "new": 849,
+        "lost": 0,
+        "new_with_errors": 331,
+        "given_errors": [
+          9902,
+          10484
+        ]
+      }
+    },
+    "repeat-83": {
+      "exact": 31212,
+      "work": 467276,
+      "start": {
+        "n": 9724,
+        "a": 3221,
+        "b_only": 637,
+        "prior": 1953,
+        "post": 3857,
+        "new": 1904,
+        "lost": 0,
+        "new_with_errors": 795,
+        "given_errors": [
+          16666,
+          19680
+        ]
+      },
+      "trial": {
+        "n": 4814,
+        "a": 496,
+        "b_only": 309,
+        "prior": 49,
+        "post": 831,
+        "new": 782,
+        "lost": 0,
+        "new_with_errors": 359,
+        "given_errors": [
+          10553,
+          11139
+        ]
+      }
+    },
+    "power-17": {
+      "exact": 31290,
+      "work": 461900,
+      "start": {
+        "n": 9724,
+        "a": 3287,
+        "b_only": 649,
+        "prior": 1953,
+        "post": 3935,
+        "new": 1982,
+        "lost": 0,
+        "new_with_errors": 756,
+        "given_errors": [
+          15664,
+          18693
+        ]
+      },
+      "trial": {
+        "n": 4729,
+        "a": 555,
+        "b_only": 327,
+        "prior": 37,
+        "post": 899,
+        "new": 862,
+        "lost": 0,
+        "new_with_errors": 362,
+        "given_errors": [
+          9957,
+          10571
+        ]
+      }
+    },
+    "power-47": {
+      "exact": 31291,
+      "work": 461240,
+      "start": {
+        "n": 9724,
+        "a": 3341,
+        "b_only": 678,
+        "prior": 1953,
+        "post": 4019,
+        "new": 2066,
+        "lost": 0,
+        "new_with_errors": 822,
+        "given_errors": [
+          16164,
+          19269
+        ]
+      },
+      "trial": {
+        "n": 4690,
+        "a": 540,
+        "b_only": 335,
+        "prior": 43,
+        "post": 903,
+        "new": 860,
+        "lost": 0,
+        "new_with_errors": 356,
+        "given_errors": [
+          9671,
+          10309
+        ]
+      }
+    },
+    "power-83": {
+      "exact": 31291,
+      "work": 465532,
+      "start": {
+        "n": 9724,
+        "a": 3315,
+        "b_only": 720,
+        "prior": 1953,
+        "post": 4033,
+        "new": 2080,
+        "lost": 0,
+        "new_with_errors": 834,
+        "given_errors": [
+          15636,
+          18652
+        ]
+      },
+      "trial": {
+        "n": 4663,
+        "a": 526,
+        "b_only": 300,
+        "prior": 41,
+        "post": 842,
+        "new": 801,
+        "lost": 0,
+        "new_with_errors": 315,
+        "given_errors": [
+          9804,
+          10480
+        ]
+      }
+    },
+    "cache-17": {
+      "exact": 31285,
+      "work": 462520,
+      "start": {
+        "n": 9724,
+        "a": 3379,
+        "b_only": 684,
+        "prior": 1953,
+        "post": 4062,
+        "new": 2109,
+        "lost": 0,
+        "new_with_errors": 809,
+        "given_errors": [
+          15605,
+          18780
+        ]
+      },
+      "trial": {
+        "n": 4677,
+        "a": 529,
+        "b_only": 267,
+        "prior": 39,
+        "post": 814,
+        "new": 775,
+        "lost": 0,
+        "new_with_errors": 321,
+        "given_errors": [
+          10263,
+          10897
+        ]
+      }
+    },
+    "cache-47": {
+      "exact": 31278,
+      "work": 463076,
+      "start": {
+        "n": 9724,
+        "a": 3421,
+        "b_only": 701,
+        "prior": 1953,
+        "post": 4121,
+        "new": 2168,
+        "lost": 0,
+        "new_with_errors": 809,
+        "given_errors": [
+          15123,
+          18271
+        ]
+      },
+      "trial": {
+        "n": 4646,
+        "a": 482,
+        "b_only": 307,
+        "prior": 44,
+        "post": 813,
+        "new": 769,
+        "lost": 0,
+        "new_with_errors": 297,
+        "given_errors": [
+          9887,
+          10474
+        ]
+      }
+    },
+    "cache-83": {
+      "exact": 31260,
+      "work": 465888,
+      "start": {
+        "n": 9724,
+        "a": 3378,
+        "b_only": 635,
+        "prior": 1953,
+        "post": 4013,
+        "new": 2060,
+        "lost": 0,
+        "new_with_errors": 805,
+        "given_errors": [
+          15945,
+          18980
+        ]
+      },
+      "trial": {
+        "n": 4713,
+        "a": 479,
+        "b_only": 300,
+        "prior": 45,
+        "post": 800,
+        "new": 755,
+        "lost": 0,
+        "new_with_errors": 333,
+        "given_errors": [
+          10605,
+          11086
+        ]
+      }
+    },
+    "single-17": {
+      "exact": 31120,
+      "work": 467762,
+      "start": {
+        "n": 9724,
+        "a": 3379,
+        "b_only": null,
+        "prior": 1953,
+        "post": 3379,
+        "new": 1426,
+        "lost": 0,
+        "new_with_errors": 593,
+        "given_errors": [
+          15605
+        ]
+      },
+      "trial": {
+        "n": 5195,
+        "a": 697,
+        "b_only": null,
+        "prior": 37,
+        "post": 717,
+        "new": 680,
+        "lost": 0,
+        "new_with_errors": 276,
+        "given_errors": [
+          10477
+        ]
+      }
+    },
+    "single-47": {
+      "exact": 31143,
+      "work": 467754,
+      "start": {
+        "n": 9724,
+        "a": 3421,
+        "b_only": null,
+        "prior": 1953,
+        "post": 3421,
+        "new": 1468,
+        "lost": 0,
+        "new_with_errors": 617,
+        "given_errors": [
+          15123
+        ]
+      },
+      "trial": {
+        "n": 5159,
+        "a": 691,
+        "b_only": null,
+        "prior": 33,
+        "post": 706,
+        "new": 673,
+        "lost": 0,
+        "new_with_errors": 260,
+        "given_errors": [
+          10203
+        ]
+      }
+    },
+    "single-83": {
+      "exact": 31105,
+      "work": 468508,
+      "start": {
+        "n": 9724,
+        "a": 3378,
+        "b_only": null,
+        "prior": 1953,
+        "post": 3378,
+        "new": 1425,
+        "lost": 0,
+        "new_with_errors": 629,
+        "given_errors": [
+          15945
+        ]
+      },
+      "trial": {
+        "n": 5184,
+        "a": 674,
+        "b_only": null,
+        "prior": 39,
+        "post": 696,
+        "new": 657,
+        "lost": 0,
+        "new_with_errors": 279,
+        "given_errors": [
+          10680
+        ]
+      }
+    }
+  },
+  "comparisons": {
+    "double/current": {
+      "wins": [
+        729,
+        739,
+        705
+      ],
+      "losses": [
+        115,
+        112,
+        127
+      ],
+      "net": [
+        614,
+        627,
+        578
+      ],
+      "pp": 1.8503824869791667,
+      "ci": [
+        1.6580963134765623,
+        2.0436604817708335
+      ],
+      "waves_ahead": 32,
+      "positive": true,
+      "negative": false
+    },
+    "double/change": {
+      "wins": [
+        734,
+        756,
+        713
+      ],
+      "losses": [
+        141,
+        150,
+        156
+      ],
+      "net": [
+        593,
+        606,
+        557
+      ],
+      "pp": 1.7862955729166667,
+      "ci": [
+        1.6276041666666667,
+        1.9439697265625
+      ],
+      "waves_ahead": 32,
+      "positive": true,
+      "negative": false
+    },
+    "double/map8": {
+      "wins": [
+        824,
+        831,
+        786
+      ],
+      "losses": [
+        104,
+        98,
+        102
+      ],
+      "net": [
+        720,
+        733,
+        684
+      ],
+      "pp": 2.173868815104167,
+      "ci": [
+        1.9754791259765623,
+        2.370223999023437
+      ],
+      "waves_ahead": 32,
+      "positive": true,
+      "negative": false
+    },
+    "double/repeat": {
+      "wins": [
+        323,
+        321,
+        322
+      ],
+      "losses": [
+        320,
+        296,
+        268
+      ],
+      "net": [
+        3,
+        25,
+        54
+      ],
+      "pp": 0.08341471354166666,
+      "ci": [
+        0.008112589518229171,
+        0.16276041666666666
+      ],
+      "waves_ahead": 21,
+      "positive": true,
+      "negative": false
+    },
+    "double/power": {
+      "wins": [
+        316,
+        310,
+        326
+      ],
+      "losses": [
+        304,
+        286,
+        351
+      ],
+      "net": [
+        12,
+        24,
+        -25
+      ],
+      "pp": 0.011189778645833332,
+      "ci": [
+        -0.08951822916666666,
+        0.11088053385416666
+      ],
+      "waves_ahead": 15,
+      "positive": false,
+      "negative": false
+    },
+    "double/cache": {
+      "wins": [
+        139,
+        144,
+        135
+      ],
+      "losses": [
+        122,
+        107,
+        129
+      ],
+      "net": [
+        17,
+        37,
+        6
+      ],
+      "pp": 0.06103515625,
+      "ci": [
+        0.005086263020833333,
+        0.12003580729166667
+      ],
+      "waves_ahead": 19,
+      "positive": true,
+      "negative": false
+    },
+    "double/single": {
+      "wins": [
+        219,
+        222,
+        209
+      ],
+      "losses": [
+        37,
+        50,
+        48
+      ],
+      "net": [
+        182,
+        172,
+        161
+      ],
+      "pp": 0.5238850911458333,
+      "ci": [
+        0.4659016927083333,
+        0.5879720052083334
+      ],
+      "waves_ahead": 32,
+      "positive": true,
+      "negative": false
+    }
+  },
+  "gates": {
+    "history": false,
+    "recheck": true,
+    "learned_over_rules": true,
+    "second_read": true,
+    "second_copy": true
+  },
+  "timing": {
+    "current": {
+      "seconds": 196.52449272357626,
+      "ms_per_wave": 6141.390397611758,
+      "delta_ms": 357.8126224283551,
+      "ci": [
+        293.9845598082684,
+        418.14886888819274
+      ],
+      "active": 491100,
+      "padded": 588928,
+      "reads": 0,
+      "padded_reads": 0,
+      "active_macs": 6294057035520000,
+      "paid_macs": 7547844475289600
+    },
+    "change": {
+      "seconds": 197.26456301577855,
+      "ms_per_wave": 6164.51759424308,
+      "delta_ms": 380.93981905967667,
+      "ci": [
+        308.0517138110963,
+        447.46527744318877
+      ],
+      "active": 494260,
+      "padded": 591104,
+      "reads": 0,
+      "padded_reads": 0,
+      "active_macs": 6334556364032000,
+      "paid_macs": 7575732620492800
+    },
+    "map8": {
+      "seconds": 199.14481645805063,
+      "ms_per_wave": 6223.275514314082,
+      "delta_ms": 439.6977391306791,
+      "ci": [
+        370.7570496615517,
+        504.68896942513766
+      ],
+      "active": 498872,
+      "padded": 596736,
+      "reads": 0,
+      "padded_reads": 0,
+      "active_macs": 6393665784249697,
+      "paid_macs": 7647914608774497
+    },
+    "double-17": {
+      "seconds": 185.0744888058689,
+      "ms_per_wave": 5783.577775183403,
+      "delta_ms": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "active": 462180,
+      "padded": 550400,
+      "reads": 14401,
+      "padded_reads": 16640,
+      "active_macs": 5926529873795424,
+      "paid_macs": 7057663712911360
+    },
+    "repeat-17": {
+      "seconds": 185.88615596236195,
+      "ms_per_wave": 5808.942373823811,
+      "delta_ms": 25.364598640408076,
+      "ci": [
+        -28.86710530938217,
+        78.30073057918976
+      ],
+      "active": 461408,
+      "padded": 552832,
+      "reads": 14414,
+      "padded_reads": 16640,
+      "active_macs": 5916638549244736,
+      "paid_macs": 7088832816373760
+    },
+    "power-17": {
+      "seconds": 185.00789466881542,
+      "ms_per_wave": 5781.496708400482,
+      "delta_ms": -2.0810667829209706,
+      "ci": [
+        -46.58045201645109,
+        44.145144748449624
+      ],
+      "active": 461900,
+      "padded": 550144,
+      "reads": 14453,
+      "padded_reads": 16704,
+      "active_macs": 5922952586498272,
+      "paid_macs": 7054396614096896
+    },
+    "cache-17": {
+      "seconds": 185.2945836710569,
+      "ms_per_wave": 5790.455739720528,
+      "delta_ms": 6.877964537125081,
+      "ci": [
+        -29.693330665008943,
+        47.51154123009653
+      ],
+      "active": 462520,
+      "padded": 552576,
+      "reads": 9724,
+      "padded_reads": 10624,
+      "active_macs": 5929874574248576,
+      "paid_macs": 7084249070309376
+    },
+    "single-17": {
+      "seconds": 188.07099323405419,
+      "ms_per_wave": 5877.218538564193,
+      "delta_ms": 93.6407633807903,
+      "ci": [
+        49.361905271780415,
+        137.86889086750307
+      ],
+      "active": 467762,
+      "padded": 558720,
+      "reads": 14919,
+      "padded_reads": 16768,
+      "active_macs": 5998182318218656,
+      "paid_macs": 7164322575224832
+    }
+  },
+  "training": {
+    "repeat": [
+      {
+        "epochs": 24,
+        "selected": 24,
+        "ce": 1.0511105060577393,
+        "steps": 5832
+      },
+      {
+        "epochs": 24,
+        "selected": 24,
+        "ce": 1.0560085773468018,
+        "steps": 5832
+      },
+      {
+        "epochs": 24,
+        "selected": 22,
+        "ce": 1.0705276727676392,
+        "steps": 5832
+      }
+    ],
+    "power": [
+      {
+        "epochs": 24,
+        "selected": 24,
+        "ce": 1.0498119592666626,
+        "steps": 5832
+      },
+      {
+        "epochs": 24,
+        "selected": 24,
+        "ce": 1.0525562763214111,
+        "steps": 5832
+      },
+      {
+        "epochs": 24,
+        "selected": 22,
+        "ce": 1.0546278953552246,
+        "steps": 5832
+      }
+    ]
+  },
+  "calibration": {
+    "confident": 15239,
+    "smallgap": 15194,
+    "average": 15233,
+    "change": 15278,
+    "trend": 15252,
+    "sharp1.5": 15204,
+    "sharp2": 15190,
+    "sharp4": 15188,
+    "map0.5": 15205,
+    "map1": 15199,
+    "map2": 15197,
+    "map4": 15193,
+    "map8": 15211
+  },
+  "chosen": [
+    "change",
+    "map8"
+  ],
+  "resources": {
+    "seconds": {
+      "bank": 1458,
+      "train": 2437,
+      "pilot": 244,
+      "evaluate": 976,
+      "proposal": 1564,
+      "replicate": 1918,
+      "policy": 165,
+      "snapshot": 919,
+      "control_cal": 316,
+      "control_run": 2554
+    },
+    "total": 12551,
+    "peak": 5,
+    "longest": 814
+  }
+}

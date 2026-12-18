@@ -1,0 +1,23 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-repair-0caa326d",
+  "base_revision": "70ce1c66e8b2ecfe0323359c170538ad30506f25",
+  "package": "standalone1.tgz",
+  "package_sha": "726aee00c85d4259dbade78ca5b0a6d8e0cc87c6da1f5cc08142ed3a00241ffc",
+  "jobs": {
+    "9559861": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 165,
+      "start_utc": "2026-12-18T08:32:01",
+      "end_utc": "2026-12-18T08:34:46",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9559861/policy.json": "policy-0.json"
+  },
+  "hashes": {
+    "policy-0.json": "dbd4185d2470d3fa0b20278879542eebd20f384805a757205ecd24e2cced2553"
+  }
+}

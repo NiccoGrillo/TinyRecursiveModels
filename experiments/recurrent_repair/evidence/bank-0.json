@@ -1,0 +1,403 @@
+{
+  "mode": 0,
+  "checkpoint": "20e9dc7ebf83b9b41a8b3f58f5fd94ee3a7eb0b0d245bdeeb14e2f1488d1daaf",
+  "config": "811e64a1fa2e923e601791339b736bb3bab8bd350778ba116908d7965c021777",
+  "warm": 36,
+  "device": "NVIDIA GH200 120GB",
+  "torch": "2.8.0a0+5228986c39.nv25.05",
+  "sources": {
+    "BANK.md": "c704e1f5dd056638d501afdab761acd57a5a06e793a83383d48085c428848ca2",
+    "inputs.py": "64734d044a88e68957d929f5a805e93041be6e5e6ad266eb519ba795dfa11bb8",
+    "cohort.json": "9ed6e4b40f56ba2eca1017f40b0fcc67475514da05a8336caf93075fc31e0bf7",
+    "ids.json.gz": "86fb609a2c560fe8ab03a888e2d23eca81d227fc699f8c87f39bd7cc45eac431",
+    "run.slurm": "27f007c93c92ba34ce53af08a930f2922d74e7b808c8f1a3ab6f9046646abf22",
+    "bank.py": "6f87cf8c28ddd46e2c2b53d50d2b4378a5964842d2f2b649315db1e860e6d381",
+    "../live_pairing/execute.py": "f8e2b211f1d0b08de537a7c92162aafdccba4fdaedc34e6f695d4e1d9a3c3172",
+    "../live_pairing/choice.py": "8e1b448db4b4131e781210b643da0a2a8e3fbcd7fce0cbc16455568384fa146a",
+    "../adaptive_depth/roll.py": "e4be97736c464a79c0c36975e86f908f2c9ccf0bc72e8023f9977bfef9b45ddd",
+    "../adaptive_depth/schedule.py": "2339e38adb7c9f1ec7b0d8390afd3f1973ee3ae84bbd5b9b82e429d5f38ab831",
+    "../conditional_response/trajectories.py": "b6686cc7de3228ffcbb0ad36b40ad1c326c8e0de3d7f8a633533670773f93c52",
+    "../anchor_revision/trm_data.py": "94f0a2f468d2b003abdfe837bea04a9da3cab909ae55ffc14bb48acbf18ea9ee",
+    "../decision_stability/model.py": "7d8ad06369d766775a3b0ffdee77e820dbbe610ae46997e80df49be4b86c9624"
+  },
+  "parts": {
+    "train": {
+      "rows": 7653,
+      "sha": "62e0d41fc30528eb001986b844c6b91b069101970ea092af72f989944fea356f",
+      "waves": [
+        {
+          "wave": 0,
+          "seconds": 6.424223222013097,
+          "active": 16160,
+          "calls": 304,
+          "rows": 178
+        },
+        {
+          "wave": 1,
+          "seconds": 6.132094711007085,
+          "active": 15428,
+          "calls": 290,
+          "rows": 172
+        },
+        {
+          "wave": 2,
+          "seconds": 5.627608074049931,
+          "active": 14464,
+          "calls": 266,
+          "rows": 148
+        },
+        {
+          "wave": 3,
+          "seconds": 5.960454297019169,
+          "active": 15056,
+          "calls": 282,
+          "rows": 152
+        },
+        {
+          "wave": 4,
+          "seconds": 6.215005228004884,
+          "active": 16072,
+          "calls": 294,
+          "rows": 167
+        },
+        {
+          "wave": 5,
+          "seconds": 5.920486802991945,
+          "active": 15288,
+          "calls": 280,
+          "rows": 149
+        },
+        {
+          "wave": 6,
+          "seconds": 6.005979347042739,
+          "active": 15104,
+          "calls": 284,
+          "rows": 153
+        },
+        {
+          "wave": 7,
+          "seconds": 6.003847310959827,
+          "active": 15192,
+          "calls": 284,
+          "rows": 145
+        },
+        {
+          "wave": 8,
+          "seconds": 6.003996298997663,
+          "active": 15532,
+          "calls": 284,
+          "rows": 185
+        },
+        {
+          "wave": 9,
+          "seconds": 6.1310782809741795,
+          "active": 15464,
+          "calls": 290,
+          "rows": 171
+        },
+        {
+          "wave": 10,
+          "seconds": 6.133396835997701,
+          "active": 15484,
+          "calls": 290,
+          "rows": 162
+        },
+        {
+          "wave": 11,
+          "seconds": 6.090012514963746,
+          "active": 15428,
+          "calls": 288,
+          "rows": 168
+        },
+        {
+          "wave": 12,
+          "seconds": 5.9224591809907,
+          "active": 14876,
+          "calls": 280,
+          "rows": 142
+        },
+        {
+          "wave": 13,
+          "seconds": 6.21661809500074,
+          "active": 15828,
+          "calls": 294,
+          "rows": 171
+        },
+        {
+          "wave": 14,
+          "seconds": 5.624097894993611,
+          "active": 14616,
+          "calls": 266,
+          "rows": 136
+        },
+        {
+          "wave": 15,
+          "seconds": 5.876959241984878,
+          "active": 15004,
+          "calls": 278,
+          "rows": 153
+        },
+        {
+          "wave": 16,
+          "seconds": 5.793198126950301,
+          "active": 14800,
+          "calls": 270,
+          "rows": 153
+        },
+        {
+          "wave": 17,
+          "seconds": 6.175704822991975,
+          "active": 15968,
+          "calls": 292,
+          "rows": 173
+        },
+        {
+          "wave": 18,
+          "seconds": 6.13468712096801,
+          "active": 15372,
+          "calls": 290,
+          "rows": 162
+        },
+        {
+          "wave": 19,
+          "seconds": 5.585934300033841,
+          "active": 13948,
+          "calls": 264,
+          "rows": 146
+        },
+        {
+          "wave": 20,
+          "seconds": 6.047099559044,
+          "active": 15132,
+          "calls": 286,
+          "rows": 171
+        },
+        {
+          "wave": 21,
+          "seconds": 5.754836715001147,
+          "active": 14892,
+          "calls": 272,
+          "rows": 149
+        },
+        {
+          "wave": 22,
+          "seconds": 5.920936428010464,
+          "active": 15176,
+          "calls": 280,
+          "rows": 156
+        },
+        {
+          "wave": 23,
+          "seconds": 6.128724577021785,
+          "active": 15372,
+          "calls": 290,
+          "rows": 170
+        },
+        {
+          "wave": 24,
+          "seconds": 6.090880987991113,
+          "active": 15656,
+          "calls": 288,
+          "rows": 175
+        },
+        {
+          "wave": 25,
+          "seconds": 6.050816472969018,
+          "active": 15376,
+          "calls": 286,
+          "rows": 153
+        },
+        {
+          "wave": 26,
+          "seconds": 6.173621620982885,
+          "active": 15716,
+          "calls": 292,
+          "rows": 166
+        },
+        {
+          "wave": 27,
+          "seconds": 6.172743501956575,
+          "active": 15524,
+          "calls": 292,
+          "rows": 169
+        },
+        {
+          "wave": 28,
+          "seconds": 5.838458402955439,
+          "active": 15004,
+          "calls": 276,
+          "rows": 155
+        },
+        {
+          "wave": 29,
+          "seconds": 6.047979524009861,
+          "active": 15152,
+          "calls": 286,
+          "rows": 148
+        },
+        {
+          "wave": 30,
+          "seconds": 6.217446978029329,
+          "active": 15868,
+          "calls": 294,
+          "rows": 166
+        },
+        {
+          "wave": 31,
+          "seconds": 5.8381450359593146,
+          "active": 14716,
+          "calls": 276,
+          "rows": 151
+        },
+        {
+          "wave": 32,
+          "seconds": 6.004831547965296,
+          "active": 15628,
+          "calls": 284,
+          "rows": 150
+        },
+        {
+          "wave": 33,
+          "seconds": 6.258868222008459,
+          "active": 15756,
+          "calls": 296,
+          "rows": 186
+        },
+        {
+          "wave": 34,
+          "seconds": 5.750905494962353,
+          "active": 14352,
+          "calls": 272,
+          "rows": 141
+        },
+        {
+          "wave": 35,
+          "seconds": 6.13475239201216,
+          "active": 15572,
+          "calls": 290,
+          "rows": 171
+        },
+        {
+          "wave": 36,
+          "seconds": 5.670422010996845,
+          "active": 14348,
+          "calls": 268,
+          "rows": 134
+        },
+        {
+          "wave": 37,
+          "seconds": 6.085869031958282,
+          "active": 15248,
+          "calls": 288,
+          "rows": 155
+        },
+        {
+          "wave": 38,
+          "seconds": 6.046166019979864,
+          "active": 15528,
+          "calls": 286,
+          "rows": 166
+        },
+        {
+          "wave": 39,
+          "seconds": 5.83737890701741,
+          "active": 14952,
+          "calls": 276,
+          "rows": 172
+        },
+        {
+          "wave": 40,
+          "seconds": 5.961571792024188,
+          "active": 14920,
+          "calls": 282,
+          "rows": 161
+        },
+        {
+          "wave": 41,
+          "seconds": 5.752167369995732,
+          "active": 14544,
+          "calls": 272,
+          "rows": 156
+        },
+        {
+          "wave": 42,
+          "seconds": 6.090403354959562,
+          "active": 15284,
+          "calls": 288,
+          "rows": 165
+        },
+        {
+          "wave": 43,
+          "seconds": 6.130662874027621,
+          "active": 15776,
+          "calls": 290,
+          "rows": 167
+        },
+        {
+          "wave": 44,
+          "seconds": 5.880682559043635,
+          "active": 15148,
+          "calls": 278,
+          "rows": 151
+        },
+        {
+          "wave": 45,
+          "seconds": 5.752252871985547,
+          "active": 14948,
+          "calls": 272,
+          "rows": 139
+        },
+        {
+          "wave": 46,
+          "seconds": 5.960799494001549,
+          "active": 15132,
+          "calls": 282,
+          "rows": 161
+        },
+        {
+          "wave": 47,
+          "seconds": 6.133342250017449,
+          "active": 15504,
+          "calls": 290,
+          "rows": 163
+        }
+      ]
+    },
+    "cal": {
+      "rows": 642,
+      "sha": "15f66049085d1606d31e5e32125dcb136d671a4c8b22c8b48549f121bb8fdb0c",
+      "waves": [
+        {
+          "wave": 0,
+          "seconds": 6.0056536920019425,
+          "active": 14800,
+          "calls": 284,
+          "rows": 152
+        },
+        {
+          "wave": 1,
+          "seconds": 6.0475305010331795,
+          "active": 15144,
+          "calls": 286,
+          "rows": 152
+        },
+        {
+          "wave": 2,
+          "seconds": 6.343498684989754,
+          "active": 16060,
+          "calls": 300,
+          "rows": 184
+        },
+        {
+          "wave": 3,
+          "seconds": 5.961410193995107,
+          "active": 15248,
+          "calls": 282,
+          "rows": 154
+        }
+      ]
+    }
+  },
+  "peak_cuda": 704007680,
+  "seconds": 314.57973414100707
+}

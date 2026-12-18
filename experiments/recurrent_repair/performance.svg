@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="475" viewBox="0 0 1000 475">
+<title>Final Sudoku accuracy by matrix work and time, seed 17</title>
+<rect width="1000" height="475" fill="#ffffff"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#163349" font-size="14">
+<text x="265.00" y="28.00" text-anchor="middle" font-size="16">Whole grids solved (%)</text>
+<path d="M85.00,270.00 L445.00,270.00" stroke="#d3dfe4"/>
+<path d="M85.00,54.00 L85.00,270.00" stroke="#d3dfe4"/>
+<text x="75.00" y="275.00" text-anchor="end" font-size="14">93.723</text>
+<text x="85.00" y="294.00" text-anchor="middle" font-size="14">219.982</text>
+<path d="M85.00,216.00 L445.00,216.00" stroke="#d3dfe4"/>
+<path d="M175.00,54.00 L175.00,270.00" stroke="#d3dfe4"/>
+<text x="75.00" y="221.00" text-anchor="end" font-size="14">94.033</text>
+<text x="175.00" y="294.00" text-anchor="middle" font-size="14">223.679</text>
+<path d="M85.00,162.00 L445.00,162.00" stroke="#d3dfe4"/>
+<path d="M265.00,54.00 L265.00,270.00" stroke="#d3dfe4"/>
+<text x="75.00" y="167.00" text-anchor="end" font-size="14">94.343</text>
+<text x="265.00" y="294.00" text-anchor="middle" font-size="14">227.375</text>
+<path d="M85.00,108.00 L445.00,108.00" stroke="#d3dfe4"/>
+<path d="M355.00,54.00 L355.00,270.00" stroke="#d3dfe4"/>
+<text x="75.00" y="113.00" text-anchor="end" font-size="14">94.653</text>
+<text x="355.00" y="294.00" text-anchor="middle" font-size="14">231.072</text>
+<path d="M85.00,54.00 L445.00,54.00" stroke="#d3dfe4"/>
+<path d="M445.00,54.00 L445.00,270.00" stroke="#d3dfe4"/>
+<text x="75.00" y="59.00" text-anchor="end" font-size="14">94.963</text>
+<text x="445.00" y="294.00" text-anchor="middle" font-size="14">234.768</text>
+<text x="265.00" y="323.00" text-anchor="middle" font-size="15">Billion matrix MACs per puzzle, including padding</text>
+<circle cx="254.75" cy="230.20" r="10" fill="none" stroke="#214965" stroke-width="2.7"/>
+<circle cx="358.77" cy="218.51" r="7" fill="none" stroke="#747C96" stroke-width="2.7"/>
+<circle cx="403.46" cy="202.56" r="5" fill="none" stroke="#a76320" stroke-width="2.7"/>
+<circle cx="255.19" cy="244.72" r="7" fill="none" stroke="#a13f43" stroke-width="2.7"/>
+<circle cx="255.19" cy="245.08" r="4" fill="none" stroke="#8960a1" stroke-width="2.7"/>
+<circle cx="126.54" cy="78.92" r="6" fill="none" stroke="#00756b" stroke-width="2.7"/>
+<text x="753.00" y="28.00" text-anchor="middle" font-size="16">Whole grids solved (%)</text>
+<path d="M573.00,270.00 L933.00,270.00" stroke="#d3dfe4"/>
+<path d="M573.00,54.00 L573.00,270.00" stroke="#d3dfe4"/>
+<text x="563.00" y="275.00" text-anchor="end" font-size="14">93.723</text>
+<text x="573.00" y="294.00" text-anchor="middle" font-size="14">5.863</text>
+<path d="M573.00,216.00 L933.00,216.00" stroke="#d3dfe4"/>
+<path d="M663.00,54.00 L663.00,270.00" stroke="#d3dfe4"/>
+<text x="563.00" y="221.00" text-anchor="end" font-size="14">94.033</text>
+<text x="663.00" y="294.00" text-anchor="middle" font-size="14">5.952</text>
+<path d="M573.00,162.00 L933.00,162.00" stroke="#d3dfe4"/>
+<path d="M753.00,54.00 L753.00,270.00" stroke="#d3dfe4"/>
+<text x="563.00" y="167.00" text-anchor="end" font-size="14">94.343</text>
+<text x="753.00" y="294.00" text-anchor="middle" font-size="14">6.040</text>
+<path d="M573.00,108.00 L933.00,108.00" stroke="#d3dfe4"/>
+<path d="M843.00,54.00 L843.00,270.00" stroke="#d3dfe4"/>
+<text x="563.00" y="113.00" text-anchor="end" font-size="14">94.653</text>
+<text x="843.00" y="294.00" text-anchor="middle" font-size="14">6.128</text>
+<path d="M573.00,54.00 L933.00,54.00" stroke="#d3dfe4"/>
+<path d="M933.00,54.00 L933.00,270.00" stroke="#d3dfe4"/>
+<text x="563.00" y="59.00" text-anchor="end" font-size="14">94.963</text>
+<text x="933.00" y="294.00" text-anchor="middle" font-size="14">6.216</text>
+<text x="753.00" y="323.00" text-anchor="middle" font-size="15">Seconds per 1,024 puzzles, mean over 48 waves</text>
+<circle cx="739.06" cy="230.20" r="10" fill="none" stroke="#214965" stroke-width="2.7"/>
+<circle cx="840.94" cy="218.51" r="7" fill="none" stroke="#747C96" stroke-width="2.7"/>
+<circle cx="891.46" cy="202.56" r="5" fill="none" stroke="#a76320" stroke-width="2.7"/>
+<circle cx="730.34" cy="244.72" r="7" fill="none" stroke="#a13f43" stroke-width="2.7"/>
+<circle cx="730.34" cy="245.08" r="4" fill="none" stroke="#8960a1" stroke-width="2.7"/>
+<circle cx="614.54" cy="78.92" r="6" fill="none" stroke="#00756b" stroke-width="2.7"/>
+<circle cx="112" cy="361" r="5" fill="#214965"/>
+<text x="124.00" y="366.00" text-anchor="start" font-size="15">Reference</text>
+<circle cx="400" cy="361" r="5" fill="#747C96"/>
+<text x="412.00" y="366.00" text-anchor="start" font-size="15">+4 ordinary</text>
+<circle cx="688" cy="361" r="5" fill="#a76320"/>
+<text x="700.00" y="366.00" text-anchor="start" font-size="15">+1 scheduled pair or block</text>
+<circle cx="112" cy="391" r="5" fill="#a13f43"/>
+<text x="124.00" y="396.00" text-anchor="start" font-size="15">Late repair</text>
+<circle cx="400" cy="391" r="5" fill="#8960a1"/>
+<text x="412.00" y="396.00" text-anchor="start" font-size="15">Late parent-only repair</text>
+<circle cx="688" cy="391" r="5" fill="#00756b"/>
+<text x="700.00" y="396.00" text-anchor="start" font-size="15">Learned clues</text>
+<text x="500.00" y="429.00" text-anchor="middle" font-size="14">Learned policies use seed 17. Reference and learned clues were timed independently.</text>
+<text x="500.00" y="451.00" text-anchor="middle" font-size="14">Other times add the measured intervention to the same live prefix. Overlapping rings indicate similar scores.</text>
+</g></svg>

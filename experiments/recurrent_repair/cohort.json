@@ -1,0 +1,38 @@
+{
+  "n": 262144,
+  "source_commit": "58942f96baeb572ca3127e2a9e9c70f330783d6b",
+  "source": "09ff91ff2b6c765d9b81c426e2b4b6e08fd64e2483f8ae634654beac0c1f1ff6",
+  "cut": 358156,
+  "prefix": "3660ec62d59fcb4bf016cc5eb2208f9eeefb1d5e51943b346aae1771b9321824",
+  "live": "c4a1cdb041fa055f05000d9d1d82f33045f937a826f23fb5a640414e98e61b5f",
+  "live_ids": "04746ac1b4d7d04ef519901c5086d249f5a4eec98904ba4da561c5adc7f8aa13",
+  "symbol": "153be8ba946a8b1c4b488ac684da2934bb12a1ccff3844e915af95e66300c92f",
+  "symbol_ids": "772e183ecfb62894b59574a6f7d4cee6a8ccdd1735b1163d3f506b83d34ab43a",
+  "previous": "90691401532fb75ce32fe68785c7865161f9ea5bfe55cc7dcb2b9400080df021",
+  "prior_ids": "b8e6c34ddb4850c7332f1a9bd1dd9e9e3c08205120ed90f404aefd89a550be81",
+  "generator": "64734d044a88e68957d929f5a805e93041be6e5e6ad266eb519ba795dfa11bb8",
+  "salt": "recurrent-repair/v1/",
+  "enumerator": "0f3795059540032af2798dd020eeb0e7883f5ee0b0874b2cebb8d7f31023ba37",
+  "ids": "86fb609a2c560fe8ab03a888e2d23eca81d227fc699f8c87f39bd7cc45eac431",
+  "order": "0caa326da053aad218e2ce55ae811a043ba69fae1f5c8b36484dbf3c705d6e40",
+  "sizes": {
+    "train": 196608,
+    "cal": 16384,
+    "test": 49152
+  },
+  "files": {
+    "train": "b553cd1b36b850c38e04889f211988f4282835a626763f39c109a2c2982bc11c",
+    "cal": "9e24e7edadc1428d71a180d02fcbb1d4bb040aa0ae1f3e327a140b4e1c1c5edf",
+    "test": "a559b7009d2ca1254fb9bdaece2ae9fb5e890929fe93855bc07959bd64364626"
+  },
+  "families": {
+    "puzzles1_unbiased": 63662,
+    "puzzles4_forum_hardest_1905": 131429,
+    "puzzles5_forum_hardest_1905_11+": 3060,
+    "puzzles0_kaggle": 6403,
+    "01_file1": 54358,
+    "puzzles2_17_clue": 3118,
+    "puzzles3_magictour_top1465": 88,
+    "puzzles6_forum_hardest_1106": 26
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "all": {
+    "n": 2694,
+    "probes": {
+      "step6": {
+        "exact": 0,
+        "mean_wrong": 30.928,
+        "ce": 1.1983,
+        "digit_ce": 1.19795
+      },
+      "step8": {
+        "exact": 0,
+        "mean_wrong": 30.935,
+        "ce": 1.19852,
+        "digit_ce": 1.19817
+      },
+      "step10": {
+        "exact": 3,
+        "mean_wrong": 30.717,
+        "ce": 1.19368,
+        "digit_ce": 1.19333
+      },
+      "A": {
+        "exact": 8,
+        "mean_wrong": 30.626,
+        "ce": 1.19123,
+        "digit_ce": 1.19087
+      },
+      "B": {
+        "exact": 6,
+        "mean_wrong": 30.738,
+        "ce": 1.19408,
+        "digit_ce": 1.19373
+      }
+    },
+    "prior": 17,
+    "vote_ce": 1.17056,
+    "post": 425,
+    "final": 1616,
+    "final_error_mean": 13.637,
+    "missing": 2677,
+    "missing_mean": 21.258
+  },
+  "survivors": {
+    "n": 1091,
+    "probes": {
+      "step6": {
+        "exact": 0,
+        "mean_wrong": 32.795,
+        "ce": 1.2841,
+        "digit_ce": 1.28374
+      },
+      "step8": {
+        "exact": 0,
+        "mean_wrong": 32.933,
+        "ce": 1.28816,
+        "digit_ce": 1.28781
+      },
+      "step10": {
+        "exact": 0,
+        "mean_wrong": 33.081,
+        "ce": 1.29381,
+        "digit_ce": 1.29346
+      },
+      "A": {
+        "exact": 0,
+        "mean_wrong": 32.565,
+        "ce": 1.27635,
+        "digit_ce": 1.27599
+      },
+      "B": {
+        "exact": 0,
+        "mean_wrong": 32.79,
+        "ce": 1.28433,
+        "digit_ce": 1.28398
+      }
+    },
+    "prior": 0,
+    "vote_ce": 1.26064,
+    "post": 1,
+    "final": 14,
+    "final_error_mean": 33.641,
+    "missing": 1091,
+    "missing_mean": 24.027
+  },
+  "retired": {
+    "n": 1603,
+    "probes": {
+      "step6": {
+        "exact": 0,
+        "mean_wrong": 29.657,
+        "ce": 1.13994,
+        "digit_ce": 1.13958
+      },
+      "step8": {
+        "exact": 0,
+        "mean_wrong": 29.575,
+        "ce": 1.13754,
+        "digit_ce": 1.13719
+      },
+      "step10": {
+        "exact": 3,
+        "mean_wrong": 29.108,
+        "ce": 1.12557,
+        "digit_ce": 1.12522
+      },
+      "A": {
+        "exact": 8,
+        "mean_wrong": 29.307,
+        "ce": 1.13333,
+        "digit_ce": 1.13298
+      },
+      "B": {
+        "exact": 6,
+        "mean_wrong": 29.341,
+        "ce": 1.13269,
+        "digit_ce": 1.13234
+      }
+    },
+    "prior": 17,
+    "vote_ce": 1.10928,
+    "post": 424,
+    "final": 1602,
+    "final_error_mean": 0.023,
+    "missing": 1586,
+    "missing_mean": 19.374
+  }
+}

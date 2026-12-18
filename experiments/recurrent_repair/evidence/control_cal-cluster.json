@@ -1,0 +1,34 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-repair-0caa326d",
+  "base_revision": "70ce1c66e8b2ecfe0323359c170538ad30506f25",
+  "package": "ctrlcal1.tgz",
+  "package_sha": "40c3ba599e7ba3b70a33a3ea9f2eec22333178884f3e01efce442f04f014912e",
+  "jobs": {
+    "9560434": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 158,
+      "start_utc": "2026-12-18T08:50:59",
+      "end_utc": "2026-12-18T08:53:37",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9560435": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 158,
+      "start_utc": "2026-12-18T08:50:59",
+      "end_utc": "2026-12-18T08:53:37",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9560434/control_cal.json": "control_cal-0.json",
+    "9560435/control_cal.json": "control_cal-1.json"
+  },
+  "hashes": {
+    "control_cal-0.json": "9666b07e8c06dc782df7a6a0dc036ef6f09908c2093793914a7a120e8ab1b3d2",
+    "control_cal-1.json": "7c566a5d64131dd15d1f3bca9959a7deac8eb87258d19e4fedf8437fe4bffa3a"
+  }
+}

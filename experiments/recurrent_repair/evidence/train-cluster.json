@@ -1,0 +1,45 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-repair-0caa326d",
+  "base_revision": "70ce1c66e8b2ecfe0323359c170538ad30506f25",
+  "package": "fit1.tgz",
+  "package_sha": "d0147353481e4fb0033ce3c33e5e3879cd0c1e9329d27368d6b8057eac14af53",
+  "jobs": {
+    "9545346": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 814,
+      "start_utc": "2026-12-17T23:42:24",
+      "end_utc": "2026-12-17T23:55:58",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9545348": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 810,
+      "start_utc": "2026-12-17T23:42:24",
+      "end_utc": "2026-12-17T23:55:54",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9545349": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 813,
+      "start_utc": "2026-12-17T23:42:24",
+      "end_utc": "2026-12-17T23:55:57",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9545346/train.json": "train-0.json",
+    "9545348/train.json": "train-1.json",
+    "9545349/train.json": "train-2.json"
+  },
+  "hashes": {
+    "train-0.json": "9f2fa819a0e0d72bea989322b7d43c557f9f882a09ea8ccab611fd582967bbf7",
+    "train-1.json": "4d92260a4138b7a920d859e85c578b4d93770752dc071aede4fe6470fdf22eae",
+    "train-2.json": "7970276a736943787d67a7a526f3ec68e39043d29fade8c487498c2b5325f9fd"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-repair-0caa326d",
+  "base_revision": "70ce1c66e8b2ecfe0323359c170538ad30506f25",
+  "package": "proof1.tgz",
+  "package_sha": "d8e7d00b78018b33ac6b49974f6395cd9613bccfc6cec7615852b19af5cfac0d",
+  "jobs": {
+    "9545605": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 278,
+      "start_utc": "2026-12-17T23:57:00",
+      "end_utc": "2026-12-18T00:01:38",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9545839": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 249,
+      "start_utc": "2026-12-18T00:01:52",
+      "end_utc": "2026-12-18T00:06:01",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9545853": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 171,
+      "start_utc": "2026-12-18T00:03:18",
+      "end_utc": "2026-12-18T00:06:09",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9545859": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 278,
+      "start_utc": "2026-12-18T00:03:29",
+      "end_utc": "2026-12-18T00:08:07",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9545605/evaluate.json.gz": "evaluate-0.json.gz",
+    "9545839/evaluate.json.gz": "evaluate-1.json.gz",
+    "9545853/evaluate.json.gz": "evaluate-2.json.gz",
+    "9545859/evaluate.json.gz": "evaluate-3.json.gz"
+  },
+  "hashes": {
+    "evaluate-0.json.gz": "6e3b14394edd3886ade8ff42e08d9254135229f035548045fcd51c11b0a330eb",
+    "evaluate-1.json.gz": "7d7851e9cd757ae835c5599187ba5d85597251e435c895926317139da5c7fbcb",
+    "evaluate-2.json.gz": "0aa4cef7d82a4db41619ee2e47ee9c8abd268f5ffe23c390c4d39dfff22155a5",
+    "evaluate-3.json.gz": "4020a13cf19d791c33bb562e558a66042a97e894b4cff9cc7472befda096cdef"
+  }
+}

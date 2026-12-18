@@ -1,0 +1,4 @@
+# Preserve byte-exact run outputs without hundreds of thousands of scalar diff lines.
+pilot-0.json -diff
+control_cal-0.json -diff
+control_cal-1.json -diff

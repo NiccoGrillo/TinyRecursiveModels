@@ -1,0 +1,56 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-repair-0caa326d",
+  "base_revision": "70ce1c66e8b2ecfe0323359c170538ad30506f25",
+  "package": "ctrlrun1.tgz",
+  "package_sha": "77959248cc052f9602bbb88da02b34067ce5586d87aaccd2e6f43d2eec503715",
+  "jobs": {
+    "9560532": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 639,
+      "start_utc": "2026-12-18T08:57:22",
+      "end_utc": "2026-12-18T09:08:01",
+      "cap_minutes": 30,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9560534": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 666,
+      "start_utc": "2026-12-18T08:57:22",
+      "end_utc": "2026-12-18T09:08:28",
+      "cap_minutes": 30,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9560535": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 610,
+      "start_utc": "2026-12-18T08:57:43",
+      "end_utc": "2026-12-18T09:07:53",
+      "cap_minutes": 30,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9560536": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 639,
+      "start_utc": "2026-12-18T08:57:51",
+      "end_utc": "2026-12-18T09:08:30",
+      "cap_minutes": 30,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9560532/control_run.json.gz": "control_run-0.json.gz",
+    "9560534/control_run.json.gz": "control_run-1.json.gz",
+    "9560535/control_run.json.gz": "control_run-2.json.gz",
+    "9560536/control_run.json.gz": "control_run-3.json.gz"
+  },
+  "hashes": {
+    "control_run-0.json.gz": "19f579701b26bd5fab04086422596428fae44f86c080452440c81effaaa279b9",
+    "control_run-1.json.gz": "27ac23d82762843a4a912d2b12878da8b09d815f09f7ebfb59378aff7d90da0d",
+    "control_run-2.json.gz": "aa004dad927582e6b4801bae2acc2bb15af38449650964e88ed6bc7e50f0df6e",
+    "control_run-3.json.gz": "d9c2f46ed1854a62312c5575925b66b5e2dd9627a8fa925a8a6c6d4a351b227e"
+  }
+}

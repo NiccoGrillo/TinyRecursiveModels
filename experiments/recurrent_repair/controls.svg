@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="510" viewBox="0 0 1060 510">
+<title>What do three snapshots and two copies add on 32,768 puzzles?</title>
+<rect width="1060" height="510" fill="#ffffff"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#163349" font-size="15">
+<text x="28" y="32" text-anchor="start" font-weight="700" font-size="21">What did two guided copies and three snapshots add?</text>
+<text x="28" y="60" text-anchor="start" font-weight="400" font-size="15">32,768 fresh Sudoku puzzles   /   Accuracy averages three fits   /   Timing and matrix work use seed 17</text>
+<text x="28" y="103" text-anchor="start" font-weight="700" font-size="15">Policy</text>
+<text x="273" y="103" text-anchor="middle" font-weight="700" font-size="15">Solved</text>
+<text x="530" y="103" text-anchor="middle" font-weight="700" font-size="15">Three snapshots minus this policy, points</text>
+<text x="840" y="103" text-anchor="middle" font-weight="700" font-size="15">Seconds / 1,024</text>
+<text x="977" y="103" text-anchor="middle" font-weight="700" font-size="15">GMACs / grid</text>
+<rect x="22" y="148" width="1016" height="36" rx="3" fill="#f3f7f8"/>
+<rect x="22" y="220" width="1016" height="36" rx="3" fill="#f3f7f8"/>
+<rect x="22" y="292" width="1016" height="36" rx="3" fill="#f3f7f8"/>
+<rect x="22" y="364" width="1016" height="36" rx="3" fill="#e3f3ef"/>
+<path d="M373 112 V400" stroke="#9caeb9"/>
+<text x="373" y="421" text-anchor="middle" font-weight="400" font-size="15">0</text>
+<path d="M441.0 112 V400" stroke="#d7e1e3"/>
+<text x="441.0" y="421" text-anchor="middle" font-weight="400" font-size="15">0.5</text>
+<path d="M509 112 V400" stroke="#d7e1e3"/>
+<text x="509" y="421" text-anchor="middle" font-weight="400" font-size="15">1</text>
+<path d="M577.0 112 V400" stroke="#d7e1e3"/>
+<text x="577.0" y="421" text-anchor="middle" font-weight="400" font-size="15">1.5</text>
+<path d="M645 112 V400" stroke="#d7e1e3"/>
+<text x="645" y="421" text-anchor="middle" font-weight="400" font-size="15">2</text>
+<path d="M713.0 112 V400" stroke="#d7e1e3"/>
+<text x="713.0" y="421" text-anchor="middle" font-weight="400" font-size="15">2.5</text>
+<text x="32" y="136" text-anchor="start" font-weight="400" font-size="15">Previous search</text>
+<text x="273" y="136" text-anchor="middle" font-weight="400" font-size="15">93.65%</text>
+<text x="840" y="136" text-anchor="middle" font-weight="400" font-size="15">6.141</text>
+<text x="977" y="136" text-anchor="middle" font-weight="400" font-size="15">230.34</text>
+<path d="M598.5 131 H650.94" stroke="#126f66" stroke-width="3"/>
+<circle cx="624.65" cy="131" r="5" fill="#126f66"/>
+<text x="660.94" y="136" text-anchor="start" font-weight="400" font-size="14">+1.850</text>
+<text x="32" y="172" text-anchor="start" font-weight="400" font-size="15">Mean prediction</text>
+<text x="273" y="172" text-anchor="middle" font-weight="400" font-size="15">93.72%</text>
+<text x="840" y="172" text-anchor="middle" font-weight="400" font-size="15">6.165</text>
+<text x="977" y="172" text-anchor="middle" font-weight="400" font-size="15">231.19</text>
+<path d="M594.35 167 H637.38" stroke="#126f66" stroke-width="3"/>
+<circle cx="615.94" cy="167" r="5" fill="#126f66"/>
+<text x="647.38" y="172" text-anchor="start" font-weight="400" font-size="14">+1.786</text>
+<text x="32" y="208" text-anchor="start" font-weight="400" font-size="15">Position statistics</text>
+<text x="273" y="208" text-anchor="middle" font-weight="400" font-size="15">93.33%</text>
+<text x="840" y="208" text-anchor="middle" font-weight="400" font-size="15">6.223</text>
+<text x="977" y="208" text-anchor="middle" font-weight="400" font-size="15">233.40</text>
+<path d="M641.67 203 H695.35" stroke="#126f66" stroke-width="3"/>
+<circle cx="668.65" cy="203" r="5" fill="#126f66"/>
+<text x="705.35" y="208" text-anchor="start" font-weight="400" font-size="14">+2.174</text>
+<text x="32" y="244" text-anchor="start" font-weight="400" font-size="15">One guided copy</text>
+<text x="273" y="244" text-anchor="middle" font-weight="400" font-size="15">94.98%</text>
+<text x="840" y="244" text-anchor="middle" font-weight="400" font-size="15">5.877</text>
+<text x="977" y="244" text-anchor="middle" font-weight="400" font-size="15">218.64</text>
+<path d="M436.36 239 H452.96" stroke="#126f66" stroke-width="3"/>
+<circle cx="444.25" cy="239" r="5" fill="#126f66"/>
+<text x="462.96" y="244" text-anchor="start" font-weight="400" font-size="14">+0.524</text>
+<text x="32" y="280" text-anchor="start" font-weight="400" font-size="15">Reuse first estimate</text>
+<text x="273" y="280" text-anchor="middle" font-weight="400" font-size="15">95.44%</text>
+<text x="840" y="280" text-anchor="middle" font-weight="400" font-size="15">5.790</text>
+<text x="977" y="280" text-anchor="middle" font-weight="400" font-size="15">216.19</text>
+<path d="M373.69 275 H389.32" stroke="#126f66" stroke-width="3"/>
+<circle cx="381.3" cy="275" r="5" fill="#126f66"/>
+<text x="399.32" y="280" text-anchor="start" font-weight="400" font-size="14">+0.061</text>
+<text x="32" y="316" text-anchor="start" font-weight="400" font-size="15">Latest, duplicated</text>
+<text x="273" y="316" text-anchor="middle" font-weight="400" font-size="15">95.42%</text>
+<text x="840" y="316" text-anchor="middle" font-weight="400" font-size="15">5.809</text>
+<text x="977" y="316" text-anchor="middle" font-weight="400" font-size="15">216.33</text>
+<path d="M374.1 311 H395.14" stroke="#126f66" stroke-width="3"/>
+<circle cx="384.34" cy="311" r="5" fill="#126f66"/>
+<text x="405.14" y="316" text-anchor="start" font-weight="400" font-size="14">+0.083</text>
+<text x="32" y="352" text-anchor="start" font-weight="400" font-size="15">Latest, two views</text>
+<text x="273" y="352" text-anchor="middle" font-weight="400" font-size="15">95.49%</text>
+<text x="840" y="352" text-anchor="middle" font-weight="400" font-size="15">5.781</text>
+<text x="977" y="352" text-anchor="middle" font-weight="400" font-size="15">215.28</text>
+<path d="M360.83 347 H388.08" stroke="#a15715" stroke-width="3"/>
+<circle cx="374.52" cy="347" r="5" fill="#a15715"/>
+<text x="398.08" y="352" text-anchor="start" font-weight="400" font-size="14">+0.011</text>
+<text x="32" y="388" text-anchor="start" font-weight="700" font-size="15">Three snapshots</text>
+<text x="273" y="388" text-anchor="middle" font-weight="700" font-size="15">95.50%</text>
+<text x="840" y="388" text-anchor="middle" font-weight="700" font-size="15">5.784</text>
+<text x="977" y="388" text-anchor="middle" font-weight="700" font-size="15">215.38</text>
+<text x="399" y="388" text-anchor="start" font-weight="700" font-size="15">Reference for these differences</text>
+<text x="28" y="459" text-anchor="start" font-weight="400" font-size="15">Dots show extra whole-grid accuracy in percentage points. Bars are 95% paired intervals over 32 waves.</text>
+<text x="28" y="484" text-anchor="start" font-weight="400" font-size="14">The amber interval crosses zero. Work includes padding and the reader. One GMAC is one billion multiply-accumulates.</text>
+</g></svg>

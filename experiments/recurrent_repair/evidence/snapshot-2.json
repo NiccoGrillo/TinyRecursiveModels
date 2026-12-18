@@ -1,0 +1,953 @@
+{
+  "seed": 83,
+  "mode": 2,
+  "models": {
+    "repeat": {
+      "n": 30999,
+      "cal": 2694,
+      "params": 19394,
+      "selected": 22,
+      "steps": 5832,
+      "sha": "be53156d078c8c277f69ae60cba504e87eb32a8fa3445b71a64b7f451c4a47bf",
+      "grad": {
+        "feedback": 0.005509736016392708,
+        "stem.0.weight": 0.4194968044757843,
+        "value.weight": 0.08065833151340485,
+        "update.0.weight": 0.44881829619407654,
+        "update.2.weight": 0.2604328691959381,
+        "digit.weight": 0.408543199300766,
+        "fuse.0.weight": 0.10830946266651154,
+        "message": 0.24205490946769714
+      },
+      "cast_change": {
+        "feedback": 3.7808194160461426,
+        "stem.0.weight": 1.8053476810455322,
+        "value.weight": 3.9656577110290527,
+        "update.0.weight": 9.469573020935059,
+        "update.2.weight": 6.697998523712158,
+        "digit.weight": 0.7801623344421387,
+        "fuse.0.weight": 3.497694969177246,
+        "message": 2.6032450199127197
+      },
+      "check": {
+        "relabel": 8.58306884765625e-06,
+        "lane_swap_exact": true,
+        "private_response": 10.060564041137695,
+        "bf16_route": 0.752591073513031
+      },
+      "initial": {
+        "ce": 2.2338948249816895,
+        "solves": [
+          0,
+          0,
+          0
+        ],
+        "hard": [
+          0,
+          0,
+          0
+        ],
+        "rescue": 0
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "loss": 1.285275835510823,
+          "order": "2a093f69a1dc7aa05d2afcb8c981c7ecf10fdc3e48b2dffeb8210251d95ea715",
+          "ce": 1.1560848951339722,
+          "solves": [
+            3,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 2,
+          "loss": 1.1456634689828704,
+          "order": "88881c52cde93baeedf1d436d6fd58e4221e0442e4aa96a30d5e3f331c8251f7",
+          "ce": 1.1385498046875,
+          "solves": [
+            3,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 3,
+          "loss": 1.136685104761444,
+          "order": "488b5a9c28adca8ac124013075d53f8468a7a2f8c23c9b96bb1344b9263c1f07",
+          "ce": 1.13016939163208,
+          "solves": [
+            3,
+            2,
+            2
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 4,
+          "loss": 1.1320245461547147,
+          "order": "8f4d14ea35a5394c6783f7587ff59d9efb84c697d17f3a408d94c641adb8c4d9",
+          "ce": 1.1326316595077515,
+          "solves": [
+            3,
+            1,
+            1
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 5,
+          "loss": 1.1287930911077777,
+          "order": "099298c78f46a5a22837e59e5ac9e1ff47dc966eebc72db7c3bfdbb2151c7291",
+          "ce": 1.1218372583389282,
+          "solves": [
+            3,
+            2,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 6,
+          "loss": 1.125334688215749,
+          "order": "042eaf1c2f0ae332f9caaec4b155a064033c45592207eb6389c83617e990ae3d",
+          "ce": 1.1184145212173462,
+          "solves": [
+            3,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 7,
+          "loss": 1.1216678612616535,
+          "order": "2e25d93b215ca6195d425152a69573c881b936fcbcf051d8be51428e9aedd05e",
+          "ce": 1.1167330741882324,
+          "solves": [
+            3,
+            2,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 8,
+          "loss": 1.1179196304719508,
+          "order": "6391317ec2290b726b851087944bccc642a287f50d86bedb663b5005f10880a7",
+          "ce": 1.1080423593521118,
+          "solves": [
+            3,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 9,
+          "loss": 1.1139012296767639,
+          "order": "bf44207b53525049ac302a0cb107c28c716418c54e3bb4c26d62cdeaea0ff08f",
+          "ce": 1.1007319688796997,
+          "solves": [
+            3,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 10,
+          "loss": 1.1087702677908964,
+          "order": "4fa580b39c1b0b31a5fdbafcc099bea063324c29ac466a513c08b4cfd0bd8753",
+          "ce": 1.098663330078125,
+          "solves": [
+            3,
+            2,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 11,
+          "loss": 1.105235501548437,
+          "order": "97c5bdb794d433f998b9546eafd2eb6fd02597a684723be60da2224d0442a70a",
+          "ce": 1.0956099033355713,
+          "solves": [
+            3,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 12,
+          "loss": 1.1013109797896707,
+          "order": "d3a518cf2b36bbf7dacbe603319a236b76627da9310de79e703a446285a5f7a0",
+          "ce": 1.0937753915786743,
+          "solves": [
+            2,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 13,
+          "loss": 1.0979614513774638,
+          "order": "0037c33fc492228e519f6f847cdb8bc802e6f3654ca15088931913c6b2c531ee",
+          "ce": 1.0893205404281616,
+          "solves": [
+            2,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 14,
+          "loss": 1.0951594456676021,
+          "order": "d608ab5facb49c84131a0f7a38fd0ff10220cd7a5bc57e082f63abf5fef5c5ac",
+          "ce": 1.0813593864440918,
+          "solves": [
+            2,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 15,
+          "loss": 1.0934604241265846,
+          "order": "c660028fc1574427518e4e722ce3146ecbb1d00d694977fee760b667379cbe2d",
+          "ce": 1.0807154178619385,
+          "solves": [
+            2,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 16,
+          "loss": 1.0916680275976645,
+          "order": "d76e2291eb526e7bea400cd978c5b679e8c70b0b90a3f8e6f2dd6f79a323132e",
+          "ce": 1.0771623849868774,
+          "solves": [
+            2,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 17,
+          "loss": 1.0906789583938192,
+          "order": "06a972464a0b79432452d0e4fcc195ae43878292b8b9b2833b50a56b4175d31f",
+          "ce": 1.0751290321350098,
+          "solves": [
+            2,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 18,
+          "loss": 1.0898055683247847,
+          "order": "2d8f708d489a853498376eaecde51f69b96718627dca2d165ef7c7b937d0633b",
+          "ce": 1.0754883289337158,
+          "solves": [
+            2,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 19,
+          "loss": 1.0882375993983677,
+          "order": "aba4ed320e198ab9979f8a82b4637b2dd482d203ab3465c932f0044e208bdc13",
+          "ce": 1.0758048295974731,
+          "solves": [
+            2,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 20,
+          "loss": 1.0873601769411916,
+          "order": "0128eb55d953cf16b0ca90de510d3738b752d8561ecb534b53da7d47cca0e4a1",
+          "ce": 1.0728917121887207,
+          "solves": [
+            2,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 21,
+          "loss": 1.086127022242653,
+          "order": "da6ce046b8a80437699be45ba71b52154c3c15ba805ee889a682b39263996c0e",
+          "ce": 1.0726252794265747,
+          "solves": [
+            2,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 22,
+          "loss": 1.0851253518258654,
+          "order": "e8304a90d8907f5a157dcc3f39314575f33f862d6b16a0cd6cccff5f330b65ef",
+          "ce": 1.0705276727676392,
+          "solves": [
+            2,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 23,
+          "loss": 1.084568252201684,
+          "order": "1be9b2eb4f3deee9f7091975d4935d4f5298f146d81005b9784232153f82800c",
+          "ce": 1.0706413984298706,
+          "solves": [
+            2,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 24,
+          "loss": 1.0839661662472984,
+          "order": "5f2fdf3abfca910727067cce567eff47e522272d6af43af86d67b7a9f8d86fba",
+          "ce": 1.0715785026550293,
+          "solves": [
+            2,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        }
+      ],
+      "seconds": 149.59567255992442
+    },
+    "power": {
+      "n": 30999,
+      "cal": 2694,
+      "params": 19394,
+      "selected": 22,
+      "steps": 5832,
+      "sha": "5729714b010baec7e341f26242f082cd12cb7a72ba20d3c47717529566179f0b",
+      "grad": {
+        "feedback": 0.004939095117151737,
+        "stem.0.weight": 0.4204939305782318,
+        "value.weight": 0.07732769846916199,
+        "update.0.weight": 0.4694870114326477,
+        "update.2.weight": 0.23414424061775208,
+        "digit.weight": 0.40704774856567383,
+        "fuse.0.weight": 0.1091437041759491,
+        "message": 0.2539754807949066
+      },
+      "cast_change": {
+        "feedback": 4.201669216156006,
+        "stem.0.weight": 2.0860211849212646,
+        "value.weight": 4.241218566894531,
+        "update.0.weight": 9.691962242126465,
+        "update.2.weight": 7.455061912536621,
+        "digit.weight": 1.000970482826233,
+        "fuse.0.weight": 6.0233964920043945,
+        "message": 2.8838961124420166
+      },
+      "check": {
+        "relabel": 7.62939453125e-06,
+        "lane_swap_exact": true,
+        "private_response": 8.579450607299805,
+        "bf16_route": 0.6260430812835693
+      },
+      "initial": {
+        "ce": 2.250710964202881,
+        "solves": [
+          0,
+          0,
+          0
+        ],
+        "hard": [
+          0,
+          0,
+          0
+        ],
+        "rescue": 0
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "loss": 1.2817173789880318,
+          "order": "2a093f69a1dc7aa05d2afcb8c981c7ecf10fdc3e48b2dffeb8210251d95ea715",
+          "ce": 1.1559983491897583,
+          "solves": [
+            3,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 2,
+          "loss": 1.1464388216152135,
+          "order": "88881c52cde93baeedf1d436d6fd58e4221e0442e4aa96a30d5e3f331c8251f7",
+          "ce": 1.1381996870040894,
+          "solves": [
+            3,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 3,
+          "loss": 1.1366234848301557,
+          "order": "488b5a9c28adca8ac124013075d53f8468a7a2f8c23c9b96bb1344b9263c1f07",
+          "ce": 1.1282237768173218,
+          "solves": [
+            3,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 4,
+          "loss": 1.130975243153005,
+          "order": "8f4d14ea35a5394c6783f7587ff59d9efb84c697d17f3a408d94c641adb8c4d9",
+          "ce": 1.1298738718032837,
+          "solves": [
+            3,
+            2,
+            1
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 5,
+          "loss": 1.1268715321461982,
+          "order": "099298c78f46a5a22837e59e5ac9e1ff47dc966eebc72db7c3bfdbb2151c7291",
+          "ce": 1.1197165250778198,
+          "solves": [
+            3,
+            2,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 6,
+          "loss": 1.121671263589148,
+          "order": "042eaf1c2f0ae332f9caaec4b155a064033c45592207eb6389c83617e990ae3d",
+          "ce": 1.1126660108566284,
+          "solves": [
+            3,
+            3,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 7,
+          "loss": 1.1171202095228878,
+          "order": "2e25d93b215ca6195d425152a69573c881b936fcbcf051d8be51428e9aedd05e",
+          "ce": 1.1109849214553833,
+          "solves": [
+            3,
+            2,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 8,
+          "loss": 1.1116006262298783,
+          "order": "6391317ec2290b726b851087944bccc642a287f50d86bedb663b5005f10880a7",
+          "ce": 1.106980323791504,
+          "solves": [
+            3,
+            2,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 9,
+          "loss": 1.1059281902238782,
+          "order": "bf44207b53525049ac302a0cb107c28c716418c54e3bb4c26d62cdeaea0ff08f",
+          "ce": 1.0909483432769775,
+          "solves": [
+            3,
+            2,
+            3
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 10,
+          "loss": 1.1002319379254168,
+          "order": "4fa580b39c1b0b31a5fdbafcc099bea063324c29ac466a513c08b4cfd0bd8753",
+          "ce": 1.0882847309112549,
+          "solves": [
+            3,
+            2,
+            2
+          ],
+          "hard": [
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 11,
+          "loss": 1.0959487856463113,
+          "order": "97c5bdb794d433f998b9546eafd2eb6fd02597a684723be60da2224d0442a70a",
+          "ce": 1.0814348459243774,
+          "solves": [
+            2,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 12,
+          "loss": 1.0914137351204878,
+          "order": "d3a518cf2b36bbf7dacbe603319a236b76627da9310de79e703a446285a5f7a0",
+          "ce": 1.0801210403442383,
+          "solves": [
+            2,
+            2,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 13,
+          "loss": 1.0876869263927869,
+          "order": "0037c33fc492228e519f6f847cdb8bc802e6f3654ca15088931913c6b2c531ee",
+          "ce": 1.0709052085876465,
+          "solves": [
+            3,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 14,
+          "loss": 1.0849290249282235,
+          "order": "d608ab5facb49c84131a0f7a38fd0ff10220cd7a5bc57e082f63abf5fef5c5ac",
+          "ce": 1.0652812719345093,
+          "solves": [
+            2,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 15,
+          "loss": 1.0828861162860093,
+          "order": "c660028fc1574427518e4e722ce3146ecbb1d00d694977fee760b667379cbe2d",
+          "ce": 1.0672438144683838,
+          "solves": [
+            3,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 16,
+          "loss": 1.0811158978918676,
+          "order": "d76e2291eb526e7bea400cd978c5b679e8c70b0b90a3f8e6f2dd6f79a323132e",
+          "ce": 1.063647985458374,
+          "solves": [
+            3,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 17,
+          "loss": 1.079962508871254,
+          "order": "06a972464a0b79432452d0e4fcc195ae43878292b8b9b2833b50a56b4175d31f",
+          "ce": 1.0612729787826538,
+          "solves": [
+            3,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 18,
+          "loss": 1.0787611092293299,
+          "order": "2d8f708d489a853498376eaecde51f69b96718627dca2d165ef7c7b937d0633b",
+          "ce": 1.059874415397644,
+          "solves": [
+            3,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 19,
+          "loss": 1.0773647688231878,
+          "order": "aba4ed320e198ab9979f8a82b4637b2dd482d203ab3465c932f0044e208bdc13",
+          "ce": 1.0583772659301758,
+          "solves": [
+            3,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 20,
+          "loss": 1.0763691469886125,
+          "order": "0128eb55d953cf16b0ca90de510d3738b752d8561ecb534b53da7d47cca0e4a1",
+          "ce": 1.0587502717971802,
+          "solves": [
+            3,
+            4,
+            4
+          ],
+          "hard": [
+            0,
+            1,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 21,
+          "loss": 1.0749662539517404,
+          "order": "da6ce046b8a80437699be45ba71b52154c3c15ba805ee889a682b39263996c0e",
+          "ce": 1.0554076433181763,
+          "solves": [
+            3,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 22,
+          "loss": 1.0739911720942612,
+          "order": "e8304a90d8907f5a157dcc3f39314575f33f862d6b16a0cd6cccff5f330b65ef",
+          "ce": 1.0546278953552246,
+          "solves": [
+            3,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 23,
+          "loss": 1.0734972045469209,
+          "order": "1be9b2eb4f3deee9f7091975d4935d4f5298f146d81005b9784232153f82800c",
+          "ce": 1.0551334619522095,
+          "solves": [
+            3,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        },
+        {
+          "epoch": 24,
+          "loss": 1.0728192592906223,
+          "order": "5f2fdf3abfca910727067cce567eff47e522272d6af43af86d67b7a9f8d86fba",
+          "ce": 1.056503415107727,
+          "solves": [
+            3,
+            3,
+            4
+          ],
+          "hard": [
+            0,
+            0,
+            1
+          ],
+          "rescue": 0
+        }
+      ],
+      "seconds": 147.39984052698128
+    }
+  },
+  "sources": {
+    "BANK.md": "c704e1f5dd056638d501afdab761acd57a5a06e793a83383d48085c428848ca2",
+    "inputs.py": "64734d044a88e68957d929f5a805e93041be6e5e6ad266eb519ba795dfa11bb8",
+    "cohort.json": "9ed6e4b40f56ba2eca1017f40b0fcc67475514da05a8336caf93075fc31e0bf7",
+    "ids.json.gz": "86fb609a2c560fe8ab03a888e2d23eca81d227fc699f8c87f39bd7cc45eac431",
+    "run.slurm": "27f007c93c92ba34ce53af08a930f2922d74e7b808c8f1a3ab6f9046646abf22",
+    "bank.py": "6f87cf8c28ddd46e2c2b53d50d2b4378a5964842d2f2b649315db1e860e6d381",
+    "../live_pairing/execute.py": "f8e2b211f1d0b08de537a7c92162aafdccba4fdaedc34e6f695d4e1d9a3c3172",
+    "../live_pairing/choice.py": "8e1b448db4b4131e781210b643da0a2a8e3fbcd7fce0cbc16455568384fa146a",
+    "../adaptive_depth/roll.py": "e4be97736c464a79c0c36975e86f908f2c9ccf0bc72e8023f9977bfef9b45ddd",
+    "../adaptive_depth/schedule.py": "2339e38adb7c9f1ec7b0d8390afd3f1973ee3ae84bbd5b9b82e429d5f38ab831",
+    "../conditional_response/trajectories.py": "b6686cc7de3228ffcbb0ad36b40ad1c326c8e0de3d7f8a633533670773f93c52",
+    "../anchor_revision/trm_data.py": "94f0a2f468d2b003abdfe837bea04a9da3cab909ae55ffc14bb48acbf18ea9ee",
+    "../decision_stability/model.py": "7d8ad06369d766775a3b0ffdee77e820dbbe610ae46997e80df49be4b86c9624",
+    "LEARNING.md": "c427372a929e32588f290deb06d123b93f5155c041b608cc4d3e07dbd79f9e8b",
+    "model.py": "5688fa4ef8849abfa145919e38949e6e8cf9844ca9fad8aa4ed800053701f562",
+    "train.py": "124d329e8bb508a918ef8f2b68baba5e76a23b00644a0571890a57e8a2e7dd3a",
+    "../symbol_pairing/affinity.py": "7e781f49f0486b5c1801131fee244d399653bbd8d7ce84f38b869055e1492aa0",
+    "evidence/bank-cluster.json": "0285c073bad1a13b5ce01daae719cc61bd88f6b68aff8d59141c2e5a64bebb0e",
+    "CONTROL.md": "d677102197369ae2fd7d26d35694071fc61db4b74f030196e6551d808704fc3e",
+    "snapshot.py": "995e96de1bb13cd8d476ddf110f866696651a3466a511a172e6c259ce5f8ee0d",
+    "control.slurm": "5dade36b410bc5f4f551498e2eef9d17ee4fcd2f0862f8aaf9585501d355149a"
+  },
+  "frequency": "e3e657c4d6df5953a50df86862e17a7618bfeb1db265a8798be083fd0b0b04bf",
+  "maps": "a9c1c2aacd8a7e76833f77d514c1c50124b438bb755b3c049559ede695196158",
+  "indices": "900bfd9e1cfd8a99988ee9fde973ef4754ddc0511b7077ab68738700e3a98af7",
+  "device": "NVIDIA GH200 120GB",
+  "torch": "2.8.0a0+5228986c39.nv25.05",
+  "peak_cuda": 6943178240
+}

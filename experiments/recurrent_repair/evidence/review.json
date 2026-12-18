@@ -1,0 +1,196 @@
+{
+  "overlap": {
+    "net": [
+      -285,
+      -246,
+      -274
+    ],
+    "pp": -0.545925564236111,
+    "ci": [
+      -0.6123860677083334,
+      -0.4801432291666667
+    ]
+  },
+  "first": {
+    "current": {
+      "new": [
+        2676,
+        2676,
+        2676
+      ],
+      "lost": [
+        0,
+        0,
+        0
+      ],
+      "uncovered_new": [
+        219,
+        219,
+        219
+      ],
+      "b_only": [
+        1140,
+        1140,
+        1140
+      ]
+    },
+    "double": {
+      "new": [
+        3227,
+        3287,
+        3083
+      ],
+      "lost": [
+        0,
+        0,
+        0
+      ],
+      "uncovered_new": [
+        1281,
+        1194,
+        1167
+      ],
+      "b_only": [
+        1027,
+        1042,
+        979
+      ]
+    }
+  },
+  "timing": {
+    "current": {
+      "faster": 45,
+      "difference": -317.1469622150956,
+      "interval": [
+        -369.85010502406413,
+        -265.53592158525134
+      ],
+      "by_shard": [
+        -357.3454815001848,
+        -223.6127790529281,
+        -407.79662622177665,
+        -279.8329620854929
+      ],
+      "by_order": [
+        -322.009950781379,
+        -310.8945483441598
+      ]
+    },
+    "parent-17": {
+      "faster": 45,
+      "difference": -147.6466850557093,
+      "interval": [
+        -184.12582116907288,
+        -111.85573814236706
+      ],
+      "by_shard": [
+        -161.79212126492834,
+        -80.55361439861979,
+        -220.41512373834848,
+        -127.82588082094055
+      ],
+      "by_order": [
+        -178.72504194060133,
+        -128.99967092477405
+      ]
+    }
+  },
+  "challenge": {
+    "17": {
+      "wins": 219,
+      "losses": 37,
+      "new_from_b": 194,
+      "b_had_errors": 77,
+      "late": 4677,
+      "failed_first_and_archive": 4637,
+      "still_unsolved": 1449,
+      "new_release_candidates": {
+        "double-17": 684,
+        "double-47": 799,
+        "power-17": 714
+      },
+      "by_stage": {
+        "start": 103,
+        "trial": 91
+      },
+      "active": {
+        "double": {
+          "first_two": 80424,
+          "later": 185148
+        },
+        "single": {
+          "first_two": 55386,
+          "later": 215768
+        }
+      },
+      "already_retired": {
+        "n": 3337,
+        "net": 0
+      }
+    },
+    "47": {
+      "wins": 222,
+      "losses": 50,
+      "new_from_b": 204,
+      "b_had_errors": 70,
+      "late": 4646,
+      "failed_first_and_archive": 4602,
+      "still_unsolved": 1431,
+      "new_release_candidates": {
+        "double-47": 701,
+        "double-83": 705,
+        "power-47": 720
+      },
+      "by_stage": {
+        "start": 103,
+        "trial": 101
+      },
+      "active": {
+        "double": {
+          "first_two": 80068,
+          "later": 184200
+        },
+        "single": {
+          "first_two": 55114,
+          "later": 216032
+        }
+      },
+      "already_retired": {
+        "n": 3387,
+        "net": 0
+      }
+    },
+    "83": {
+      "wins": 209,
+      "losses": 48,
+      "new_from_b": 186,
+      "b_had_errors": 75,
+      "late": 4713,
+      "failed_first_and_archive": 4668,
+      "still_unsolved": 1484,
+      "new_release_candidates": {
+        "double-83": 635,
+        "double-17": 760,
+        "power-83": 777
+      },
+      "by_stage": {
+        "start": 101,
+        "trial": 85
+      },
+      "active": {
+        "double": {
+          "first_two": 80844,
+          "later": 185612
+        },
+        "single": {
+          "first_two": 55388,
+          "later": 216512
+        }
+      },
+      "already_retired": {
+        "n": 3331,
+        "net": 2
+      }
+    }
+  }
+}

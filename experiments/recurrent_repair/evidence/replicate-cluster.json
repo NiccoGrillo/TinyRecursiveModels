@@ -1,0 +1,56 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-repair-0caa326d",
+  "base_revision": "70ce1c66e8b2ecfe0323359c170538ad30506f25",
+  "package": "replica1.tgz",
+  "package_sha": "2421cfd3e1cdfe576a1807f6a49c279256beb408df1896ad5fe8e8e7225250cc",
+  "jobs": {
+    "9559818": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 479,
+      "start_utc": "2026-12-18T08:29:22",
+      "end_utc": "2026-12-18T08:37:21",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9559819": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 479,
+      "start_utc": "2026-12-18T08:29:22",
+      "end_utc": "2026-12-18T08:37:21",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9559820": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 480,
+      "start_utc": "2026-12-18T08:29:22",
+      "end_utc": "2026-12-18T08:37:22",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9559821": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 480,
+      "start_utc": "2026-12-18T08:29:22",
+      "end_utc": "2026-12-18T08:37:22",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9559818/replicate.json.gz": "replicate-0.json.gz",
+    "9559819/replicate.json.gz": "replicate-1.json.gz",
+    "9559820/replicate.json.gz": "replicate-2.json.gz",
+    "9559821/replicate.json.gz": "replicate-3.json.gz"
+  },
+  "hashes": {
+    "replicate-0.json.gz": "9f9bf0e19ed854fa92c0e88e33826af615864136515727250debe7b9f7c87a03",
+    "replicate-1.json.gz": "79647b64d31890a79d2e598a6eaaf0348310ea5a44675f7f25f3d3a9427b4e38",
+    "replicate-2.json.gz": "d19ff2f5275cb97f844fee3c7e6566d93e64d903d8f97f1e58988b7f8c0a8071",
+    "replicate-3.json.gz": "37b48745cefc24c269400e9056e4f13cf2d2300c63454edd4ee30a917fef8940"
+  }
+}

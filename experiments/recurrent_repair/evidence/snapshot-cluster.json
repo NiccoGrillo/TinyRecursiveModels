@@ -1,0 +1,45 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-repair-0caa326d",
+  "base_revision": "70ce1c66e8b2ecfe0323359c170538ad30506f25",
+  "package": "snapshot1.tgz",
+  "package_sha": "09d95c0ed82f6ad7dc00b3e4426ab2bffbd806e0143d3dd8eac97d9a0c15a73f",
+  "jobs": {
+    "9560316": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 310,
+      "start_utc": "2026-12-18T08:49:10",
+      "end_utc": "2026-12-18T08:54:20",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9560319": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 303,
+      "start_utc": "2026-12-18T08:49:14",
+      "end_utc": "2026-12-18T08:54:17",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9560320": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 306,
+      "start_utc": "2026-12-18T08:49:14",
+      "end_utc": "2026-12-18T08:54:20",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9560316/snapshot.json": "snapshot-0.json",
+    "9560319/snapshot.json": "snapshot-1.json",
+    "9560320/snapshot.json": "snapshot-2.json"
+  },
+  "hashes": {
+    "snapshot-0.json": "8a84bbe638a08e80dbe9bf7eddb5467d28fe89ed124cbadb76785994a0f58b7a",
+    "snapshot-1.json": "1372ed94cecbd90ea16ea5cd37bf8b0924b40541e02b1139e49521fc7d474f25",
+    "snapshot-2.json": "9005fb5fedf31d8be234054f878af5a0c04722f5bc5c90f89325393cbfcc1816"
+  }
+}

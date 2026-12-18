@@ -1,0 +1,36 @@
+{
+  "n": 49152,
+  "source_commit": "58942f96baeb572ca3127e2a9e9c70f330783d6b",
+  "source": "09ff91ff2b6c765d9b81c426e2b4b6e08fd64e2483f8ae634654beac0c1f1ff6",
+  "cut": 358156,
+  "prefix": "3660ec62d59fcb4bf016cc5eb2208f9eeefb1d5e51943b346aae1771b9321824",
+  "live": "c4a1cdb041fa055f05000d9d1d82f33045f937a826f23fb5a640414e98e61b5f",
+  "live_ids": "04746ac1b4d7d04ef519901c5086d249f5a4eec98904ba4da561c5adc7f8aa13",
+  "symbol": "153be8ba946a8b1c4b488ac684da2934bb12a1ccff3844e915af95e66300c92f",
+  "symbol_ids": "772e183ecfb62894b59574a6f7d4cee6a8ccdd1735b1163d3f506b83d34ab43a",
+  "previous": "90691401532fb75ce32fe68785c7865161f9ea5bfe55cc7dcb2b9400080df021",
+  "prior_ids": "b8e6c34ddb4850c7332f1a9bd1dd9e9e3c08205120ed90f404aefd89a550be81",
+  "generator": "8ba3c3531475703d26d9979de41a31fac4bcc503bef847014e3d8595bd025eb8",
+  "salt": "steering-replication/v1/",
+  "enumerator": "0f3795059540032af2798dd020eeb0e7883f5ee0b0874b2cebb8d7f31023ba37",
+  "ids": "22b83c8d9d88d8b79ebb6844e923e4fcc18322b32af9756ca5e7a42f2b546b01",
+  "previous_repair": "9ed6e4b40f56ba2eca1017f40b0fcc67475514da05a8336caf93075fc31e0bf7",
+  "prior_repair_ids": "86fb609a2c560fe8ab03a888e2d23eca81d227fc699f8c87f39bd7cc45eac431",
+  "order": "4868326aac8815a9ba10d4320732c2b3012c3e6c2ae11ed5315b8f50205fe34a",
+  "sizes": {
+    "replica": 49152
+  },
+  "files": {
+    "replica": "5b8524d237c816e78288da6221d88309ffa29ebdf8e543aea8c209e0daba6d75"
+  },
+  "families": {
+    "puzzles1_unbiased": 11876,
+    "puzzles4_forum_hardest_1905": 24787,
+    "01_file1": 10138,
+    "puzzles0_kaggle": 1212,
+    "puzzles5_forum_hardest_1905_11+": 552,
+    "puzzles2_17_clue": 570,
+    "puzzles6_forum_hardest_1106": 3,
+    "puzzles3_magictour_top1465": 14
+  }
+}

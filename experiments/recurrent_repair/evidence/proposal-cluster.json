@@ -1,0 +1,56 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-repair-0caa326d",
+  "base_revision": "70ce1c66e8b2ecfe0323359c170538ad30506f25",
+  "package": "proof1.tgz",
+  "package_sha": "d8e7d00b78018b33ac6b49974f6395cd9613bccfc6cec7615852b19af5cfac0d",
+  "jobs": {
+    "9545598": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 396,
+      "start_utc": "2026-12-17T23:56:52",
+      "end_utc": "2026-12-18T00:03:28",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9545601": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 389,
+      "start_utc": "2026-12-17T23:56:52",
+      "end_utc": "2026-12-18T00:03:21",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9545602": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 377,
+      "start_utc": "2026-12-17T23:56:52",
+      "end_utc": "2026-12-18T00:03:09",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9545603": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 402,
+      "start_utc": "2026-12-17T23:56:52",
+      "end_utc": "2026-12-18T00:03:34",
+      "cap_minutes": 120,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9545598/proposal.json.gz": "proposal-0.json.gz",
+    "9545601/proposal.json.gz": "proposal-1.json.gz",
+    "9545602/proposal.json.gz": "proposal-2.json.gz",
+    "9545603/proposal.json.gz": "proposal-3.json.gz"
+  },
+  "hashes": {
+    "proposal-0.json.gz": "6c1f962bda39747e0e0f63eb56e8e043000a37a908c9d305595627dc6b15d08f",
+    "proposal-1.json.gz": "b9f6894b57c3231727a2b5dbd3c348f4ca7f09c621741eebcd0c05cfa5405b88",
+    "proposal-2.json.gz": "d8e22d1953022fd78dce3f313458d31e66e784e58184316c5334496fab6ade4b",
+    "proposal-3.json.gz": "5a5172165b0a7b35f24204f201d6611f5df8324f892cc42bdccfaf830654923d"
+  }
+}
