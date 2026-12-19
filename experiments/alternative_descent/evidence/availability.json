@@ -1,0 +1,3375 @@
+{
+  "exploratory": true,
+  "recipe": "original",
+  "first_row": 192,
+  "puzzles": 808,
+  "starts": 5,
+  "draw_seeds": [
+    12341,
+    57251
+  ],
+  "test_sha": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+  "outcomes_sha": {
+    "9633788": "e1bfbe66257aea4f0bfa9db383f75890549d9977516e498d4418901ffa077791",
+    "9633790": "6d35c2e46370ff02dc30028d639416dd1d3963aab0bb807893e5f4578923cb8b",
+    "9633819": "bed65ae09ef4804e43626326c2809fb27d1513ed31accbb135b44a63de555dba",
+    "9633823": "31d464b443e5c61b223fd278c4a841fcfad4347d92cf508f98c52322fdc53327",
+    "9633825": "7d845aa31a416d92798ea1e75811823381d353bd71107549e8f65d8385ce2f1f",
+    "9634015": "e3c3c9f32b09f73e6a2be1dd5818ea71e1fba25352d70b4dfd46063bc2919c83"
+  },
+  "bootstrap": {
+    "unit": "puzzle",
+    "seed": 19261,
+    "resamples": 20000,
+    "method": "paired percentile, conditional on fits and draws"
+  },
+  "notes": [
+    "Available means at least one of the five paid endpoints met the criterion. This diagnostic uses answers after inference and cannot serve as a selection rule.",
+    "Selected uses the logged minimum-energy winner. Selected equals available minus passed over.",
+    "Rates use all observations. Conditional percentages use only observations with a qualifying endpoint.",
+    "Official only means the official shortest-path test passed but the strict grid check failed.",
+    "Every change is continuation minus released in percentage points. More passed over means more misses.",
+    "Transition counts use release rows and continuation columns. The release repeats once per fit.",
+    "Average draws and fits within each puzzle before resampling. Changes in the endpoint sets also change the choices faced by the selector, so this accounting cannot isolate its causal effect."
+  ],
+  "budgets": {
+    "168": {
+      "charged_steps": 840,
+      "arms": {
+        "released": {
+          "pooled": {
+            "observations": 1616,
+            "rates": {
+              "exact_available": {
+                "count": 1485,
+                "percent": 91.89356435643565,
+                "mean_per_draw": 742.5
+              },
+              "exact_passed_over": {
+                "count": 67,
+                "percent": 4.146039603960396,
+                "mean_per_draw": 33.5
+              },
+              "exact_selected": {
+                "count": 1418,
+                "percent": 87.74752475247524,
+                "mean_per_draw": 709.0
+              },
+              "strict_available": {
+                "count": 1555,
+                "percent": 96.22524752475248,
+                "mean_per_draw": 777.5
+              },
+              "strict_passed_over": {
+                "count": 17,
+                "percent": 1.051980198019802,
+                "mean_per_draw": 8.5
+              },
+              "strict_selected": {
+                "count": 1538,
+                "percent": 95.17326732673267,
+                "mean_per_draw": 769.0
+              },
+              "other_strict_shortest": {
+                "count": 120,
+                "percent": 7.425742574257425,
+                "mean_per_draw": 60.0
+              },
+              "official_only": {
+                "count": 0,
+                "percent": 0.0,
+                "mean_per_draw": 0.0
+              },
+              "invalid_or_not_shortest": {
+                "count": 78,
+                "percent": 4.826732673267327,
+                "mean_per_draw": 39.0
+              }
+            },
+            "passed_over_given_available_percent": {
+              "exact": 4.511784511784512,
+              "strict": 1.0932475884244373
+            },
+            "selected_misses_by_exact_availability": {
+              "other_strict_shortest": {
+                "exact_available": 52,
+                "exact_absent": 68
+              },
+              "official_only": {
+                "exact_available": 0,
+                "exact_absent": 0
+              },
+              "invalid_or_not_shortest": {
+                "exact_available": 15,
+                "exact_absent": 63
+              }
+            }
+          },
+          "fits": {
+            "0": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1485,
+                  "percent": 91.89356435643565,
+                  "mean_per_draw": 742.5
+                },
+                "exact_passed_over": {
+                  "count": 67,
+                  "percent": 4.146039603960396,
+                  "mean_per_draw": 33.5
+                },
+                "exact_selected": {
+                  "count": 1418,
+                  "percent": 87.74752475247524,
+                  "mean_per_draw": 709.0
+                },
+                "strict_available": {
+                  "count": 1555,
+                  "percent": 96.22524752475248,
+                  "mean_per_draw": 777.5
+                },
+                "strict_passed_over": {
+                  "count": 17,
+                  "percent": 1.051980198019802,
+                  "mean_per_draw": 8.5
+                },
+                "strict_selected": {
+                  "count": 1538,
+                  "percent": 95.17326732673267,
+                  "mean_per_draw": 769.0
+                },
+                "other_strict_shortest": {
+                  "count": 120,
+                  "percent": 7.425742574257425,
+                  "mean_per_draw": 60.0
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 78,
+                  "percent": 4.826732673267327,
+                  "mean_per_draw": 39.0
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 4.511784511784512,
+                "strict": 1.0932475884244373
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 52,
+                  "exact_absent": 68
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 15,
+                  "exact_absent": 63
+                }
+              }
+            }
+          }
+        },
+        "serial": {
+          "pooled": {
+            "observations": 1616,
+            "rates": {
+              "exact_available": {
+                "count": 1484,
+                "percent": 91.83168316831683,
+                "mean_per_draw": 742.0
+              },
+              "exact_passed_over": {
+                "count": 41,
+                "percent": 2.5371287128712874,
+                "mean_per_draw": 20.5
+              },
+              "exact_selected": {
+                "count": 1443,
+                "percent": 89.29455445544554,
+                "mean_per_draw": 721.5
+              },
+              "strict_available": {
+                "count": 1558,
+                "percent": 96.4108910891089,
+                "mean_per_draw": 779.0
+              },
+              "strict_passed_over": {
+                "count": 11,
+                "percent": 0.6806930693069307,
+                "mean_per_draw": 5.5
+              },
+              "strict_selected": {
+                "count": 1547,
+                "percent": 95.73019801980197,
+                "mean_per_draw": 773.5
+              },
+              "other_strict_shortest": {
+                "count": 104,
+                "percent": 6.435643564356436,
+                "mean_per_draw": 52.0
+              },
+              "official_only": {
+                "count": 0,
+                "percent": 0.0,
+                "mean_per_draw": 0.0
+              },
+              "invalid_or_not_shortest": {
+                "count": 69,
+                "percent": 4.26980198019802,
+                "mean_per_draw": 34.5
+              }
+            },
+            "passed_over_given_available_percent": {
+              "exact": 2.7628032345013476,
+              "strict": 0.7060333761232349
+            },
+            "selected_misses_by_exact_availability": {
+              "other_strict_shortest": {
+                "exact_available": 32,
+                "exact_absent": 72
+              },
+              "official_only": {
+                "exact_available": 0,
+                "exact_absent": 0
+              },
+              "invalid_or_not_shortest": {
+                "exact_available": 9,
+                "exact_absent": 60
+              }
+            },
+            "minus_released": {
+              "changes": {
+                "exact_available": {
+                  "delta_pp": -0.06188118811881188,
+                  "arm_only": 31,
+                  "released_only": 32,
+                  "ci95_pp": [
+                    -1.1757425742574257,
+                    1.051980198019802
+                  ]
+                },
+                "exact_passed_over": {
+                  "delta_pp": -1.608910891089109,
+                  "arm_only": 22,
+                  "released_only": 48,
+                  "ci95_pp": [
+                    -2.722772277227723,
+                    -0.5569306930693069
+                  ]
+                },
+                "exact_selected": {
+                  "delta_pp": 1.547029702970297,
+                  "arm_only": 50,
+                  "released_only": 25,
+                  "ci95_pp": [
+                    0.3712871287128713,
+                    2.722772277227723
+                  ]
+                },
+                "strict_available": {
+                  "delta_pp": 0.18564356435643564,
+                  "arm_only": 20,
+                  "released_only": 17,
+                  "ci95_pp": [
+                    -0.6806930693069307,
+                    1.1138613861386137
+                  ]
+                },
+                "strict_passed_over": {
+                  "delta_pp": -0.3712871287128713,
+                  "arm_only": 10,
+                  "released_only": 16,
+                  "ci95_pp": [
+                    -1.051980198019802,
+                    0.3094059405940594
+                  ]
+                },
+                "strict_selected": {
+                  "delta_pp": 0.5569306930693069,
+                  "arm_only": 25,
+                  "released_only": 16,
+                  "ci95_pp": [
+                    -0.3094059405940594,
+                    1.4851485148514851
+                  ]
+                },
+                "other_strict_shortest": {
+                  "delta_pp": -0.9900990099009901,
+                  "arm_only": 14,
+                  "released_only": 30,
+                  "ci95_pp": [
+                    -1.8564356435643563,
+                    -0.12376237623762376
+                  ]
+                },
+                "official_only": {
+                  "delta_pp": 0.0,
+                  "arm_only": 0,
+                  "released_only": 0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "invalid_or_not_shortest": {
+                  "delta_pp": -0.5569306930693069,
+                  "arm_only": 16,
+                  "released_only": 25,
+                  "ci95_pp": [
+                    -1.4851485148514851,
+                    0.3094059405940594
+                  ]
+                }
+              },
+              "transitions": {
+                "exact": {
+                  "absent": {
+                    "absent": 100,
+                    "passed_over": 12,
+                    "selected": 19
+                  },
+                  "passed_over": {
+                    "absent": 17,
+                    "passed_over": 19,
+                    "selected": 31
+                  },
+                  "selected": {
+                    "absent": 15,
+                    "passed_over": 10,
+                    "selected": 1393
+                  }
+                },
+                "strict": {
+                  "absent": {
+                    "absent": 41,
+                    "passed_over": 7,
+                    "selected": 13
+                  },
+                  "passed_over": {
+                    "absent": 4,
+                    "passed_over": 1,
+                    "selected": 12
+                  },
+                  "selected": {
+                    "absent": 13,
+                    "passed_over": 3,
+                    "selected": 1522
+                  }
+                }
+              }
+            }
+          },
+          "fits": {
+            "17": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1484,
+                  "percent": 91.83168316831683,
+                  "mean_per_draw": 742.0
+                },
+                "exact_passed_over": {
+                  "count": 41,
+                  "percent": 2.5371287128712874,
+                  "mean_per_draw": 20.5
+                },
+                "exact_selected": {
+                  "count": 1443,
+                  "percent": 89.29455445544554,
+                  "mean_per_draw": 721.5
+                },
+                "strict_available": {
+                  "count": 1558,
+                  "percent": 96.4108910891089,
+                  "mean_per_draw": 779.0
+                },
+                "strict_passed_over": {
+                  "count": 11,
+                  "percent": 0.6806930693069307,
+                  "mean_per_draw": 5.5
+                },
+                "strict_selected": {
+                  "count": 1547,
+                  "percent": 95.73019801980197,
+                  "mean_per_draw": 773.5
+                },
+                "other_strict_shortest": {
+                  "count": 104,
+                  "percent": 6.435643564356436,
+                  "mean_per_draw": 52.0
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 69,
+                  "percent": 4.26980198019802,
+                  "mean_per_draw": 34.5
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 2.7628032345013476,
+                "strict": 0.7060333761232349
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 32,
+                  "exact_absent": 72
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 9,
+                  "exact_absent": 60
+                }
+              },
+              "minus_released": {
+                "changes": {
+                  "exact_available": {
+                    "delta_pp": -0.06188118811881188,
+                    "arm_only": 31,
+                    "released_only": 32,
+                    "ci95_pp": [
+                      -1.1757425742574257,
+                      1.051980198019802
+                    ]
+                  },
+                  "exact_passed_over": {
+                    "delta_pp": -1.608910891089109,
+                    "arm_only": 22,
+                    "released_only": 48,
+                    "ci95_pp": [
+                      -2.722772277227723,
+                      -0.5569306930693069
+                    ]
+                  },
+                  "exact_selected": {
+                    "delta_pp": 1.547029702970297,
+                    "arm_only": 50,
+                    "released_only": 25,
+                    "ci95_pp": [
+                      0.3712871287128713,
+                      2.722772277227723
+                    ]
+                  },
+                  "strict_available": {
+                    "delta_pp": 0.18564356435643564,
+                    "arm_only": 20,
+                    "released_only": 17,
+                    "ci95_pp": [
+                      -0.6806930693069307,
+                      1.1138613861386137
+                    ]
+                  },
+                  "strict_passed_over": {
+                    "delta_pp": -0.3712871287128713,
+                    "arm_only": 10,
+                    "released_only": 16,
+                    "ci95_pp": [
+                      -1.051980198019802,
+                      0.3094059405940594
+                    ]
+                  },
+                  "strict_selected": {
+                    "delta_pp": 0.5569306930693069,
+                    "arm_only": 25,
+                    "released_only": 16,
+                    "ci95_pp": [
+                      -0.3094059405940594,
+                      1.4851485148514851
+                    ]
+                  },
+                  "other_strict_shortest": {
+                    "delta_pp": -0.9900990099009901,
+                    "arm_only": 14,
+                    "released_only": 30,
+                    "ci95_pp": [
+                      -1.8564356435643563,
+                      -0.12376237623762376
+                    ]
+                  },
+                  "official_only": {
+                    "delta_pp": 0.0,
+                    "arm_only": 0,
+                    "released_only": 0,
+                    "ci95_pp": [
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "invalid_or_not_shortest": {
+                    "delta_pp": -0.5569306930693069,
+                    "arm_only": 16,
+                    "released_only": 25,
+                    "ci95_pp": [
+                      -1.4851485148514851,
+                      0.3094059405940594
+                    ]
+                  }
+                },
+                "transitions": {
+                  "exact": {
+                    "absent": {
+                      "absent": 100,
+                      "passed_over": 12,
+                      "selected": 19
+                    },
+                    "passed_over": {
+                      "absent": 17,
+                      "passed_over": 19,
+                      "selected": 31
+                    },
+                    "selected": {
+                      "absent": 15,
+                      "passed_over": 10,
+                      "selected": 1393
+                    }
+                  },
+                  "strict": {
+                    "absent": {
+                      "absent": 41,
+                      "passed_over": 7,
+                      "selected": 13
+                    },
+                    "passed_over": {
+                      "absent": 4,
+                      "passed_over": 1,
+                      "selected": 12
+                    },
+                    "selected": {
+                      "absent": 13,
+                      "passed_over": 3,
+                      "selected": 1522
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "width": {
+          "pooled": {
+            "observations": 3232,
+            "rates": {
+              "exact_available": {
+                "count": 2937,
+                "percent": 90.87252475247524,
+                "mean_per_draw": 734.25
+              },
+              "exact_passed_over": {
+                "count": 111,
+                "percent": 3.4344059405940595,
+                "mean_per_draw": 27.75
+              },
+              "exact_selected": {
+                "count": 2826,
+                "percent": 87.4381188118812,
+                "mean_per_draw": 706.5
+              },
+              "strict_available": {
+                "count": 3078,
+                "percent": 95.23514851485149,
+                "mean_per_draw": 769.5
+              },
+              "strict_passed_over": {
+                "count": 43,
+                "percent": 1.3304455445544554,
+                "mean_per_draw": 10.75
+              },
+              "strict_selected": {
+                "count": 3035,
+                "percent": 93.90470297029702,
+                "mean_per_draw": 758.75
+              },
+              "other_strict_shortest": {
+                "count": 209,
+                "percent": 6.466584158415841,
+                "mean_per_draw": 52.25
+              },
+              "official_only": {
+                "count": 0,
+                "percent": 0.0,
+                "mean_per_draw": 0.0
+              },
+              "invalid_or_not_shortest": {
+                "count": 197,
+                "percent": 6.09529702970297,
+                "mean_per_draw": 49.25
+              }
+            },
+            "passed_over_given_available_percent": {
+              "exact": 3.7793667007150153,
+              "strict": 1.3970110461338532
+            },
+            "selected_misses_by_exact_availability": {
+              "other_strict_shortest": {
+                "exact_available": 74,
+                "exact_absent": 135
+              },
+              "official_only": {
+                "exact_available": 0,
+                "exact_absent": 0
+              },
+              "invalid_or_not_shortest": {
+                "exact_available": 37,
+                "exact_absent": 160
+              }
+            },
+            "minus_released": {
+              "changes": {
+                "exact_available": {
+                  "delta_pp": -1.0210396039603962,
+                  "arm_only": 64,
+                  "released_only": 97,
+                  "ci95_pp": [
+                    -2.3205445544554455,
+                    0.24752475247524752
+                  ]
+                },
+                "exact_passed_over": {
+                  "delta_pp": -0.7116336633663367,
+                  "arm_only": 85,
+                  "released_only": 108,
+                  "ci95_pp": [
+                    -1.9492574257425743,
+                    0.49504950495049505
+                  ]
+                },
+                "exact_selected": {
+                  "delta_pp": -0.3094059405940594,
+                  "arm_only": 112,
+                  "released_only": 122,
+                  "ci95_pp": [
+                    -1.7636138613861385,
+                    1.1138613861386137
+                  ]
+                },
+                "strict_available": {
+                  "delta_pp": -0.9900990099009901,
+                  "arm_only": 32,
+                  "released_only": 64,
+                  "ci95_pp": [
+                    -1.9801980198019802,
+                    -0.03094059405940594
+                  ]
+                },
+                "strict_passed_over": {
+                  "delta_pp": 0.27846534653465344,
+                  "arm_only": 42,
+                  "released_only": 33,
+                  "ci95_pp": [
+                    -0.4339418316831677,
+                    0.9900990099009901
+                  ]
+                },
+                "strict_selected": {
+                  "delta_pp": -1.2685643564356437,
+                  "arm_only": 50,
+                  "released_only": 91,
+                  "ci95_pp": [
+                    -2.4443069306930694,
+                    -0.1547029702970297
+                  ]
+                },
+                "other_strict_shortest": {
+                  "delta_pp": -0.9591584158415841,
+                  "arm_only": 55,
+                  "released_only": 86,
+                  "ci95_pp": [
+                    -2.103960396039604,
+                    0.1547029702970297
+                  ]
+                },
+                "official_only": {
+                  "delta_pp": 0.0,
+                  "arm_only": 0,
+                  "released_only": 0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "invalid_or_not_shortest": {
+                  "delta_pp": 1.2685643564356437,
+                  "arm_only": 91,
+                  "released_only": 50,
+                  "ci95_pp": [
+                    0.1547029702970297,
+                    2.4443069306930694
+                  ]
+                }
+              },
+              "transitions": {
+                "exact": {
+                  "absent": {
+                    "absent": 198,
+                    "passed_over": 20,
+                    "selected": 44
+                  },
+                  "passed_over": {
+                    "absent": 40,
+                    "passed_over": 26,
+                    "selected": 68
+                  },
+                  "selected": {
+                    "absent": 57,
+                    "passed_over": 65,
+                    "selected": 2714
+                  }
+                },
+                "strict": {
+                  "absent": {
+                    "absent": 90,
+                    "passed_over": 6,
+                    "selected": 26
+                  },
+                  "passed_over": {
+                    "absent": 9,
+                    "passed_over": 1,
+                    "selected": 24
+                  },
+                  "selected": {
+                    "absent": 55,
+                    "passed_over": 36,
+                    "selected": 2985
+                  }
+                }
+              }
+            }
+          },
+          "fits": {
+            "17": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1466,
+                  "percent": 90.71782178217822,
+                  "mean_per_draw": 733.0
+                },
+                "exact_passed_over": {
+                  "count": 44,
+                  "percent": 2.722772277227723,
+                  "mean_per_draw": 22.0
+                },
+                "exact_selected": {
+                  "count": 1422,
+                  "percent": 87.9950495049505,
+                  "mean_per_draw": 711.0
+                },
+                "strict_available": {
+                  "count": 1539,
+                  "percent": 95.23514851485149,
+                  "mean_per_draw": 769.5
+                },
+                "strict_passed_over": {
+                  "count": 16,
+                  "percent": 0.9900990099009901,
+                  "mean_per_draw": 8.0
+                },
+                "strict_selected": {
+                  "count": 1523,
+                  "percent": 94.2450495049505,
+                  "mean_per_draw": 761.5
+                },
+                "other_strict_shortest": {
+                  "count": 101,
+                  "percent": 6.25,
+                  "mean_per_draw": 50.5
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 93,
+                  "percent": 5.754950495049505,
+                  "mean_per_draw": 46.5
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 3.001364256480218,
+                "strict": 1.0396361273554255
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 31,
+                  "exact_absent": 70
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 13,
+                  "exact_absent": 80
+                }
+              },
+              "minus_released": {
+                "changes": {
+                  "exact_available": {
+                    "delta_pp": -1.1757425742574257,
+                    "arm_only": 31,
+                    "released_only": 50,
+                    "ci95_pp": [
+                      -2.5371287128712874,
+                      0.18564356435643564
+                    ]
+                  },
+                  "exact_passed_over": {
+                    "delta_pp": -1.4232673267326734,
+                    "arm_only": 32,
+                    "released_only": 55,
+                    "ci95_pp": [
+                      -2.660891089108911,
+                      -0.18564356435643564
+                    ]
+                  },
+                  "exact_selected": {
+                    "delta_pp": 0.24752475247524752,
+                    "arm_only": 61,
+                    "released_only": 57,
+                    "ci95_pp": [
+                      -1.2995049504950495,
+                      1.7945544554455444
+                    ]
+                  },
+                  "strict_available": {
+                    "delta_pp": -0.9900990099009901,
+                    "arm_only": 16,
+                    "released_only": 32,
+                    "ci95_pp": [
+                      -2.0420792079207923,
+                      0.06188118811881188
+                    ]
+                  },
+                  "strict_passed_over": {
+                    "delta_pp": -0.06188118811881188,
+                    "arm_only": 16,
+                    "released_only": 17,
+                    "ci95_pp": [
+                      -0.8044554455445545,
+                      0.6806930693069307
+                    ]
+                  },
+                  "strict_selected": {
+                    "delta_pp": -0.9282178217821782,
+                    "arm_only": 26,
+                    "released_only": 41,
+                    "ci95_pp": [
+                      -2.103960396039604,
+                      0.24752475247524752
+                    ]
+                  },
+                  "other_strict_shortest": {
+                    "delta_pp": -1.1757425742574257,
+                    "arm_only": 27,
+                    "released_only": 46,
+                    "ci95_pp": [
+                      -2.4133663366336635,
+                      0.0
+                    ]
+                  },
+                  "official_only": {
+                    "delta_pp": 0.0,
+                    "arm_only": 0,
+                    "released_only": 0,
+                    "ci95_pp": [
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "invalid_or_not_shortest": {
+                    "delta_pp": 0.9282178217821782,
+                    "arm_only": 41,
+                    "released_only": 26,
+                    "ci95_pp": [
+                      -0.24752475247524752,
+                      2.103960396039604
+                    ]
+                  }
+                },
+                "transitions": {
+                  "exact": {
+                    "absent": {
+                      "absent": 100,
+                      "passed_over": 5,
+                      "selected": 26
+                    },
+                    "passed_over": {
+                      "absent": 20,
+                      "passed_over": 12,
+                      "selected": 35
+                    },
+                    "selected": {
+                      "absent": 30,
+                      "passed_over": 27,
+                      "selected": 1361
+                    }
+                  },
+                  "strict": {
+                    "absent": {
+                      "absent": 45,
+                      "passed_over": 2,
+                      "selected": 14
+                    },
+                    "passed_over": {
+                      "absent": 5,
+                      "passed_over": 0,
+                      "selected": 12
+                    },
+                    "selected": {
+                      "absent": 27,
+                      "passed_over": 14,
+                      "selected": 1497
+                    }
+                  }
+                }
+              }
+            },
+            "53": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1471,
+                  "percent": 91.02722772277228,
+                  "mean_per_draw": 735.5
+                },
+                "exact_passed_over": {
+                  "count": 67,
+                  "percent": 4.146039603960396,
+                  "mean_per_draw": 33.5
+                },
+                "exact_selected": {
+                  "count": 1404,
+                  "percent": 86.88118811881188,
+                  "mean_per_draw": 702.0
+                },
+                "strict_available": {
+                  "count": 1539,
+                  "percent": 95.23514851485149,
+                  "mean_per_draw": 769.5
+                },
+                "strict_passed_over": {
+                  "count": 27,
+                  "percent": 1.670792079207921,
+                  "mean_per_draw": 13.5
+                },
+                "strict_selected": {
+                  "count": 1512,
+                  "percent": 93.56435643564357,
+                  "mean_per_draw": 756.0
+                },
+                "other_strict_shortest": {
+                  "count": 108,
+                  "percent": 6.683168316831684,
+                  "mean_per_draw": 54.0
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 104,
+                  "percent": 6.435643564356436,
+                  "mean_per_draw": 52.0
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 4.554724677090415,
+                "strict": 1.7543859649122806
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 43,
+                  "exact_absent": 65
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 24,
+                  "exact_absent": 80
+                }
+              },
+              "minus_released": {
+                "changes": {
+                  "exact_available": {
+                    "delta_pp": -0.8663366336633664,
+                    "arm_only": 33,
+                    "released_only": 47,
+                    "ci95_pp": [
+                      -2.1658415841584158,
+                      0.4331683168316832
+                    ]
+                  },
+                  "exact_passed_over": {
+                    "delta_pp": 0.0,
+                    "arm_only": 53,
+                    "released_only": 53,
+                    "ci95_pp": [
+                      -1.4232673267326734,
+                      1.4232673267326734
+                    ]
+                  },
+                  "exact_selected": {
+                    "delta_pp": -0.8663366336633664,
+                    "arm_only": 51,
+                    "released_only": 65,
+                    "ci95_pp": [
+                      -2.4133663366336635,
+                      0.6806930693069307
+                    ]
+                  },
+                  "strict_available": {
+                    "delta_pp": -0.9900990099009901,
+                    "arm_only": 16,
+                    "released_only": 32,
+                    "ci95_pp": [
+                      -2.0420792079207923,
+                      0.0
+                    ]
+                  },
+                  "strict_passed_over": {
+                    "delta_pp": 0.6188118811881188,
+                    "arm_only": 26,
+                    "released_only": 16,
+                    "ci95_pp": [
+                      -0.24752475247524752,
+                      1.4851485148514851
+                    ]
+                  },
+                  "strict_selected": {
+                    "delta_pp": -1.608910891089109,
+                    "arm_only": 24,
+                    "released_only": 50,
+                    "ci95_pp": [
+                      -2.9084158415841586,
+                      -0.3712871287128713
+                    ]
+                  },
+                  "other_strict_shortest": {
+                    "delta_pp": -0.7425742574257426,
+                    "arm_only": 28,
+                    "released_only": 40,
+                    "ci95_pp": [
+                      -1.9183168316831682,
+                      0.4331683168316832
+                    ]
+                  },
+                  "official_only": {
+                    "delta_pp": 0.0,
+                    "arm_only": 0,
+                    "released_only": 0,
+                    "ci95_pp": [
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "invalid_or_not_shortest": {
+                    "delta_pp": 1.608910891089109,
+                    "arm_only": 50,
+                    "released_only": 24,
+                    "ci95_pp": [
+                      0.3712871287128713,
+                      2.9084158415841586
+                    ]
+                  }
+                },
+                "transitions": {
+                  "exact": {
+                    "absent": {
+                      "absent": 98,
+                      "passed_over": 15,
+                      "selected": 18
+                    },
+                    "passed_over": {
+                      "absent": 20,
+                      "passed_over": 14,
+                      "selected": 33
+                    },
+                    "selected": {
+                      "absent": 27,
+                      "passed_over": 38,
+                      "selected": 1353
+                    }
+                  },
+                  "strict": {
+                    "absent": {
+                      "absent": 45,
+                      "passed_over": 4,
+                      "selected": 12
+                    },
+                    "passed_over": {
+                      "absent": 4,
+                      "passed_over": 1,
+                      "selected": 12
+                    },
+                    "selected": {
+                      "absent": 28,
+                      "passed_over": 22,
+                      "selected": 1488
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "opposed": {
+          "pooled": {
+            "observations": 3232,
+            "rates": {
+              "exact_available": {
+                "count": 2925,
+                "percent": 90.50123762376238,
+                "mean_per_draw": 731.25
+              },
+              "exact_passed_over": {
+                "count": 99,
+                "percent": 3.0631188118811883,
+                "mean_per_draw": 24.75
+              },
+              "exact_selected": {
+                "count": 2826,
+                "percent": 87.4381188118812,
+                "mean_per_draw": 706.5
+              },
+              "strict_available": {
+                "count": 3066,
+                "percent": 94.86386138613861,
+                "mean_per_draw": 766.5
+              },
+              "strict_passed_over": {
+                "count": 40,
+                "percent": 1.2376237623762376,
+                "mean_per_draw": 10.0
+              },
+              "strict_selected": {
+                "count": 3026,
+                "percent": 93.62623762376238,
+                "mean_per_draw": 756.5
+              },
+              "other_strict_shortest": {
+                "count": 200,
+                "percent": 6.188118811881188,
+                "mean_per_draw": 50.0
+              },
+              "official_only": {
+                "count": 0,
+                "percent": 0.0,
+                "mean_per_draw": 0.0
+              },
+              "invalid_or_not_shortest": {
+                "count": 206,
+                "percent": 6.373762376237623,
+                "mean_per_draw": 51.5
+              }
+            },
+            "passed_over_given_available_percent": {
+              "exact": 3.3846153846153846,
+              "strict": 1.304631441617743
+            },
+            "selected_misses_by_exact_availability": {
+              "other_strict_shortest": {
+                "exact_available": 63,
+                "exact_absent": 137
+              },
+              "official_only": {
+                "exact_available": 0,
+                "exact_absent": 0
+              },
+              "invalid_or_not_shortest": {
+                "exact_available": 36,
+                "exact_absent": 170
+              }
+            },
+            "minus_released": {
+              "changes": {
+                "exact_available": {
+                  "delta_pp": -1.3923267326732673,
+                  "arm_only": 69,
+                  "released_only": 114,
+                  "ci95_pp": [
+                    -2.7846534653465347,
+                    -0.03094059405940594
+                  ]
+                },
+                "exact_passed_over": {
+                  "delta_pp": -1.0829207920792079,
+                  "arm_only": 71,
+                  "released_only": 106,
+                  "ci95_pp": [
+                    -2.2896039603960396,
+                    0.09282178217821782
+                  ]
+                },
+                "exact_selected": {
+                  "delta_pp": -0.3094059405940594,
+                  "arm_only": 117,
+                  "released_only": 127,
+                  "ci95_pp": [
+                    -1.8564356435643563,
+                    1.2066831683168318
+                  ]
+                },
+                "strict_available": {
+                  "delta_pp": -1.3613861386138615,
+                  "arm_only": 31,
+                  "released_only": 75,
+                  "ci95_pp": [
+                    -2.4133663366336635,
+                    -0.34034653465346537
+                  ]
+                },
+                "strict_passed_over": {
+                  "delta_pp": 0.18564356435643564,
+                  "arm_only": 39,
+                  "released_only": 33,
+                  "ci95_pp": [
+                    -0.5569306930693069,
+                    0.8972772277227722
+                  ]
+                },
+                "strict_selected": {
+                  "delta_pp": -1.547029702970297,
+                  "arm_only": 48,
+                  "released_only": 98,
+                  "ci95_pp": [
+                    -2.753712871287129,
+                    -0.3712871287128713
+                  ]
+                },
+                "other_strict_shortest": {
+                  "delta_pp": -1.2376237623762376,
+                  "arm_only": 49,
+                  "released_only": 89,
+                  "ci95_pp": [
+                    -2.4133663366336635,
+                    -0.12376237623762376
+                  ]
+                },
+                "official_only": {
+                  "delta_pp": 0.0,
+                  "arm_only": 0,
+                  "released_only": 0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "invalid_or_not_shortest": {
+                  "delta_pp": 1.547029702970297,
+                  "arm_only": 98,
+                  "released_only": 48,
+                  "ci95_pp": [
+                    0.3712871287128713,
+                    2.753712871287129
+                  ]
+                }
+              },
+              "transitions": {
+                "exact": {
+                  "absent": {
+                    "absent": 193,
+                    "passed_over": 20,
+                    "selected": 49
+                  },
+                  "passed_over": {
+                    "absent": 38,
+                    "passed_over": 28,
+                    "selected": 68
+                  },
+                  "selected": {
+                    "absent": 76,
+                    "passed_over": 51,
+                    "selected": 2709
+                  }
+                },
+                "strict": {
+                  "absent": {
+                    "absent": 91,
+                    "passed_over": 8,
+                    "selected": 23
+                  },
+                  "passed_over": {
+                    "absent": 8,
+                    "passed_over": 1,
+                    "selected": 25
+                  },
+                  "selected": {
+                    "absent": 67,
+                    "passed_over": 31,
+                    "selected": 2978
+                  }
+                }
+              }
+            }
+          },
+          "fits": {
+            "17": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1463,
+                  "percent": 90.53217821782178,
+                  "mean_per_draw": 731.5
+                },
+                "exact_passed_over": {
+                  "count": 45,
+                  "percent": 2.7846534653465347,
+                  "mean_per_draw": 22.5
+                },
+                "exact_selected": {
+                  "count": 1418,
+                  "percent": 87.74752475247524,
+                  "mean_per_draw": 709.0
+                },
+                "strict_available": {
+                  "count": 1533,
+                  "percent": 94.86386138613861,
+                  "mean_per_draw": 766.5
+                },
+                "strict_passed_over": {
+                  "count": 18,
+                  "percent": 1.1138613861386137,
+                  "mean_per_draw": 9.0
+                },
+                "strict_selected": {
+                  "count": 1515,
+                  "percent": 93.75,
+                  "mean_per_draw": 757.5
+                },
+                "other_strict_shortest": {
+                  "count": 97,
+                  "percent": 6.002475247524752,
+                  "mean_per_draw": 48.5
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 101,
+                  "percent": 6.25,
+                  "mean_per_draw": 50.5
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 3.0758714969241283,
+                "strict": 1.1741682974559686
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 29,
+                  "exact_absent": 68
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 16,
+                  "exact_absent": 85
+                }
+              },
+              "minus_released": {
+                "changes": {
+                  "exact_available": {
+                    "delta_pp": -1.3613861386138615,
+                    "arm_only": 34,
+                    "released_only": 56,
+                    "ci95_pp": [
+                      -2.7846534653465347,
+                      0.0
+                    ]
+                  },
+                  "exact_passed_over": {
+                    "delta_pp": -1.3613861386138615,
+                    "arm_only": 31,
+                    "released_only": 53,
+                    "ci95_pp": [
+                      -2.599009900990099,
+                      -0.12376237623762376
+                    ]
+                  },
+                  "exact_selected": {
+                    "delta_pp": 0.0,
+                    "arm_only": 60,
+                    "released_only": 60,
+                    "ci95_pp": [
+                      -1.547029702970297,
+                      1.608910891089109
+                    ]
+                  },
+                  "strict_available": {
+                    "delta_pp": -1.3613861386138615,
+                    "arm_only": 14,
+                    "released_only": 36,
+                    "ci95_pp": [
+                      -2.4133663366336635,
+                      -0.3094059405940594
+                    ]
+                  },
+                  "strict_passed_over": {
+                    "delta_pp": 0.06188118811881188,
+                    "arm_only": 17,
+                    "released_only": 16,
+                    "ci95_pp": [
+                      -0.6806930693069307,
+                      0.8044554455445545
+                    ]
+                  },
+                  "strict_selected": {
+                    "delta_pp": -1.4232673267326734,
+                    "arm_only": 23,
+                    "released_only": 46,
+                    "ci95_pp": [
+                      -2.660891089108911,
+                      -0.24752475247524752
+                    ]
+                  },
+                  "other_strict_shortest": {
+                    "delta_pp": -1.4232673267326734,
+                    "arm_only": 23,
+                    "released_only": 46,
+                    "ci95_pp": [
+                      -2.660891089108911,
+                      -0.24752475247524752
+                    ]
+                  },
+                  "official_only": {
+                    "delta_pp": 0.0,
+                    "arm_only": 0,
+                    "released_only": 0,
+                    "ci95_pp": [
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "invalid_or_not_shortest": {
+                    "delta_pp": 1.4232673267326734,
+                    "arm_only": 46,
+                    "released_only": 23,
+                    "ci95_pp": [
+                      0.24752475247524752,
+                      2.660891089108911
+                    ]
+                  }
+                },
+                "transitions": {
+                  "exact": {
+                    "absent": {
+                      "absent": 97,
+                      "passed_over": 8,
+                      "selected": 26
+                    },
+                    "passed_over": {
+                      "absent": 19,
+                      "passed_over": 14,
+                      "selected": 34
+                    },
+                    "selected": {
+                      "absent": 37,
+                      "passed_over": 23,
+                      "selected": 1358
+                    }
+                  },
+                  "strict": {
+                    "absent": {
+                      "absent": 47,
+                      "passed_over": 3,
+                      "selected": 11
+                    },
+                    "passed_over": {
+                      "absent": 4,
+                      "passed_over": 1,
+                      "selected": 12
+                    },
+                    "selected": {
+                      "absent": 32,
+                      "passed_over": 14,
+                      "selected": 1492
+                    }
+                  }
+                }
+              }
+            },
+            "53": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1462,
+                  "percent": 90.47029702970298,
+                  "mean_per_draw": 731.0
+                },
+                "exact_passed_over": {
+                  "count": 54,
+                  "percent": 3.341584158415842,
+                  "mean_per_draw": 27.0
+                },
+                "exact_selected": {
+                  "count": 1408,
+                  "percent": 87.12871287128714,
+                  "mean_per_draw": 704.0
+                },
+                "strict_available": {
+                  "count": 1533,
+                  "percent": 94.86386138613861,
+                  "mean_per_draw": 766.5
+                },
+                "strict_passed_over": {
+                  "count": 22,
+                  "percent": 1.3613861386138615,
+                  "mean_per_draw": 11.0
+                },
+                "strict_selected": {
+                  "count": 1511,
+                  "percent": 93.50247524752476,
+                  "mean_per_draw": 755.5
+                },
+                "other_strict_shortest": {
+                  "count": 103,
+                  "percent": 6.373762376237623,
+                  "mean_per_draw": 51.5
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 105,
+                  "percent": 6.497524752475248,
+                  "mean_per_draw": 52.5
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 3.6935704514363885,
+                "strict": 1.4350945857795172
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 34,
+                  "exact_absent": 69
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 20,
+                  "exact_absent": 85
+                }
+              },
+              "minus_released": {
+                "changes": {
+                  "exact_available": {
+                    "delta_pp": -1.4232673267326734,
+                    "arm_only": 35,
+                    "released_only": 58,
+                    "ci95_pp": [
+                      -2.9084158415841586,
+                      0.0
+                    ]
+                  },
+                  "exact_passed_over": {
+                    "delta_pp": -0.8044554455445545,
+                    "arm_only": 40,
+                    "released_only": 53,
+                    "ci95_pp": [
+                      -2.103960396039604,
+                      0.49504950495049505
+                    ]
+                  },
+                  "exact_selected": {
+                    "delta_pp": -0.6188118811881188,
+                    "arm_only": 57,
+                    "released_only": 67,
+                    "ci95_pp": [
+                      -2.2896039603960396,
+                      0.9900990099009901
+                    ]
+                  },
+                  "strict_available": {
+                    "delta_pp": -1.3613861386138615,
+                    "arm_only": 17,
+                    "released_only": 39,
+                    "ci95_pp": [
+                      -2.4752475247524752,
+                      -0.24752475247524752
+                    ]
+                  },
+                  "strict_passed_over": {
+                    "delta_pp": 0.3094059405940594,
+                    "arm_only": 22,
+                    "released_only": 17,
+                    "ci95_pp": [
+                      -0.49504950495049505,
+                      1.1138613861386137
+                    ]
+                  },
+                  "strict_selected": {
+                    "delta_pp": -1.670792079207921,
+                    "arm_only": 25,
+                    "released_only": 52,
+                    "ci95_pp": [
+                      -2.9702970297029703,
+                      -0.4331683168316832
+                    ]
+                  },
+                  "other_strict_shortest": {
+                    "delta_pp": -1.051980198019802,
+                    "arm_only": 26,
+                    "released_only": 43,
+                    "ci95_pp": [
+                      -2.2277227722772275,
+                      0.12376237623762376
+                    ]
+                  },
+                  "official_only": {
+                    "delta_pp": 0.0,
+                    "arm_only": 0,
+                    "released_only": 0,
+                    "ci95_pp": [
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "invalid_or_not_shortest": {
+                    "delta_pp": 1.670792079207921,
+                    "arm_only": 52,
+                    "released_only": 25,
+                    "ci95_pp": [
+                      0.4331683168316832,
+                      2.9702970297029703
+                    ]
+                  }
+                },
+                "transitions": {
+                  "exact": {
+                    "absent": {
+                      "absent": 96,
+                      "passed_over": 12,
+                      "selected": 23
+                    },
+                    "passed_over": {
+                      "absent": 19,
+                      "passed_over": 14,
+                      "selected": 34
+                    },
+                    "selected": {
+                      "absent": 39,
+                      "passed_over": 28,
+                      "selected": 1351
+                    }
+                  },
+                  "strict": {
+                    "absent": {
+                      "absent": 44,
+                      "passed_over": 5,
+                      "selected": 12
+                    },
+                    "passed_over": {
+                      "absent": 4,
+                      "passed_over": 0,
+                      "selected": 13
+                    },
+                    "selected": {
+                      "absent": 35,
+                      "passed_over": 17,
+                      "selected": 1486
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "336": {
+      "charged_steps": 1680,
+      "arms": {
+        "released": {
+          "pooled": {
+            "observations": 1616,
+            "rates": {
+              "exact_available": {
+                "count": 1486,
+                "percent": 91.95544554455446,
+                "mean_per_draw": 743.0
+              },
+              "exact_passed_over": {
+                "count": 70,
+                "percent": 4.3316831683168315,
+                "mean_per_draw": 35.0
+              },
+              "exact_selected": {
+                "count": 1416,
+                "percent": 87.62376237623762,
+                "mean_per_draw": 708.0
+              },
+              "strict_available": {
+                "count": 1555,
+                "percent": 96.22524752475248,
+                "mean_per_draw": 777.5
+              },
+              "strict_passed_over": {
+                "count": 17,
+                "percent": 1.051980198019802,
+                "mean_per_draw": 8.5
+              },
+              "strict_selected": {
+                "count": 1538,
+                "percent": 95.17326732673267,
+                "mean_per_draw": 769.0
+              },
+              "other_strict_shortest": {
+                "count": 122,
+                "percent": 7.5495049504950495,
+                "mean_per_draw": 61.0
+              },
+              "official_only": {
+                "count": 0,
+                "percent": 0.0,
+                "mean_per_draw": 0.0
+              },
+              "invalid_or_not_shortest": {
+                "count": 78,
+                "percent": 4.826732673267327,
+                "mean_per_draw": 39.0
+              }
+            },
+            "passed_over_given_available_percent": {
+              "exact": 4.710632570659489,
+              "strict": 1.0932475884244373
+            },
+            "selected_misses_by_exact_availability": {
+              "other_strict_shortest": {
+                "exact_available": 55,
+                "exact_absent": 67
+              },
+              "official_only": {
+                "exact_available": 0,
+                "exact_absent": 0
+              },
+              "invalid_or_not_shortest": {
+                "exact_available": 15,
+                "exact_absent": 63
+              }
+            }
+          },
+          "fits": {
+            "0": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1486,
+                  "percent": 91.95544554455446,
+                  "mean_per_draw": 743.0
+                },
+                "exact_passed_over": {
+                  "count": 70,
+                  "percent": 4.3316831683168315,
+                  "mean_per_draw": 35.0
+                },
+                "exact_selected": {
+                  "count": 1416,
+                  "percent": 87.62376237623762,
+                  "mean_per_draw": 708.0
+                },
+                "strict_available": {
+                  "count": 1555,
+                  "percent": 96.22524752475248,
+                  "mean_per_draw": 777.5
+                },
+                "strict_passed_over": {
+                  "count": 17,
+                  "percent": 1.051980198019802,
+                  "mean_per_draw": 8.5
+                },
+                "strict_selected": {
+                  "count": 1538,
+                  "percent": 95.17326732673267,
+                  "mean_per_draw": 769.0
+                },
+                "other_strict_shortest": {
+                  "count": 122,
+                  "percent": 7.5495049504950495,
+                  "mean_per_draw": 61.0
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 78,
+                  "percent": 4.826732673267327,
+                  "mean_per_draw": 39.0
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 4.710632570659489,
+                "strict": 1.0932475884244373
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 55,
+                  "exact_absent": 67
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 15,
+                  "exact_absent": 63
+                }
+              }
+            }
+          }
+        },
+        "serial": {
+          "pooled": {
+            "observations": 1616,
+            "rates": {
+              "exact_available": {
+                "count": 1482,
+                "percent": 91.70792079207921,
+                "mean_per_draw": 741.0
+              },
+              "exact_passed_over": {
+                "count": 49,
+                "percent": 3.032178217821782,
+                "mean_per_draw": 24.5
+              },
+              "exact_selected": {
+                "count": 1433,
+                "percent": 88.67574257425743,
+                "mean_per_draw": 716.5
+              },
+              "strict_available": {
+                "count": 1557,
+                "percent": 96.3490099009901,
+                "mean_per_draw": 778.5
+              },
+              "strict_passed_over": {
+                "count": 14,
+                "percent": 0.8663366336633664,
+                "mean_per_draw": 7.0
+              },
+              "strict_selected": {
+                "count": 1543,
+                "percent": 95.48267326732673,
+                "mean_per_draw": 771.5
+              },
+              "other_strict_shortest": {
+                "count": 110,
+                "percent": 6.806930693069307,
+                "mean_per_draw": 55.0
+              },
+              "official_only": {
+                "count": 0,
+                "percent": 0.0,
+                "mean_per_draw": 0.0
+              },
+              "invalid_or_not_shortest": {
+                "count": 73,
+                "percent": 4.517326732673268,
+                "mean_per_draw": 36.5
+              }
+            },
+            "passed_over_given_available_percent": {
+              "exact": 3.3063427800269904,
+              "strict": 0.899165061014772
+            },
+            "selected_misses_by_exact_availability": {
+              "other_strict_shortest": {
+                "exact_available": 38,
+                "exact_absent": 72
+              },
+              "official_only": {
+                "exact_available": 0,
+                "exact_absent": 0
+              },
+              "invalid_or_not_shortest": {
+                "exact_available": 11,
+                "exact_absent": 62
+              }
+            },
+            "minus_released": {
+              "changes": {
+                "exact_available": {
+                  "delta_pp": -0.24752475247524752,
+                  "arm_only": 30,
+                  "released_only": 34,
+                  "ci95_pp": [
+                    -1.3613861386138615,
+                    0.8663366336633664
+                  ]
+                },
+                "exact_passed_over": {
+                  "delta_pp": -1.2995049504950495,
+                  "arm_only": 29,
+                  "released_only": 50,
+                  "ci95_pp": [
+                    -2.4133663366336635,
+                    -0.18564356435643564
+                  ]
+                },
+                "exact_selected": {
+                  "delta_pp": 1.051980198019802,
+                  "arm_only": 48,
+                  "released_only": 31,
+                  "ci95_pp": [
+                    -0.12376237623762376,
+                    2.2277227722772275
+                  ]
+                },
+                "strict_available": {
+                  "delta_pp": 0.12376237623762376,
+                  "arm_only": 20,
+                  "released_only": 18,
+                  "ci95_pp": [
+                    -0.7425742574257426,
+                    1.051980198019802
+                  ]
+                },
+                "strict_passed_over": {
+                  "delta_pp": -0.18564356435643564,
+                  "arm_only": 14,
+                  "released_only": 17,
+                  "ci95_pp": [
+                    -0.9282178217821782,
+                    0.5569306930693069
+                  ]
+                },
+                "strict_selected": {
+                  "delta_pp": 0.3094059405940594,
+                  "arm_only": 24,
+                  "released_only": 19,
+                  "ci95_pp": [
+                    -0.6188118811881188,
+                    1.2376237623762376
+                  ]
+                },
+                "other_strict_shortest": {
+                  "delta_pp": -0.7425742574257426,
+                  "arm_only": 18,
+                  "released_only": 30,
+                  "ci95_pp": [
+                    -1.608910891089109,
+                    0.12376237623762376
+                  ]
+                },
+                "official_only": {
+                  "delta_pp": 0.0,
+                  "arm_only": 0,
+                  "released_only": 0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "invalid_or_not_shortest": {
+                  "delta_pp": -0.3094059405940594,
+                  "arm_only": 19,
+                  "released_only": 24,
+                  "ci95_pp": [
+                    -1.2376237623762376,
+                    0.6188118811881188
+                  ]
+                }
+              },
+              "transitions": {
+                "exact": {
+                  "absent": {
+                    "absent": 100,
+                    "passed_over": 13,
+                    "selected": 17
+                  },
+                  "passed_over": {
+                    "absent": 19,
+                    "passed_over": 20,
+                    "selected": 31
+                  },
+                  "selected": {
+                    "absent": 15,
+                    "passed_over": 16,
+                    "selected": 1385
+                  }
+                },
+                "strict": {
+                  "absent": {
+                    "absent": 41,
+                    "passed_over": 8,
+                    "selected": 12
+                  },
+                  "passed_over": {
+                    "absent": 5,
+                    "passed_over": 0,
+                    "selected": 12
+                  },
+                  "selected": {
+                    "absent": 13,
+                    "passed_over": 6,
+                    "selected": 1519
+                  }
+                }
+              }
+            }
+          },
+          "fits": {
+            "17": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1482,
+                  "percent": 91.70792079207921,
+                  "mean_per_draw": 741.0
+                },
+                "exact_passed_over": {
+                  "count": 49,
+                  "percent": 3.032178217821782,
+                  "mean_per_draw": 24.5
+                },
+                "exact_selected": {
+                  "count": 1433,
+                  "percent": 88.67574257425743,
+                  "mean_per_draw": 716.5
+                },
+                "strict_available": {
+                  "count": 1557,
+                  "percent": 96.3490099009901,
+                  "mean_per_draw": 778.5
+                },
+                "strict_passed_over": {
+                  "count": 14,
+                  "percent": 0.8663366336633664,
+                  "mean_per_draw": 7.0
+                },
+                "strict_selected": {
+                  "count": 1543,
+                  "percent": 95.48267326732673,
+                  "mean_per_draw": 771.5
+                },
+                "other_strict_shortest": {
+                  "count": 110,
+                  "percent": 6.806930693069307,
+                  "mean_per_draw": 55.0
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 73,
+                  "percent": 4.517326732673268,
+                  "mean_per_draw": 36.5
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 3.3063427800269904,
+                "strict": 0.899165061014772
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 38,
+                  "exact_absent": 72
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 11,
+                  "exact_absent": 62
+                }
+              },
+              "minus_released": {
+                "changes": {
+                  "exact_available": {
+                    "delta_pp": -0.24752475247524752,
+                    "arm_only": 30,
+                    "released_only": 34,
+                    "ci95_pp": [
+                      -1.3613861386138615,
+                      0.8663366336633664
+                    ]
+                  },
+                  "exact_passed_over": {
+                    "delta_pp": -1.2995049504950495,
+                    "arm_only": 29,
+                    "released_only": 50,
+                    "ci95_pp": [
+                      -2.4133663366336635,
+                      -0.18564356435643564
+                    ]
+                  },
+                  "exact_selected": {
+                    "delta_pp": 1.051980198019802,
+                    "arm_only": 48,
+                    "released_only": 31,
+                    "ci95_pp": [
+                      -0.12376237623762376,
+                      2.2277227722772275
+                    ]
+                  },
+                  "strict_available": {
+                    "delta_pp": 0.12376237623762376,
+                    "arm_only": 20,
+                    "released_only": 18,
+                    "ci95_pp": [
+                      -0.7425742574257426,
+                      1.051980198019802
+                    ]
+                  },
+                  "strict_passed_over": {
+                    "delta_pp": -0.18564356435643564,
+                    "arm_only": 14,
+                    "released_only": 17,
+                    "ci95_pp": [
+                      -0.9282178217821782,
+                      0.5569306930693069
+                    ]
+                  },
+                  "strict_selected": {
+                    "delta_pp": 0.3094059405940594,
+                    "arm_only": 24,
+                    "released_only": 19,
+                    "ci95_pp": [
+                      -0.6188118811881188,
+                      1.2376237623762376
+                    ]
+                  },
+                  "other_strict_shortest": {
+                    "delta_pp": -0.7425742574257426,
+                    "arm_only": 18,
+                    "released_only": 30,
+                    "ci95_pp": [
+                      -1.608910891089109,
+                      0.12376237623762376
+                    ]
+                  },
+                  "official_only": {
+                    "delta_pp": 0.0,
+                    "arm_only": 0,
+                    "released_only": 0,
+                    "ci95_pp": [
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "invalid_or_not_shortest": {
+                    "delta_pp": -0.3094059405940594,
+                    "arm_only": 19,
+                    "released_only": 24,
+                    "ci95_pp": [
+                      -1.2376237623762376,
+                      0.6188118811881188
+                    ]
+                  }
+                },
+                "transitions": {
+                  "exact": {
+                    "absent": {
+                      "absent": 100,
+                      "passed_over": 13,
+                      "selected": 17
+                    },
+                    "passed_over": {
+                      "absent": 19,
+                      "passed_over": 20,
+                      "selected": 31
+                    },
+                    "selected": {
+                      "absent": 15,
+                      "passed_over": 16,
+                      "selected": 1385
+                    }
+                  },
+                  "strict": {
+                    "absent": {
+                      "absent": 41,
+                      "passed_over": 8,
+                      "selected": 12
+                    },
+                    "passed_over": {
+                      "absent": 5,
+                      "passed_over": 0,
+                      "selected": 12
+                    },
+                    "selected": {
+                      "absent": 13,
+                      "passed_over": 6,
+                      "selected": 1519
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "width": {
+          "pooled": {
+            "observations": 3232,
+            "rates": {
+              "exact_available": {
+                "count": 2933,
+                "percent": 90.74876237623762,
+                "mean_per_draw": 733.25
+              },
+              "exact_passed_over": {
+                "count": 105,
+                "percent": 3.248762376237624,
+                "mean_per_draw": 26.25
+              },
+              "exact_selected": {
+                "count": 2828,
+                "percent": 87.5,
+                "mean_per_draw": 707.0
+              },
+              "strict_available": {
+                "count": 3078,
+                "percent": 95.23514851485149,
+                "mean_per_draw": 769.5
+              },
+              "strict_passed_over": {
+                "count": 44,
+                "percent": 1.3613861386138615,
+                "mean_per_draw": 11.0
+              },
+              "strict_selected": {
+                "count": 3034,
+                "percent": 93.87376237623762,
+                "mean_per_draw": 758.5
+              },
+              "other_strict_shortest": {
+                "count": 206,
+                "percent": 6.373762376237623,
+                "mean_per_draw": 51.5
+              },
+              "official_only": {
+                "count": 0,
+                "percent": 0.0,
+                "mean_per_draw": 0.0
+              },
+              "invalid_or_not_shortest": {
+                "count": 198,
+                "percent": 6.126237623762377,
+                "mean_per_draw": 49.5
+              }
+            },
+            "passed_over_given_available_percent": {
+              "exact": 3.579952267303103,
+              "strict": 1.4294996751137101
+            },
+            "selected_misses_by_exact_availability": {
+              "other_strict_shortest": {
+                "exact_available": 69,
+                "exact_absent": 137
+              },
+              "official_only": {
+                "exact_available": 0,
+                "exact_absent": 0
+              },
+              "invalid_or_not_shortest": {
+                "exact_available": 36,
+                "exact_absent": 162
+              }
+            },
+            "minus_released": {
+              "changes": {
+                "exact_available": {
+                  "delta_pp": -1.2066831683168318,
+                  "arm_only": 64,
+                  "released_only": 103,
+                  "ci95_pp": [
+                    -2.5061881188118815,
+                    0.06188118811881188
+                  ]
+                },
+                "exact_passed_over": {
+                  "delta_pp": -1.0829207920792079,
+                  "arm_only": 77,
+                  "released_only": 112,
+                  "ci95_pp": [
+                    -2.2896039603960396,
+                    0.09282178217821782
+                  ]
+                },
+                "exact_selected": {
+                  "delta_pp": -0.12376237623762376,
+                  "arm_only": 113,
+                  "released_only": 117,
+                  "ci95_pp": [
+                    -1.516089108910891,
+                    1.2685643564356437
+                  ]
+                },
+                "strict_available": {
+                  "delta_pp": -0.9900990099009901,
+                  "arm_only": 34,
+                  "released_only": 66,
+                  "ci95_pp": [
+                    -1.9801980198019802,
+                    -0.03094059405940594
+                  ]
+                },
+                "strict_passed_over": {
+                  "delta_pp": 0.3094059405940594,
+                  "arm_only": 42,
+                  "released_only": 32,
+                  "ci95_pp": [
+                    -0.4331683168316832,
+                    1.051980198019802
+                  ]
+                },
+                "strict_selected": {
+                  "delta_pp": -1.2995049504950495,
+                  "arm_only": 52,
+                  "released_only": 94,
+                  "ci95_pp": [
+                    -2.5061881188118815,
+                    -0.1547029702970297
+                  ]
+                },
+                "other_strict_shortest": {
+                  "delta_pp": -1.1757425742574257,
+                  "arm_only": 47,
+                  "released_only": 85,
+                  "ci95_pp": [
+                    -2.2277227722772275,
+                    -0.12376237623762376
+                  ]
+                },
+                "official_only": {
+                  "delta_pp": 0.0,
+                  "arm_only": 0,
+                  "released_only": 0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "invalid_or_not_shortest": {
+                  "delta_pp": 1.2995049504950495,
+                  "arm_only": 94,
+                  "released_only": 52,
+                  "ci95_pp": [
+                    0.1547029702970297,
+                    2.5061881188118815
+                  ]
+                }
+              },
+              "transitions": {
+                "exact": {
+                  "absent": {
+                    "absent": 196,
+                    "passed_over": 22,
+                    "selected": 42
+                  },
+                  "passed_over": {
+                    "absent": 41,
+                    "passed_over": 28,
+                    "selected": 71
+                  },
+                  "selected": {
+                    "absent": 62,
+                    "passed_over": 55,
+                    "selected": 2715
+                  }
+                },
+                "strict": {
+                  "absent": {
+                    "absent": 88,
+                    "passed_over": 6,
+                    "selected": 28
+                  },
+                  "passed_over": {
+                    "absent": 8,
+                    "passed_over": 2,
+                    "selected": 24
+                  },
+                  "selected": {
+                    "absent": 58,
+                    "passed_over": 36,
+                    "selected": 2982
+                  }
+                }
+              }
+            }
+          },
+          "fits": {
+            "17": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1463,
+                  "percent": 90.53217821782178,
+                  "mean_per_draw": 731.5
+                },
+                "exact_passed_over": {
+                  "count": 43,
+                  "percent": 2.660891089108911,
+                  "mean_per_draw": 21.5
+                },
+                "exact_selected": {
+                  "count": 1420,
+                  "percent": 87.87128712871286,
+                  "mean_per_draw": 710.0
+                },
+                "strict_available": {
+                  "count": 1537,
+                  "percent": 95.11138613861387,
+                  "mean_per_draw": 768.5
+                },
+                "strict_passed_over": {
+                  "count": 16,
+                  "percent": 0.9900990099009901,
+                  "mean_per_draw": 8.0
+                },
+                "strict_selected": {
+                  "count": 1521,
+                  "percent": 94.12128712871286,
+                  "mean_per_draw": 760.5
+                },
+                "other_strict_shortest": {
+                  "count": 101,
+                  "percent": 6.25,
+                  "mean_per_draw": 50.5
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 95,
+                  "percent": 5.878712871287128,
+                  "mean_per_draw": 47.5
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 2.9391660970608338,
+                "strict": 1.0409889394925178
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 30,
+                  "exact_absent": 71
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 13,
+                  "exact_absent": 82
+                }
+              },
+              "minus_released": {
+                "changes": {
+                  "exact_available": {
+                    "delta_pp": -1.4232673267326734,
+                    "arm_only": 32,
+                    "released_only": 55,
+                    "ci95_pp": [
+                      -2.7846534653465347,
+                      -0.06188118811881188
+                    ]
+                  },
+                  "exact_passed_over": {
+                    "delta_pp": -1.670792079207921,
+                    "arm_only": 32,
+                    "released_only": 59,
+                    "ci95_pp": [
+                      -2.9084158415841586,
+                      -0.4331683168316832
+                    ]
+                  },
+                  "exact_selected": {
+                    "delta_pp": 0.24752475247524752,
+                    "arm_only": 58,
+                    "released_only": 54,
+                    "ci95_pp": [
+                      -1.2376237623762376,
+                      1.7326732673267329
+                    ]
+                  },
+                  "strict_available": {
+                    "delta_pp": -1.1138613861386137,
+                    "arm_only": 17,
+                    "released_only": 35,
+                    "ci95_pp": [
+                      -2.1658415841584158,
+                      -0.12376237623762376
+                    ]
+                  },
+                  "strict_passed_over": {
+                    "delta_pp": -0.06188118811881188,
+                    "arm_only": 16,
+                    "released_only": 17,
+                    "ci95_pp": [
+                      -0.8044554455445545,
+                      0.6806930693069307
+                    ]
+                  },
+                  "strict_selected": {
+                    "delta_pp": -1.051980198019802,
+                    "arm_only": 25,
+                    "released_only": 42,
+                    "ci95_pp": [
+                      -2.2896039603960396,
+                      0.12376237623762376
+                    ]
+                  },
+                  "other_strict_shortest": {
+                    "delta_pp": -1.2995049504950495,
+                    "arm_only": 23,
+                    "released_only": 44,
+                    "ci95_pp": [
+                      -2.4752475247524752,
+                      -0.18564356435643564
+                    ]
+                  },
+                  "official_only": {
+                    "delta_pp": 0.0,
+                    "arm_only": 0,
+                    "released_only": 0,
+                    "ci95_pp": [
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "invalid_or_not_shortest": {
+                    "delta_pp": 1.051980198019802,
+                    "arm_only": 42,
+                    "released_only": 25,
+                    "ci95_pp": [
+                      -0.12376237623762376,
+                      2.2896039603960396
+                    ]
+                  }
+                },
+                "transitions": {
+                  "exact": {
+                    "absent": {
+                      "absent": 98,
+                      "passed_over": 11,
+                      "selected": 21
+                    },
+                    "passed_over": {
+                      "absent": 22,
+                      "passed_over": 11,
+                      "selected": 37
+                    },
+                    "selected": {
+                      "absent": 33,
+                      "passed_over": 21,
+                      "selected": 1362
+                    }
+                  },
+                  "strict": {
+                    "absent": {
+                      "absent": 44,
+                      "passed_over": 4,
+                      "selected": 13
+                    },
+                    "passed_over": {
+                      "absent": 5,
+                      "passed_over": 0,
+                      "selected": 12
+                    },
+                    "selected": {
+                      "absent": 30,
+                      "passed_over": 12,
+                      "selected": 1496
+                    }
+                  }
+                }
+              }
+            },
+            "53": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1470,
+                  "percent": 90.96534653465346,
+                  "mean_per_draw": 735.0
+                },
+                "exact_passed_over": {
+                  "count": 62,
+                  "percent": 3.8366336633663365,
+                  "mean_per_draw": 31.0
+                },
+                "exact_selected": {
+                  "count": 1408,
+                  "percent": 87.12871287128714,
+                  "mean_per_draw": 704.0
+                },
+                "strict_available": {
+                  "count": 1541,
+                  "percent": 95.35891089108911,
+                  "mean_per_draw": 770.5
+                },
+                "strict_passed_over": {
+                  "count": 28,
+                  "percent": 1.7326732673267329,
+                  "mean_per_draw": 14.0
+                },
+                "strict_selected": {
+                  "count": 1513,
+                  "percent": 93.62623762376238,
+                  "mean_per_draw": 756.5
+                },
+                "other_strict_shortest": {
+                  "count": 105,
+                  "percent": 6.497524752475248,
+                  "mean_per_draw": 52.5
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 103,
+                  "percent": 6.373762376237623,
+                  "mean_per_draw": 51.5
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 4.217687074829932,
+                "strict": 1.8170019467878
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 39,
+                  "exact_absent": 66
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 23,
+                  "exact_absent": 80
+                }
+              },
+              "minus_released": {
+                "changes": {
+                  "exact_available": {
+                    "delta_pp": -0.9900990099009901,
+                    "arm_only": 32,
+                    "released_only": 48,
+                    "ci95_pp": [
+                      -2.2896039603960396,
+                      0.3094059405940594
+                    ]
+                  },
+                  "exact_passed_over": {
+                    "delta_pp": -0.49504950495049505,
+                    "arm_only": 45,
+                    "released_only": 53,
+                    "ci95_pp": [
+                      -1.7945544554455444,
+                      0.8044554455445545
+                    ]
+                  },
+                  "exact_selected": {
+                    "delta_pp": -0.49504950495049505,
+                    "arm_only": 55,
+                    "released_only": 63,
+                    "ci95_pp": [
+                      -2.0420792079207923,
+                      0.9900990099009901
+                    ]
+                  },
+                  "strict_available": {
+                    "delta_pp": -0.8663366336633664,
+                    "arm_only": 17,
+                    "released_only": 31,
+                    "ci95_pp": [
+                      -1.9183168316831682,
+                      0.12376237623762376
+                    ]
+                  },
+                  "strict_passed_over": {
+                    "delta_pp": 0.6806930693069307,
+                    "arm_only": 26,
+                    "released_only": 15,
+                    "ci95_pp": [
+                      -0.18564356435643564,
+                      1.547029702970297
+                    ]
+                  },
+                  "strict_selected": {
+                    "delta_pp": -1.547029702970297,
+                    "arm_only": 27,
+                    "released_only": 52,
+                    "ci95_pp": [
+                      -2.9084158415841586,
+                      -0.24752475247524752
+                    ]
+                  },
+                  "other_strict_shortest": {
+                    "delta_pp": -1.051980198019802,
+                    "arm_only": 24,
+                    "released_only": 41,
+                    "ci95_pp": [
+                      -2.1658415841584158,
+                      0.0
+                    ]
+                  },
+                  "official_only": {
+                    "delta_pp": 0.0,
+                    "arm_only": 0,
+                    "released_only": 0,
+                    "ci95_pp": [
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "invalid_or_not_shortest": {
+                    "delta_pp": 1.547029702970297,
+                    "arm_only": 52,
+                    "released_only": 27,
+                    "ci95_pp": [
+                      0.24752475247524752,
+                      2.9084158415841586
+                    ]
+                  }
+                },
+                "transitions": {
+                  "exact": {
+                    "absent": {
+                      "absent": 98,
+                      "passed_over": 11,
+                      "selected": 21
+                    },
+                    "passed_over": {
+                      "absent": 19,
+                      "passed_over": 17,
+                      "selected": 34
+                    },
+                    "selected": {
+                      "absent": 29,
+                      "passed_over": 34,
+                      "selected": 1353
+                    }
+                  },
+                  "strict": {
+                    "absent": {
+                      "absent": 44,
+                      "passed_over": 2,
+                      "selected": 15
+                    },
+                    "passed_over": {
+                      "absent": 3,
+                      "passed_over": 2,
+                      "selected": 12
+                    },
+                    "selected": {
+                      "absent": 28,
+                      "passed_over": 24,
+                      "selected": 1486
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "opposed": {
+          "pooled": {
+            "observations": 3232,
+            "rates": {
+              "exact_available": {
+                "count": 2905,
+                "percent": 89.88242574257426,
+                "mean_per_draw": 726.25
+              },
+              "exact_passed_over": {
+                "count": 83,
+                "percent": 2.568069306930693,
+                "mean_per_draw": 20.75
+              },
+              "exact_selected": {
+                "count": 2822,
+                "percent": 87.31435643564357,
+                "mean_per_draw": 705.5
+              },
+              "strict_available": {
+                "count": 3050,
+                "percent": 94.36881188118812,
+                "mean_per_draw": 762.5
+              },
+              "strict_passed_over": {
+                "count": 33,
+                "percent": 1.0210396039603962,
+                "mean_per_draw": 8.25
+              },
+              "strict_selected": {
+                "count": 3017,
+                "percent": 93.34777227722772,
+                "mean_per_draw": 754.25
+              },
+              "other_strict_shortest": {
+                "count": 195,
+                "percent": 6.033415841584159,
+                "mean_per_draw": 48.75
+              },
+              "official_only": {
+                "count": 0,
+                "percent": 0.0,
+                "mean_per_draw": 0.0
+              },
+              "invalid_or_not_shortest": {
+                "count": 215,
+                "percent": 6.6522277227722775,
+                "mean_per_draw": 53.75
+              }
+            },
+            "passed_over_given_available_percent": {
+              "exact": 2.857142857142857,
+              "strict": 1.0819672131147542
+            },
+            "selected_misses_by_exact_availability": {
+              "other_strict_shortest": {
+                "exact_available": 53,
+                "exact_absent": 142
+              },
+              "official_only": {
+                "exact_available": 0,
+                "exact_absent": 0
+              },
+              "invalid_or_not_shortest": {
+                "exact_available": 30,
+                "exact_absent": 185
+              }
+            },
+            "minus_released": {
+              "changes": {
+                "exact_available": {
+                  "delta_pp": -2.073019801980198,
+                  "arm_only": 62,
+                  "released_only": 129,
+                  "ci95_pp": [
+                    -3.4962871287128716,
+                    -0.6806930693069307
+                  ]
+                },
+                "exact_passed_over": {
+                  "delta_pp": -1.7636138613861385,
+                  "arm_only": 63,
+                  "released_only": 120,
+                  "ci95_pp": [
+                    -2.9702970297029703,
+                    -0.5569306930693069
+                  ]
+                },
+                "exact_selected": {
+                  "delta_pp": -0.3094059405940594,
+                  "arm_only": 113,
+                  "released_only": 123,
+                  "ci95_pp": [
+                    -1.8564356435643563,
+                    1.2066831683168318
+                  ]
+                },
+                "strict_available": {
+                  "delta_pp": -1.8564356435643563,
+                  "arm_only": 31,
+                  "released_only": 91,
+                  "ci95_pp": [
+                    -3.001237623762376,
+                    -0.7735148514851485
+                  ]
+                },
+                "strict_passed_over": {
+                  "delta_pp": -0.03094059405940594,
+                  "arm_only": 33,
+                  "released_only": 34,
+                  "ci95_pp": [
+                    -0.7116336633663367,
+                    0.6497524752475248
+                  ]
+                },
+                "strict_selected": {
+                  "delta_pp": -1.8254950495049505,
+                  "arm_only": 47,
+                  "released_only": 106,
+                  "ci95_pp": [
+                    -3.125,
+                    -0.5569306930693069
+                  ]
+                },
+                "other_strict_shortest": {
+                  "delta_pp": -1.516089108910891,
+                  "arm_only": 41,
+                  "released_only": 90,
+                  "ci95_pp": [
+                    -2.629950495049505,
+                    -0.40222772277227725
+                  ]
+                },
+                "official_only": {
+                  "delta_pp": 0.0,
+                  "arm_only": 0,
+                  "released_only": 0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "invalid_or_not_shortest": {
+                  "delta_pp": 1.8254950495049505,
+                  "arm_only": 106,
+                  "released_only": 47,
+                  "ci95_pp": [
+                    0.5569306930693069,
+                    3.125
+                  ]
+                }
+              },
+              "transitions": {
+                "exact": {
+                  "absent": {
+                    "absent": 198,
+                    "passed_over": 21,
+                    "selected": 41
+                  },
+                  "passed_over": {
+                    "absent": 48,
+                    "passed_over": 20,
+                    "selected": 72
+                  },
+                  "selected": {
+                    "absent": 81,
+                    "passed_over": 42,
+                    "selected": 2709
+                  }
+                },
+                "strict": {
+                  "absent": {
+                    "absent": 91,
+                    "passed_over": 8,
+                    "selected": 23
+                  },
+                  "passed_over": {
+                    "absent": 10,
+                    "passed_over": 0,
+                    "selected": 24
+                  },
+                  "selected": {
+                    "absent": 81,
+                    "passed_over": 25,
+                    "selected": 2970
+                  }
+                }
+              }
+            }
+          },
+          "fits": {
+            "17": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1450,
+                  "percent": 89.72772277227723,
+                  "mean_per_draw": 725.0
+                },
+                "exact_passed_over": {
+                  "count": 35,
+                  "percent": 2.1658415841584158,
+                  "mean_per_draw": 17.5
+                },
+                "exact_selected": {
+                  "count": 1415,
+                  "percent": 87.5618811881188,
+                  "mean_per_draw": 707.5
+                },
+                "strict_available": {
+                  "count": 1524,
+                  "percent": 94.3069306930693,
+                  "mean_per_draw": 762.0
+                },
+                "strict_passed_over": {
+                  "count": 16,
+                  "percent": 0.9900990099009901,
+                  "mean_per_draw": 8.0
+                },
+                "strict_selected": {
+                  "count": 1508,
+                  "percent": 93.31683168316832,
+                  "mean_per_draw": 754.0
+                },
+                "other_strict_shortest": {
+                  "count": 93,
+                  "percent": 5.754950495049505,
+                  "mean_per_draw": 46.5
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 108,
+                  "percent": 6.683168316831684,
+                  "mean_per_draw": 54.0
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 2.413793103448276,
+                "strict": 1.0498687664041995
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 21,
+                  "exact_absent": 72
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 14,
+                  "exact_absent": 94
+                }
+              },
+              "minus_released": {
+                "changes": {
+                  "exact_available": {
+                    "delta_pp": -2.2277227722772275,
+                    "arm_only": 28,
+                    "released_only": 64,
+                    "ci95_pp": [
+                      -3.650990099009901,
+                      -0.8044554455445545
+                    ]
+                  },
+                  "exact_passed_over": {
+                    "delta_pp": -2.1658415841584158,
+                    "arm_only": 26,
+                    "released_only": 61,
+                    "ci95_pp": [
+                      -3.4034653465346536,
+                      -0.9900990099009901
+                    ]
+                  },
+                  "exact_selected": {
+                    "delta_pp": -0.06188118811881188,
+                    "arm_only": 58,
+                    "released_only": 59,
+                    "ci95_pp": [
+                      -1.670792079207921,
+                      1.4851485148514851
+                    ]
+                  },
+                  "strict_available": {
+                    "delta_pp": -1.9183168316831682,
+                    "arm_only": 14,
+                    "released_only": 45,
+                    "ci95_pp": [
+                      -3.094059405940594,
+                      -0.8044554455445545
+                    ]
+                  },
+                  "strict_passed_over": {
+                    "delta_pp": -0.06188118811881188,
+                    "arm_only": 16,
+                    "released_only": 17,
+                    "ci95_pp": [
+                      -0.8044554455445545,
+                      0.6806930693069307
+                    ]
+                  },
+                  "strict_selected": {
+                    "delta_pp": -1.8564356435643563,
+                    "arm_only": 24,
+                    "released_only": 54,
+                    "ci95_pp": [
+                      -3.217821782178218,
+                      -0.5569306930693069
+                    ]
+                  },
+                  "other_strict_shortest": {
+                    "delta_pp": -1.7945544554455444,
+                    "arm_only": 18,
+                    "released_only": 47,
+                    "ci95_pp": [
+                      -2.9702970297029703,
+                      -0.6806930693069307
+                    ]
+                  },
+                  "official_only": {
+                    "delta_pp": 0.0,
+                    "arm_only": 0,
+                    "released_only": 0,
+                    "ci95_pp": [
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "invalid_or_not_shortest": {
+                    "delta_pp": 1.8564356435643563,
+                    "arm_only": 54,
+                    "released_only": 24,
+                    "ci95_pp": [
+                      0.5569306930693069,
+                      3.217821782178218
+                    ]
+                  }
+                },
+                "transitions": {
+                  "exact": {
+                    "absent": {
+                      "absent": 102,
+                      "passed_over": 7,
+                      "selected": 21
+                    },
+                    "passed_over": {
+                      "absent": 24,
+                      "passed_over": 9,
+                      "selected": 37
+                    },
+                    "selected": {
+                      "absent": 40,
+                      "passed_over": 19,
+                      "selected": 1357
+                    }
+                  },
+                  "strict": {
+                    "absent": {
+                      "absent": 47,
+                      "passed_over": 2,
+                      "selected": 12
+                    },
+                    "passed_over": {
+                      "absent": 5,
+                      "passed_over": 0,
+                      "selected": 12
+                    },
+                    "selected": {
+                      "absent": 40,
+                      "passed_over": 14,
+                      "selected": 1484
+                    }
+                  }
+                }
+              }
+            },
+            "53": {
+              "observations": 1616,
+              "rates": {
+                "exact_available": {
+                  "count": 1455,
+                  "percent": 90.03712871287128,
+                  "mean_per_draw": 727.5
+                },
+                "exact_passed_over": {
+                  "count": 48,
+                  "percent": 2.9702970297029703,
+                  "mean_per_draw": 24.0
+                },
+                "exact_selected": {
+                  "count": 1407,
+                  "percent": 87.06683168316832,
+                  "mean_per_draw": 703.5
+                },
+                "strict_available": {
+                  "count": 1526,
+                  "percent": 94.43069306930693,
+                  "mean_per_draw": 763.0
+                },
+                "strict_passed_over": {
+                  "count": 17,
+                  "percent": 1.051980198019802,
+                  "mean_per_draw": 8.5
+                },
+                "strict_selected": {
+                  "count": 1509,
+                  "percent": 93.37871287128714,
+                  "mean_per_draw": 754.5
+                },
+                "other_strict_shortest": {
+                  "count": 102,
+                  "percent": 6.311881188118812,
+                  "mean_per_draw": 51.0
+                },
+                "official_only": {
+                  "count": 0,
+                  "percent": 0.0,
+                  "mean_per_draw": 0.0
+                },
+                "invalid_or_not_shortest": {
+                  "count": 107,
+                  "percent": 6.621287128712872,
+                  "mean_per_draw": 53.5
+                }
+              },
+              "passed_over_given_available_percent": {
+                "exact": 3.2989690721649483,
+                "strict": 1.1140235910878113
+              },
+              "selected_misses_by_exact_availability": {
+                "other_strict_shortest": {
+                  "exact_available": 32,
+                  "exact_absent": 70
+                },
+                "official_only": {
+                  "exact_available": 0,
+                  "exact_absent": 0
+                },
+                "invalid_or_not_shortest": {
+                  "exact_available": 16,
+                  "exact_absent": 91
+                }
+              },
+              "minus_released": {
+                "changes": {
+                  "exact_available": {
+                    "delta_pp": -1.9183168316831682,
+                    "arm_only": 34,
+                    "released_only": 65,
+                    "ci95_pp": [
+                      -3.4653465346534658,
+                      -0.4331683168316832
+                    ]
+                  },
+                  "exact_passed_over": {
+                    "delta_pp": -1.3613861386138615,
+                    "arm_only": 37,
+                    "released_only": 59,
+                    "ci95_pp": [
+                      -2.660891089108911,
+                      -0.06188118811881188
+                    ]
+                  },
+                  "exact_selected": {
+                    "delta_pp": -0.5569306930693069,
+                    "arm_only": 55,
+                    "released_only": 64,
+                    "ci95_pp": [
+                      -2.1658415841584158,
+                      1.051980198019802
+                    ]
+                  },
+                  "strict_available": {
+                    "delta_pp": -1.7945544554455444,
+                    "arm_only": 17,
+                    "released_only": 46,
+                    "ci95_pp": [
+                      -3.032178217821782,
+                      -0.6188118811881188
+                    ]
+                  },
+                  "strict_passed_over": {
+                    "delta_pp": 0.0,
+                    "arm_only": 17,
+                    "released_only": 17,
+                    "ci95_pp": [
+                      -0.7425742574257426,
+                      0.7441212871285778
+                    ]
+                  },
+                  "strict_selected": {
+                    "delta_pp": -1.7945544554455444,
+                    "arm_only": 23,
+                    "released_only": 52,
+                    "ci95_pp": [
+                      -3.155940594059406,
+                      -0.49504950495049505
+                    ]
+                  },
+                  "other_strict_shortest": {
+                    "delta_pp": -1.2376237623762376,
+                    "arm_only": 23,
+                    "released_only": 43,
+                    "ci95_pp": [
+                      -2.4133663366336635,
+                      -0.06188118811881188
+                    ]
+                  },
+                  "official_only": {
+                    "delta_pp": 0.0,
+                    "arm_only": 0,
+                    "released_only": 0,
+                    "ci95_pp": [
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "invalid_or_not_shortest": {
+                    "delta_pp": 1.7945544554455444,
+                    "arm_only": 52,
+                    "released_only": 23,
+                    "ci95_pp": [
+                      0.49504950495049505,
+                      3.155940594059406
+                    ]
+                  }
+                },
+                "transitions": {
+                  "exact": {
+                    "absent": {
+                      "absent": 96,
+                      "passed_over": 14,
+                      "selected": 20
+                    },
+                    "passed_over": {
+                      "absent": 24,
+                      "passed_over": 11,
+                      "selected": 35
+                    },
+                    "selected": {
+                      "absent": 41,
+                      "passed_over": 23,
+                      "selected": 1352
+                    }
+                  },
+                  "strict": {
+                    "absent": {
+                      "absent": 44,
+                      "passed_over": 6,
+                      "selected": 11
+                    },
+                    "passed_over": {
+                      "absent": 5,
+                      "passed_over": 0,
+                      "selected": 12
+                    },
+                    "selected": {
+                      "absent": 41,
+                      "passed_over": 11,
+                      "selected": 1486
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

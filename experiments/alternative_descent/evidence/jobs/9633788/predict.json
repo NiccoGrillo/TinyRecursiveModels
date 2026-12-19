@@ -1,0 +1,60 @@
+{
+  "arm": "released",
+  "recipe": "released",
+  "seed": 0,
+  "ema_sha": "812d1092870f30a7becc169a3526ec43b0c48a532107f69cd3cca2c8feb87cde",
+  "schedule_sha": null,
+  "elapsed_seconds": 442.3168609299464,
+  "peak_bytes": 3042172416,
+  "core_seconds": [
+    [
+      110.21074691903777,
+      220.39800966286566
+    ],
+    [
+      110.4486435338622,
+      220.895825200947
+    ]
+  ],
+  "selector_seconds": [
+    [
+      0.23829775291960686,
+      0.23884967633057386
+    ],
+    [
+      0.23991702497005463,
+      0.23961944330949336
+    ]
+  ],
+  "seconds_by_budget": [
+    221.13760523078963,
+    441.77230398345273
+  ],
+  "model": "released",
+  "mode": "full",
+  "job": "9633788",
+  "draw_seeds": [
+    12341,
+    57251
+  ],
+  "budgets": [
+    168,
+    336
+  ],
+  "starts": 5,
+  "batch": 20,
+  "rows": 1000,
+  "rng": "draw + 100000*(9*block + pass), zero-based blocks, pass 0 for fresh",
+  "warmup_seconds": 9.814150033984333,
+  "train_sha": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+  "test_sha": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+  "release_sha": "812d1092870f30a7becc169a3526ec43b0c48a532107f69cd3cca2c8feb87cde",
+  "scorer_sha": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+  "code": {
+    "predict.py": "7615a278a585a4de7cc1bc146eddd7498bfa90bfb92d19040539537654190c53",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "descent.py": "c6e661ccbae5b4377b2c60be6fc165500a0889f9767045e6ee22cf731cbb40f5"
+  },
+  "predictions_sha": "22c481e5465004facff1c72316373df542a7ccaf4089afc613036e5754912097",
+  "outcomes_sha": "e1bfbe66257aea4f0bfa9db383f75890549d9977516e498d4418901ffa077791"
+}

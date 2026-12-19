@@ -1,5 +1,9 @@
 # Parallel hypotheses · 19 December 2026
 
+## 19 December 2026 · Serial depth leads on Maze-Hard
+
+The updated 14-page reader reports the corrected primary result. In 808 observed test mazes, the deployed policy lost candidate availability and did not earn its extra cost. The ten fits and four checks used 27,171 GPU-seconds. Score1 remains active for the additional interventions and retrospective controls. All 1,000 test mazes now have project exposure. [Transfer protocol](../../experiments/maze_transfer/LOCK.md) fixed before the new data and three additional fits. Retain the protected Sudoku cohort. Original data moved only in private project storage.
+
 ## 19 December 2026 · Corrected Maze-Hard training
 
 [Notebook](notebook.pdf) · [Manifest](../../experiments/alternative_descent/evidence/recovery.json) · [Protocol](../../experiments/alternative_descent/RECOVERY.md) · [Reproduction](../../experiments/alternative_descent/REPRODUCE.md)

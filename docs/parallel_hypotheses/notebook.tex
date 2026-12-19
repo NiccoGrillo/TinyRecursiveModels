@@ -359,56 +359,50 @@ For a branching model, two rounds each spend six updates on three copies. Three 
 
 \textbf{Convergence.} A small auxiliary loss rewards a relationship between small final movements and a correct whole maze. Weight 0.02. No early stopping is used for the main comparison.
 
-\note{Which weights are tested?}{Each fit takes 8,000 optimizer updates with batches of 24. We keep the final exponential moving average with decay 0.995. Two paired seeds train each branching model. One also trains the serial control. The original release stays available unchanged.}
+\note{Training recovered.}{Each fit takes 8,000 updates with batches of 24. In the last 100 batches the serial model solved 99.71\%. Opposing answers reached 94.75\% and 94.54\%. After a transformed start, serial recovered 354 of 357 in one seed, versus 241 for opposing answers. Serial has 15 sequential steps here, branching has seven.}
 \pagefoot{\solverfile{fit.py}{Training loop}\quad\textbullet\quad\solverfile{DESIGN.md}{Learning rates and losses}\quad\textbullet\quad\solverfile{RECOVERY.md}{Correction}}
 \newpage
-\startpage{THE COMPARISON}{What would count as progress?}
-The first 192 of the 1,000 test mazes have earlier project exposure. We chose the remaining \textbf{808 mazes} before evaluation. The primary score requires agreement on all 900 positions. We also check whether another shortest route is valid and whether the rest of the board stays intact.
+\startpage{THE MAZE-HARD COMPARISON}{What did branching buy us?}
+We used the final averaged weights from every fit. Two paired seeds trained each branching model. One also trained the serial control. The original release stayed unchanged. Earlier work used 192 of the 1,000 test mazes, so we fixed the other \textbf{808} as the primary set.
 
-\sub{Same number of updates, different depth}
+\sub{What we charged}
+A branching pass costs $27+2\times3\times2+3=42$ steps. The two middle rounds use three copies for two steps each. That gives 34 sequential steps per pass. The serial model spends all 42 steps on its own progress. At full budget every solver runs eight passes and five starts, then pays for five energy scores. Half budget uses four passes.
+
 \begin{center}\small
-\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-Within one pass & Sequential depth & Copies at once & Work\\\midrule
-Ordinary prefix & 27 & 1 & 27\\
-First round & 2 & 3 & 6\\
-Second round & 2 & 3 & 6\\
-Recovery & 3 & 1 & 3\\\midrule
-\ok{Total, either branching model} & 34 & 3 & 42\\
-Serial solver & 42 & 1 & 42\\\bottomrule
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Reference exact} & \multicolumn{2}{c}{Full budget}\\
+Model & Half & Full & Strict shortest & ms per maze\\\midrule
+Released solver & 87.75\% & 87.62\% & 95.17\% & 221\\
+\ok{Continued serial} & \ok{89.29\%} & \ok{88.68\%} & \ok{95.48\%} & 216\\
+Free directions & 87.44\% & 87.50\% & 93.87\% & 228\\
+Opposing answers & 87.44\% & 87.31\% & 93.35\% & 227\\\bottomrule
 \end{tabular*}
 \end{center}
-Each model runs eight passes and five starts, or $42\times8\times5=1{,}680$ descent steps per maze. Each start ends in an energy measurement. We also retain scores at half the budget. The proposals, reader, decoder and selector take time, so equal core work need not mean equal cost.
+Exact match requires all 900 tokens. Strict shortest also accepts another shortest route with every other square preserved. Time is average batch throughput on one GH200 with 20 mazes per batch, including proposal and selection.
 
-\sub{What each rival can tell us}
-\textbf{Released solver.} Did the new training add useful capability beyond what we could already download?
+\textbf{The proposed model missed its target.} We required positive lower bounds against all three rivals at full budget. Opposing answers trailed serial by 1.36 percentage points, paired 95\% interval $[-2.91,+0.15]$. Against free directions the difference was $-0.19$ points $[-0.93,+0.53]$. We cannot establish an advantage or exact equivalence.
 
-\textbf{Continued serial solver.} Could further training and eight extra sequential steps per pass match the benefit?
+\textbf{Where the gap arose.} At least one of the five starts was exactly right 89.88\% of the time with opposing answers and 91.71\% with serial. The paired gap was $-1.83$ points $[-3.13,-0.59]$. Reranking can only recover answers present in the set.
 
-\textbf{Free directions.} Did anchoring alternatives to answers improve on an equally large model that invents its own directions?
-
-\sub{How we handle uncertainty}
-Each model runs two sets of random draws. For a given maze, average its zero-or-one outcome across draws and training fits. Compare the same maze across models. Resample whole mazes 20,000 times to form a paired 95\% interval. The spread between training seeds is a separate uncertainty.
-
-\note{Decision before evaluation.}{To claim an advantage for opposing answers we require the lower end of all three paired intervals to exceed zero. This does not establish a record against a model trained or tested under another protocol.}
-\pagefoot{\solverfile{LOCK.md}{Full comparison rules}\quad\textbullet\quad\solverfile{RECOVERY.md}{Revised training protocol}}
+\note{A promising secondary result.}{At half budget, continued serial beat the release by 1.55 points $[+0.37,+2.72]$. At full budget the lead was 1.05 points $[-0.12,+2.23]$. This is one training seed. Page 14 explains the follow-up.}
+\pagefoot{\solverfile{LOCK.md}{Decision before training}\quad\textbullet\quad\solverfile{README.md}{Measurements and limits}}
 \newpage
-\startpage{THE EVIDENCE}{How can we tell if both copies matter?}
-A good result for the whole model would establish a useful way of spending computation. It would leave a second question. Does the solver actually use the information in the two attempts, or did the extra training simply improve its ordinary updates?
+\startpage{INTERPRETATION}{Did the solver use the two answers?}
+A copy can alter a prediction without improving the final score. To separate those effects, we reran the trained solver with the same starts and noise. The copies still ran. At every update the reader received three copies of the neutral record, so both proposed changes vanished.
 
-\sub{Pay for the attempts, then change what the reader receives}
-We can replay each problem with the same weights, initial memory and noise. The altered model runs all the same descent steps. Only the information available to its reader changes.
+\sub{What disappeared when we withheld the messages?}
+The normal model reached 87.31\%. The neutral replay reached 87.38\%. Over two training fits and two sets of draws, the messages gained 36 whole solves and lost 38. Those are paired outcomes from repeated runs on the same 808 mazes.
 
-\textbf{Neutral replay.} Replace both alternative records with the neutral one. The differences in the update become zero. This tells us what the trained solver does along its neutral trajectory. A separately trained serial model can also spend its saved work on additional depth.
+We also inspected the winning start just before its last write. In 407 observations the neutral answer and both alternatives were wrong. In four of those, the normal computation then solved. In all four the neutral replay also solved. There was \textbf{no additional final win} of this kind. Earlier writes also changed in the replay, so this cannot isolate the last update.
 
-\textbf{Remove one copy.} Replace only A or only B. If removing A costs nothing and removing B erases all gains, the simplest explanation may be that the model learned to rely on B alone.
+\sub{Could ordinary depth do better?}
+In the serial model, extending the five starts from 168 to 336 steps created no additional sets containing a correct reference answer and lost two. Energy selection changed more often. It gained seven correct answers and lost 17. On these mazes, simply doubling the length had little value.
 
-\textbf{Move the changes.} Give the reader real differences at the wrong positions. This tests whether their alignment matters. It can also introduce unfamiliar errors, so a large drop alone cannot establish meaningful reasoning.
+\textbf{A second use of the same work.} Pooling two sets of five starts at 168 steps and choosing once gave 89.73\% exact and 96.16\% strict shortest. This exploratory calculation spent five more energy readings. We chose the comparison after seeing the results. It sets a useful target for a new model.
 
-\sub{Look for genuinely new solutions}
-Just before the final write, inspect the neutral and two released answers. If all three are wrong, no selection between them can solve the maze at that point. Count cases where later updates succeed and the neutral replay fails. Then count the opposite cases, where the replay succeeds and the normal run fails.
+\sub{How we quantify uncertainty}
+For each puzzle we average the zero-or-one outcome across draws and fits. We resample whole puzzles 20,000 times and report the central 95\% of paired differences. These intervals condition on the trained weights. Repeating a puzzle gives no additional independent maze.
 
-\textbf{What this still cannot show.} Recovery might come from one copy alone or from extra time. The final energy selector may have chosen a different start. We therefore also compare the same start across replays and separate individual rescues from changes in the chosen answer.
-
-\note{Current status.}{Five runs using the original labels are training on Isambard. The first training failure is documented on page 11. There is no held-out result for this architecture yet. The Sudoku search improvement on page 6 remains the clearest positive result.}
-\pagefoot{\solverfile{predict.py}{Evaluation and intervention code}\quad\textbullet\quad\solverfile{README.md}{Evidence and current status}}
+\note{Independent check.}{The 808 mazes have now influenced the next decision. On a fresh generated set we will test the shorter serial solver with two training seeds, against both the release and the same extra training without disrupted starts. These mazes are for evaluation only.}
+\pagefoot{\solverfile{REVIEW.md}{Independent critiques}\quad\textbullet\quad\recordfile{maze_transfer/LOCK.md}{New test and decision rules}}
 \end{document}

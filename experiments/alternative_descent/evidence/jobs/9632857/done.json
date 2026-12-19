@@ -1,0 +1,10 @@
+{
+  "arm": "opposed",
+  "seed": 17,
+  "steps": 8000,
+  "seconds": 2630.416970635066,
+  "work": 7125648,
+  "episodes": 106896,
+  "schedule_sha": "4a6e6d64b42dc582f5bddc86ef1d05c486819dac6df2862b68a30455f3afa347",
+  "ema_sha": "7ae9b3dcf737b6686eb96463c30465f47afa468b072077ddecd0c2f37a6c8117"
+}

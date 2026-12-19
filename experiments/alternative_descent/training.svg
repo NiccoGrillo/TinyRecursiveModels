@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="862" viewBox="0 0 1060 862">
+<title>Maze-Hard training   /   How often did the full answer match?</title>
+<desc>Live training accuracy. The initial runs went from 21.16% to 0.00%. The corrected runs went from 81.20% to 95.65%. Panels compare training targets, starting states and architectures. The table lists final rates by fit and starting state.</desc>
+<rect width="1060" height="862" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="26.00" y="35.00" font-size="22" fill="#14394e" font-weight="700" text-anchor="start">Maze-Hard training   /   How often did the full answer match?</text>
+<text x="26.00" y="63.00" font-size="16" fill="#506a7b" font-weight="400" text-anchor="start">A solve matches all 900 target symbols during training. Performance on unseen mazes is measured separately.</text>
+<path d="M26.00 82.00 L1034.00 82.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="26.00" y="112.00" font-size="18" fill="#14394e" font-weight="700" text-anchor="start">A · All training segments</text>
+<path d="M26.00 136.00 L54.00 136.00" fill="none" stroke="#af4c23" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5"/>
+<text x="62.00" y="141.00" font-size="15" fill="#af4c23" font-weight="700" text-anchor="start">Transformed targets</text>
+<path d="M244.00 136.00 L272.00 136.00" fill="none" stroke="#007365" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="280.00" y="141.00" font-size="15" fill="#007365" font-weight="700" text-anchor="start">Original targets</text>
+<path d="M77.00 365.00 L493.00 365.00" stroke="#aabad0" stroke-width="1"/>
+<text x="67.00" y="370.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">0%</text>
+<path d="M77.00 316.50 L493.00 316.50" stroke="#d8e2e7" stroke-width="1"/>
+<text x="67.00" y="321.50" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">25%</text>
+<path d="M77.00 268.00 L493.00 268.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="67.00" y="273.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">50%</text>
+<path d="M77.00 219.50 L493.00 219.50" stroke="#d8e2e7" stroke-width="1"/>
+<text x="67.00" y="224.50" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">75%</text>
+<path d="M77.00 171.00 L493.00 171.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="67.00" y="176.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">100%</text>
+<path d="M77.00 171.00 L77.00 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="77.00" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">100</text>
+<path d="M142.80 171.00 L142.80 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="142.80" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">200</text>
+<path d="M229.79 171.00 L229.79 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="229.79" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">500</text>
+<path d="M295.59 171.00 L295.59 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="295.59" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">1,000</text>
+<path d="M361.39 171.00 L361.39 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="361.39" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">2,000</text>
+<path d="M427.20 171.00 L427.20 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="427.20" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">4,000</text>
+<path d="M493.00 171.00 L493.00 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="493.00" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">8,000</text>
+<path d="M77.00 207.47 L142.80 196.35 L181.29 193.21 L208.61 191.97 L229.79 190.69 L247.10 189.25 L261.73 189.83 L274.41 187.18 L285.59 188.93 L295.59 190.66 L304.64 186.28 L312.90 188.22 L320.50 188.25 L327.53 186.60 L334.08 186.84 L340.21 186.55 L345.97 184.60 L351.39 187.22 L356.53 185.91 L361.39 185.05 L366.03 184.48 L370.44 185.78 L374.66 185.16 L378.70 185.24 L382.58 183.69 L386.30 184.40 L389.88 184.40 L393.34 183.74 L396.67 183.95 L399.89 183.22 L403.00 183.37 L406.01 182.90 L408.93 183.42 L411.77 182.66 L414.52 183.16 L417.20 183.22 L419.80 182.72 L422.33 191.79 L424.79 182.25 L427.20 182.80 L429.54 181.33 L431.83 182.01 L434.06 181.80 L436.25 182.79 L438.38 183.58 L440.47 181.43 L442.51 180.76 L444.51 181.49 L446.46 181.28 L448.38 180.64 L450.26 181.48 L452.10 181.51 L453.91 182.03 L455.69 182.59 L457.43 180.72 L459.14 181.73 L460.82 182.49 L462.47 182.66 L464.09 181.62 L465.69 180.59 L467.26 181.90 L468.80 182.48 L470.32 181.94 L471.82 181.15 L473.29 180.20 L474.74 181.48 L476.17 181.25 L477.57 181.57 L478.96 179.94 L480.32 182.09 L481.67 182.40 L483.00 181.43 L484.31 180.39 L485.60 180.43 L486.87 180.47 L488.13 179.99 L489.37 181.01 L490.60 181.02 L491.81 179.25 L493.00 179.44" fill="none" stroke="#007365" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77.00" cy="207.47" r="3.1" fill="white" stroke="#007365" stroke-width="2.5"/>
+<circle cx="493.00" cy="179.44" r="3.1" fill="white" stroke="#007365" stroke-width="2.5"/>
+<path d="M77.00 323.95 L142.80 335.98 L181.29 364.85 L208.61 365.00 L229.79 365.00 L247.10 365.00 L261.73 365.00 L274.41 365.00 L285.59 364.98 L295.59 365.00 L304.64 365.00 L312.90 365.00 L320.50 365.00 L327.53 365.00 L334.08 365.00 L340.21 365.00 L345.97 365.00 L351.39 364.98 L356.53 365.00 L361.39 365.00 L366.03 365.00 L370.44 364.95 L374.66 364.97 L378.70 365.00 L382.58 364.98 L386.30 364.98 L389.88 365.00 L393.34 365.00 L396.67 364.98 L399.89 364.98 L403.00 364.98 L406.01 364.90 L408.93 365.00 L411.77 365.00 L414.52 365.00 L417.20 365.00 L419.80 364.94 L422.33 365.00 L424.79 364.90 L427.20 365.00 L429.54 365.00 L431.83 365.00 L434.06 365.00 L436.25 365.00 L438.38 365.00 L440.47 365.00 L442.51 365.00 L444.51 365.00 L446.46 365.00 L448.38 365.00 L450.26 365.00 L452.10 365.00 L453.91 365.00 L455.69 365.00 L457.43 365.00 L459.14 365.00 L460.82 365.00 L462.47 365.00 L464.09 365.00 L465.69 365.00 L467.26 365.00 L468.80 365.00 L470.32 365.00 L471.82 365.00 L473.29 365.00 L474.74 365.00 L476.17 365.00 L477.57 365.00 L478.96 364.98 L480.32 365.00 L481.67 365.00 L483.00 365.00 L484.31 365.00 L485.60 365.00 L486.87 364.97 L488.13 365.00 L489.37 365.00 L490.60 365.00 L491.81 365.00 L493.00 365.00" fill="none" stroke="#af4c23" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5"/>
+<circle cx="77.00" cy="323.95" r="3.1" fill="white" stroke="#af4c23" stroke-width="2.5"/>
+<circle cx="493.00" cy="365.00" r="3.1" fill="white" stroke="#af4c23" stroke-width="2.5"/>
+<text x="551.00" y="112.00" font-size="18" fill="#14394e" font-weight="700" text-anchor="start">B · Original targets, by starting state</text>
+<path d="M551.00 136.00 L579.00 136.00" fill="none" stroke="#236da0" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<text x="587.00" y="141.00" font-size="15" fill="#236da0" font-weight="700" text-anchor="start">Native reset</text>
+<path d="M699.00 136.00 L727.00 136.00" fill="none" stroke="#007365" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="735.00" y="141.00" font-size="15" fill="#007365" font-weight="700" text-anchor="start">Transformed reset</text>
+<path d="M896.00 136.00 L924.00 136.00" fill="none" stroke="#7653a1" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 5"/>
+<text x="932.00" y="141.00" font-size="15" fill="#7653a1" font-weight="700" text-anchor="start">Carried</text>
+<path d="M602.00 365.00 L1018.00 365.00" stroke="#aabad0" stroke-width="1"/>
+<text x="592.00" y="370.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">0%</text>
+<path d="M602.00 316.50 L1018.00 316.50" stroke="#d8e2e7" stroke-width="1"/>
+<text x="592.00" y="321.50" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">25%</text>
+<path d="M602.00 268.00 L1018.00 268.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="592.00" y="273.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">50%</text>
+<path d="M602.00 219.50 L1018.00 219.50" stroke="#d8e2e7" stroke-width="1"/>
+<text x="592.00" y="224.50" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">75%</text>
+<path d="M602.00 171.00 L1018.00 171.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="592.00" y="176.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">100%</text>
+<path d="M602.00 171.00 L602.00 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="602.00" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">100</text>
+<path d="M667.80 171.00 L667.80 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="667.80" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">200</text>
+<path d="M754.79 171.00 L754.79 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="754.79" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">500</text>
+<path d="M820.59 171.00 L820.59 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="820.59" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">1,000</text>
+<path d="M886.39 171.00 L886.39 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="886.39" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">2,000</text>
+<path d="M952.20 171.00 L952.20 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="952.20" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">4,000</text>
+<path d="M1018.00 171.00 L1018.00 370.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="1018.00" y="388.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">8,000</text>
+<path d="M602.00 329.82 L667.80 306.39 L706.29 287.44 L733.61 279.36 L754.79 274.49 L772.10 267.24 L786.73 271.77 L799.41 261.26 L810.59 262.44 L820.59 265.41 L829.64 255.57 L837.90 254.77 L845.50 258.87 L852.53 254.48 L859.08 254.03 L865.21 248.75 L870.97 246.58 L876.39 251.94 L881.53 245.23 L886.39 247.79 L891.03 244.54 L895.44 251.12 L899.66 246.94 L903.70 244.15 L907.58 241.27 L911.30 242.31 L914.88 243.02 L918.34 238.49 L921.67 235.02 L924.89 239.28 L928.00 235.17 L931.01 235.18 L933.93 237.53 L936.77 233.11 L939.52 234.70 L942.20 235.33 L944.80 233.64 L947.33 247.07 L949.79 235.21 L952.20 234.69 L954.54 230.09 L956.83 229.75 L959.06 231.30 L961.25 235.70 L963.38 234.52 L965.47 230.93 L967.51 222.89 L969.51 227.80 L971.46 228.89 L973.38 225.77 L975.26 231.34 L977.10 227.93 L978.91 231.58 L980.69 233.47 L982.43 225.64 L984.14 228.72 L985.82 229.38 L987.47 233.63 L989.09 224.34 L990.69 224.81 L992.26 227.20 L993.80 227.67 L995.32 228.14 L996.82 226.41 L998.29 226.98 L999.74 225.02 L1001.17 227.69 L1002.57 228.83 L1003.96 220.70 L1005.32 228.80 L1006.67 229.11 L1008.00 225.80 L1009.31 224.15 L1010.60 218.76 L1011.87 225.05 L1013.13 220.34 L1014.37 226.01 L1015.60 223.93 L1016.81 218.71 L1018.00 220.39" fill="none" stroke="#007365" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="602.00" cy="329.82" r="3.1" fill="white" stroke="#007365" stroke-width="2.5"/>
+<circle cx="1018.00" cy="220.39" r="3.1" fill="white" stroke="#007365" stroke-width="2.5"/>
+<path d="M602.00 171.47 L667.80 171.83 L706.29 172.28 L733.61 173.01 L754.79 173.48 L772.10 173.09 L786.73 173.58 L799.41 173.39 L810.59 172.78 L820.59 174.29 L829.64 173.27 L837.90 173.64 L845.50 173.32 L852.53 173.67 L859.08 172.82 L865.21 173.84 L870.97 172.88 L876.39 173.44 L881.53 174.75 L886.39 173.26 L891.03 173.14 L895.44 173.36 L899.66 172.65 L903.70 173.15 L907.58 172.69 L911.30 172.46 L914.88 172.52 L918.34 173.57 L921.67 173.11 L924.89 172.83 L928.00 173.07 L931.01 172.48 L933.93 172.01 L936.77 172.68 L939.52 174.11 L942.20 172.99 L944.80 173.09 L947.33 183.10 L949.79 172.37 L952.20 172.48 L954.54 173.12 L956.83 172.84 L959.06 173.00 L961.25 172.36 L963.38 172.81 L965.47 172.48 L967.51 172.72 L969.51 172.09 L971.46 172.38 L973.38 172.45 L975.26 172.45 L977.10 172.60 L978.91 172.37 L980.69 172.53 L982.43 172.59 L984.14 172.94 L985.82 173.23 L987.47 173.13 L989.09 173.06 L990.69 172.63 L992.26 172.84 L993.80 172.87 L995.32 172.90 L996.82 173.02 L998.29 172.49 L999.74 173.01 L1001.17 172.32 L1002.57 173.15 L1003.96 172.09 L1005.32 172.54 L1006.67 172.39 L1008.00 172.96 L1009.31 171.93 L1010.60 172.36 L1011.87 172.68 L1013.13 172.09 L1014.37 172.46 L1015.60 173.02 L1016.81 171.87 L1018.00 172.11" fill="none" stroke="#236da0" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<circle cx="602.00" cy="171.47" r="3.1" fill="white" stroke="#236da0" stroke-width="2.5"/>
+<circle cx="1018.00" cy="172.11" r="3.1" fill="white" stroke="#236da0" stroke-width="2.5"/>
+<path d="M602.00 195.22 L667.80 177.64 L706.29 177.02 L733.61 176.34 L754.79 174.62 L772.10 175.52 L786.73 175.04 L799.41 174.89 L810.59 175.55 L820.59 174.69 L829.64 173.40 L837.90 174.15 L845.50 174.59 L852.53 173.96 L859.08 174.07 L865.21 174.29 L870.97 172.96 L876.39 174.09 L881.53 175.01 L886.39 173.68 L891.03 173.57 L895.44 173.72 L899.66 173.48 L903.70 173.06 L907.58 173.64 L911.30 174.04 L914.88 173.23 L918.34 173.33 L921.67 173.00 L924.89 172.78 L928.00 173.36 L931.01 172.66 L933.93 172.91 L936.77 173.31 L939.52 172.53 L942.20 173.44 L944.80 173.03 L947.33 180.94 L949.79 172.79 L952.20 172.50 L954.54 172.92 L956.83 172.57 L959.06 172.57 L961.25 172.94 L963.38 172.99 L965.47 172.83 L967.51 172.64 L969.51 173.73 L971.46 172.48 L973.38 172.32 L975.26 172.62 L977.10 172.34 L978.91 172.65 L980.69 172.92 L982.43 172.03 L984.14 172.87 L985.82 172.47 L987.47 172.92 L989.09 172.53 L990.69 171.96 L992.26 172.80 L993.80 172.97 L995.32 172.49 L996.82 172.57 L998.29 171.88 L999.74 172.10 L1001.17 171.87 L1002.57 172.74 L1003.96 172.83 L1005.32 172.14 L1006.67 173.04 L1008.00 171.89 L1009.31 171.96 L1010.60 172.26 L1011.87 172.14 L1013.13 172.15 L1014.37 172.32 L1015.60 171.77 L1016.81 171.68 L1018.00 172.33" fill="none" stroke="#7653a1" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 5"/>
+<circle cx="602.00" cy="195.22" r="3.1" fill="white" stroke="#7653a1" stroke-width="2.5"/>
+<circle cx="1018.00" cy="172.33" r="3.1" fill="white" stroke="#7653a1" stroke-width="2.5"/>
+<path d="M26.00 411.00 L1034.00 411.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="26.00" y="447.00" font-size="18" fill="#14394e" font-weight="700" text-anchor="start">C · Transformed resets with original targets</text>
+<path d="M26.00 471.00 L54.00 471.00" fill="none" stroke="#14394e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5"/>
+<text x="62.00" y="476.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="start">Serial</text>
+<path d="M133.00 471.00 L161.00 471.00" fill="none" stroke="#236da0" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="169.00" y="476.00" font-size="15" fill="#236da0" font-weight="700" text-anchor="start">Free direction</text>
+<path d="M304.00 471.00 L332.00 471.00" fill="none" stroke="#007365" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="340.00" y="476.00" font-size="15" fill="#007365" font-weight="700" text-anchor="start">Opposing answers</text>
+<path d="M77.00 700.00 L493.00 700.00" stroke="#aabad0" stroke-width="1"/>
+<text x="67.00" y="705.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">0%</text>
+<path d="M77.00 651.50 L493.00 651.50" stroke="#d8e2e7" stroke-width="1"/>
+<text x="67.00" y="656.50" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">25%</text>
+<path d="M77.00 603.00 L493.00 603.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="67.00" y="608.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">50%</text>
+<path d="M77.00 554.50 L493.00 554.50" stroke="#d8e2e7" stroke-width="1"/>
+<text x="67.00" y="559.50" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">75%</text>
+<path d="M77.00 506.00 L493.00 506.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="67.00" y="511.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">100%</text>
+<path d="M77.00 506.00 L77.00 705.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="77.00" y="723.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">100</text>
+<path d="M142.80 506.00 L142.80 705.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="142.80" y="723.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">200</text>
+<path d="M229.79 506.00 L229.79 705.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="229.79" y="723.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">500</text>
+<path d="M295.59 506.00 L295.59 705.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="295.59" y="723.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">1,000</text>
+<path d="M361.39 506.00 L361.39 705.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="361.39" y="723.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">2,000</text>
+<path d="M427.20 506.00 L427.20 705.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="427.20" y="723.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">4,000</text>
+<path d="M493.00 506.00 L493.00 705.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="493.00" y="723.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">8,000</text>
+<path d="M77.00 676.58 L142.80 660.42 L181.29 640.86 L208.61 634.35 L229.79 632.21 L247.10 624.02 L261.73 624.68 L274.41 612.94 L285.59 612.50 L295.59 621.85 L304.64 609.42 L312.90 612.19 L320.50 611.56 L327.53 608.02 L334.08 607.33 L340.21 599.99 L345.97 599.94 L351.39 603.59 L356.53 598.74 L361.39 598.18 L366.03 593.05 L370.44 606.31 L374.66 599.41 L378.70 599.44 L382.58 593.97 L386.30 596.22 L389.88 592.61 L393.34 585.12 L396.67 583.32 L399.89 591.82 L403.00 584.25 L406.01 583.65 L408.93 588.46 L411.77 583.90 L414.52 583.65 L417.20 584.76 L419.80 582.65 L422.33 586.57 L424.79 584.76 L427.20 586.46 L429.54 579.17 L431.83 580.65 L434.06 577.57 L436.25 583.10 L438.38 586.76 L440.47 578.85 L442.51 570.92 L444.51 575.71 L446.46 576.78 L448.38 572.85 L450.26 580.15 L452.10 578.81 L453.91 580.46 L455.69 580.88 L457.43 572.37 L459.14 573.18 L460.82 578.90 L462.47 582.64 L464.09 573.33 L465.69 574.23 L467.26 576.61 L468.80 576.61 L470.32 577.21 L471.82 574.99 L473.29 574.75 L474.74 575.34 L476.17 578.53 L477.57 576.69 L478.96 567.55 L480.32 577.46 L481.67 578.28 L483.00 574.18 L484.31 573.73 L485.60 565.93 L486.87 574.35 L488.13 566.32 L489.37 572.94 L490.60 570.83 L491.81 564.83 L493.00 569.41" fill="none" stroke="#007365" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77.00" cy="676.58" r="3.1" fill="white" stroke="#007365" stroke-width="2.5"/>
+<circle cx="493.00" cy="569.41" r="3.1" fill="white" stroke="#007365" stroke-width="2.5"/>
+<path d="M77.00 618.34 L142.80 560.40 L181.29 545.98 L208.61 538.41 L229.79 523.85 L247.10 524.55 L261.73 528.19 L274.41 519.69 L285.59 523.28 L295.59 517.72 L304.64 517.35 L312.90 515.74 L320.50 518.36 L327.53 512.38 L334.08 512.62 L340.21 513.35 L345.97 518.19 L351.39 515.99 L356.53 514.75 L361.39 514.23 L366.03 513.84 L370.44 514.99 L374.66 515.31 L378.70 509.28 L382.58 510.78 L386.30 512.09 L389.88 513.74 L393.34 510.72 L396.67 511.50 L399.89 511.49 L403.00 511.30 L406.01 514.54 L408.93 512.72 L411.77 510.48 L414.52 509.01 L417.20 509.50 L419.80 509.15 L422.33 558.17 L424.79 511.75 L427.20 512.98 L429.54 508.77 L431.83 509.16 L434.06 510.16 L436.25 510.14 L438.38 507.90 L440.47 509.19 L442.51 507.98 L444.51 511.22 L446.46 511.65 L448.38 510.13 L450.26 510.28 L452.10 510.85 L453.91 508.60 L455.69 511.66 L457.43 508.06 L459.14 508.17 L460.82 508.35 L462.47 508.59 L464.09 507.45 L465.69 508.06 L467.26 507.41 L468.80 507.32 L470.32 508.42 L471.82 508.06 L473.29 510.19 L474.74 509.13 L476.17 508.33 L477.57 506.52 L478.96 508.16 L480.32 507.87 L481.67 509.30 L483.00 507.44 L484.31 507.03 L485.60 507.80 L486.87 506.53 L488.13 510.06 L489.37 509.46 L490.60 508.39 L491.81 509.06 L493.00 507.63" fill="none" stroke="#14394e" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5"/>
+<circle cx="77.00" cy="618.34" r="3.1" fill="white" stroke="#14394e" stroke-width="2.5"/>
+<circle cx="493.00" cy="507.63" r="3.1" fill="white" stroke="#14394e" stroke-width="2.5"/>
+<path d="M77.00 675.81 L142.80 660.91 L181.29 642.34 L208.61 633.11 L229.79 631.72 L247.10 619.72 L261.73 627.47 L274.41 615.63 L285.59 618.51 L295.59 622.77 L304.64 608.13 L312.90 605.76 L320.50 614.45 L327.53 611.37 L334.08 606.85 L340.21 602.16 L345.97 595.09 L351.39 605.22 L356.53 594.60 L361.39 602.09 L366.03 598.48 L370.44 600.20 L374.66 598.17 L378.70 594.22 L382.58 590.83 L386.30 590.69 L389.88 596.32 L393.34 592.22 L396.67 586.09 L399.89 589.48 L403.00 586.48 L406.01 583.65 L408.93 586.53 L411.77 581.63 L414.52 586.16 L417.20 586.52 L419.80 583.15 L422.33 589.22 L424.79 585.02 L427.20 583.01 L429.54 579.17 L431.83 580.15 L434.06 583.34 L436.25 587.61 L438.38 582.35 L440.47 581.82 L442.51 570.16 L444.51 575.71 L446.46 577.30 L448.38 574.42 L450.26 580.41 L452.10 573.83 L453.91 580.46 L455.69 583.35 L457.43 574.92 L459.14 579.98 L460.82 578.19 L462.47 583.90 L464.09 570.51 L465.69 570.92 L467.26 576.37 L468.80 578.25 L470.32 576.48 L471.82 574.73 L473.29 576.70 L474.74 572.20 L476.17 575.80 L477.57 579.83 L478.96 566.77 L480.32 578.16 L481.67 577.34 L483.00 573.94 L484.31 569.76 L485.60 565.46 L486.87 572.51 L488.13 566.32 L489.37 575.47 L490.60 572.51 L491.81 564.83 L493.00 565.09" fill="none" stroke="#236da0" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="77.00" cy="675.81" r="3.1" fill="white" stroke="#236da0" stroke-width="2.5"/>
+<circle cx="493.00" cy="565.09" r="3.1" fill="white" stroke="#236da0" stroke-width="2.5"/>
+<text x="551.00" y="447.00" font-size="18" fill="#14394e" font-weight="700" text-anchor="start">D · Final training window</text>
+<text x="551.00" y="476.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="start">Original targets, updates 7,901–8,000</text>
+<text x="551.00" y="511.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="start">Model and seed</text>
+<text x="758.00" y="511.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="middle">Native</text>
+<text x="872.00" y="511.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="middle">Transformed</text>
+<text x="988.00" y="511.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="middle">Carried</text>
+<path d="M551.00 521.00 L1034.00 521.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="551.00" y="543.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Serial · 17</text>
+<text x="758.00" y="543.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">99.88%</text>
+<text x="872.00" y="543.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">99.16%</text>
+<text x="988.00" y="543.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">99.74%</text>
+<path d="M551.00 554.00 L1034.00 554.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="551.00" y="575.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Free direction · 17</text>
+<text x="758.00" y="575.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">98.85%</text>
+<text x="872.00" y="575.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">70.31%</text>
+<text x="988.00" y="575.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">98.64%</text>
+<text x="551.00" y="607.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Free direction · 53</text>
+<text x="758.00" y="607.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">99.32%</text>
+<text x="872.00" y="607.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">68.78%</text>
+<text x="988.00" y="607.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">99.39%</text>
+<path d="M551.00 618.00 L1034.00 618.00" stroke="#e6ecef" stroke-width="1"/>
+<text x="551.00" y="639.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Opposing answers · 17</text>
+<text x="758.00" y="639.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">99.65%</text>
+<text x="872.00" y="639.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">67.51%</text>
+<text x="988.00" y="639.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">99.40%</text>
+<text x="551.00" y="671.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Opposing answers · 53</text>
+<text x="758.00" y="671.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">99.44%</text>
+<text x="872.00" y="671.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">67.13%</text>
+<text x="988.00" y="671.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">99.39%</text>
+<rect x="543" y="682" width="497" height="32" fill="#e8f4f0"/>
+<text x="551.00" y="703.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="start">All five fits</text>
+<text x="758.00" y="703.00" font-size="15" fill="#007365" font-weight="700" text-anchor="middle">99.43%</text>
+<text x="872.00" y="703.00" font-size="15" fill="#007365" font-weight="700" text-anchor="middle">74.54%</text>
+<text x="988.00" y="703.00" font-size="15" fill="#007365" font-weight="700" text-anchor="middle">99.31%</text>
+<path d="M26.00 748.00 L1034.00 748.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="26.00" y="772.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="start">Horizontal axes show the last update of each 100-update window on a log scale. Rates pool segment counts across fits.</text>
+<text x="26.00" y="795.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="start">A native reset starts on the original maze. A transformed reset starts on a rotated or reflected maze and maps the memory</text>
+<text x="26.00" y="817.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="start">back before supervision. Carried segments continue from the preceding segment on the same maze.</text>
+<text x="26.00" y="842.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="start">After the initial steps, all models spend 15 more updates. The serial model has depth 15 and the branching models have depth 7.</text>
+</g></svg>

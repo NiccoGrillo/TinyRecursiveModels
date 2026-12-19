@@ -1,5 +1,11 @@
 # Status
 
+## 19 December 2026 · Serial depth leads on Maze-Hard
+
+[Notebook](parallel_hypotheses/notebook.pdf) · [Results](../experiments/alternative_descent/README.md) · [Prospective transfer check](../experiments/maze_transfer/LOCK.md)
+
+At the full 1,680-update budget, opposing answers reached 87.31%, free directions 87.50%, continued serial 88.68% and the release 87.62%. With 840 updates, continued serial scored 89.29% against 87.75% for the release. Test this secondary result against both released and ordinary continued training on 12,800 new generated mazes.
+
 ## 19 December 2026 · Corrected Maze-Hard training
 
 [Expanded 14-page notebook](parallel_hypotheses/notebook.pdf) · [New protocol](../experiments/alternative_descent/RECOVERY.md) · [Implementation](../experiments/alternative_descent/DESIGN.md)

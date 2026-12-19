@@ -1,0 +1,437 @@
+{
+  "exploratory": true,
+  "arms": {
+    "released": {
+      "exact": {
+        "start": {
+          "observations": 8080,
+          "gained": 4,
+          "lost": 0,
+          "retained": 6949,
+          "absent": 1127
+        },
+        "pool": {
+          "observations": 1616,
+          "gained": 1,
+          "lost": 0,
+          "retained": 1485,
+          "absent": 130
+        },
+        "chosen": {
+          "observations": 1616,
+          "gained": 6,
+          "lost": 8,
+          "retained": 1410,
+          "absent": 192
+        },
+        "missing_in_both_draws": [
+          51
+        ],
+        "pooled_ten_percent": 88.49009900990099,
+        "deep_minus_short": {
+          "delta_pp": -0.12376237623762376,
+          "gains": 6,
+          "losses": 8,
+          "net": -2,
+          "pairs": 1616,
+          "ci95_pp": [
+            -0.5569306930693069,
+            0.3094059405940594
+          ]
+        },
+        "ten_minus_deep": {
+          "delta_pp": 0.8663366336633664,
+          "gains": 30,
+          "losses": 16,
+          "net": 14,
+          "pairs": 1616,
+          "ci95_pp": [
+            0.0,
+            1.7326732673267329
+          ]
+        }
+      },
+      "strict": {
+        "start": {
+          "observations": 8080,
+          "gained": 10,
+          "lost": 2,
+          "retained": 7477,
+          "absent": 591
+        },
+        "pool": {
+          "observations": 1616,
+          "gained": 0,
+          "lost": 0,
+          "retained": 1555,
+          "absent": 61
+        },
+        "chosen": {
+          "observations": 1616,
+          "gained": 1,
+          "lost": 1,
+          "retained": 1537,
+          "absent": 77
+        },
+        "missing_in_both_draws": [
+          23
+        ],
+        "pooled_ten_percent": 96.03960396039604,
+        "deep_minus_short": {
+          "delta_pp": 0.0,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "pairs": 1616,
+          "ci95_pp": [
+            -0.18564356435643564,
+            0.18564356435643564
+          ]
+        },
+        "ten_minus_deep": {
+          "delta_pp": 0.8663366336633664,
+          "gains": 17,
+          "losses": 3,
+          "net": 14,
+          "pairs": 1616,
+          "ci95_pp": [
+            0.3712871287128713,
+            1.4232673267326734
+          ]
+        }
+      }
+    },
+    "serial": {
+      "exact": {
+        "start": {
+          "observations": 8080,
+          "gained": 5,
+          "lost": 6,
+          "retained": 6963,
+          "absent": 1106
+        },
+        "pool": {
+          "observations": 1616,
+          "gained": 0,
+          "lost": 2,
+          "retained": 1482,
+          "absent": 132
+        },
+        "chosen": {
+          "observations": 1616,
+          "gained": 7,
+          "lost": 17,
+          "retained": 1426,
+          "absent": 166
+        },
+        "missing_in_both_draws": [
+          57
+        ],
+        "pooled_ten_percent": 89.72772277227723,
+        "deep_minus_short": {
+          "delta_pp": -0.6188118811881188,
+          "gains": 7,
+          "losses": 17,
+          "net": -10,
+          "pairs": 1616,
+          "ci95_pp": [
+            -1.2995049504950495,
+            0.0
+          ]
+        },
+        "ten_minus_deep": {
+          "delta_pp": 1.051980198019802,
+          "gains": 26,
+          "losses": 9,
+          "net": 17,
+          "pairs": 1616,
+          "ci95_pp": [
+            0.24752475247524752,
+            1.9183168316831682
+          ]
+        }
+      },
+      "strict": {
+        "start": {
+          "observations": 8080,
+          "gained": 5,
+          "lost": 7,
+          "retained": 7498,
+          "absent": 570
+        },
+        "pool": {
+          "observations": 1616,
+          "gained": 0,
+          "lost": 1,
+          "retained": 1557,
+          "absent": 58
+        },
+        "chosen": {
+          "observations": 1616,
+          "gained": 0,
+          "lost": 4,
+          "retained": 1543,
+          "absent": 69
+        },
+        "missing_in_both_draws": [
+          25
+        ],
+        "pooled_ten_percent": 96.16336633663366,
+        "deep_minus_short": {
+          "delta_pp": -0.24752475247524752,
+          "gains": 0,
+          "losses": 4,
+          "net": -4,
+          "pairs": 1616,
+          "ci95_pp": [
+            -0.5569306930693069,
+            0.0
+          ]
+        },
+        "ten_minus_deep": {
+          "delta_pp": 0.6806930693069307,
+          "gains": 12,
+          "losses": 1,
+          "net": 11,
+          "pairs": 1616,
+          "ci95_pp": [
+            0.24752475247524752,
+            1.1757425742574257
+          ]
+        }
+      }
+    },
+    "width": {
+      "exact": {
+        "start": {
+          "observations": 16160,
+          "gained": 115,
+          "lost": 100,
+          "retained": 13688,
+          "absent": 2257
+        },
+        "pool": {
+          "observations": 3232,
+          "gained": 7,
+          "lost": 11,
+          "retained": 2926,
+          "absent": 288
+        },
+        "chosen": {
+          "observations": 3232,
+          "gained": 32,
+          "lost": 30,
+          "retained": 2796,
+          "absent": 374
+        },
+        "missing_in_both_draws": [
+          67,
+          63
+        ],
+        "pooled_ten_percent": 87.74752475247524,
+        "deep_minus_short": {
+          "delta_pp": 0.06188118811881188,
+          "gains": 32,
+          "losses": 30,
+          "net": 2,
+          "pairs": 3232,
+          "ci95_pp": [
+            -0.4331683168316832,
+            0.5878712871287128
+          ]
+        },
+        "ten_minus_deep": {
+          "delta_pp": 0.24752475247524752,
+          "gains": 53,
+          "losses": 45,
+          "net": 8,
+          "pairs": 3232,
+          "ci95_pp": [
+            -0.49504950495049505,
+            0.9900990099009901
+          ]
+        }
+      },
+      "strict": {
+        "start": {
+          "observations": 16160,
+          "gained": 113,
+          "lost": 108,
+          "retained": 14617,
+          "absent": 1322
+        },
+        "pool": {
+          "observations": 3232,
+          "gained": 8,
+          "lost": 8,
+          "retained": 3070,
+          "absent": 146
+        },
+        "chosen": {
+          "observations": 3232,
+          "gained": 13,
+          "lost": 14,
+          "retained": 3021,
+          "absent": 184
+        },
+        "missing_in_both_draws": [
+          34,
+          32
+        ],
+        "pooled_ten_percent": 94.55445544554455,
+        "deep_minus_short": {
+          "delta_pp": -0.03094059405940594,
+          "gains": 13,
+          "losses": 14,
+          "net": -1,
+          "pairs": 3232,
+          "ci95_pp": [
+            -0.3094059405940594,
+            0.24752475247524752
+          ]
+        },
+        "ten_minus_deep": {
+          "delta_pp": 0.6806930693069307,
+          "gains": 33,
+          "losses": 11,
+          "net": 22,
+          "pairs": 3232,
+          "ci95_pp": [
+            0.24752475247524752,
+            1.1448019801980198
+          ]
+        }
+      }
+    },
+    "opposed": {
+      "exact": {
+        "start": {
+          "observations": 16160,
+          "gained": 121,
+          "lost": 111,
+          "retained": 13615,
+          "absent": 2313
+        },
+        "pool": {
+          "observations": 3232,
+          "gained": 3,
+          "lost": 23,
+          "retained": 2902,
+          "absent": 304
+        },
+        "chosen": {
+          "observations": 3232,
+          "gained": 27,
+          "lost": 31,
+          "retained": 2795,
+          "absent": 379
+        },
+        "missing_in_both_draws": [
+          68,
+          67
+        ],
+        "pooled_ten_percent": 87.68564356435643,
+        "deep_minus_short": {
+          "delta_pp": -0.12376237623762376,
+          "gains": 27,
+          "losses": 31,
+          "net": -4,
+          "pairs": 3232,
+          "ci95_pp": [
+            -0.6497524752475248,
+            0.3712871287128713
+          ]
+        },
+        "ten_minus_deep": {
+          "delta_pp": 0.3712871287128713,
+          "gains": 44,
+          "losses": 32,
+          "net": 12,
+          "pairs": 3232,
+          "ci95_pp": [
+            -0.3101794554455439,
+            1.051980198019802
+          ]
+        }
+      },
+      "strict": {
+        "start": {
+          "observations": 16160,
+          "gained": 119,
+          "lost": 118,
+          "retained": 14556,
+          "absent": 1367
+        },
+        "pool": {
+          "observations": 3232,
+          "gained": 4,
+          "lost": 20,
+          "retained": 3046,
+          "absent": 162
+        },
+        "chosen": {
+          "observations": 3232,
+          "gained": 7,
+          "lost": 16,
+          "retained": 3010,
+          "absent": 199
+        },
+        "missing_in_both_draws": [
+          37,
+          35
+        ],
+        "pooled_ten_percent": 94.18316831683168,
+        "deep_minus_short": {
+          "delta_pp": -0.27846534653465344,
+          "gains": 7,
+          "losses": 16,
+          "net": -9,
+          "pairs": 3232,
+          "ci95_pp": [
+            -0.6497524752475248,
+            0.03094059405940594
+          ]
+        },
+        "ten_minus_deep": {
+          "delta_pp": 0.8353960396039605,
+          "gains": 35,
+          "losses": 8,
+          "net": 27,
+          "pairs": 3232,
+          "ci95_pp": [
+            0.34034653465346537,
+            1.3613861386138615
+          ]
+        }
+      }
+    }
+  },
+  "opposed_minus_serial_available": {
+    "exact": {
+      "delta_pp": -1.8254950495049505,
+      "gains": 46,
+      "losses": 105,
+      "net": -59,
+      "pairs": 3232,
+      "ci95_pp": [
+        -3.125,
+        -0.5878712871287128
+      ]
+    },
+    "strict": {
+      "delta_pp": -1.9801980198019802,
+      "gains": 21,
+      "losses": 85,
+      "net": -64,
+      "pairs": 3232,
+      "ci95_pp": [
+        -3.094059405940594,
+        -0.9282178217821782
+      ]
+    }
+  },
+  "notes": [
+    "At matched starts, exactness can change within a trajectory, within a set of five and after selection. Counts pool draws and fits. Intervals use puzzles as the unit.",
+    "The ten-start diagnostic pools the two recorded draws at 168 descents and chooses the raw minimum of all ten terminal energies for each fit. Compare to the mean of the two five-start draws at 336. This comparison spends five extra energy reads. The combined selector was chosen after seeing scores. No new solve or timing."
+  ]
+}
