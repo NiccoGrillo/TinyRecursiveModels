@@ -1,0 +1,67 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-effects-b13627e",
+  "base_revision": "b13627e5372bdab8879eacb8642138ba4f33bcaa",
+  "package": "eval1.tgz",
+  "package_sha": "4e7a3f57163e9403888f1eb7c2ed6fec27ceb905bea7ad5d6150b72b65231f40",
+  "jobs": {
+    "9610563": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 870,
+      "start_utc": "2026-12-19T01:26:24",
+      "end_utc": "2026-12-19T01:40:54",
+      "cap_minutes": 60,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9610564": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 842,
+      "start_utc": "2026-12-19T01:26:24",
+      "end_utc": "2026-12-19T01:40:26",
+      "cap_minutes": 60,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9610565": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 868,
+      "start_utc": "2026-12-19T01:26:24",
+      "end_utc": "2026-12-19T01:40:52",
+      "cap_minutes": 60,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9610566": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 870,
+      "start_utc": "2026-12-19T01:26:24",
+      "end_utc": "2026-12-19T01:40:54",
+      "cap_minutes": 60,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9610567": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 842,
+      "start_utc": "2026-12-19T01:26:24",
+      "end_utc": "2026-12-19T01:40:26",
+      "cap_minutes": 60,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9610563/evaluate.json.gz": "evaluate-0.json.gz",
+    "9610564/evaluate.json.gz": "evaluate-1.json.gz",
+    "9610565/evaluate.json.gz": "evaluate-2.json.gz",
+    "9610566/evaluate.json.gz": "evaluate-3.json.gz",
+    "9610567/evaluate.json.gz": "evaluate-4.json.gz"
+  },
+  "hashes": {
+    "evaluate-0.json.gz": "c867507efd9c3522de3fa30fa8b47e59c50487b3d3800d7ecd2a5883fb100452",
+    "evaluate-1.json.gz": "64e7465df81cea29dcaab4c0f1ffdc6976c630c6aeda6ce531b0624dd64c4368",
+    "evaluate-2.json.gz": "f5d8fe35b3d8a755aaf8e3dd0fbee49eb22151cae274eeeacd2213318296d80f",
+    "evaluate-3.json.gz": "2fa33e95de9144c22c221d6a8c8b351c850fa78d03bc26beb5df4e32b7f1e55e",
+    "evaluate-4.json.gz": "823596cfcee2764ce6dec7f9ab8cba47cca2d1a80f355135b1b065215e0b7219"
+  }
+}

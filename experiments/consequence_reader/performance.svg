@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="555" viewBox="0 0 1060 555">
+<title>Whole grids solved at measured cost</title>
+<rect width="1060" height="555" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="26.00" y="35.00" font-size="22" fill="#14394e" font-weight="700" text-anchor="start">Whole grids solved at measured cost</text>
+<text x="26.00" y="63.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="start">Standalone runs on one GH200    /    80 waves of 1,024 puzzles    /    Original reader seed 17 and new reader seed 101</text>
+<text x="96.00" y="98.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="start">Whole grids solved (%)</text>
+<path d="M96.00 305.00 L476.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<path d="M96.00 113.00 L96.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="86.00" y="310.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">95.625</text>
+<text x="96.00" y="329.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">211.359</text>
+<path d="M96.00 257.00 L476.00 257.00" stroke="#d8e2e7" stroke-width="1"/>
+<path d="M191.00 113.00 L191.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="86.00" y="262.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">95.643</text>
+<text x="191.00" y="329.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">211.738</text>
+<path d="M96.00 209.00 L476.00 209.00" stroke="#d8e2e7" stroke-width="1"/>
+<path d="M286.00 113.00 L286.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="86.00" y="214.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">95.660</text>
+<text x="286.00" y="329.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">212.116</text>
+<path d="M96.00 161.00 L476.00 161.00" stroke="#d8e2e7" stroke-width="1"/>
+<path d="M381.00 113.00 L381.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="86.00" y="166.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">95.678</text>
+<text x="381.00" y="329.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">212.495</text>
+<path d="M96.00 113.00 L476.00 113.00" stroke="#d8e2e7" stroke-width="1"/>
+<path d="M476.00 113.00 L476.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="86.00" y="118.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">95.696</text>
+<text x="476.00" y="329.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">212.873</text>
+<text x="286.00" y="358.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="middle">Billion matrix multiply-accumulates per puzzle</text>
+<circle cx="436.79" cy="262.00" r="10" fill="none" stroke="#14394e" stroke-width="2.5"/>
+<circle cx="381.51" cy="139.43" r="6" fill="none" stroke="#007365" stroke-width="2.5"/>
+<circle cx="265.90" cy="132.81" r="9" fill="none" stroke="#8857a2" stroke-width="2.5"/>
+<circle cx="436.59" cy="285.19" r="7" fill="none" stroke="#af4c23" stroke-width="2.5"/>
+<circle cx="135.21" cy="156.00" r="5" fill="none" stroke="#2277ac" stroke-width="2.5"/>
+<text x="617.00" y="98.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="start">Whole grids solved (%)</text>
+<path d="M617.00 305.00 L997.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<path d="M617.00 113.00 L617.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="607.00" y="310.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">95.625</text>
+<text x="617.00" y="329.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">5.646</text>
+<path d="M617.00 257.00 L997.00 257.00" stroke="#d8e2e7" stroke-width="1"/>
+<path d="M712.00 113.00 L712.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="607.00" y="262.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">95.643</text>
+<text x="712.00" y="329.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">5.660</text>
+<path d="M617.00 209.00 L997.00 209.00" stroke="#d8e2e7" stroke-width="1"/>
+<path d="M807.00 113.00 L807.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="607.00" y="214.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">95.660</text>
+<text x="807.00" y="329.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">5.675</text>
+<path d="M617.00 161.00 L997.00 161.00" stroke="#d8e2e7" stroke-width="1"/>
+<path d="M902.00 113.00 L902.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="607.00" y="166.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">95.678</text>
+<text x="902.00" y="329.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">5.689</text>
+<path d="M617.00 113.00 L997.00 113.00" stroke="#d8e2e7" stroke-width="1"/>
+<path d="M997.00 113.00 L997.00 305.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="607.00" y="118.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="end">95.696</text>
+<text x="997.00" y="329.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">5.703</text>
+<text x="807.00" y="358.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="middle">Seconds per 1,024 puzzles</text>
+<circle cx="861.51" cy="262.00" r="10" fill="none" stroke="#14394e" stroke-width="2.5"/>
+<circle cx="870.25" cy="139.43" r="6" fill="none" stroke="#007365" stroke-width="2.5"/>
+<circle cx="791.38" cy="132.81" r="9" fill="none" stroke="#8857a2" stroke-width="2.5"/>
+<circle cx="957.79" cy="285.19" r="7" fill="none" stroke="#af4c23" stroke-width="2.5"/>
+<circle cx="656.21" cy="156.00" r="5" fill="none" stroke="#2277ac" stroke-width="2.5"/>
+<circle cx="33.00" cy="403.00" r="5" fill="#14394e" stroke="#14394e" stroke-width="2.5"/>
+<text x="46.00" y="408.00" font-size="14" fill="#14394e" font-weight="700" text-anchor="start">Unchanged second trial</text>
+<text x="26.00" y="433.00" font-size="14" fill="#14394e" font-weight="400" text-anchor="start">95.641%   /   212.72G   /   5.683s</text>
+<circle cx="238.00" cy="403.00" r="5" fill="#007365" stroke="#007365" stroke-width="2.5"/>
+<text x="251.00" y="408.00" font-size="14" fill="#007365" font-weight="700" text-anchor="start">Paired responses</text>
+<text x="231.00" y="433.00" font-size="14" fill="#14394e" font-weight="400" text-anchor="start">95.686%   /   212.50G   /   5.684s</text>
+<circle cx="443.00" cy="403.00" r="5" fill="#8857a2" stroke="#8857a2" stroke-width="2.5"/>
+<text x="456.00" y="408.00" font-size="14" fill="#8857a2" font-weight="700" text-anchor="start">Guesses only</text>
+<text x="436.00" y="433.00" font-size="14" fill="#14394e" font-weight="400" text-anchor="start">95.688%   /   212.04G   /   5.672s</text>
+<circle cx="648.00" cy="403.00" r="5" fill="#af4c23" stroke="#af4c23" stroke-width="2.5"/>
+<text x="661.00" y="408.00" font-size="14" fill="#af4c23" font-weight="700" text-anchor="start">Different proposer for B</text>
+<text x="641.00" y="433.00" font-size="14" fill="#14394e" font-weight="400" text-anchor="start">95.632%   /   212.72G   /   5.697s</text>
+<circle cx="853.00" cy="403.00" r="5" fill="#2277ac" stroke="#2277ac" stroke-width="2.5"/>
+<text x="866.00" y="408.00" font-size="14" fill="#2277ac" font-weight="700" text-anchor="start">Skip B when A suffices</text>
+<text x="846.00" y="433.00" font-size="14" fill="#14394e" font-weight="400" text-anchor="start">95.680%   /   211.52G   /   5.652s</text>
+<path d="M26.00 460.00 L1034.00 460.00" stroke="#d8e2e7" stroke-width="1"/>
+<text x="26.00" y="493.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="start">Work includes all reader calls and padding to 64 rows. Time includes dispatch, guesses, scoring and returning the answer.</text>
+<text x="26.00" y="518.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="start">The same fitted network supplies both accuracy and cost in each point. Overlapping rings indicate similar measurements.</text>
+</g></svg>

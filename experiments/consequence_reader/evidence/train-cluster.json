@@ -1,0 +1,67 @@
+{
+  "root": "/lus/lfs1aip2/projects/u6aag/trm-residual/niccogrillo.u6aag/ph-effects-b13627e",
+  "base_revision": "b13627e5372bdab8879eacb8642138ba4f33bcaa",
+  "package": "fit1.tgz",
+  "package_sha": "f95e2b7059a897d31d1490b36a7d92eb95339b5a3719ef293c3fa10e4f9ba70b",
+  "jobs": {
+    "9610318": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 447,
+      "start_utc": "2026-12-19T01:17:29",
+      "end_utc": "2026-12-19T01:24:56",
+      "cap_minutes": 60,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9610323": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 441,
+      "start_utc": "2026-12-19T01:17:29",
+      "end_utc": "2026-12-19T01:24:50",
+      "cap_minutes": 60,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9610324": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 438,
+      "start_utc": "2026-12-19T01:17:29",
+      "end_utc": "2026-12-19T01:24:47",
+      "cap_minutes": 60,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9610325": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 440,
+      "start_utc": "2026-12-19T01:17:29",
+      "end_utc": "2026-12-19T01:24:49",
+      "cap_minutes": 60,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    },
+    "9610326": {
+      "state": "COMPLETED",
+      "code": "0:0",
+      "allocated_seconds": 437,
+      "start_utc": "2026-12-19T01:17:29",
+      "end_utc": "2026-12-19T01:24:46",
+      "cap_minutes": 60,
+      "allocation": "billing=72,cpu=72,gres/gpu=1,mem=16G,node=1"
+    }
+  },
+  "raw": {
+    "9610318/train.json": "train-0.json",
+    "9610323/train.json": "train-1.json",
+    "9610324/train.json": "train-2.json",
+    "9610325/train.json": "train-3.json",
+    "9610326/train.json": "train-4.json"
+  },
+  "hashes": {
+    "train-0.json": "04919c2a87a04c762be97604a8e21e01105182128bd2f8f5c3ef2e24d9faff30",
+    "train-1.json": "15a707f81b7626c7fd3836511f05333f4d2b4a38b262cad9e0b0dc0391a08676",
+    "train-2.json": "b5837d7c75db5fff9a008adf31f303da38ccfa22865855b243ee18b4b4105553",
+    "train-3.json": "4256d86041e842f56416afaaa2c3690e00d5c33b4ba00ea620393396d599078b",
+    "train-4.json": "d57c77d0a83a82a84976223d97437a19cb5831f0a78e38c9f8189faf589c69e3"
+  }
+}

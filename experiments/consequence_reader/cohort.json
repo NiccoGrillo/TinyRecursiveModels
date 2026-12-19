@@ -1,0 +1,44 @@
+{
+  "n": 294912,
+  "source_commit": "58942f96baeb572ca3127e2a9e9c70f330783d6b",
+  "source": "ae1510d2af1e5b26d0a8b530b0d71328423931278e4c52b3039503ec26a55b79",
+  "cut": 715317,
+  "prefix": "09ff91ff2b6c765d9b81c426e2b4b6e08fd64e2483f8ae634654beac0c1f1ff6",
+  "controls": "f9e1b33d1a01c329db807e1e0c235e7d3b9da9a8bf873c71b2c4322acbfaf7c0",
+  "control_ids": "55615145224db046537d8cc64b4db5bc5e0082ca7629c4a096fd1057be6567e0",
+  "live": "c4a1cdb041fa055f05000d9d1d82f33045f937a826f23fb5a640414e98e61b5f",
+  "live_ids": "04746ac1b4d7d04ef519901c5086d249f5a4eec98904ba4da561c5adc7f8aa13",
+  "symbol": "153be8ba946a8b1c4b488ac684da2934bb12a1ccff3844e915af95e66300c92f",
+  "symbol_ids": "772e183ecfb62894b59574a6f7d4cee6a8ccdd1735b1163d3f506b83d34ab43a",
+  "previous": "90691401532fb75ce32fe68785c7865161f9ea5bfe55cc7dcb2b9400080df021",
+  "prior_ids": "b8e6c34ddb4850c7332f1a9bd1dd9e9e3c08205120ed90f404aefd89a550be81",
+  "generator": "832c651ead26cff640e60cffc41fdc861c44f3c2b274c50df63687b8ca705d87",
+  "salt": "guided-consequences/v1/",
+  "enumerator": "0f3795059540032af2798dd020eeb0e7883f5ee0b0874b2cebb8d7f31023ba37",
+  "ids": "6957bacfb1cf8cf9285b0174dfefbe62130fcdcb32f0356d09d03dde0a6190ad",
+  "replication": "e80d4e2b15d8280bb6cc1a5c7cd402fe62c96efdc9119b522b92cd78f15f875a",
+  "replica_ids": "22b83c8d9d88d8b79ebb6844e923e4fcc18322b32af9756ca5e7a42f2b546b01",
+  "previous_repair": "9ed6e4b40f56ba2eca1017f40b0fcc67475514da05a8336caf93075fc31e0bf7",
+  "prior_repair_ids": "86fb609a2c560fe8ab03a888e2d23eca81d227fc699f8c87f39bd7cc45eac431",
+  "order": "a880990ddd8b2cc52967e8aa1988072e206686b851158ea7da919fee1165fc0f",
+  "sizes": {
+    "train": 196608,
+    "cal": 16384,
+    "test": 81920
+  },
+  "files": {
+    "train": "6ea14fec339a09f801c212b1c865ebc69d83416c77d4943bf5b800a663a9a189",
+    "cal": "c4617b2d895e4fe55f76009f5ba4258cd491975815dbf99702f4b8b31c3854d0",
+    "test": "c60a1032811a5767a9294ab53de70d468837935286d87d3e7b80f7baa915c70c"
+  },
+  "families": {
+    "puzzles4_forum_hardest_1905": 143504,
+    "01_file1": 69438,
+    "puzzles1_unbiased": 68406,
+    "puzzles0_kaggle": 6771,
+    "puzzles2_17_clue": 3246,
+    "puzzles5_forum_hardest_1905_11+": 3413,
+    "puzzles3_magictour_top1465": 107,
+    "puzzles6_forum_hardest_1106": 27
+  }
+}

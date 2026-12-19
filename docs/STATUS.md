@@ -1,5 +1,11 @@
 # Status
 
+## 19 December 2026 · Earlier Sudoku recovery, no final gain
+
+[Six-page explanation](parallel_hypotheses/notebook.pdf) · [Study and cost](../experiments/consequence_reader/README.md) · [Handoff](parallel_hypotheses/STATUS.md)
+
+The new reader used the outcomes of two first-round guesses. It gained 99 immediate solves on average over a matched reader without those outcomes among 11,206 common failures. By the end on all 81,920 puzzles, the rival had caught up. Final solves were 95.667% versus 95.668%. The primary failed. A simpler conditional schedule gained 32 solves over the prior frozen policy by reallocating steps. Testing a saved alternative later requires new puzzles. Fourteen GH200 jobs completed, 7,151 GPU-seconds, longest 870 seconds, peak five. Independent reviews and 96 offline tests checked the results. The historical 896 remain sealed.
+
 ## 18 December 2026 · Temporary clues for frozen TRM
 
 [Six-page explanation](parallel_hypotheses/notebook.pdf) · [Study, comparisons and cost](../experiments/recurrent_repair/README.md) · [Handoff](parallel_hypotheses/STATUS.md)

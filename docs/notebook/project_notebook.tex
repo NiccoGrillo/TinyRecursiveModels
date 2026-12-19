@@ -37,7 +37,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\sffamily\small\color{muted}TRM \textbar\ Living project guide}
-\fancyhead[R]{\sffamily\small\color{muted}18 December 2026}
+\fancyhead[R]{\sffamily\small\color{muted}19 December 2026}
 \fancyfoot[L]{\sffamily\footnotesize Version 3.1 \textbar\ Evidence and hypotheses kept separate}
 \fancyfoot[R]{\sffamily\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -51,7 +51,7 @@
 {\Large Learning residuals and coordinating their influence on recurrent reasoning\par}
 \vspace{8mm}
 \textbf{Version 3.1 --- design dated 20 November 2026.}\\
-Mixing study through 27 November 2026. Related studies updated 18 December 2026.\\
+Mixing study through 27 November 2026. Related studies updated 19 December 2026.\\
 Repository: \href{https://github.com/NiccoGrillo/TinyRecursiveModels}{NiccoGrillo/TinyRecursiveModels}.\\
 Previous guide \code{ff7c125}. Historical pilot report \code{98689fb}.
 
@@ -624,9 +624,9 @@ The previous self-contained 60-page document is preserved as
 
 Detailed run commands remain in \repo{docs/EXPERIMENTS.md}{EXPERIMENTS.md} and \repo{docs/PILOT.md}{PILOT.md}. The optional clock protocol remains in \repo{docs/NEXT_EXPERIMENT.md}{NEXT\_EXPERIMENT.md}. The evidence log is \repo{docs/STATUS.md}{STATUS.md}. Source/data hashes and raw-result caveats are retained there and in the archive. The upstream MIT attribution is unchanged.
 
-\textbf{Related studies, 18 December 2026.} A small recurrent network learned to suggest temporary clues to two copies of a frozen TRM. Guiding two rounds raised exact Sudoku solves from 93.78\% to 95.54\% on 49,152 puzzles. On 32,768 further puzzles, the second copy earned 0.52 points even after returning its cost to a single-copy rival. Using just the latest probabilities was competitive. Learning from the consequences of failed guesses remains open. These are internal training-file splits.
+\textbf{Related studies, 19 December 2026.} Learned temporary clues for two copies of a frozen TRM raised Sudoku accuracy from 93.78\% to 95.54\% on 49,152 puzzles. A new network read the outcomes of both attempts to propose the next clues. It gained 99 immediate solves on average over a matched rival that knew only the guesses. After more search they solved 95.667\% and 95.668\% of 81,920 fresh puzzles. All are internal training-file splits.
 
-\textbf{Related study, 4 December 2026.} Released FPRM and TRM checkpoints showed late Sudoku revisions. Editing a confidently wrong FPRM cell disrupted its natural recovery. A trained symbol-conditioned readout matched native eight-macro TRM on 194 of 256 replication boards, while sixteen native macros solved 210. See the \href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/research/parallel-hypotheses/docs/parallel_hypotheses/notebook.pdf}{parallel-hypotheses notebook} for the five temporary clues and the two new tests. The earlier Maze-Hard evidence is in the technical record.
+\textbf{Related study, 4 December 2026.} Released FPRM and TRM checkpoints showed late Sudoku revisions. Editing a confidently wrong FPRM cell disrupted its natural recovery. A trained symbol-conditioned readout matched native eight-macro TRM on 194 of 256 replication boards, while sixteen native macros solved 210. See the \href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/research/parallel-hypotheses/docs/parallel_hypotheses/notebook.pdf}{parallel-hypotheses notebook} for the five clues and the test of earlier recovery. The earlier Maze-Hard evidence is in the technical record.
 
 \subsection{Maintenance rule}
 This guide should explain the current architecture once, with current decisions before history. Future results should update the evidence table, interpretation and next decision, rather than prepend another long research session. Preserve stable experiment IDs and old protocols in their runbooks/archive. Keep source and PDF synchronized, distinguish claims from measurements, and visually check the rebuilt PDF.

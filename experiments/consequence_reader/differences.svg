@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="700" viewBox="0 0 1060 700">
+<title>What did the paired responses add to the final solve rate?</title>
+<rect width="1060" height="700" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="26.00" y="35.00" font-size="22" fill="#14394e" font-weight="700" text-anchor="start">What did the paired responses add to the final solve rate?</text>
+<text x="26.00" y="64.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="start">Paired reader 95.667%    /    81,920 fresh Sudoku puzzles    /    Average of three fits    /    First three rows are primary</text>
+<text x="30.00" y="104.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="start">Comparison policy</text>
+<text x="370.00" y="104.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="middle">Solved</text>
+<text x="607.00" y="104.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="middle">Paired reader minus rival, points</text>
+<text x="912.00" y="104.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="middle">Difference and 95% interval</text>
+<rect x="22" y="116" width="1016" height="102" rx="3" fill="#e8f4f0"/>
+<rect x="22" y="218" width="1016" height="34" rx="3" fill="#f2f6f8"/>
+<rect x="22" y="286" width="1016" height="34" rx="3" fill="#f2f6f8"/>
+<rect x="22" y="354" width="1016" height="34" rx="3" fill="#f2f6f8"/>
+<rect x="22" y="422" width="1016" height="34" rx="3" fill="#f2f6f8"/>
+<rect x="22" y="490" width="1016" height="34" rx="3" fill="#f2f6f8"/>
+<rect x="22" y="558" width="1016" height="34" rx="3" fill="#f2f6f8"/>
+<path d="M451.00 116.00 L451.00 592.00" stroke="#d7dfe3" stroke-width="1"/>
+<text x="451.00" y="614.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">-0.5</text>
+<path d="M529.00 116.00 L529.00 592.00" stroke="#d7dfe3" stroke-width="1"/>
+<text x="529.00" y="614.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">-0.25</text>
+<path d="M607.00 116.00 L607.00 592.00" stroke="#506a7b" stroke-width="1"/>
+<text x="607.00" y="614.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">0</text>
+<path d="M685.00 116.00 L685.00 592.00" stroke="#d7dfe3" stroke-width="1"/>
+<text x="685.00" y="614.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">0.25</text>
+<path d="M763.00 116.00 L763.00 592.00" stroke="#d7dfe3" stroke-width="1"/>
+<text x="763.00" y="614.00" font-size="14" fill="#506a7b" font-weight="400" text-anchor="middle">0.5</text>
+<text x="30.00" y="138.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="start">Unchanged second trial</text>
+<text x="370.00" y="138.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.641%</text>
+<path d="M594.05 133.00 L635.82 133.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="615.25" cy="133.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="138.00" font-size="15" fill="#506a7b" font-weight="700" text-anchor="middle">+0.026   [-0.042, +0.092]</text>
+<text x="30.00" y="172.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="start">Guesses only</text>
+<text x="370.00" y="172.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.668%</text>
+<path d="M592.78 167.00 L620.96 167.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="606.75" cy="167.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="172.00" font-size="15" fill="#506a7b" font-weight="700" text-anchor="middle">-0.001   [-0.046, +0.045]</text>
+<text x="30.00" y="206.00" font-size="15" fill="#14394e" font-weight="700" text-anchor="start">Guesses and two synthetic views</text>
+<text x="370.00" y="206.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.673%</text>
+<path d="M591.26 201.00 L619.31 201.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="605.35" cy="201.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="206.00" font-size="15" fill="#506a7b" font-weight="700" text-anchor="middle">-0.005   [-0.050, +0.039]</text>
+<text x="30.00" y="240.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Only A’s response</text>
+<text x="370.00" y="240.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.641%</text>
+<path d="M603.57 235.00 L626.68 235.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="615.12" cy="235.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="240.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="middle">+0.026   [-0.011, +0.063]</text>
+<text x="30.00" y="274.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Only B’s response</text>
+<text x="370.00" y="274.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.648%</text>
+<path d="M602.56 269.00 L623.63 269.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="612.97" cy="269.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="274.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="middle">+0.019   [-0.014, +0.053]</text>
+<text x="30.00" y="308.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Select one response</text>
+<text x="370.00" y="308.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.655%</text>
+<path d="M599.00 303.00 L622.36 303.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="610.81" cy="303.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="308.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="middle">+0.012   [-0.026, +0.049]</text>
+<text x="30.00" y="342.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Average responses</text>
+<text x="370.00" y="342.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.633%</text>
+<path d="M604.59 337.00 L630.36 337.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="617.66" cy="337.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="342.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="middle">+0.034   [-0.008, +0.075]</text>
+<text x="30.00" y="376.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Higher and lower value per digit</text>
+<text x="370.00" y="376.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.657%</text>
+<path d="M596.72 371.00 L623.12 371.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="610.17" cy="371.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="376.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="middle">+0.010   [-0.033, +0.052]</text>
+<text x="30.00" y="410.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Random assignment during fitting</text>
+<text x="370.00" y="410.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.664%</text>
+<path d="M598.24 405.00 L617.79 405.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="608.02" cy="405.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="410.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="middle">+0.003   [-0.028, +0.035]</text>
+<text x="30.00" y="444.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Swap responses after fitting</text>
+<text x="370.00" y="444.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.668%</text>
+<path d="M597.73 439.00 L615.76 439.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="606.75" cy="439.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="444.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="middle">-0.001   [-0.030, +0.028]</text>
+<text x="30.00" y="478.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Combine only at the end</text>
+<text x="370.00" y="478.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.654%</text>
+<path d="M598.75 473.00 L623.76 473.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="611.06" cy="473.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="478.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="middle">+0.013   [-0.026, +0.054]</text>
+<text x="30.00" y="512.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Forbid repeats</text>
+<text x="370.00" y="512.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.239%</text>
+<path d="M718.72 507.00 L762.77 507.00" stroke="#007365" stroke-width="3"/>
+<circle cx="740.55" cy="507.00" r="4" fill="#007365" stroke="#007365" stroke-width="2.5"/>
+<text x="913.00" y="512.00" font-size="15" fill="#007365" font-weight="400" text-anchor="middle">+0.428   [+0.358, +0.499]</text>
+<text x="30.00" y="546.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Different proposer for B</text>
+<text x="370.00" y="546.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.632%</text>
+<path d="M596.08 541.00 L640.26 541.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="617.92" cy="541.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="546.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="middle">+0.035   [-0.035, +0.107]</text>
+<text x="30.00" y="580.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="start">Skip B when A suffices</text>
+<text x="370.00" y="580.00" font-size="15" fill="#14394e" font-weight="400" text-anchor="middle">95.680%</text>
+<path d="M582.37 575.00 L623.38 575.00" stroke="#506a7b" stroke-width="3"/>
+<circle cx="603.06" cy="575.00" r="4" fill="#506a7b" stroke="#506a7b" stroke-width="2.5"/>
+<text x="913.00" y="580.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="middle">-0.013   [-0.079, +0.052]</text>
+<text x="26.00" y="652.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="start">Positive differences favor the paired reader. Intervals use 10,000 paired resamples of 80 waves.</text>
+<text x="26.00" y="676.00" font-size="15" fill="#506a7b" font-weight="400" text-anchor="start">Green requires a positive lower bound and gains in every fit. Orange applies the same test to a loss.</text>
+</g></svg>
