@@ -1,0 +1,6 @@
+9642494 audit1 15 audit
+9642615 train1 240 fit exchange 17 9642494
+9642619 train1 240 fit private 17 9642494
+9642646 train1 240 fit exchange 53 9642494
+9642647 train1 240 fit private 53 9642494
+9643102 audit2 20 audit

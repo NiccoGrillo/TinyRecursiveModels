@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{What I would bet on.}{Learn which guesses to try and when to reuse them. On fresh internal Sudoku puzzles, repeating a proposal and balancing work across puzzles together raised accuracy from 96.12\% to \textbf{96.39\%}. Pages 2--6 show what each change bought. On Maze-Hard, ordinary continued training improved valid routes from 95.68\% to \textbf{96.06\%}. Our new architectures fell behind. Pages 7--14 explain why.}
+\note{The next test.}{Reusing guesses helped on Sudoku (pages 2--6). On Maze, ordinary training beat our attempts to merge solutions (pages 7--12). Now we keep every attempt alive. Each predicts what it will believe six steps later. Can other attempts learn from where it was surprised? Pages 13--14 explain the comparison with equally deep private attempts.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -349,76 +349,81 @@ How? The average attempt got worse, from 93.07\% to 92.45\% strict. Sets of five
 \note{Could we just swap scorers?}{Freeze the release's five states and answers. Let the continued model measure their energies. Strict accuracy fell to 95.23\%. On 407 sets with only one valid answer, the original scorer found it 224 times. The new scorers managed 189 and 168. On their own models' attempts the order reversed. Keep generation and scoring together.}
 \pagefoot{\recordfile{maze_transfer/README.md}{First test}\quad\textbullet\quad\recordfile{energy_transfer/README.md}{Confirmation and scoring}\quad\textbullet\quad\recordfile{energy_transfer/evidence/switches.json}{Individual decisions}}
 \newpage
-\startpage{THE NEW ARCHITECTURE}{Keep nine attempts. Learn a tenth.}
-On the earlier 808 Maze-Hard puzzles, ten serial starts of 168 steps included the reference answer on 751 mazes. Five continued starts and five released starts contained it on 758 or 761, depending on how we paired the draws. Keeping only the winner from each solver cut the average ceiling from 94.00\% to 91.09\%.
+\startpage{WHAT WENT WRONG}{Can nine guesses teach us a tenth?}
+A plausible solution was to leave nine attempts untouched and train a second model to read them. It would have the freedom to combine partial routes, even if every complete route failed. A separate judge would choose the final answer. We tried this approach before changing the solver itself.
 
-\textbf{Why use a common judge?} On maze 621 the release found the exact route with an energy of 596.67. Five failed attempts from the other solver scored between 532 and 536. Lower is better within each solver, but the scales differ. We need a fair way to compare all ten.
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth,
- b/.style={rounded corners=3pt,align=center,minimum height=.86cm,inner sep=5pt,fill=mist},
- a/.style={->,semithick,draw=quiet}]
-\node[b] (p) at (1.14,0) {Five continued\\four released};
-\node[b,fill=mint] (x) at (4.38,.96) {Eight snapshots\\per attempt};
-\node[b,fill=peach] (y) at (4.38,-.96) {Nine complete\\answers};
-\node[b,fill=mint] (z) at (7.95,.96) {Recurrent reader\\new answer};
-\node[b] (q) at (11.41,0) {Judge all ten\\return one};
-\draw[a] (p.east)--(x.west);\draw[a] (p.east)--(y.west);
-\draw[a] (x)--(z);\draw[a] (z.east)--(q.west);
-\draw[a] (y.east)--(9.32,-.96)--(q.west);
-\end{tikzpicture}
-\end{center}
-\vspace{-5pt}
-\sub{What the reader can see}
-Run each attempt for 168 steps. Record the six token probabilities and the most likely token at each square after steps 7, 14, 21, 42, 63, 84, 126 and 168. All nine attempts run independently. The reader can change its own conclusion. It cannot disturb any of the nine.
+\sub{What the reader saw}
+Each attempt ran for 168 steps. At eight times we saved each square's six probabilities and its most likely symbol. A 128-number memory at each square learned which of the nine histories to read, or to skip them all. Two attention layers then let squares exchange information. After eight rounds the reader proposed a complete route. It could disagree with all nine.
 
-\textbf{One square at one time.} Imagine three guesses of a path rising from 0.1 to 0.9 and six at 0.1 throughout. Majority vote stays negative. The reader gets all nine probabilities, their changes, the hard votes and how each differs from the group. A learned summary also tells it how that attempt is behaving elsewhere.
+\textbf{The problem with teaching it.} On the original 1,000 training mazes the solvers made only 15 mistakes in 20,000 attempts. To create errors we used earlier snapshots and attempts in different orientations, always grading in the original frame. In the last 100 batches per fit the reader supplied a missing reference answer in 148 of 241 cases. On fresh mazes it supplied \bad{zero out of 886} across two fits and two draws. Those 886 observations came from 264 distinct layouts.
 
-\textbf{One round.} A 128-number memory at each square starts from the puzzle. It queries the nine local records and a tenth option to ignore them all. A weighted message updates that square. Two attention blocks then share information across the board. The new memory asks the next question. Repeat with the same weights across all eight times. The final decoder can name a token none of the nine proposed.
-
-\textbf{What is different from earlier work?} PaCoRe passes compact conclusions to later attempts. Here we retain the full answers and read how each position changed. We train a rival that sees only the final snapshot.
-
-\pagefoot{\recordfile{trajectory_reader/reader.py}{Reader equations in code}\quad\textbullet\quad\solverfile{evidence/mixed_pool.json}{Original mixed attempts}\quad\textbullet\quad\href{https://arxiv.org/html/2601.05593v1\#S2.SS1}{PaCoRe, Section 2}}
-\newpage
-\startpage{TEACHING THE READER}{Where do the wrong answers come from?}
-The frozen solvers have seen all 1,000 training mazes. In 20,000 ordinary attempts of 168 steps they made just 15 errors. Showing the reader ten identical correct answers would mostly teach it to copy.
-
-\sub{Produce mistakes without adding training puzzles}
-For every training maze each solver makes ten ordinary attempts and two in each of seven other orientations. Map each prediction back. Only about 12\% of these reoriented predictions match the preferred answer. We also sometimes stop an attempt early. Use the original reference as the only target.
-
-Each example draws ten distinct runs, five per solver. The reader gets nine in shuffled order. The model sees no solver name, rotation ID, energy or route check. Train each network twice, for 6,000 batches of 12 per fit.
-
-\textbf{Make an answer.} The reader predicts a complete board after every snapshot. Its loss is the final cross-entropy plus half a weighted average over earlier predictions, emphasizing later rounds. A position gets weight $1+16e+8d$, where $e$ is the fraction of terminal votes that are wrong and $d$ is one if the votes disagree. This still rewards correcting a unanimous mistake.
-
-\textbf{Pick an answer.} A separate judge sees the original puzzle, a candidate and the vote frequencies at every position. It applies the same two blocks of local convolution and global attention to each candidate. Training rewards detecting local errors, recognizing exact boards and assigning probability to correct candidates. When all ten are wrong, the first two signals still teach it. The judge trains on independent attempts only.
-
-\sub{Did the reader supply what was missing?}
-In the last 100 batches per fit, no exact answer was present in 241 sets. The reader supplied one in \textbf{148}. On 4,000 new mazes, the equivalent count was \textbf{zero out of 886} observations across two fits and two draws. Those missing sets spanned 264 distinct mazes. Even allowing any strict shortest route, it supplied none in the 436 observations that lacked one.
-
-\note{The strongest objection.}{Even at our earliest training cutoff of 14 steps the ordinary attempts were already over 99\% exact. Mistakes caused by reorientation on familiar puzzles may be quite different from mistakes on new ones.}
-\pagefoot{\recordfile{trajectory_reader/DATA.md}{Training attempts}\quad\textbullet\quad\recordfile{trajectory_reader/ranker.py}{Judge}\quad\textbullet\quad\recordfile{trajectory_reader/evidence/diagnostics.json}{Training versus transfer}}
-\newpage
-\startpage{RESULTS ON 4,000 FRESH MAZES}{The extra guess helped as a vote}
-We evaluated all policies on the same independent attempts. The full reader had to beat seven rivals. It beat two, including a reader that saw only the puzzle. It fell short against the strongest ones.
 \begin{center}\small
 \begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-What supplies the answer & Exact & Strict shortest & ms per maze\\\midrule
+On 4,000 new mazes & Exact & Strict shortest & ms per maze\\\midrule
 Five continued attempts, by energy & 89.10\% & 95.06\% & 109\\
 \ok{Ten continued, by energy} & \ok{89.69\%} & \ok{95.91\%} & 217\\
-Same ten, by trained judge & 88.06\% & 92.73\% & 217\\
-Judge five from each solver & 88.03\% & 92.60\% & 217\\
-Judge nine plus last-snapshot reader & 87.93\% & 92.05\% & 203\\
-Judge nine plus full reader & 88.00\% & 92.31\% & 204\\\bottomrule
+Ten continued, by learned judge & 88.06\% & 92.73\% & 217\\
+Nine plus reader, by learned judge & 88.00\% & 92.31\% & 204\\\bottomrule
 \end{tabular*}
 \end{center}
-Against ten continued attempts by energy, the full reader lost 1.69 points, paired 95\% interval $[-2.31,-1.06]$. Against repeating the last snapshot eight times it gained 0.075 points $[-0.081,+0.231]$. Timing uses separate complete runs in batches of ten on a GH200. Five attempts were faster and more accurate than the reader.
+\textbf{One misleading win.} On maze 309 two attempts matched the reference. The judge chose another. The reader proposed an invalid route, yet its vote shifted the judge to a correct one. Across 16,000 paired cases, allowing the reader to vote helped on 82 and hurt on 28. Allowing its route to win then helped on zero and hurt on 56.
 
-\sub{Two real mazes explain how the vote works}
-On maze 309 all nine original routes were shortest. Two matched the reference. The judge chose another. The reader proposed a route that failed the strict check. Its vote changed the ranking and the judge now picked an exact answer.
+\note{What changed our design.}{Let attempts help each other while they can still change course. Keep the energy scorer. Give all models fresh training layouts, so that they learn from their own mistakes on the real task.}
+\pagefoot{\recordfile{trajectory_reader/README.md}{Reader experiment}\quad\textbullet\quad\recordfile{trajectory_reader/evidence/diagnostics.json}{Individual cases and training counts}}
+\newpage
+\startpage{THE CURRENT ARCHITECTURE}{What can later attempts borrow?}
+Give eight attempts the same puzzle, different initial memories and independent noise. Each keeps solving the entire maze. Every six steps they record what changed at each square. A later group can borrow these records from earlier groups. All groups run in parallel.
 
-On maze 485 all nine were again shortest. Five matched the reference. The new guess scored 7.545, just above the best original score of 7.442. The judge returned it and lost a correct solution.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth,
+ b/.style={rounded corners=3pt,align=center,minimum height=.89cm,inner sep=5pt,fill=mist},
+ a/.style={->,thick,ocean}]
+\node[b,fill=mint,minimum width=2.18cm] (a) at (1.1,0) {\textbf{Path 0}\\ordinary steps};
+\node[b,minimum width=2.23cm] (b) at (4.38,0) {\textbf{Path 1}\\reads 0};
+\node[b,minimum width=2.23cm] (c) at (7.66,0) {\textbf{Paths 2, 3}\\read 0, 1};
+\node[b,minimum width=2.36cm] (d) at (11,0) {\textbf{Paths 4--7}\\read 0--3};
+\draw[a] (a) -- (b);
+\draw[a] (b) -- (c);
+\draw[a] (c) -- (d);
+\node[font=\sffamily\footnotesize,text=quiet] at (6.1,-.82) {Each arrow carries a summary of all groups to its left at the same instant.};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+\sub{Follow one square from step 6 to step 18}
+\textbf{Predict.} At step 6, path 0 predicts an 80\% chance that its own decoder at step 12 will mark this square as part of the route. At 12 the probability is 90\%. Its signed surprise is $0.9-0.8=+0.1$. Path 1 expected 20\% and now says 10\%, a surprise of $-0.1$. These numbers illustrate the computation. Nobody sees the answer.
 
-\textbf{Across 16,000 paired observations}, letting the judge see the extra guess but forbidding it to win gained 82 exact solves and lost 28 against nine alone. Letting it win then gained zero and lost 56. All 13,924 exact guesses from the reader tied an earlier correct answer. The first candidate wins a tie.
+\textbf{Write.} Each path keeps 64 numbers per square. Its current 256-number state, input embedding, six probabilities and a fixed random eight-number vector identify the attempt's situation. A learned gate blends the old record with a proposal from those features, the old record and the six surprises. The implementation uses zero surprise on the first observation.
 
-\note{Decision.}{Keep independent Maze attempts with energy selection. For Sudoku, teach a model which clues to try and when to reuse them. Reward the final grid. The decisive comparison is against the live repeat on page 6 and independent proposers at the same time budget. No such learned advantage has been shown.}
-\pagefoot{\recordfile{trajectory_reader/README.md}{Full comparison and costs}\quad\textbullet\quad\recordfile{trajectory_reader/LOCK.md}{Decision rule}\quad\textbullet\quad\recordfile{trajectory_reader/evidence/diagnostics.json}{Examples}}
+\textbf{Read.} Path 2 reads four summaries of paths 0 and 1. Within one summary each donor supplies a 16-number value $v_j$ and weight $w_j$ between zero and one. For example, with $w=(.8,.2)$ and one value coordinate $(1,-1)$, the message on that coordinate is
+\[
+  \frac{\sum_j w_jv_j}{\sum_j w_j+0.1\,(\text{number of donors})}
+  =\frac{.8-.2}{.8+.2+.2}=.5 .
+\]
+\textbf{Act.} Path 2 gates each summary, combines it with its own record and proposes a direction through a 32-number bottleneck. A second gate controls the size of the move. We preserve the length of its state vector and run six ordinary steps. At 18 the solver sees the consequences and repeats. It may keep pursuing a different route.
+
+\pagefoot{\recordfile{prefix_memory/memory.py}{Memory equations}\quad\textbullet\quad\recordfile{prefix_memory/solver.py}{Loop}\quad\textbullet\quad\href{https://arxiv.org/html/2612.14915v1\#S3.SS2}{Related cross-slot attention, §3.2}}
+\newpage
+\startpage{THE DECISION EXPERIMENT}{Does sharing help as we add paths?}
+Increasing the number of paths from four to eight leaves the first four intact. To see why, fix the model, initial states, noise, arithmetic and depth. At the start the first four match. Each new read by those four depends only on the same four or fewer records. Each next step therefore matches, and so do their final answers.
+
+\textbf{The precise guarantee.} If any of the four solved the maze, the eight still contain a solution. The lowest energy can only decrease. Yet a wrong new route can score even lower and displace the solution. We count new solutions, rescued decisions and lost decisions separately. With twice as many paths we also spend about twice the work. The memory reads $1+2+4=7$ donor records per square at width eight.
+
+\sub{What we train on Isambard}
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lll@{}}\toprule
+Model & Every six steps & What it can use\\\midrule
+Ordinary EBR & Continue descent & Own working state\\
+Private memory & Predict, record, revise & Own history\\
+\ok{Shared memory} & Predict, record, revise & Own and earlier histories\\\bottomrule
+\end{tabular*}
+\end{center}
+All three start from the same published weights. We generated 32,768 additional training layouts with new labels. Each fit draws groups of 1, 2, 4 or 8 attempts, 24 attempts total per update. Each group survives one to four stretches of 42 steps. We train through the last 12, including two memory updates and their consequences. There are 12,000 updates per fit and two seeds per model.
+
+Both memory models learn from every attempt. A quarter of their endpoint loss favors the best \emph{whole} attempt. We also reward accurate forecasts of their own next probability distributions. At inference each attempt gets 168 steps. Return the complete answer with the lowest energy under that model. Grade it only afterwards.
+
+\sub{How the comparison could fail}
+Eight private attempts may already deliver everything we gain. If sharing wins, swap the earlier paths' forecasts while leaving their observations untouched. On page 13 the surprises would become $+0.7$ and $-0.7$. Their mean is still zero. A difference would tell us that pairing the forecasts with the right paths matters.
+
+\note{The test.}{On 8,192 new mazes compare strict shortest routes at width eight. Sharing should beat private memory in both fits, with a paired interval above zero, and beat ordinary continuation. Width 16 tests extrapolation. These are large-data experiments. No accuracy result is available yet.}
+\pagefoot{\recordfile{prefix_memory/LOCK.md}{Protocol and controls}\quad\textbullet\quad\href{https://proceedings.mlr.press/v119/wan20a/wan20a.pdf\#page=5}{Earlier nested widths, §3.3.2}}
 \end{document}

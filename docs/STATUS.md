@@ -1,5 +1,9 @@
 # Status
 
+## 19 December 2026 · Learning from persistent attempts
+
+[Nested memory](../experiments/prefix_memory/README.md) keeps full-length EBR attempts and trains them together on a fresh extension of Maze-Hard. Paths predict their next observation and later groups can use their records. See [the decision experiment](../experiments/prefix_memory/LOCK.md) and pages 13–14 of the [notebook](parallel_hypotheses/notebook.pdf). Compare trained private memory and ordinary continuation on the same inputs. There is no held-out result. See the [launch ledger](parallel_hypotheses/STATUS.md) before resuming.
+
 ## 19 December 2026 · Repeating the proposal on the live state
 
 The [fresh test of two Sudoku trials](../experiments/dual_retry/README.md) passed for restoring earlier state versus an ordinary pair, +0.054 points on the final grid. The same inputs on the current state beat restoration by 0.047 points. The balanced live repeat reached 96.395%, compared with 96.121% for ordinary original pools. That is a descriptive comparison with a small increase in realized work. The [14-page notebook](parallel_hypotheses/notebook.pdf) now covers the results of both domains and the distinction between solver outcomes and clue accuracy. 258 checks passed in the targeted suite.

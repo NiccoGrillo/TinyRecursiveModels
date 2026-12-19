@@ -1,0 +1,143 @@
+{
+  "train": {
+    "seed": 7910737,
+    "excludes": 44056,
+    "sha256": "e999b657cc6ebc17a4eff2e128170757d584d4ee78bc69065c487c265e9b3c4a",
+    "rows": 32768,
+    "vertices": {
+      "mean": 115.03571,
+      "sd": 5.21036,
+      "min": 110,
+      "median": 113.0,
+      "max": 161
+    },
+    "walls": {
+      "mean": 335.40683,
+      "sd": 22.70484,
+      "min": 252,
+      "median": 335.0,
+      "max": 428
+    },
+    "manhattan": {
+      "mean": 19.51172,
+      "sd": 9.62982,
+      "min": 2,
+      "median": 18.0,
+      "max": 57
+    },
+    "turns": {
+      "mean": 48.83847,
+      "sd": 5.63423,
+      "min": 28,
+      "median": 49.0,
+      "max": 75
+    },
+    "log2_shortest_paths": {
+      "mean": 22.21538,
+      "sd": 5.31986,
+      "min": 3.0,
+      "median": 22.0134535360534,
+      "max": 46.891597854402704
+    },
+    "wall_fraction": 0.372674,
+    "unique_shortest": 0,
+    "multiple_shortest": 32768,
+    "all_tied": true,
+    "min_shortest_paths": 8,
+    "max_shortest_paths": 130550187163968
+  },
+  "dev": {
+    "seed": 7910731,
+    "excludes": 76824,
+    "sha256": "6f90d24d5457562623f9459e7a9754613fb3a522093a87c73808a334916e28a9",
+    "rows": 1024,
+    "vertices": {
+      "mean": 115.0,
+      "sd": 5.42257,
+      "min": 110,
+      "median": 113.0,
+      "max": 154
+    },
+    "walls": {
+      "mean": 335.58008,
+      "sd": 22.49265,
+      "min": 264,
+      "median": 335.0,
+      "max": 407
+    },
+    "manhattan": {
+      "mean": 20.11133,
+      "sd": 9.97601,
+      "min": 2,
+      "median": 19.0,
+      "max": 57
+    },
+    "turns": {
+      "mean": 48.93457,
+      "sd": 6.00054,
+      "min": 32,
+      "median": 49.0,
+      "max": 80
+    },
+    "log2_shortest_paths": {
+      "mean": 22.11636,
+      "sd": 5.19058,
+      "min": 7.076815597050831,
+      "median": 21.88462826045422,
+      "max": 40.43558634306942
+    },
+    "wall_fraction": 0.372867,
+    "unique_shortest": 0,
+    "multiple_shortest": 1024,
+    "all_tied": true,
+    "min_shortest_paths": 135,
+    "max_shortest_paths": 1487045926080
+  },
+  "test": {
+    "seed": 7910747,
+    "excludes": 77848,
+    "sha256": "42f262e64acb4b4cb51713efb94832b962eebc47dd878603f1a20a477e3a85a8",
+    "rows": 8192,
+    "vertices": {
+      "mean": 115.01404,
+      "sd": 5.26423,
+      "min": 110,
+      "median": 113.0,
+      "max": 163
+    },
+    "walls": {
+      "mean": 335.65137,
+      "sd": 22.60946,
+      "min": 257,
+      "median": 335.0,
+      "max": 417
+    },
+    "manhattan": {
+      "mean": 19.37292,
+      "sd": 9.53876,
+      "min": 2,
+      "median": 18.0,
+      "max": 56
+    },
+    "turns": {
+      "mean": 48.92419,
+      "sd": 5.67312,
+      "min": 31,
+      "median": 49.0,
+      "max": 75
+    },
+    "log2_shortest_paths": {
+      "mean": 22.20195,
+      "sd": 5.3155,
+      "min": 5.0,
+      "median": 21.983706192659348,
+      "max": 45.19504003931453
+    },
+    "wall_fraction": 0.372946,
+    "unique_shortest": 0,
+    "multiple_shortest": 8192,
+    "all_tied": true,
+    "min_shortest_paths": 32,
+    "max_shortest_paths": 40277518617600
+  }
+}

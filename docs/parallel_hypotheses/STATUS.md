@@ -1,5 +1,13 @@
 # Parallel hypotheses · 19 December 2026
 
+## 19 December 2026 · Learning from persistent attempts
+
+**New decision.** Compare a [jointly trained solver](../../experiments/prefix_memory/README.md) with its private-memory twin and plain continued EBR on new generated Maze layouts. Preserve complete attempts, extend 1 → 2 → 4 → 8 and score the same eight in the primary comparison. The [evaluation specification](../../experiments/prefix_memory/SCORING.md) separates availability from selection and includes unseen widths 16 and 32. The 8,192 fixed test cases are for later scoring only. No official low-data result or transfer to Sudoku has been claimed. Keep the 896 Sudoku problems sealed.
+
+**Launch.** In ph-width-0020b2b, [the first audit](../../experiments/prefix_memory/evidence/audit1.py.txt) stopped on the small training-panel argmax test. Four dependent jobs were cancelled at zero GPU time. Audit2 retains that panel, measures the BF16 effects, and adds a fixed 192 training cases. The training code and research decision are unchanged. See [requests](../../experiments/prefix_memory/evidence/jobs.txt) and [accounting](../../experiments/prefix_memory/evidence/allocation.psv). At 21:27 UTC the second check was pending. A foreground launcher waits for audit2 success and open slots for the six fits. Check the actual Slurm queue and the remote ledger before issuing anything. User requested a pause after training starts and before test evaluation.
+
+**Checks.** Generated and audited three fresh tables. The solver, schedule and scoring suite passed 275 tests across 14 experiment directories. Compiled and inspected both guides with cached Tectonic. Keep exact training masses distinct from the 32,768-layout pool. See [instructions](../../experiments/prefix_memory/REPRODUCE.md).
+
 ## 19 December 2026 · Repeating the proposal on the live state
 
 **Current decision.** Use the live repeat as the practical Sudoku baseline, with the balanced variant when the extra wall time is affordable. Keep continued energy descent with native selection on Maze. Neither result establishes that observing the effect of a branch caused a better future guess. The [fresh Sudoku study](../../experiments/dual_retry/README.md) compared all four fixed actions under two funding schedules. The restoration claim failed against repeating the same inputs on the live state. Post hoc, live repeat versus ordinary gained 0.101 points [0.063, 0.140] in the original groups. The combined live repeat and balancing result is +0.274 points [0.211, 0.341] at 45 ms extra per 1,024. The [Maze test](../../experiments/energy_transfer/README.md) confirmed strict progress only for the intact system.
