@@ -1,5 +1,11 @@
 # Status
 
+## 19 December 2026 · Late alternative improves full Sudoku search
+
+[Notebook](parallel_hypotheses/notebook.pdf) · [Result and controls](../experiments/parked_trial/README.md) · [Handoff](parallel_hypotheses/STATUS.md)
+
+Replacing a later pair with an unused five-clue proposal raised final accuracy from 95.941% to 96.229% on 81,920 additional internal puzzles. It beat the same early proposal without that late intervention by 0.227 points [0.185, 0.268]. The live state and versions without observed responses were competitive. Use the result as a search baseline. A distinctive learned interaction remains unproven. Five GH200 jobs used 5,752 GPU-seconds. The new studies passed 103 offline checks.
+
 ## 19 December 2026 · Earlier Sudoku recovery, no final gain
 
 [Six-page explanation](parallel_hypotheses/notebook.pdf) · [Study and cost](../experiments/consequence_reader/README.md) · [Handoff](parallel_hypotheses/STATUS.md)

@@ -1,6 +1,14 @@
 # Parallel hypotheses · 19 December 2026
 
-## Current decision · What did the responses teach the solver?
+## Current decision · A late alternative improved final solves
+
+[Six-page explanation](notebook.pdf) · [Final comparison](../../experiments/parked_trial/README.md) · [Evidence](../../experiments/parked_trial/evidence/report.json) · [Replay](../../experiments/parked_trial/REPRODUCE.md)
+
+The saved alternative passed both primary tests on 81,920 further internal originals. It reached 96.229%, +0.288 points [0.237, 0.339] versus conditional serial and +0.227 [0.185, 0.268] versus the otherwise identical ordinary late trial. A live-state variant reached 96.262%. Saving a hidden snapshot and seeing earlier responses did not earn distinct advantages. Reuse the live policy as the strong current comparison. Preserve a role for simple rotation. Stop optimizing this retry schedule. Move to a jointly trained model with parallel computation and a competitive single-trajectory and independent-sample baseline. The project needs a capability improvement over strong existing solvers. Related architectures can serve as foundations.
+
+**Resources and split.** Base b6d00f71530bb18b7f8d37bf4a5d3a8d48327cdb, park1 on eval1, jobs 9620054–9620058, 5,752 GPU-seconds, 1.598 GH200-hours, longest 1,180 seconds, peak five, complete. All 19 jobs of these two studies together used 12,903 GPU-seconds. No outstanding requests from these studies. Limit five in flight and ten GPU-hours per individual job. Isambard only. The 224 MiB prefix now covers 892,928 disjoint study IDs. Keep 896 sealed. The 103 offline tests and article builds cover both studies. For Maze-Hard the project already used test rows 0–191. Preserve rows 192–999 for a locked result. Official Sudoku evaluation must exclude previous reserved IDs before any model call.
+
+## Previous decision · What did the responses teach the solver?
 
 [Six-page explanation](notebook.pdf) · [New study](../../experiments/consequence_reader/README.md) · [Analysis](../../experiments/consequence_reader/evidence/pathways.json) · [Reproduction](../../experiments/consequence_reader/REPRODUCE.md)
 

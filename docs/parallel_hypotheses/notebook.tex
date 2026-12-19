@@ -48,7 +48,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{What we learned.}{Letting two copies try learned clues improved our earlier solver. Reading their responses added \textbf{99 immediate solves} on average versus knowing only the guesses. By the end, the rival had caught up. We now want to test keeping its alternative available for puzzles that remain stuck.}
+\note{What we learned.}{Reading the guesses' consequences helped us solve earlier. A second proposal later in search raised final accuracy from \textbf{95.94\% to 96.23\%}. A simpler version did as well. Can a model trained throughout learn which parts of alternative solutions to keep?}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -176,29 +176,29 @@ This was the first case in run 1 where the new method solved immediately and nin
 \sub{The reverse happened too}
 On puzzle 214 the original proposal gave copy B five correct clues and solved in 18 steps. The new reader kept the same disputed digits but replaced two of the shared clues in run 1. Its B now had one error. All three new fits failed after 126 steps.
 
-\note{The bar for a gain.}{Count every puzzle helped \emph{and} harmed. Require more correct final grids than the old method and both equally trained rivals denied the responses.}
-\pagefoot{\recordfile{consequence_reader/TEST.md}{Example selection}\quad\textbullet\quad\recordfile{consequence_reader/evidence/report.json}{Traces and controls}}
+\note{The rival caught up.}{Among 11,206 first-round failures, the new reader solved 99 more puzzles immediately on average. By the end on all 81,920 puzzles, it solved 95.667\% versus 95.668\% for guesses alone. Could we keep both proposals and use one much later?}
+\pagefoot{\recordfile{consequence_reader/TEST.md}{Example selection}\quad\textbullet\quad\recordfile{consequence_reader/README.md}{Traces and controls}}
 \newpage
-\startpage{THE DECISION}{A head start that disappeared}
-On \textbf{81,920 fresh Sudoku puzzles}, 11,328 reached the second trial. On 11,206 of these, neither first copy nor the best saved answer was correct. We counted exact grids at the second trial on those failures, then final solves on \emph{all} puzzles. The table averages three fits and rounds counts.
+\startpage{THE NEW RESULT}{Keep another proposal in reserve}
+On \textbf{81,920 more puzzles}, we tested a change to the full search. The original solver still runs independently. In the first trial, we skip B if the best saved answer after A is at least 98\% confident. At step 10 we now have two plans for five clues. The old network suggests one. The new network revises it using the first two responses.
+
+\sub{Try the revision first}
+We run the revised pair and set aside the original plan. If the solver is still working at step 34, it has spent 62 steps counting the copies. Replace the next ordinary one-cell pair with the unused five-clue pair. Both cost four steps. We tested starting those copies at the saved step-10 state and at the current step-34 state.
+
 \begin{center}\small
-\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-Second proposal & Immediate, of 11,206 & Final, of 81,920 & Final rate\\\midrule
-Original proposal unchanged & 2,030 & 78,349 & 95.641\%\\
-Guesses alone & 2,189 & 78,371 & 95.668\%\\
-Guesses and two views of step 8 & 2,208 & 78,375 & 95.673\%\\
-\ok{Guesses and responses} & \ok{2,288} & 78,371 & 95.667\%\\\bottomrule
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+What happens at steps 10 and 34 & Solved, rounded & Accuracy\\\midrule
+Old proposal, then ordinary pair & 78,595 & 95.941\%\\
+Revised proposal, then ordinary pair & 78,645 & 96.002\%\\
+\ok{Revised proposal, retry from saved state} & \ok{78,831} & \ok{96.229\%}\\
+Same retry using the current state & 78,858 & 96.262\%\\
+Hide responses from the reader, retry from saved state & 78,831 & 96.229\%\\\bottomrule
 \end{tabular*}
 \end{center}
-\textbf{Earlier.} Reading the responses added 99 immediate solves over guesses alone, up 0.88 percentage points on the common failures. The paired 95\% interval was $[+0.35,+1.40]$. It also beat two synthetic views of step 8, one flatter and one sharper. Seeing only B or averaging both responses was competitive.
+\textbf{The late trial helped.} The saved retry beat the first two rows in every fit. Keeping the revised proposal fixed, it gained 192, 172 and 194 final solves. That is $+0.227$ percentage points, with a paired 95\% interval of $[+0.185,+0.268]$. The late trial itself produced about 409 exact answers versus 214. At the same work ceiling the timed run took 5.55 seconds per 1,024 on one GH200, close to the prior 5.57.
 
-\textbf{At the end.} Against guesses alone, the three runs gained 274, 300 and 269 grids and lost 276, 268 and 301. The mean difference was $-0.001$ points $[-0.046,+0.045]$. The main test failed against all three rivals. Randomly reassigning responses to guesses was also competitive. We cannot say the network needed to know which guess produced which outcome.
+\textbf{What earned the improvement?} The current state worked at least as well in these runs. Hiding the earlier responses cost less than one solve on average. Trying a different learned proposal later is useful. We still have no reliable evidence that the solver needs to associate each first guess with its consequences.
 
-\sub{Where did the lead go?}
-The new solver kept all but one of its correct second-trial answers across the three runs. When only it had the correct saved grid, the rival caught up 1,960 times. In the opposite direction it caught up 1,668 times. This nearly erased its 298-case lead in saved answers. These counts include three runs on the same puzzles.
-
-\textbf{A simpler gain.} With the original proposal, skipping the first B when A was already convincing freed steps for harder puzzles. It gained 32 and lost zero. On one GH200, 1,024 puzzles took 5.652 seconds versus 5.683. The new reader took 5.684 in run 1.
-
-\note{Next test.}{Keep the original step-10 state. If the solver is still stuck much later, spend one scheduled trial on the unused alternative. Compare with the same retry without responses. Require a gain in final grids after charging the displaced trial.}
-\pagefoot{\recordfile{consequence_reader/README.md}{Full comparison and caveats}\quad\textbullet\quad\recordfile{consequence_reader/REVIEW.md}{Critical review}}
+\note{Next architecture.}{Train the recurrent model itself to propose alternatives and bring useful pieces back into its next update. Test it against strong independent trajectories with the same budget on Maze-Hard and Sudoku.}
+\pagefoot{\recordfile{parked_trial/LOCK.md}{Test design}\quad\textbullet\quad\recordfile{parked_trial/README.md}{Results, costs and limits}}
 \end{document}
