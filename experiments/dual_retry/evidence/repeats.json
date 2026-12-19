@@ -1,0 +1,515 @@
+{
+  "notes": "Retrospective. These contrasts do not change the locked primary or robustness rule.",
+  "examples": {
+    "repeat_gain": {
+      "index": 3,
+      "at66": [
+        0,
+        0
+      ],
+      "arms": {
+        "normal": {
+          "released": [
+            0,
+            0
+          ],
+          "post": 0,
+          "work": 126,
+          "final": 0
+        },
+        "saved": {
+          "released": [
+            0,
+            0
+          ],
+          "post": 0,
+          "work": 126,
+          "final": 0
+        },
+        "delayed": {
+          "released": [
+            0,
+            0
+          ],
+          "post": 0,
+          "work": 126,
+          "final": 0
+        },
+        "repeat": {
+          "released": [
+            1,
+            0
+          ],
+          "post": 1,
+          "work": 74,
+          "final": 1
+        }
+      }
+    },
+    "repeat_loss": {
+      "index": 632,
+      "at66": [
+        0,
+        0
+      ],
+      "arms": {
+        "normal": {
+          "released": [
+            1,
+            0
+          ],
+          "post": 1,
+          "work": 74,
+          "final": 1
+        },
+        "saved": {
+          "released": [
+            0,
+            0
+          ],
+          "post": 0,
+          "work": 126,
+          "final": 0
+        },
+        "delayed": {
+          "released": [
+            0,
+            0
+          ],
+          "post": 0,
+          "work": 126,
+          "final": 0
+        },
+        "repeat": {
+          "released": [
+            0,
+            0
+          ],
+          "post": 0,
+          "work": 126,
+          "final": 0
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "plain/repeat-plain/normal": {
+      "wins": [
+        180,
+        171,
+        182
+      ],
+      "losses": [
+        92,
+        101,
+        92
+      ],
+      "net": [
+        88,
+        70,
+        90
+      ],
+      "pairs": 245760,
+      "pp": 0.10091145833333333,
+      "ci": [
+        0.06306966145833333,
+        0.13997395833333334
+      ],
+      "positive": true,
+      "mechanism": {
+        "visits": [
+          3633,
+          3626,
+          3609
+        ],
+        "through": [
+          170,
+          164,
+          173
+        ],
+        "reverse": [
+          88,
+          95,
+          87
+        ],
+        "both_active_work_changed": [
+          305,
+          303,
+          335
+        ],
+        "both_active_more_work": [
+          195,
+          186,
+          216
+        ],
+        "spillover_wins": [
+          10,
+          8,
+          11
+        ],
+        "spillover_losses": [
+          4,
+          6,
+          5
+        ],
+        "outside_work_changed": [
+          0,
+          0,
+          0
+        ],
+        "outside_wins": [
+          0,
+          0,
+          0
+        ],
+        "outside_losses": [
+          0,
+          0,
+          0
+        ],
+        "recipient_wins": [
+          180,
+          171,
+          182
+        ],
+        "recipient_losses": [
+          92,
+          101,
+          92
+        ],
+        "hit": {
+          "wins": [
+            235,
+            225,
+            234
+          ],
+          "losses": [
+            167,
+            173,
+            171
+          ],
+          "net": [
+            68,
+            52,
+            63
+          ],
+          "pairs": 10868,
+          "pp": 1.6838424733161574,
+          "ci": [
+            0.7677543186180422,
+            2.630127708978325
+          ],
+          "positive": true
+        },
+        "post": {
+          "wins": [
+            223,
+            216,
+            224
+          ],
+          "losses": [
+            167,
+            172,
+            170
+          ],
+          "net": [
+            56,
+            44,
+            54
+          ],
+          "pairs": 10868,
+          "pp": 1.417004048582996,
+          "ci": [
+            0.4847027016181619,
+            2.3634458918370975
+          ],
+          "positive": true
+        },
+        "retired": {
+          "wins": [
+            229,
+            219,
+            228
+          ],
+          "losses": [
+            167,
+            171,
+            170
+          ],
+          "net": [
+            62,
+            48,
+            58
+          ],
+          "pairs": 10868,
+          "pp": 1.5458225984541774,
+          "ci": [
+            0.6641682092266964,
+            2.436309611362273
+          ],
+          "positive": true
+        },
+        "final": {
+          "wins": [
+            180,
+            171,
+            182
+          ],
+          "losses": [
+            92,
+            101,
+            92
+          ],
+          "net": [
+            88,
+            70,
+            90
+          ],
+          "pairs": 10868,
+          "pp": 2.281928597718071,
+          "ci": [
+            1.4236371570396618,
+            3.1746214362413148
+          ],
+          "positive": true
+        }
+      },
+      "both_correct_releases_on_wrong_archive": [
+        11,
+        11,
+        12
+      ],
+      "repeat_correct_releases_on_wrong_archive": [
+        234,
+        227,
+        236
+      ],
+      "ordinary_correct_releases_on_wrong_archive": [
+        178,
+        183,
+        182
+      ]
+    },
+    "balanced/repeat-balanced/normal": {
+      "wins": [
+        188,
+        183,
+        191
+      ],
+      "losses": [
+        84,
+        92,
+        87
+      ],
+      "net": [
+        104,
+        91,
+        104
+      ],
+      "pairs": 245760,
+      "pp": 0.12166341145833333,
+      "ci": [
+        0.08382161458333333,
+        0.1611328125
+      ],
+      "positive": true,
+      "mechanism": {
+        "visits": [
+          3901,
+          3887,
+          3917
+        ],
+        "through": [
+          184,
+          180,
+          186
+        ],
+        "reverse": [
+          83,
+          91,
+          87
+        ],
+        "both_active_work_changed": [
+          320,
+          325,
+          325
+        ],
+        "both_active_more_work": [
+          212,
+          203,
+          204
+        ],
+        "spillover_wins": [
+          4,
+          4,
+          5
+        ],
+        "spillover_losses": [
+          1,
+          1,
+          0
+        ],
+        "outside_work_changed": [
+          0,
+          0,
+          0
+        ],
+        "outside_wins": [
+          0,
+          0,
+          0
+        ],
+        "outside_losses": [
+          0,
+          0,
+          0
+        ],
+        "recipient_wins": [
+          188,
+          183,
+          191
+        ],
+        "recipient_losses": [
+          84,
+          92,
+          87
+        ],
+        "hit": {
+          "wins": [
+            254,
+            248,
+            256
+          ],
+          "losses": [
+            175,
+            178,
+            180
+          ],
+          "net": [
+            79,
+            70,
+            76
+          ],
+          "pairs": 11705,
+          "pp": 1.9222554463904313,
+          "ci": [
+            1.0354762228750223,
+            2.812744431718941
+          ],
+          "positive": true
+        },
+        "post": {
+          "wins": [
+            240,
+            236,
+            243
+          ],
+          "losses": [
+            175,
+            178,
+            180
+          ],
+          "net": [
+            65,
+            58,
+            63
+          ],
+          "pairs": 11705,
+          "pp": 1.5890645023494234,
+          "ci": [
+            0.668744572148004,
+            2.5038927092453114
+          ],
+          "positive": true
+        },
+        "retired": {
+          "wins": [
+            248,
+            241,
+            249
+          ],
+          "losses": [
+            174,
+            175,
+            178
+          ],
+          "net": [
+            74,
+            66,
+            71
+          ],
+          "pairs": 11705,
+          "pp": 1.802648440837249,
+          "ci": [
+            0.956503558256714,
+            2.6582853550936942
+          ],
+          "positive": true
+        },
+        "final": {
+          "wins": [
+            188,
+            183,
+            191
+          ],
+          "losses": [
+            84,
+            92,
+            87
+          ],
+          "net": [
+            104,
+            91,
+            104
+          ],
+          "pairs": 11705,
+          "pp": 2.5544639043143955,
+          "ci": [
+            1.7576743019370007,
+            3.3793155889105124
+          ],
+          "positive": true
+        }
+      },
+      "both_correct_releases_on_wrong_archive": [
+        12,
+        11,
+        12
+      ],
+      "repeat_correct_releases_on_wrong_archive": [
+        252,
+        247,
+        255
+      ],
+      "ordinary_correct_releases_on_wrong_archive": [
+        187,
+        189,
+        192
+      ]
+    },
+    "balanced/repeat-plain/normal": {
+      "wins": [
+        391,
+        379,
+        390
+      ],
+      "losses": [
+        157,
+        169,
+        161
+      ],
+      "net": [
+        234,
+        210,
+        229
+      ],
+      "pairs": 245760,
+      "pp": 0.2738444010416667,
+      "ci": [
+        0.211181640625,
+        0.3413899739583333
+      ],
+      "positive": true
+    }
+  }
+}

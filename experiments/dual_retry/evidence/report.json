@@ -1,0 +1,2222 @@
+{
+  "puzzles": 81920,
+  "seeds": [
+    101,
+    151,
+    211
+  ],
+  "summary": {
+    "plain/normal": {
+      "solved": [
+        78735,
+        78758,
+        78734
+      ],
+      "mean_solved": 78742.33333333333,
+      "percent": 96.12101236979167,
+      "per_fit_percent": [
+        96.112060546875,
+        96.14013671875,
+        96.11083984375
+      ],
+      "paid": [
+        3633,
+        3626,
+        3609
+      ],
+      "prior": [
+        59,
+        51,
+        51
+      ],
+      "hit": [
+        181,
+        186,
+        185
+      ],
+      "a_only": [
+        89,
+        89,
+        86
+      ],
+      "b_only": [
+        86,
+        92,
+        93
+      ],
+      "hit_both": [
+        6,
+        5,
+        6
+      ],
+      "hit66_on_paid": [
+        15,
+        12,
+        14
+      ],
+      "hit_after_miss66": [
+        179,
+        185,
+        184
+      ],
+      "hit_after_miss66_wrong_prior": [
+        178,
+        183,
+        182
+      ],
+      "both_duplicate": [
+        0,
+        0,
+        0
+      ],
+      "post": [
+        237,
+        234,
+        233
+      ],
+      "newly_selected": [
+        178,
+        183,
+        182
+      ],
+      "retained_new": [
+        178,
+        183,
+        182
+      ],
+      "lost_prior": [
+        0,
+        0,
+        0
+      ],
+      "retired": [
+        182,
+        185,
+        185
+      ],
+      "recipient_final": [
+        898,
+        895,
+        885
+      ]
+    },
+    "plain/saved": {
+      "solved": [
+        78785,
+        78795,
+        78779
+      ],
+      "mean_solved": 78786.33333333333,
+      "percent": 96.17472330729167,
+      "per_fit_percent": [
+        96.173095703125,
+        96.185302734375,
+        96.165771484375
+      ],
+      "paid": [
+        3633,
+        3626,
+        3609
+      ],
+      "prior": [
+        59,
+        51,
+        51
+      ],
+      "hit": [
+        203,
+        201,
+        201
+      ],
+      "a_only": [
+        106,
+        104,
+        109
+      ],
+      "b_only": [
+        86,
+        84,
+        81
+      ],
+      "hit_both": [
+        11,
+        13,
+        11
+      ],
+      "hit66_on_paid": [
+        15,
+        12,
+        14
+      ],
+      "hit_after_miss66": [
+        202,
+        200,
+        200
+      ],
+      "hit_after_miss66_wrong_prior": [
+        195,
+        194,
+        192
+      ],
+      "both_duplicate": [
+        170,
+        187,
+        181
+      ],
+      "post": [
+        252,
+        243,
+        242
+      ],
+      "newly_selected": [
+        194,
+        193,
+        191
+      ],
+      "retained_new": [
+        194,
+        193,
+        191
+      ],
+      "lost_prior": [
+        1,
+        1,
+        0
+      ],
+      "retired": [
+        201,
+        199,
+        197
+      ],
+      "recipient_final": [
+        948,
+        932,
+        930
+      ]
+    },
+    "plain/delayed": {
+      "solved": [
+        78720,
+        78739,
+        78723
+      ],
+      "mean_solved": 78727.33333333333,
+      "percent": 96.10270182291667,
+      "per_fit_percent": [
+        96.09375,
+        96.116943359375,
+        96.097412109375
+      ],
+      "paid": [
+        3633,
+        3626,
+        3609
+      ],
+      "prior": [
+        59,
+        51,
+        51
+      ],
+      "hit": [
+        164,
+        168,
+        164
+      ],
+      "a_only": [
+        86,
+        86,
+        80
+      ],
+      "b_only": [
+        78,
+        82,
+        84
+      ],
+      "hit_both": [
+        0,
+        0,
+        0
+      ],
+      "hit66_on_paid": [
+        15,
+        12,
+        14
+      ],
+      "hit_after_miss66": [
+        163,
+        167,
+        163
+      ],
+      "hit_after_miss66_wrong_prior": [
+        158,
+        161,
+        158
+      ],
+      "both_duplicate": [
+        0,
+        0,
+        0
+      ],
+      "post": [
+        217,
+        212,
+        209
+      ],
+      "newly_selected": [
+        158,
+        161,
+        158
+      ],
+      "retained_new": [
+        158,
+        161,
+        158
+      ],
+      "lost_prior": [
+        0,
+        0,
+        0
+      ],
+      "retired": [
+        158,
+        161,
+        157
+      ],
+      "recipient_final": [
+        883,
+        876,
+        874
+      ]
+    },
+    "plain/repeat": {
+      "solved": [
+        78823,
+        78828,
+        78824
+      ],
+      "mean_solved": 78825.0,
+      "percent": 96.221923828125,
+      "per_fit_percent": [
+        96.219482421875,
+        96.2255859375,
+        96.220703125
+      ],
+      "paid": [
+        3633,
+        3626,
+        3609
+      ],
+      "prior": [
+        59,
+        51,
+        51
+      ],
+      "hit": [
+        249,
+        238,
+        248
+      ],
+      "a_only": [
+        117,
+        108,
+        112
+      ],
+      "b_only": [
+        102,
+        102,
+        104
+      ],
+      "hit_both": [
+        30,
+        28,
+        32
+      ],
+      "hit66_on_paid": [
+        15,
+        12,
+        14
+      ],
+      "hit_after_miss66": [
+        242,
+        234,
+        243
+      ],
+      "hit_after_miss66_wrong_prior": [
+        234,
+        227,
+        236
+      ],
+      "both_duplicate": [
+        170,
+        187,
+        181
+      ],
+      "post": [
+        293,
+        278,
+        287
+      ],
+      "newly_selected": [
+        234,
+        227,
+        236
+      ],
+      "retained_new": [
+        234,
+        227,
+        236
+      ],
+      "lost_prior": [
+        0,
+        0,
+        0
+      ],
+      "retired": [
+        244,
+        233,
+        243
+      ],
+      "recipient_final": [
+        986,
+        965,
+        975
+      ]
+    },
+    "balanced/normal": {
+      "solved": [
+        78865,
+        78877,
+        78859
+      ],
+      "mean_solved": 78867.0,
+      "percent": 96.273193359375,
+      "per_fit_percent": [
+        96.270751953125,
+        96.285400390625,
+        96.263427734375
+      ],
+      "paid": [
+        3901,
+        3887,
+        3917
+      ],
+      "prior": [
+        65,
+        57,
+        56
+      ],
+      "hit": [
+        190,
+        191,
+        194
+      ],
+      "a_only": [
+        91,
+        91,
+        91
+      ],
+      "b_only": [
+        93,
+        95,
+        97
+      ],
+      "hit_both": [
+        6,
+        5,
+        6
+      ],
+      "hit66_on_paid": [
+        17,
+        15,
+        17
+      ],
+      "hit_after_miss66": [
+        188,
+        190,
+        193
+      ],
+      "hit_after_miss66_wrong_prior": [
+        187,
+        189,
+        192
+      ],
+      "both_duplicate": [
+        0,
+        0,
+        0
+      ],
+      "post": [
+        252,
+        246,
+        248
+      ],
+      "newly_selected": [
+        187,
+        189,
+        192
+      ],
+      "retained_new": [
+        187,
+        189,
+        192
+      ],
+      "lost_prior": [
+        0,
+        0,
+        0
+      ],
+      "retired": [
+        190,
+        189,
+        193
+      ],
+      "recipient_final": [
+        1007,
+        996,
+        996
+      ]
+    },
+    "balanced/saved": {
+      "solved": [
+        78919,
+        78929,
+        78916
+      ],
+      "mean_solved": 78921.33333333333,
+      "percent": 96.33951822916667,
+      "per_fit_percent": [
+        96.336669921875,
+        96.348876953125,
+        96.3330078125
+      ],
+      "paid": [
+        3901,
+        3887,
+        3917
+      ],
+      "prior": [
+        65,
+        57,
+        56
+      ],
+      "hit": [
+        212,
+        211,
+        213
+      ],
+      "a_only": [
+        108,
+        109,
+        117
+      ],
+      "b_only": [
+        93,
+        89,
+        85
+      ],
+      "hit_both": [
+        11,
+        13,
+        11
+      ],
+      "hit66_on_paid": [
+        17,
+        15,
+        17
+      ],
+      "hit_after_miss66": [
+        211,
+        210,
+        212
+      ],
+      "hit_after_miss66_wrong_prior": [
+        204,
+        203,
+        204
+      ],
+      "both_duplicate": [
+        181,
+        201,
+        203
+      ],
+      "post": [
+        267,
+        258,
+        259
+      ],
+      "newly_selected": [
+        203,
+        202,
+        203
+      ],
+      "retained_new": [
+        203,
+        202,
+        203
+      ],
+      "lost_prior": [
+        1,
+        1,
+        0
+      ],
+      "retired": [
+        209,
+        208,
+        209
+      ],
+      "recipient_final": [
+        1061,
+        1048,
+        1053
+      ]
+    },
+    "balanced/delayed": {
+      "solved": [
+        78855,
+        78871,
+        78855
+      ],
+      "mean_solved": 78860.33333333333,
+      "percent": 96.26505533854167,
+      "per_fit_percent": [
+        96.258544921875,
+        96.278076171875,
+        96.258544921875
+      ],
+      "paid": [
+        3901,
+        3887,
+        3917
+      ],
+      "prior": [
+        65,
+        57,
+        56
+      ],
+      "hit": [
+        172,
+        180,
+        179
+      ],
+      "a_only": [
+        91,
+        92,
+        91
+      ],
+      "b_only": [
+        81,
+        88,
+        88
+      ],
+      "hit_both": [
+        0,
+        0,
+        0
+      ],
+      "hit66_on_paid": [
+        17,
+        15,
+        17
+      ],
+      "hit_after_miss66": [
+        171,
+        179,
+        178
+      ],
+      "hit_after_miss66_wrong_prior": [
+        164,
+        172,
+        172
+      ],
+      "both_duplicate": [
+        0,
+        0,
+        0
+      ],
+      "post": [
+        228,
+        228,
+        228
+      ],
+      "newly_selected": [
+        163,
+        171,
+        172
+      ],
+      "retained_new": [
+        163,
+        171,
+        172
+      ],
+      "lost_prior": [
+        0,
+        0,
+        0
+      ],
+      "retired": [
+        164,
+        171,
+        171
+      ],
+      "recipient_final": [
+        997,
+        990,
+        992
+      ]
+    },
+    "balanced/repeat": {
+      "solved": [
+        78969,
+        78968,
+        78963
+      ],
+      "mean_solved": 78966.66666666667,
+      "percent": 96.39485677083334,
+      "per_fit_percent": [
+        96.397705078125,
+        96.396484375,
+        96.390380859375
+      ],
+      "paid": [
+        3901,
+        3887,
+        3917
+      ],
+      "prior": [
+        65,
+        57,
+        56
+      ],
+      "hit": [
+        269,
+        261,
+        270
+      ],
+      "a_only": [
+        127,
+        121,
+        124
+      ],
+      "b_only": [
+        108,
+        110,
+        112
+      ],
+      "hit_both": [
+        34,
+        30,
+        34
+      ],
+      "hit66_on_paid": [
+        17,
+        15,
+        17
+      ],
+      "hit_after_miss66": [
+        260,
+        254,
+        262
+      ],
+      "hit_after_miss66_wrong_prior": [
+        252,
+        247,
+        255
+      ],
+      "both_duplicate": [
+        181,
+        201,
+        203
+      ],
+      "post": [
+        317,
+        304,
+        311
+      ],
+      "newly_selected": [
+        252,
+        247,
+        255
+      ],
+      "retained_new": [
+        252,
+        247,
+        255
+      ],
+      "lost_prior": [
+        0,
+        0,
+        0
+      ],
+      "retired": [
+        264,
+        255,
+        264
+      ],
+      "recipient_final": [
+        1111,
+        1087,
+        1100
+      ]
+    }
+  },
+  "final": {
+    "plain/saved-plain/normal": {
+      "wins": [
+        137,
+        134,
+        139
+      ],
+      "losses": [
+        87,
+        97,
+        94
+      ],
+      "net": [
+        50,
+        37,
+        45
+      ],
+      "pairs": 245760,
+      "pp": 0.0537109375,
+      "ci": [
+        0.013834635416666666,
+        0.09318033854166667
+      ],
+      "positive": true
+    },
+    "plain/saved-plain/delayed": {
+      "wins": [
+        146,
+        142,
+        141
+      ],
+      "losses": [
+        81,
+        86,
+        85
+      ],
+      "net": [
+        65,
+        56,
+        56
+      ],
+      "pairs": 245760,
+      "pp": 0.072021484375,
+      "ci": [
+        0.033365885416666664,
+        0.111083984375
+      ],
+      "positive": true
+    },
+    "plain/saved-plain/repeat": {
+      "wins": [
+        95,
+        95,
+        92
+      ],
+      "losses": [
+        133,
+        128,
+        137
+      ],
+      "net": [
+        -38,
+        -33,
+        -45
+      ],
+      "pairs": 245760,
+      "pp": -0.047200520833333336,
+      "ci": [
+        -0.08382161458333333,
+        -0.011393229166666666
+      ],
+      "positive": false
+    },
+    "balanced/saved-balanced/normal": {
+      "wins": [
+        137,
+        139,
+        141
+      ],
+      "losses": [
+        83,
+        87,
+        84
+      ],
+      "net": [
+        54,
+        52,
+        57
+      ],
+      "pairs": 245760,
+      "pp": 0.06632486979166667,
+      "ci": [
+        0.031331380208333336,
+        0.101318359375
+      ],
+      "positive": true
+    },
+    "balanced/saved-balanced/delayed": {
+      "wins": [
+        142,
+        142,
+        143
+      ],
+      "losses": [
+        78,
+        84,
+        82
+      ],
+      "net": [
+        64,
+        58,
+        61
+      ],
+      "pairs": 245760,
+      "pp": 0.074462890625,
+      "ci": [
+        0.040283203125,
+        0.10986328125
+      ],
+      "positive": true
+    },
+    "balanced/saved-balanced/repeat": {
+      "wins": [
+        94,
+        95,
+        94
+      ],
+      "losses": [
+        144,
+        134,
+        141
+      ],
+      "net": [
+        -50,
+        -39,
+        -47
+      ],
+      "pairs": 245760,
+      "pp": -0.055338541666666664,
+      "ci": [
+        -0.09114583333333333,
+        -0.01953125
+      ],
+      "positive": false
+    },
+    "balanced/normal-plain/normal": {
+      "wins": [
+        217,
+        210,
+        213
+      ],
+      "losses": [
+        87,
+        91,
+        88
+      ],
+      "net": [
+        130,
+        119,
+        125
+      ],
+      "pairs": 245760,
+      "pp": 0.15218098958333334,
+      "ci": [
+        0.10741170247395834,
+        0.198974609375
+      ],
+      "positive": true
+    },
+    "balanced/saved-plain/saved": {
+      "wins": [
+        222,
+        217,
+        220
+      ],
+      "losses": [
+        88,
+        83,
+        83
+      ],
+      "net": [
+        134,
+        134,
+        137
+      ],
+      "pairs": 245760,
+      "pp": 0.164794921875,
+      "ci": [
+        0.11759440104166667,
+        0.21402994791666666
+      ],
+      "positive": true
+    },
+    "balanced/delayed-plain/delayed": {
+      "wins": [
+        226,
+        220,
+        222
+      ],
+      "losses": [
+        91,
+        88,
+        90
+      ],
+      "net": [
+        135,
+        132,
+        132
+      ],
+      "pairs": 245760,
+      "pp": 0.162353515625,
+      "ci": [
+        0.11555989583333333,
+        0.21158854166666666
+      ],
+      "positive": true
+    },
+    "balanced/repeat-plain/repeat": {
+      "wins": [
+        232,
+        228,
+        226
+      ],
+      "losses": [
+        86,
+        88,
+        87
+      ],
+      "net": [
+        146,
+        140,
+        139
+      ],
+      "pairs": 245760,
+      "pp": 0.17293294270833334,
+      "ci": [
+        0.12369791666666667,
+        0.224609375
+      ],
+      "positive": true
+    },
+    "balanced/saved-plain/normal": {
+      "wins": [
+        343,
+        333,
+        339
+      ],
+      "losses": [
+        159,
+        162,
+        157
+      ],
+      "net": [
+        184,
+        171,
+        182
+      ],
+      "pairs": 245760,
+      "pp": 0.218505859375,
+      "ci": [
+        0.16194661458333334,
+        0.2779134114583333
+      ],
+      "positive": true
+    }
+  },
+  "mechanism": {
+    "plain/saved-plain/normal": {
+      "visits": [
+        3633,
+        3626,
+        3609
+      ],
+      "through": [
+        130,
+        127,
+        131
+      ],
+      "reverse": [
+        82,
+        90,
+        87
+      ],
+      "both_active_work_changed": [
+        282,
+        276,
+        316
+      ],
+      "both_active_more_work": [
+        173,
+        157,
+        172
+      ],
+      "spillover_wins": [
+        7,
+        7,
+        8
+      ],
+      "spillover_losses": [
+        3,
+        5,
+        5
+      ],
+      "outside_work_changed": [
+        0,
+        0,
+        0
+      ],
+      "outside_wins": [
+        0,
+        0,
+        0
+      ],
+      "outside_losses": [
+        0,
+        0,
+        0
+      ],
+      "recipient_wins": [
+        137,
+        134,
+        139
+      ],
+      "recipient_losses": [
+        87,
+        97,
+        94
+      ],
+      "hit": {
+        "wins": [
+          187,
+          185,
+          185
+        ],
+        "losses": [
+          165,
+          170,
+          169
+        ],
+        "net": [
+          22,
+          15,
+          16
+        ],
+        "pairs": 10868,
+        "pp": 0.4876702245123298,
+        "ci": [
+          -0.46626844235476855,
+          1.4562721628593642
+        ],
+        "positive": false
+      },
+      "post": {
+        "wins": [
+          179,
+          178,
+          176
+        ],
+        "losses": [
+          164,
+          169,
+          167
+        ],
+        "net": [
+          15,
+          9,
+          9
+        ],
+        "pairs": 10868,
+        "pp": 0.30364372469635625,
+        "ci": [
+          -0.6525501493372204,
+          1.2813772823384546
+        ],
+        "positive": false
+      },
+      "retired": {
+        "wins": [
+          184,
+          183,
+          181
+        ],
+        "losses": [
+          165,
+          169,
+          169
+        ],
+        "net": [
+          19,
+          14,
+          12
+        ],
+        "pairs": 10868,
+        "pp": 0.41405962458594037,
+        "ci": [
+          -0.5492651512980615,
+          1.387771339673567
+        ],
+        "positive": false
+      },
+      "final": {
+        "wins": [
+          137,
+          134,
+          139
+        ],
+        "losses": [
+          87,
+          97,
+          94
+        ],
+        "net": [
+          50,
+          37,
+          45
+        ],
+        "pairs": 10868,
+        "pp": 1.214574898785425,
+        "ci": [
+          0.3113545986108023,
+          2.115722009728605
+        ],
+        "positive": true
+      }
+    },
+    "plain/saved-plain/delayed": {
+      "visits": [
+        3633,
+        3626,
+        3609
+      ],
+      "through": [
+        136,
+        134,
+        133
+      ],
+      "reverse": [
+        77,
+        77,
+        75
+      ],
+      "both_active_work_changed": [
+        279,
+        263,
+        249
+      ],
+      "both_active_more_work": [
+        176,
+        152,
+        151
+      ],
+      "spillover_wins": [
+        10,
+        8,
+        8
+      ],
+      "spillover_losses": [
+        3,
+        7,
+        8
+      ],
+      "outside_work_changed": [
+        0,
+        0,
+        0
+      ],
+      "outside_wins": [
+        0,
+        0,
+        0
+      ],
+      "outside_losses": [
+        0,
+        0,
+        0
+      ],
+      "recipient_wins": [
+        146,
+        142,
+        141
+      ],
+      "recipient_losses": [
+        81,
+        86,
+        85
+      ],
+      "hit": {
+        "wins": [
+          185,
+          183,
+          183
+        ],
+        "losses": [
+          146,
+          150,
+          146
+        ],
+        "net": [
+          39,
+          33,
+          37
+        ],
+        "pairs": 10868,
+        "pp": 1.0029444239970555,
+        "ci": [
+          -0.009852597851028183,
+          2.0300654208874844
+        ],
+        "positive": false
+      },
+      "post": {
+        "wins": [
+          176,
+          175,
+          173
+        ],
+        "losses": [
+          141,
+          144,
+          140
+        ],
+        "net": [
+          35,
+          31,
+          33
+        ],
+        "pairs": 10868,
+        "pp": 0.9109311740890689,
+        "ci": [
+          -0.0894830579939475,
+          1.9273362395372524
+        ],
+        "positive": false
+      },
+      "retired": {
+        "wins": [
+          184,
+          182,
+          179
+        ],
+        "losses": [
+          141,
+          144,
+          139
+        ],
+        "net": [
+          43,
+          38,
+          40
+        ],
+        "pairs": 10868,
+        "pp": 1.1133603238866396,
+        "ci": [
+          0.10001596179126974,
+          2.128046440317766
+        ],
+        "positive": true
+      },
+      "final": {
+        "wins": [
+          146,
+          142,
+          141
+        ],
+        "losses": [
+          81,
+          86,
+          85
+        ],
+        "net": [
+          65,
+          56,
+          56
+        ],
+        "pairs": 10868,
+        "pp": 1.6286345233713655,
+        "ci": [
+          0.758820719617194,
+          2.5064998830826646
+        ],
+        "positive": true
+      }
+    },
+    "plain/saved-plain/repeat": {
+      "visits": [
+        3633,
+        3626,
+        3609
+      ],
+      "through": [
+        90,
+        89,
+        87
+      ],
+      "reverse": [
+        125,
+        121,
+        127
+      ],
+      "both_active_work_changed": [
+        240,
+        233,
+        244
+      ],
+      "both_active_more_work": [
+        114,
+        105,
+        92
+      ],
+      "spillover_wins": [
+        5,
+        6,
+        5
+      ],
+      "spillover_losses": [
+        6,
+        5,
+        8
+      ],
+      "outside_work_changed": [
+        0,
+        0,
+        0
+      ],
+      "outside_wins": [
+        0,
+        0,
+        0
+      ],
+      "outside_losses": [
+        0,
+        0,
+        0
+      ],
+      "recipient_wins": [
+        95,
+        95,
+        92
+      ],
+      "recipient_losses": [
+        133,
+        128,
+        137
+      ],
+      "hit": {
+        "wins": [
+          127,
+          128,
+          125
+        ],
+        "losses": [
+          173,
+          165,
+          172
+        ],
+        "net": [
+          -46,
+          -37,
+          -47
+        ],
+        "pairs": 10868,
+        "pp": -1.1961722488038278,
+        "ci": [
+          -2.0089296142910538,
+          -0.3922541690594513
+        ],
+        "positive": false
+      },
+      "post": {
+        "wins": [
+          121,
+          122,
+          118
+        ],
+        "losses": [
+          162,
+          157,
+          163
+        ],
+        "net": [
+          -41,
+          -35,
+          -45
+        ],
+        "pairs": 10868,
+        "pp": -1.1133603238866396,
+        "ci": [
+          -1.9345930031915666,
+          -0.29028835493994093
+        ],
+        "positive": false
+      },
+      "retired": {
+        "wins": [
+          128,
+          128,
+          123
+        ],
+        "losses": [
+          171,
+          162,
+          169
+        ],
+        "net": [
+          -43,
+          -34,
+          -46
+        ],
+        "pairs": 10868,
+        "pp": -1.131762973868237,
+        "ci": [
+          -1.9067821124703277,
+          -0.358452611290647
+        ],
+        "positive": false
+      },
+      "final": {
+        "wins": [
+          95,
+          95,
+          92
+        ],
+        "losses": [
+          133,
+          128,
+          137
+        ],
+        "net": [
+          -38,
+          -33,
+          -45
+        ],
+        "pairs": 10868,
+        "pp": -1.0673536989326462,
+        "ci": [
+          -1.900671565755792,
+          -0.2614318115305829
+        ],
+        "positive": false
+      }
+    },
+    "balanced/saved-balanced/normal": {
+      "visits": [
+        3901,
+        3887,
+        3917
+      ],
+      "through": [
+        134,
+        134,
+        133
+      ],
+      "reverse": [
+        78,
+        84,
+        82
+      ],
+      "both_active_work_changed": [
+        286,
+        275,
+        285
+      ],
+      "both_active_more_work": [
+        167,
+        163,
+        172
+      ],
+      "spillover_wins": [
+        3,
+        5,
+        8
+      ],
+      "spillover_losses": [
+        3,
+        1,
+        0
+      ],
+      "outside_work_changed": [
+        0,
+        0,
+        0
+      ],
+      "outside_wins": [
+        0,
+        0,
+        0
+      ],
+      "outside_losses": [
+        0,
+        0,
+        0
+      ],
+      "recipient_wins": [
+        137,
+        139,
+        141
+      ],
+      "recipient_losses": [
+        83,
+        87,
+        84
+      ],
+      "hit": {
+        "wins": [
+          195,
+          194,
+          196
+        ],
+        "losses": [
+          173,
+          174,
+          177
+        ],
+        "net": [
+          22,
+          20,
+          19
+        ],
+        "pairs": 11705,
+        "pp": 0.5211448099102948,
+        "ci": [
+          -0.33673886721042284,
+          1.3672884365294296
+        ],
+        "positive": false
+      },
+      "post": {
+        "wins": [
+          187,
+          186,
+          187
+        ],
+        "losses": [
+          172,
+          174,
+          176
+        ],
+        "net": [
+          15,
+          12,
+          11
+        ],
+        "pairs": 11705,
+        "pp": 0.3246475865014951,
+        "ci": [
+          -0.543580257342121,
+          1.1818646773232886
+        ],
+        "positive": false
+      },
+      "retired": {
+        "wins": [
+          191,
+          191,
+          192
+        ],
+        "losses": [
+          172,
+          172,
+          176
+        ],
+        "net": [
+          19,
+          19,
+          16
+        ],
+        "pairs": 11705,
+        "pp": 0.4613413071337035,
+        "ci": [
+          -0.4082179754931653,
+          1.312910284463895
+        ],
+        "positive": false
+      },
+      "final": {
+        "wins": [
+          137,
+          139,
+          141
+        ],
+        "losses": [
+          83,
+          87,
+          84
+        ],
+        "net": [
+          54,
+          52,
+          57
+        ],
+        "pairs": 11705,
+        "pp": 1.3925672789406236,
+        "ci": [
+          0.655962679295092,
+          2.1284057701455286
+        ],
+        "positive": true
+      }
+    },
+    "balanced/saved-balanced/delayed": {
+      "visits": [
+        3901,
+        3887,
+        3917
+      ],
+      "through": [
+        139,
+        137,
+        136
+      ],
+      "reverse": [
+        74,
+        79,
+        79
+      ],
+      "both_active_work_changed": [
+        263,
+        287,
+        282
+      ],
+      "both_active_more_work": [
+        151,
+        162,
+        170
+      ],
+      "spillover_wins": [
+        3,
+        5,
+        7
+      ],
+      "spillover_losses": [
+        2,
+        3,
+        1
+      ],
+      "outside_work_changed": [
+        0,
+        0,
+        0
+      ],
+      "outside_wins": [
+        0,
+        0,
+        0
+      ],
+      "outside_losses": [
+        0,
+        0,
+        0
+      ],
+      "recipient_wins": [
+        142,
+        142,
+        143
+      ],
+      "recipient_losses": [
+        78,
+        84,
+        82
+      ],
+      "hit": {
+        "wins": [
+          194,
+          191,
+          194
+        ],
+        "losses": [
+          154,
+          160,
+          160
+        ],
+        "net": [
+          40,
+          31,
+          34
+        ],
+        "pairs": 11705,
+        "pp": 0.897052541648868,
+        "ci": [
+          -0.05073803117071477,
+          1.8425786868781486
+        ],
+        "positive": false
+      },
+      "post": {
+        "wins": [
+          185,
+          182,
+          184
+        ],
+        "losses": [
+          146,
+          152,
+          153
+        ],
+        "net": [
+          39,
+          30,
+          31
+        ],
+        "pairs": 11705,
+        "pp": 0.8543357539513029,
+        "ci": [
+          -0.060289217553100724,
+          1.7736016199785125
+        ],
+        "positive": false
+      },
+      "retired": {
+        "wins": [
+          192,
+          189,
+          190
+        ],
+        "losses": [
+          147,
+          152,
+          152
+        ],
+        "net": [
+          45,
+          37,
+          38
+        ],
+        "pairs": 11705,
+        "pp": 1.0252029047415634,
+        "ci": [
+          0.08459467532094382,
+          1.9599850633831413
+        ],
+        "positive": true
+      },
+      "final": {
+        "wins": [
+          142,
+          142,
+          143
+        ],
+        "losses": [
+          78,
+          84,
+          82
+        ],
+        "net": [
+          64,
+          58,
+          61
+        ],
+        "pairs": 11705,
+        "pp": 1.5634344297308842,
+        "ci": [
+          0.8446619451463676,
+          2.2994434965723216
+        ],
+        "positive": true
+      }
+    },
+    "balanced/saved-balanced/repeat": {
+      "visits": [
+        3901,
+        3887,
+        3917
+      ],
+      "through": [
+        91,
+        90,
+        89
+      ],
+      "reverse": [
+        136,
+        131,
+        137
+      ],
+      "both_active_work_changed": [
+        267,
+        258,
+        256
+      ],
+      "both_active_more_work": [
+        101,
+        105,
+        106
+      ],
+      "spillover_wins": [
+        2,
+        4,
+        4
+      ],
+      "spillover_losses": [
+        6,
+        1,
+        2
+      ],
+      "outside_work_changed": [
+        0,
+        0,
+        0
+      ],
+      "outside_wins": [
+        0,
+        0,
+        0
+      ],
+      "outside_losses": [
+        0,
+        0,
+        0
+      ],
+      "recipient_wins": [
+        94,
+        95,
+        94
+      ],
+      "recipient_losses": [
+        144,
+        134,
+        141
+      ],
+      "hit": {
+        "wins": [
+          134,
+          134,
+          133
+        ],
+        "losses": [
+          191,
+          184,
+          190
+        ],
+        "net": [
+          -57,
+          -50,
+          -57
+        ],
+        "pairs": 11705,
+        "pp": -1.4011106364801367,
+        "ci": [
+          -2.226951943218994,
+          -0.6005936180536677
+        ],
+        "positive": false
+      },
+      "post": {
+        "wins": [
+          128,
+          127,
+          126
+        ],
+        "losses": [
+          178,
+          173,
+          178
+        ],
+        "net": [
+          -50,
+          -46,
+          -52
+        ],
+        "pairs": 11705,
+        "pp": -1.2644169158479281,
+        "ci": [
+          -2.0957064215962067,
+          -0.44882929687703366
+        ],
+        "positive": false
+      },
+      "retired": {
+        "wins": [
+          134,
+          133,
+          131
+        ],
+        "losses": [
+          189,
+          180,
+          186
+        ],
+        "net": [
+          -55,
+          -47,
+          -55
+        ],
+        "pairs": 11705,
+        "pp": -1.3413071337035456,
+        "ci": [
+          -2.126560992687013,
+          -0.5797095361417839
+        ],
+        "positive": false
+      },
+      "final": {
+        "wins": [
+          94,
+          95,
+          94
+        ],
+        "losses": [
+          144,
+          134,
+          141
+        ],
+        "net": [
+          -50,
+          -39,
+          -47
+        ],
+        "pairs": 11705,
+        "pp": -1.161896625373772,
+        "ci": [
+          -1.9141241238129705,
+          -0.412234436749831
+        ],
+        "positive": false
+      }
+    }
+  },
+  "gates": {
+    "primary": true,
+    "robust_tested": true,
+    "robust": false
+  },
+  "bootstrap": {
+    "unit": "whole 1024-puzzle wave",
+    "draws": 20000,
+    "seed": 192074,
+    "method": "paired percentile, two-sided 95%, shared resamples, fixed trained fits"
+  },
+  "notes": [
+    "Count arrays follow seed order. The three fits share puzzles. Arm scores are percentages.",
+    "A-B uses A minus B. Final effects average the three fits per puzzle before resampling.",
+    "Only the ordered gates are confirmatory. After primary success require all three of plain saved over delayed, plain saved over repeat and balanced saved over normal. A null gate value means those comparisons stayed descriptive.",
+    "Mechanism counts concern work 74. Paid requires funding the pair from 70 to 74. Hit means either release exact. Prior and post are the archive immediately before and after.",
+    "Through requires a win in release availability, immediate archive and final selection on the same row. Outside counts include every nonrecipient in that fit. Recipient effects weight each paid decision equally.",
+    "Spillover counts require recipients still active under both policies after 74 with different final work. A coincident win or loss cannot be attributed solely to reallocation."
+  ],
+  "hashes": {
+    "9640311": "d73824f1d835d5672585ca763878824a6ccad1103ef5fccc63870cd0f7ffcbb3",
+    "9640313": "24f0af34668687a5824f3897d13a3f5d2da10aa87ba598ba6d4be30df1012451",
+    "9640314": "e58998a9d0baff7df8b3ef7bc4dc347efaa0632704978f4d6ae60e4731bc88ad",
+    "9640316": "d79bfe750db7b221c1164b8365603a5273b8550a2a37375bd2ade9f189f9eb04",
+    "9640317": "8bcb8826aa1d3ea27c1c297d9cab79823cd2d18227954e40802c7fb8aa888898"
+  },
+  "resources": {
+    "study": {
+      "job_count": 5,
+      "gpu_seconds": 5529,
+      "by_stage": {
+        "evaluation": 5529
+      },
+      "max_outstanding": 5,
+      "longest_seconds": 1136
+    },
+    "combined": {
+      "job_count": 74,
+      "gpu_seconds": 84868,
+      "by_stage": {
+        "alternative_descent": 40300,
+        "dual_retry": 5529,
+        "energy_transfer": 8331,
+        "maze_transfer": 23415,
+        "trajectory_reader": 7293
+      },
+      "max_outstanding": 5,
+      "longest_seconds": 3121
+    }
+  },
+  "timing": {
+    "plain/normal-101": {
+      "seconds_per_wave": 5.60437913457572,
+      "delta_ms": 0.0,
+      "delta_ci_ms": [
+        0.0,
+        0.0
+      ],
+      "active": 1113002,
+      "padded": 1341184,
+      "gmacs": 209.953346989,
+      "max_extra_bytes": 562409984,
+      "max_snapshot_bytes": 0
+    },
+    "plain/saved-101": {
+      "seconds_per_wave": 5.596587010730582,
+      "delta_ms": -7.792123845138121,
+      "delta_ci_ms": [
+        -14.59816858288832,
+        -1.3931677836081098
+      ],
+      "active": 1111738,
+      "padded": 1339264,
+      "gmacs": 209.652966289,
+      "max_extra_bytes": 562514432,
+      "max_snapshot_bytes": 34566144
+    },
+    "plain/delayed-101": {
+      "seconds_per_wave": 5.607581613278308,
+      "delta_ms": 3.202478702587541,
+      "delta_ci_ms": [
+        -3.6316293479649175,
+        10.003213947402399
+      ],
+      "active": 1113614,
+      "padded": 1341696,
+      "gmacs": 210.033448509,
+      "max_extra_bytes": 562138112,
+      "max_snapshot_bytes": 17084416
+    },
+    "plain/repeat-101": {
+      "seconds_per_wave": 5.59642187105419,
+      "delta_ms": -7.957263521529967,
+      "delta_ci_ms": [
+        -13.909725262947177,
+        -1.8269061614228137
+      ],
+      "active": 1110130,
+      "padded": 1339392,
+      "gmacs": 209.672991669,
+      "max_extra_bytes": 562483200,
+      "max_snapshot_bytes": 0
+    },
+    "balanced/normal-101": {
+      "seconds_per_wave": 5.657680998051364,
+      "delta_ms": 53.301863475644495,
+      "delta_ci_ms": [
+        37.967898200749914,
+        68.81949239685126
+      ],
+      "active": 1133222,
+      "padded": 1354112,
+      "gmacs": 211.975910369,
+      "max_extra_bytes": 563719168,
+      "max_snapshot_bytes": 0
+    },
+    "balanced/saved-101": {
+      "seconds_per_wave": 5.651963837694348,
+      "delta_ms": 47.58470311862766,
+      "delta_ci_ms": [
+        31.637481241468777,
+        63.91239184720688
+      ],
+      "active": 1131702,
+      "padded": 1352704,
+      "gmacs": 211.755631189,
+      "max_extra_bytes": 563357696,
+      "max_snapshot_bytes": 34566144
+    },
+    "balanced/delayed-101": {
+      "seconds_per_wave": 5.658343575453182,
+      "delta_ms": 53.96444087746204,
+      "delta_ci_ms": [
+        38.83500354020725,
+        69.58131202840374
+      ],
+      "active": 1133778,
+      "padded": 1354240,
+      "gmacs": 211.995935749,
+      "max_extra_bytes": 560254464,
+      "max_snapshot_bytes": 17680384
+    },
+    "balanced/repeat-101": {
+      "seconds_per_wave": 5.649364336804865,
+      "delta_ms": 44.985202229145216,
+      "delta_ci_ms": [
+        28.611858770127583,
+        61.65347038784601
+      ],
+      "active": 1129978,
+      "padded": 1352192,
+      "gmacs": 211.675529669,
+      "max_extra_bytes": 563163648,
+      "max_snapshot_bytes": 0
+    }
+  },
+  "examples": {
+    "gain": {
+      "row": 556,
+      "saved": {
+        "exact": [
+          0,
+          1
+        ],
+        "post": 1,
+        "retired": 1,
+        "final": 1,
+        "work": 74
+      },
+      "normal": {
+        "exact": [
+          0,
+          0
+        ],
+        "post": 0,
+        "retired": 0,
+        "final": 0,
+        "work": 126
+      },
+      "delayed": {
+        "exact": [
+          0,
+          0
+        ],
+        "post": 0,
+        "retired": 0,
+        "final": 0,
+        "work": 126
+      },
+      "repeat": {
+        "exact": [
+          0,
+          0
+        ],
+        "post": 0,
+        "retired": 0,
+        "final": 0,
+        "work": 126
+      }
+    },
+    "loss": {
+      "row": 632,
+      "saved": {
+        "exact": [
+          0,
+          0
+        ],
+        "post": 0,
+        "retired": 0,
+        "final": 0,
+        "work": 126
+      },
+      "normal": {
+        "exact": [
+          1,
+          0
+        ],
+        "post": 1,
+        "retired": 1,
+        "final": 1,
+        "work": 74
+      },
+      "delayed": {
+        "exact": [
+          0,
+          0
+        ],
+        "post": 0,
+        "retired": 0,
+        "final": 0,
+        "work": 126
+      },
+      "repeat": {
+        "exact": [
+          0,
+          0
+        ],
+        "post": 0,
+        "retired": 0,
+        "final": 0,
+        "work": 126
+      }
+    }
+  }
+}

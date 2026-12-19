@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="970" viewBox="0 0 1160 970" role="img" aria-labelledby="title desc">
+<title id="title">Two funded retries</title>
+<desc id="desc">Sudoku exact solutions and speed for both funding schedules. The lower panel shows final paired differences by rival.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="38" y="39" text-anchor="start" font-size="15" font-weight="700" fill="#007568">SUDOKU-EXTREME     /     81,920 INTERNAL PUZZLES     /     SAME STEP LIMIT</text>
+<text x="38" y="86" text-anchor="start" font-size="32" font-weight="700" fill="#14394e">One proposal, two different starting states</text>
+<text x="38" y="123" text-anchor="start" font-size="18" font-weight="400" fill="#51697a">Every policy tries the stored clues at depth 34. Only the next funded trial changes within each schedule.</text>
+<text x="38" y="170" text-anchor="start" font-size="16" font-weight="700" fill="#51697a">Pools</text>
+<text x="180" y="170" text-anchor="start" font-size="16" font-weight="700" fill="#51697a">Next trial</text>
+<text x="566" y="170" text-anchor="end" font-size="16" font-weight="700" fill="#51697a">Exact %</text>
+<text x="763" y="170" text-anchor="end" font-size="16" font-weight="700" fill="#51697a">GMAC / puzzle</text>
+<text x="925" y="170" text-anchor="end" font-size="16" font-weight="700" fill="#51697a">s / wave</text>
+<text x="1120" y="170" text-anchor="end" font-size="16" font-weight="700" fill="#51697a">State MiB</text>
+<line x1="38.00" x2="1120.00" y1="184.00" y2="184.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="38" y="214" text-anchor="start" font-size="18" font-weight="400" fill="#51697a">Original</text>
+<text x="180" y="214" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Ordinary at 38</text>
+<text x="566" y="214" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">96.121</text>
+<text x="763" y="214" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">209.95</text>
+<text x="925" y="214" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">5.604</text>
+<text x="1120" y="214" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">0.0</text>
+<text x="38" y="255" text-anchor="start" font-size="18" font-weight="400" fill="#51697a"></text>
+<text x="180" y="255" text-anchor="start" font-size="18" font-weight="700" fill="#007568">Stored clues at 10</text>
+<text x="566" y="255" text-anchor="end" font-size="18" font-weight="700" fill="#007568">96.175</text>
+<text x="763" y="255" text-anchor="end" font-size="18" font-weight="700" fill="#007568">209.65</text>
+<text x="925" y="255" text-anchor="end" font-size="18" font-weight="700" fill="#007568">5.597</text>
+<text x="1120" y="255" text-anchor="end" font-size="18" font-weight="700" fill="#007568">33.0</text>
+<text x="38" y="296" text-anchor="start" font-size="18" font-weight="400" fill="#51697a"></text>
+<text x="180" y="296" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Ordinary at 34</text>
+<text x="566" y="296" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">96.103</text>
+<text x="763" y="296" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">210.03</text>
+<text x="925" y="296" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">5.608</text>
+<text x="1120" y="296" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">16.3</text>
+<text x="38" y="337" text-anchor="start" font-size="18" font-weight="400" fill="#51697a"></text>
+<text x="180" y="337" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Stored clues at 38</text>
+<text x="566" y="337" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">96.222</text>
+<text x="763" y="337" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">209.67</text>
+<text x="925" y="337" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">5.596</text>
+<text x="1120" y="337" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">0.0</text>
+<line x1="38.00" x2="1120.00" y1="351.00" y2="351.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="38" y="378" text-anchor="start" font-size="18" font-weight="400" fill="#51697a">Balanced</text>
+<text x="180" y="378" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Ordinary at 38</text>
+<text x="566" y="378" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">96.273</text>
+<text x="763" y="378" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">211.98</text>
+<text x="925" y="378" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">5.658</text>
+<text x="1120" y="378" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">0.0</text>
+<text x="38" y="419" text-anchor="start" font-size="18" font-weight="400" fill="#51697a"></text>
+<text x="180" y="419" text-anchor="start" font-size="18" font-weight="700" fill="#007568">Stored clues at 10</text>
+<text x="566" y="419" text-anchor="end" font-size="18" font-weight="700" fill="#007568">96.340</text>
+<text x="763" y="419" text-anchor="end" font-size="18" font-weight="700" fill="#007568">211.76</text>
+<text x="925" y="419" text-anchor="end" font-size="18" font-weight="700" fill="#007568">5.652</text>
+<text x="1120" y="419" text-anchor="end" font-size="18" font-weight="700" fill="#007568">33.0</text>
+<text x="38" y="460" text-anchor="start" font-size="18" font-weight="400" fill="#51697a"></text>
+<text x="180" y="460" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Ordinary at 34</text>
+<text x="566" y="460" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">96.265</text>
+<text x="763" y="460" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">212.00</text>
+<text x="925" y="460" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">5.658</text>
+<text x="1120" y="460" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">16.9</text>
+<text x="38" y="501" text-anchor="start" font-size="18" font-weight="400" fill="#51697a"></text>
+<text x="180" y="501" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Stored clues at 38</text>
+<text x="566" y="501" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">96.395</text>
+<text x="763" y="501" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">211.68</text>
+<text x="925" y="501" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">5.649</text>
+<text x="1120" y="501" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">0.0</text>
+<line x1="38.00" x2="1120.00" y1="515.00" y2="515.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="38" y="560" text-anchor="start" font-size="25" font-weight="700" fill="#14394e">Saved depth 10 minus each rival</text>
+<text x="38" y="592" text-anchor="start" font-size="17" font-weight="400" fill="#51697a">Percentage points with paired 95% intervals. The first three comparisons use original pools.</text>
+<line x1="425.00" x2="425.00" y1="641.00" y2="820.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="425.0" y="632" text-anchor="middle" font-size="15" font-weight="400" fill="#51697a">-0.100</text>
+<line x1="585.00" x2="585.00" y1="641.00" y2="820.00" stroke="#51697a" stroke-width="1"/>
+<text x="585.0" y="632" text-anchor="middle" font-size="15" font-weight="400" fill="#51697a">0</text>
+<line x1="745.00" x2="745.00" y1="641.00" y2="820.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="745.0" y="632" text-anchor="middle" font-size="15" font-weight="400" fill="#51697a">+0.100</text>
+<line x1="607.24" x2="734.79" y1="663.00" y2="663.00" stroke="#007568" stroke-width="3"/>
+<circle cx="671.34" cy="663" r="6" fill="#007568"/>
+<text x="38" y="669" text-anchor="start" font-size="18" font-weight="700" fill="#14394e">Ordinary at 38</text>
+<text x="1120" y="669" text-anchor="end" font-size="18" font-weight="700" fill="#007568">+0.054   [+0.014, +0.093]</text>
+<line x1="638.64" x2="763.57" y1="707.00" y2="707.00" stroke="#007568" stroke-width="3"/>
+<circle cx="700.78" cy="707" r="6" fill="#007568"/>
+<text x="38" y="713" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Ordinary at 34</text>
+<text x="1120" y="713" text-anchor="end" font-size="18" font-weight="700" fill="#007568">+0.072   [+0.033, +0.111]</text>
+<line x1="450.25" x2="566.68" y1="751.00" y2="751.00" stroke="#a54828" stroke-width="3"/>
+<circle cx="509.12" cy="751" r="6" fill="#a54828"/>
+<text x="38" y="757" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Stored clues at 38</text>
+<text x="1120" y="757" text-anchor="end" font-size="18" font-weight="700" fill="#a54828">-0.047   [-0.084, -0.011]</text>
+<line x1="635.37" x2="747.87" y1="795.00" y2="795.00" stroke="#007568" stroke-width="3"/>
+<circle cx="691.62" cy="795" r="6" fill="#007568"/>
+<text x="38" y="801" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Ordinary at 38 • balanced pools</text>
+<text x="1120" y="801" text-anchor="end" font-size="18" font-weight="700" fill="#007568">+0.066   [+0.031, +0.101]</text>
+<line x1="38.00" x2="1120.00" y1="844.00" y2="844.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="38" y="878" text-anchor="start" font-size="16" font-weight="400" fill="#51697a">Accuracy averages three fitted proposal networks. Intervals resample intact waves of 1,024 puzzles.</text>
+<text x="38" y="907" text-anchor="start" font-size="16" font-weight="400" fill="#51697a">Speed, matrix work and maximum saved state use fit 101. GH200, 64 active or padded rows per dispatch.</text>
+<text x="38" y="936" text-anchor="start" font-size="16" font-weight="400" fill="#51697a">The numbers 10, 34 and 38 are original solver depths. All copies count against the same total work limit.</text>
+</g></svg>

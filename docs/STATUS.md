@@ -1,5 +1,9 @@
 # Status
 
+## 19 December 2026 · Repeating the proposal on the live state
+
+The [fresh test of two Sudoku trials](../experiments/dual_retry/README.md) passed for restoring earlier state versus an ordinary pair, +0.054 points on the final grid. The same inputs on the current state beat restoration by 0.047 points. The balanced live repeat reached 96.395%, compared with 96.121% for ordinary original pools. That is a descriptive comparison with a small increase in realized work. The [14-page notebook](parallel_hypotheses/notebook.pdf) now covers the results of both domains and the distinction between solver outcomes and clue accuracy. 258 checks passed in the targeted suite.
+
 ## 19 December 2026 · Independent Maze confirmation
 
 [On 25,000 new layouts](../experiments/energy_transfer/README.md), ordinary continuation improved strict shortest from 95.676% to 96.062%, +0.386 points [0.206, 0.570]. Secondary exact match also rose, by 0.412 points. Changing only the scorer on the release's fixed attempts lost 0.448 strict points. The learned branches and trajectory reader still have no verified advantage. See [page 11](parallel_hypotheses/notebook.pdf).
