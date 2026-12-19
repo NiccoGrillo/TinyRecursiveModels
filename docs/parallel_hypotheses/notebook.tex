@@ -48,7 +48,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{What we learned.}{Reading the guesses' consequences helped us solve earlier. A second proposal later in search raised final accuracy from \textbf{95.94\% to 96.23\%}. A simpler version did as well. Can a model trained throughout learn which parts of alternative solutions to keep?}
+\note{What we learned.}{Reading the guesses' consequences helped us solve earlier. A second proposal later in search raised final accuracy from \textbf{95.94\% to 96.23\%}. A simpler version did as well. Pages 5 and 6 show how we are training the solver itself to combine alternatives on Maze-Hard.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -90,11 +90,11 @@ Try one guess every two steps, alternating ranks & 3,890 & 94.97\%\\\bottomrule
 \pagefoot{\evidence{clocked_trials}{Work limits, timing and comparison with restarts}}
 \newpage
 \startpage{THE STARTING POINT}{How did we get to five temporary clues?}
-We trained a network with 19,394 parameters to predict digits from the original clues and three snapshots of TRM. It reads steps 2, 4 and 6 for the first trial, then 6, 8 and 10 for the second. Its own complete grids were usually wrong on hard puzzles. It updates two internal memories eight times and suggests a few digits for TRM to try.
+A small network reads the original clues and three TRM snapshots. It uses steps 2, 4 and 6 for the first trial, then 6, 8 and 10 for the second.
 
 For each blank, take the network's favorite digit. Call its probability $q$, and TRM's probability for that digit $p$. Both use the nine digits. Rank each suggestion by $q(q-p)$. This rewards a likely digit that TRM has overlooked.
 \sub{Four shared guesses and one disagreement}
-Take one real puzzle from our earlier study. At row 5, column 7, the network raised the probability of 6 from 29\% to 77\%. That gives roughly $0.77(0.77-0.29)=0.37$. We supply the four highest-scoring digits to both copies.
+At row 5, column 7, the network raised the chance of 6 from 29\% to 77\%. That scores $0.77(0.77-0.29)=0.37$. Both copies get the four highest scores.
 \begin{center}\small
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
 Cell & TRM $p$ & New $q$ & Copy A & Copy B & Truth\\\midrule
@@ -107,80 +107,16 @@ Row 9, column 1 & 36\% & 36\% & \ok{9} & 5 & 9\\\bottomrule
 \end{center}
 For the fifth blank, pick the tightest remaining race in TRM. Give A the network's leader and B its runner-up. The last row shows probabilities for A's choice. Take one TRM step, remove all five guesses, and take one more. Score the two answers by confidence. The truth column is for analysis only.
 
-The search solved this puzzle despite the shared wrong 3 at row 7, column 4. On another puzzle with a shared wrong digit, it failed. These guesses are reversible.
+\textbf{The search solved this puzzle despite the wrong 3.} On 49,152 fresh puzzles, guiding both trials raised exact accuracy from \textbf{93.78\% to 95.54\%}.
 
-\sub{Which part of this worked?}
-On 49,152 fresh puzzles, guiding both trials raised exact accuracy from \textbf{93.78\% to 95.54\%}. On another 32,768, two copies beat one by 0.52 percentage points even after the single copy could spend its savings. Using the latest snapshot alone was competitive.
+\sub{Can the first trial improve the second?}
+A second network reads what each copy tried at step 6 and the probabilities it returned after removing those clues. It compares each response to the original at step 8. Four rounds of information exchange between the two memories revise the scores for the step-10 trial. We train this network on 27,198 real decisions, keeping TRM fixed.
 
-\note{The missing step.}{The first pair could supply the final answer. If both copies failed, their detailed predictions never reached the network choosing the next five clues.}
-\pagefoot{\recordfile{recurrent_repair/evidence/steering.json}{Worked example}\quad\textbullet\quad\recordfile{recurrent_repair/README.md}{Earlier tests and limits}}
+\note{An early lead disappeared.}{Across 11,206 common first-trial failures the revision solved 99 extra puzzles immediately, on average. By the end the two approaches solved 95.667\% and 95.668\% of all 81,920 puzzles. Each solved hundreds that the other missed. We decided to use both proposals.}
+\pagefoot{\recordfile{recurrent_repair/README.md}{Five clues}\quad\textbullet\quad\recordfile{consequence_reader/README.md}{Correction network and examples}}
 \newpage
-\startpage{THE NEW ARCHITECTURE}{What can we learn from two wrong grids?}
-Keep the first pair and the original solver fixed. We now train a second network to \textbf{revise the suggestions at step 10}. It receives a record of what each copy tried at step 6 and the probabilities it returned after the five guesses came out. We call that prediction a \emph{response}.
-
-\sub{Measure the effect of a guess}
-Both copies took two steps. Compare each response to the original at step 8, when it has had just as much time. Suppose A tried 1 where the copies disagreed. Its response gives 1 a probability of 90\% there, against 50\% in the original. The change is $+0.40$. We give A's memory this number at every cell, so it can learn how strongly the guess affected predictions elsewhere. A large change can also mean the model got stuck.
-
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth,
- b/.style={rounded corners=3pt,align=center,minimum height=.88cm,inner sep=6pt,fill=mist},
- a/.style={->,semithick,draw=quiet}]
-\node[b] (p) at (1.25,0) {Original\\history};
-\node[b,fill=mint] (x) at (4.32,.90) {A's guess\\and response};
-\node[b,fill=peach] (y) at (4.32,-.90) {B's guess\\and response};
-\node[b,fill=mint] (r) at (8.18,.90) {Revise A};
-\node[b,fill=peach] (s) at (8.18,-.90) {Revise B};
-\node[b] (z) at (11.57,0) {Adjust next\\digit scores};
-\draw[a] (p.east)--(x.west);\draw[a] (p.east)--(y.west);
-\draw[a] (x)--(r);\draw[a] (y)--(s);
-\draw[a,ocean] (x.south east)--(s.north west);
-\draw[a,ochre] (y.north east)--(r.south west);
-\draw[a] (r.east)--(z.west);\draw[a] (s.east)--(z.west);
-\node[quiet,font=\sffamily\footnotesize] at (6.25,-1.7) {One round shown. Repeat four times with the same weights.};
-\end{tikzpicture}
-\end{center}
-\vspace{-5pt}
-\textbf{Inside one round.} Each copy has a memory of $9\times81\times32$ numbers, indexed by digit, cell and feature. For the digit 6 at one blank, a learned gate combines evidence about 6 elsewhere, the other digits here and the other copy's view of this 6. The update also sees its starting memory. Each memory predicts new probabilities that feed the next round.
-
-\textbf{What is learned?} The two memories share weights across all nine digits. Four fixed maps connect cells using same-digit frequencies in training solutions. This can capture Sudoku structure without a supplied rule checker. The maps and both previous networks stay fixed.
-
-\textbf{Train.} Of 196,608 new training puzzles, 27,198 reached the second trial. Reward correct digits after rounds 2 and 4. Give extra weight to the five attempted positions and especially the one disagreement. The network has 19,778 trainable parameters.
-
-\textbf{Run.} A final network reads the memories' mean and absolute difference. Add the learned correction to the old scores, convert them to probabilities and apply page 3's rule. Try the new clues in fresh copies. Only TRM supplies a final grid.
-
-\pagefoot{\recordfile{consequence_reader/model.py}{Network}\quad\textbullet\quad\recordfile{consequence_reader/DESIGN.md}{Loss and controls}\quad\textbullet\quad\recordfile{consequence_reader/REVIEW.md}{Related work}}
-\newpage
-\startpage{A REAL SUCCESS AND A FAILURE}{When does a different guess matter?}
-Look at row 9, column 2 of puzzle 4,441 in the new evaluation. In the first trial, copy A tried \textbf{1} there and B tried \textbf{8}. They shared four other guesses, one of them wrong. Neither copy solved the puzzle. After removing the guesses, each copy still favored its own choice over the other one.
-\begin{center}\small
-\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
-Step 8, row 9, column 2 & Probability of 1 & Probability of 8\\\midrule
-Original TRM & 16\% & 28\%\\
-A after trying 1 & \bad{40\%} & 20\%\\
-B after trying 8 & 18\% & \bad{40\%}\\\bottomrule
-\end{tabular*}
-\end{center}
-\textbf{Both were wrong.} The correct digit was 4. We hid the responses from a second network during both training and evaluation. It still knew the guesses, the original solver's progress and its ordinary proposals. Both networks had the same size, initial weights, training order and number of updates.
-
-\sub{At step 10, exactly one suggested digit differed}
-Both networks supplied the same four shared clues. The new copies tried the following digits at row 9, column 2. A and B here are fresh copies of the original solver.
-\begin{center}\small
-\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrll@{}}\toprule
-What the network could see & A & B & After this trial & At the end\\\midrule
-Guesses alone & 1 & 8 & Both wrong & Failed after 86 steps\\
-Guesses and responses & 1 & \ok{4} & \ok{B solved} & \ok{Solved after 18 steps}\\\bottomrule
-\end{tabular*}
-\end{center}
-This was the first case in run 1 where the new method solved immediately and nine specified rivals missed both now and at the end. In the other two runs, the new method also missed this puzzle. The test shows what is possible.
-
-\sub{The reverse happened too}
-On puzzle 214 the original proposal gave copy B five correct clues and solved in 18 steps. The new reader kept the same disputed digits but replaced two of the shared clues in run 1. Its B now had one error. All three new fits failed after 126 steps.
-
-\note{The rival caught up.}{Among 11,206 first-round failures, the new reader solved 99 more puzzles immediately on average. By the end on all 81,920 puzzles, it solved 95.667\% versus 95.668\% for guesses alone. Could we keep both proposals and use one much later?}
-\pagefoot{\recordfile{consequence_reader/TEST.md}{Example selection}\quad\textbullet\quad\recordfile{consequence_reader/README.md}{Traces and controls}}
-\newpage
-\startpage{THE NEW RESULT}{Keep another proposal in reserve}
-On \textbf{81,920 more puzzles}, we tested a change to the full search. The original solver still runs independently. In the first trial, we skip B if the best saved answer after A is at least 98\% confident. At step 10 we now have two plans for five clues. The old network suggests one. The new network revises it using the first two responses.
+\startpage{SUDOKU RESULT}{Keep another proposal in reserve}
+On \textbf{81,920 more Sudoku-Extreme puzzles}, we tested a change to the full search. The original solver still runs independently. In the first trial, we skip B if the best saved answer after A is at least 98\% confident. At step 10 we now have two plans for five clues. The old network suggests one. The new network revises it using the first two responses.
 
 \sub{Try the revision first}
 We run the revised pair and set aside the original plan. If the solver is still working at step 34, it has spent 62 steps counting the copies. Replace the next ordinary one-cell pair with the unused five-clue pair. Both cost four steps. We tested starting those copies at the saved step-10 state and at the current step-34 state.
@@ -199,6 +135,63 @@ Hide responses from the reader, retry from saved state & 78,831 & 96.229\%\\\bot
 
 \textbf{What earned the improvement?} The current state worked at least as well in these runs. Hiding the earlier responses cost less than one solve on average. Trying a different learned proposal later is useful. We still have no reliable evidence that the solver needs to associate each first guess with its consequences.
 
-\note{Next architecture.}{Train the recurrent model itself to propose alternatives and bring useful pieces back into its next update. Test it against strong independent trajectories with the same budget on Maze-Hard and Sudoku.}
+\note{What to keep.}{Use the live retry as a strong search strategy. All Sudoku results on pages 2--4 use internal samples. The next comparison asks whether training the solver itself can improve on independent attempts.}
 \pagefoot{\recordfile{parked_trial/LOCK.md}{Test design}\quad\textbullet\quad\recordfile{parked_trial/README.md}{Results, costs and limits}}
+\newpage
+\startpage{THE NEW MODEL}{Can two partial routes help each other?}
+Imagine a maze with two difficult turns. One attempt gets the first turn right and misses the second. Another gets the second right and misses the first. Picking the better complete route still fails. We want the model to use evidence from both when it decides what to do next.
+
+\sub{Start with an energy-based reasoner}
+The released model gives each position in a $30\times30$ maze a vector of 256 numbers. These are its working memory. Each step adds noise, then moves that memory toward a lower score under a learned function called the \emph{energy}. A separate readout turns the memory into a proposed answer for each square.
+
+\sub{Try two alternatives and keep an unchanged comparison}
+After 27 steps the model scores positions using the input, its memory and its current predictions. At a position it emphasizes, we push one copy toward the leading answer and another toward the runner-up. The model learns how strongly to do this at each square. All three receive the same random noise.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth,
+ b/.style={rounded corners=3pt,align=center,minimum height=.72cm,inner sep=5pt,fill=mist},
+ a/.style={->,semithick,draw=quiet}]
+\node[b] (p) at (.95,0) {Choose\\positions};
+\node[b,fill=mint] (x) at (4.38,.98) {Favor first answer};
+\node[b] (n) at (4.38,0) {Ordinary step};
+\node[b,fill=peach] (y) at (4.38,-.98) {Favor second answer};
+\node[b,minimum height=2.7cm] (z) at (8,0) {One ordinary\\step in\\each copy};
+\node[b,fill=mint] (r) at (11.4,0) {Update one\\memory,\\square by\\square};
+\draw[a] (p.east)--(x.west);\draw[a] (p.east)--(y.west);\draw[a] (p)--(n);
+\draw[a] (x.east)--(z.west |- x);\draw[a] (y.east)--(z.west |- y);\draw[a] (n)--(z);
+\draw[a] (z)--(r);
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\textbf{What comes back?} At each square the network compares how the three memories changed during the intervention and after its removal. It assigns a weight to each copy and writes a correction to the ordinary memory. It can favor A here and B elsewhere. No path checker takes part.
+
+\textbf{Why repeat this?} The corrected memory chooses the next positions and alternatives. We run the diagram twice, then take three ordinary steps. During training, the accuracy of this final answer can change the first proposal, both writes and the underlying solver.
+
+\note{What could go wrong?}{The solver might erase both suggestions or learn to ignore them. A second model has the same number of parameters and steps, with freedom to invent its own directions in memory. It may do better.}
+\pagefoot{\href{https://arxiv.org/html/2611.08977v1}{Energy-Based Reasoners}\quad\textbullet\quad\recordfile{alternative_descent/DESIGN.md}{Equations and training}\quad\textbullet\quad\recordfile{alternative_descent/descent.py}{Implementation}}
+\newpage
+\startpage{THE MAZE-HARD COMPARISON}{What would count as progress?}
+\textbf{The goal is more complete solutions at the same cost.} Earlier Sudoku results made a strong case for trying alternatives. They gave us much weaker evidence for learning from what those alternatives did.
+
+\sub{Build on what already works}
+\href{https://arxiv.org/html/2612.14915v1\#S3.SS2}{Dynamic-Width Looped Transformers} develops several hidden states in parallel, exchanges information at each position and learns which states to use. Our model borrows that local choice. We add two opposing proposals to an energy-based solver, release them and let their effects guide a second round. The free-direction comparison tests whether this particular structure helps.
+
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrll@{}}\toprule
+Model & Parameters & Continued training & Parallel alternatives\\\midrule
+Released solver & 1.77M & None & Independent starts\\
+Continued solver & 1.77M & One fit & Independent starts\\
+Free directions & 1.91M & Two fits & Learned directions\\
+Opposing answers & 1.91M & Two fits & Top two answers\\\bottomrule
+\end{tabular*}
+\end{center}
+The initial five fits started from the same weights. We rotated and reflected the 1,000 training mazes together with their answers. This changed what the models were asked to predict.
+
+\sub{Charge for the copies}
+Each pass costs $27+2\times3\times2+3=42$ steps. The two middle rounds use three copies for two steps each. A serial solver spends all 42 steps on its own progress. Eight passes give 336 steps. Each model gets five independent starts. It keeps the final answer with the lowest energy. We also measure elapsed time because the new networks cost extra.
+
+\sub{Count whole mazes}
+We require all 900 predictions to match the reference. We report other shortest routes separately. Earlier work used 192 of the 1,000 test mazes. The remaining 808 decide the comparison. Repeated starts and fits do not create more test mazes.
+
+\note{A training mistake.}{A rotated route is still shortest, but the benchmark breaks ties by direction. We checked all 8,000 training pairs. The transformed answer disagreed with that rule on 6,062. The original targets all matched. We will restore the original targets before evaluating the new design. No test result yet.}
+\pagefoot{\recordfile{alternative_descent/LOCK.md}{Decision before training}\quad\textbullet\quad\recordfile{alternative_descent/REVIEW.md}{Evidence and objections}}
 \end{document}

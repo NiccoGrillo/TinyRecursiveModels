@@ -1,5 +1,11 @@
 # Parallel hypotheses · 19 December 2026
 
+## 19 December 2026 · Training alternatives inside the solver
+
+[Plan](../../experiments/alternative_descent/LOCK.md) · [Implementation](../../experiments/alternative_descent/DESIGN.md) · [Audit](../../experiments/alternative_descent/evidence/labels.json)
+
+Study root ph-energy-6f2d7e1 in the usual project area. Four GH200 preflight jobs (114 seconds including one recovered driver lookup error). First five 8,000-step fits finished at IDs 9630925 and 9630928–9630931. Cluster time 13,510 GPU-seconds. Every arm fell to zero final training-batch exactness despite improved token scores. 6,062 of 8,000 transformed labels disagree with the original tie convention. Preserve the final EMAs and compare a restart with all supervision on the original labels. The test data have not been opened for this study. Keep first 192 test rows descriptive only.
+
 ## Current decision · A late alternative improved final solves
 
 [Six-page explanation](notebook.pdf) · [Final comparison](../../experiments/parked_trial/README.md) · [Evidence](../../experiments/parked_trial/evidence/report.json) · [Replay](../../experiments/parked_trial/REPRODUCE.md)

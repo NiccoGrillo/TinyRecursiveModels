@@ -1,6 +1,6 @@
 # Parallel hypotheses
 
-[Read the six-page notebook](notebook.pdf). The first two pages start from the original late Sudoku correction and explain the two disposable solver copies. Page 3 shows how a trained network suggests temporary clues. Page 4 explains the new correction network. Page 5 follows a win and a loss. Page 6 explains why keeping a second proposal available improved final accuracy.
+[Read the six-page notebook](notebook.pdf). Pages 1–4 cover the original Sudoku observation and the strongest search result. Pages 5–6 introduce the new trainable Maze-Hard model and its [first training problem](../../experiments/alternative_descent/README.md).
 
 [Latest study](../../experiments/parked_trial/README.md) · [Earlier recovery](../../experiments/consequence_reader/README.md) · [Reviewer objections](../../experiments/consequence_reader/REVIEW.md) · [Research handoff](STATUS.md) · [Earlier five-clue study](../../experiments/recurrent_repair/README.md)
 

@@ -1,5 +1,11 @@
 # Status
 
+## 19 December 2026 · Training alternatives inside the solver
+
+[New model](../experiments/alternative_descent/README.md) · [Reader](parallel_hypotheses/notebook.pdf) · [Handoff](parallel_hypotheses/STATUS.md)
+
+Five whole-model Maze-Hard fits finished. The last 100 training segments had zero whole-maze exact solves across all arms. The transformed training labels often disagree with the reference convention. This shared problem prevents a clean architecture verdict.
+
 ## 19 December 2026 · Late alternative improves full Sudoku search
 
 [Notebook](parallel_hypotheses/notebook.pdf) · [Result and controls](../experiments/parked_trial/README.md) · [Handoff](parallel_hypotheses/STATUS.md)
