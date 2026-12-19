@@ -1,0 +1,14 @@
+{
+  "job_count": 41,
+  "gpu_seconds": 40300,
+  "by_stage": {
+    "checks": 114,
+    "d4": 13510,
+    "original": 13547,
+    "scoring_d4": 6398,
+    "scoring_original": 6261,
+    "scoring_released": 470
+  },
+  "max_outstanding": 5,
+  "longest_seconds": 3090
+}

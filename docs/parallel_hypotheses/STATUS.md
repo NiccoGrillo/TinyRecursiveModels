@@ -1,5 +1,11 @@
 # Parallel hypotheses · 19 December 2026
 
+## 19 December 2026 · All official Maze-Hard replays complete
+
+The original study is closed. [Reproduction and hashes](../../experiments/alternative_descent/REPRODUCE.md), including 27 evaluations and all ten checkpoints. No branch replay produced a clear positive effect. The training error yielded zero exact scores on official mazes. Costs include the earlier failed setup. Total 40,300 GPU-seconds, longest job 3,090 s, peak five. 224 tests passed. The [updated notebook](notebook.pdf) links to the studies.
+
+Two ongoing private roots. In ph-transfer-b409792 the three fits 9634614, 9634616 and 9634617 are running. In ph-reader-755d1c0 the only active submitter waits for training-only captures 9634756 and 9634757 and then submits a single audit_reader. Check src/jobs.txt and the queue before resuming. Use package reader2 (archive SHA-256 39de62bcdfa4813a609d63b45ea2a5ebc3f9e2c868b21a2679abfdff3ffe0db0). The [reader evaluation plan](../../experiments/trajectory_reader/LOCK.md) and source were committed before generating any training histories and fresh test layouts. Both test files remain outside all training roots. The original 896 Sudoku holdout is sealed. No cumulative GPU limit. Count every user job before submissions.
+
 ## 19 December 2026 · Keep complete attempts
 
 The [last merge](../../experiments/alternative_descent/evidence/final_pool.json) failed to rescue a single set at full budget when all fifteen candidates were wrong. [Mixed attempts](../../experiments/alternative_descent/evidence/mixed_pool.json) retained more correct answers than continued serial alone in an exploratory comparison. This is potential coverage only. Two follow-ups are fixed. The [serial comparison](../../experiments/maze_transfer/README.md) has 12,800 validated test-only inputs and a queued three-fit launcher in ph-transfer-b409792. Inspect src/fit.tsv before resuming. The [reader](../../experiments/trajectory_reader/LOCK.md) will use separate data, Isambard root ph-reader-755d1c0, package reader2. Two superseded packages were staged without execution. Check the user queue and both activity ledgers before submitting. Last official replays pending. The 896 protected Sudoku puzzles remain closed.

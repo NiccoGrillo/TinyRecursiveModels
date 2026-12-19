@@ -1,0 +1,99 @@
+{
+  "candidate": {
+    "sha256": "a0752c55c81bc4f180d8e0952f85659e67d54c9265292872cc3919ff5ddd4e76",
+    "rows": 4000,
+    "vertices": {
+      "mean": 115.069,
+      "sd": 5.25944,
+      "min": 110,
+      "median": 114.0,
+      "max": 158
+    },
+    "walls": {
+      "mean": 335.4415,
+      "sd": 22.82974,
+      "min": 258,
+      "median": 335.0,
+      "max": 418
+    },
+    "manhattan": {
+      "mean": 19.6505,
+      "sd": 9.67447,
+      "min": 2,
+      "median": 18.0,
+      "max": 53
+    },
+    "turns": {
+      "mean": 49.00525,
+      "sd": 5.70471,
+      "min": 29,
+      "median": 49.0,
+      "max": 74
+    },
+    "log2_shortest_paths": {
+      "mean": 22.25928,
+      "sd": 5.38339,
+      "min": 5.906890595608519,
+      "median": 22.054095520550746,
+      "max": 49.89079930082341
+    },
+    "wall_fraction": 0.372713,
+    "unique_shortest": 0,
+    "multiple_shortest": 4000,
+    "all_tied": true,
+    "min_shortest_paths": 60,
+    "max_shortest_paths": 1043823565209600
+  },
+  "official_train": {
+    "sha256": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+    "rows": 1000,
+    "vertices": {
+      "mean": 115.064,
+      "sd": 5.4312,
+      "min": 110,
+      "median": 113.0,
+      "max": 147
+    },
+    "walls": {
+      "mean": 333.671,
+      "sd": 23.97212,
+      "min": 249,
+      "median": 334.0,
+      "max": 405
+    },
+    "manhattan": {
+      "mean": 19.678,
+      "sd": 9.85933,
+      "min": 2,
+      "median": 18.0,
+      "max": 54
+    },
+    "turns": {
+      "mean": 48.786,
+      "sd": 5.81121,
+      "min": 32,
+      "median": 48.5,
+      "max": 75
+    },
+    "log2_shortest_paths": {
+      "mean": 22.2074,
+      "sd": 5.45365,
+      "min": 9.0,
+      "median": 21.88526803656751,
+      "max": 40.111160907923725
+    },
+    "wall_fraction": 0.370746,
+    "unique_shortest": 0,
+    "multiple_shortest": 1000,
+    "all_tied": true,
+    "min_shortest_paths": 512,
+    "max_shortest_paths": 1187579232000
+  },
+  "minimum_vertices": 110,
+  "tie_order": "DLRU",
+  "distinct_d4_walls": true,
+  "disjoint_official_walls": true,
+  "disjoint_dev_walls": true,
+  "seed": 90590177,
+  "excludes_previous": "610b37ff1b7b34a3f5111e378d1f866297f130778336a087784cb755a22e5c5c"
+}

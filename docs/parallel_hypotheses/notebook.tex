@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{Where the evidence stands.}{A second proposal later in search raised final Sudoku accuracy from \textbf{95.94\% to 96.23\%}. On Maze-Hard our learned branches lost to continued serial reasoning on average. We now keep whole attempts and ask if reading their histories helps. Pages 2--6 cover Sudoku, 7--10 explain the Maze model, and 11--14 test it.}
+\note{Where the evidence stands.}{A second proposal later in search raised final Sudoku accuracy from \textbf{95.94\% to 96.23\%}. On Maze-Hard our learned branches lost to continued serial reasoning on average. We now keep whole attempts and ask if reading their histories helps. Pages 2--6 cover Sudoku, 7--11 examine the Maze results, and 12--14 explain the new reader.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -203,58 +203,29 @@ Hide responses from the reader, retry from saved state & 78,831 & 96.229\%\\\bot
 \note{What to keep.}{Use the live retry as a strong search strategy. All Sudoku results on pages 2--6 use internal samples. The next comparison asks whether training the solver itself can improve on independent attempts.}
 \pagefoot{\recordfile{parked_trial/LOCK.md}{Test design}\quad\textbullet\quad\recordfile{parked_trial/README.md}{Results, costs and limits}}
 \newpage
-\startpage{THE RESEARCH DECISION}{What should a better model learn?}
-On Sudoku, a trial paid off whenever it returned a whole correct answer that the solver could recognize. The extra network sometimes helped when two previous trials had both failed. By the end, a simpler approach could usually catch up. This left a harder question.
+\startpage{FROM SUDOKU TO MAZE-HARD}{Could two mistakes contain a solution?}
+In Sudoku we kept whichever attempt looked best. Imagine two routes through a maze. One goes wrong near the goal. The other finishes well but starts badly. Even perfect selection fails. We would like the solver to use different parts of the two answers and work out what belongs between them.
 
-\sub{Could two mistakes contain one solution?}
-Imagine a maze with two difficult turns. One attempt gets the first turn right, another gets the second right. Choosing either complete route fails. The following numbers illustrate how different choices at different locations might help. They are hypothetical probabilities for the correct token.
+\sub{A stronger starting point}
+We switched to a released \href{https://arxiv.org/html/2611.08977v1\#S4}{Energy-Based Reasoner (EBR)}. On $30\times30$ Maze-Hard it solves about 87\% exactly. There is room for improvement. The solver gets the full grid of walls, open squares and endpoints. It predicts one token at every square. There is no route planner in the model.
 
-\begin{center}\small
-\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-Source & First turn & Second turn & Next decision\\\midrule
-Ordinary solver & .47 & .45 & .28\\
-Attempt A & \ok{.82} & .08 & .30\\
-Attempt B & .09 & \ok{.87} & .32\\\midrule
-Mean of all three & .46 & .47 & .30\\
-Choose a different source at each turn & \ok{.82} & \ok{.87} & .28\\\bottomrule
-\end{tabular*}
-\end{center}
-The last line still misses the third decision. Our aim is to let the next computation \emph{use} those first two changes. In a real puzzle the network sees no truth column. It has to recognize useful information from its own internal state.
+\textbf{The memory.} At each position $i$, the solver keeps a fixed input embedding $x_i$ and a changing vector $z_i$, each with 256 numbers. The 900 working vectors together form $z$. A linear decoder $W$ turns each $z_i$ into six scores. The highest wins. StableMax converts scores into probabilities by normalizing the weights $1+s$ for $s\ge0$ and $1/(1-s)$ otherwise.
 
-\sub{What we take from earlier work}
-\href{https://arxiv.org/html/2612.14915v1\#S3.SS2}{Dynamic-Width Looped Transformers, Sections 3.2 and 3.3}, starts along a shared trajectory. It can expand into several hidden states, exchange information at each position and learn a local readout. An auxiliary objective rewards a strong individual attempt. We take local choice seriously as a competing explanation.
-
-\href{https://arxiv.org/html/2611.08977v1\#S4.SS1}{Energy-Based Reasoners} provides a strong solver with released weights for both tasks. We start on Maze-Hard because it has more room for improvement. The published single-start score is about 87\% on Maze-Hard and 99\% on Sudoku. Those are the authors' results under their own protocol.
-
-\note{Our bet.}{Trying two specific answers, observing the consequences of removing them and letting those consequences change the next attempt might beat unrestricted changes in memory. The unrestricted model gets its own full training run. A win for either model over independent attempts would matter.}
-\pagefoot{\solverfile{REVIEW.md}{Related work and independent reviews}\quad\textbullet\quad\solverfile{LOCK.md}{Decision criteria}}
-\newpage
-\startpage{INSIDE ONE SOLVER}{How does an energy model reason?}
-The input is a $30\times30$ grid of walls, open squares and endpoints. The network predicts a symbol at every square. To enter a route it must decide which open squares belong to the path. The path is never traced or repaired by a separate algorithm during the solve.
-
-\sub{A memory, a score and a readout}
-Each square has an input vector $x_i$ that stays fixed in ordinary steps and a working vector $z_i$ of 256 numbers. The 900 working vectors together form $z$. The input embedding is learned. The initial memory is random.
-
-\textbf{The score.} A network with two shared attention blocks, four heads and two-dimensional position information examines the board. It adds a scalar contribution from each square to get one number, $E_\theta(z,x)$, called the energy. Each contribution can depend on distant squares. Its numerical value is learned. There is no built-in price for crossing a wall.
-
-\textbf{The readout.} A linear map $W$ turns each $z_i$ into six scores, one per output token including padding. The highest score wins. To get probabilities the released model uses StableMax. A nonnegative score $s$ gets weight $1+s$, a negative one gets $1/(1-s)$, then the weights are divided by their sum.
+\textbf{The energy.} Two attention blocks with four heads and two-dimensional positions examine the board. The network adds a contribution from each square to give one learned scalar $E_\theta(z,x)$. Each contribution can depend on distant squares. No programmed penalty tells it that crossing a wall is wrong.
 
 \sub{One ordinary step}
-Normalize each square's memory to unit root mean square with $N$. Add fresh Gaussian noise. Compute the direction in which the neural score increases fastest and step the other way. Finally $S$ rescales the whole board to unit root mean square.
+Normalize each square's memory to unit root mean square with $N$. Add independent standard Gaussian noise $\epsilon$ scaled by 0.4. Take a step opposite the energy gradient. Finally $S$ rescales the whole board to unit root mean square.
 \[
  v=N(z)+0.4\,\epsilon,\qquad
  z_{\rm next}=S\bigl(v-250\,\nabla_v E_\theta(v,x)\bigr).
 \]
-The noise lets the same solver explore different trajectories. The gradient is taken with respect to the \emph{current memory}. At inference all weights stay fixed. A noisy step need not improve the score or the decoded answer.
+The gradient changes the current memory. At inference all weights stay fixed. A noisy step can make the answer worse.
 
-\sub{How the released solver chooses a result}
-For each of five independent starts, run 336 steps. Evaluate the final energy on normalized memory with the original input. Keep the entire prediction of the lowest-energy start. This selection can miss an available correct answer.
-
-\note{What we can change.}{Keep this step and the final selection rule. Spend some of the 336 updates on two alternatives inside each start, and train the network to decide what those alternatives contribute.}
+\note{The rival to beat.}{Start five independent random memories. Give each 336 steps. Evaluate energy at each final normalized memory under the original input. Choose the entire answer with the lowest energy. A correct answer can be present without being chosen.}
 \pagefoot{\href{https://github.com/wwillchen/ebr/blob/5036bda850a3db12f0db381935d1a4cbbfda9c30/models/energy.py\#L190-L245}{Original energy and update}\quad\textbullet\quad\solverfile{backbone.py}{Loading and step parity}}
 \newpage
-\startpage{THE PROPOSAL}{Where should the solver disagree?}
-After 27 ordinary updates we make three copies of the \emph{same} memory. The first is a reference. A second favors the solver's leading answer and a third favors its runner-up. The solver learns where and how strongly to do this. All copies receive the same noise within each step, so they can be compared directly.
+\startpage{THE FIRST MAZE ARCHITECTURE}{What if the solver tried the opposite?}
+After 27 ordinary updates we copy the same memory three times. One stays neutral. The others favor the two leading answers at each square. We learn where to apply pressure. All three receive the same noise within each step.
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth,
  b/.style={rounded corners=3pt,align=center,minimum height=.72cm,inner sep=5pt,fill=mist},
@@ -272,43 +243,19 @@ After 27 ordinary updates we make three copies of the \emph{same} memory. The fi
 \end{center}
 \vspace{-5pt}
 
-\sub{Choose the positions together}
-A small network combines the input, current memory and output probabilities at each square into 64 features. Its first score favors a small gap between the top two log probabilities. A weighted summary of these features lets one square affect the priority of another. If $s_i$ is the resulting score, the intervention strength is
-\[
-  a_i=1-\exp\bigl(-48\,\mathrm{softmax}(s)_i\bigr).
-\]
-Giving a position 2\% of the attention makes $a_i\simeq0.62$. At 0.1\% it is only 0.047. Total strength is at most 48 because $1-e^{-u}\leq u$ for $u\geq0$. All positions still incur computation.
 
-\sub{Push toward opposing answers}
-Let $u$ be the unit vector along the difference between the two relevant rows of $W$. Increasing the projection on $u$ favors the current leader. We make two target states with projections $+m$ and $-m$ for a learned $m$ between 2 and 8. The model also learns a change perpendicular to $u$. Each copy moves a fraction $a_i$ toward its target.
+\sub{Choose where to intervene}
+A small network reads the current memory, input and probabilities. It uses 64 features per square and a weighted summary across squares to predict scores $s$. The strength at square $i$ is $a_i=1-\exp(-48\,\mathrm{softmax}(s)_i)$. A 2\% share gives $a_i\simeq0.62$. Total strength is at most 48 since $1-e^{-u}\leq u$ for $u\geq0$. The model still computes at every square.
 
-\textbf{A numerical example.} Suppose the starting projection is 3 and $m=5$. With $a_i=0.62$ the two projections become 4.24 and $-1.96$. With $a_i=0.05$ both still favor the original leader. A full intervention only orders those two scores. A third answer could still win.
+\textbf{Example.} Take the unit vector along the difference between the two decoder rows. Suppose the projection of the current memory is 3. The network sets opposite targets $+5$ and $-5$. Moving 62\% of the way gives 4.24 and $-1.96$. A third token could still win.
 
-\note{What the comparison changes.}{The free-direction solver learns its own axis from the same features. It has the same number of parameters. It can discover a useful change unrelated to the two leading tokens.}
-\pagefoot{\solverfile{DESIGN.md}{Exact vector construction and differences in magnitude}\quad\textbullet\quad\solverfile{descent.py}{Solver code}}
-\newpage
-\startpage{THE UPDATE}{How does one attempt teach the next?}
-Changing a prediction for an instant is easy. The more interesting signal is how a change propagates and what remains when the pressure is gone. The reader sees both stages.
+\sub{Apply, release and read}
+For a proposed state $b$ let $d=N(b)-N(z)$. Start at $b$ and use $x-2d$ in the first energy step. This changes where the gradient is measured. Restore $x$ for the second step. Compare both stages with the neutral copy at every square.
 
-\sub{One step under the proposal, one after release}
-Let $b$ be a proposed memory and $z$ the common starting memory. The change in normalized memory is $d=N(b)-N(z)$. Start the copy at $b$ and temporarily use $x-2d$ in its energy network. Why the minus sign? The first attention block sees the sum of input and noisy state. The offset shifts the point where it measures the gradient. It allows a sustained response without forcing the decoder to keep the answer. Restore $x$ on the second step. In the neutral copy $d=0$.
+A learned reader gives each copy a weight and uses those weights to average changes relative to neutral. It also learns a correction from differences in the copies' features. Remove the component along the neutral vector because normalization would erase a pure rescaling. Write the gated change into neutral memory. Repeat the round on that memory, then take three ordinary steps.
 
-\sub{Read the changes at every square}
-Each copy provides features from that square. They include its final memory, its changes relative to neutral during and after the proposal, its difference from the average copy, and its output probabilities. Attention inside the solver has already carried information between squares.
-
-A shared reader converts these features into 64 numbers $c_k$ for each copy $k$. It assigns three weights $g_k$ by softmax. Let $r_k$ be each normalized final memory, and $n=r_0$ the neutral one. Compute
-\[
- t=\sum_k g_k(c_k-c_0),\qquad \Delta=\sum_k g_k(r_k-n)+Bt.
-\]
-The first term in $\Delta$ borrows actual changes in memory. The learned matrix $B$ can translate other evidence into a different change. A learned scalar gate controls the size of the update.
-
-\textbf{Keep the part that can matter.} Remove the component of $\Delta$ parallel to $n$ before writing. A pure rescaling would disappear under the next normalization. Add the gated change, normalize and restore the neutral square's original scale. If all records agree, both differences vanish.
-
-\sub{Can the final answer teach the first decision?}
-Run the same proposal and update a second time on the new memory. Follow with three ordinary steps. During training we keep the whole chain differentiable, including the gradients used in energy descent. The final loss alone reached the first position score and both writes in a GPU check. Discrete top-two identities remain fixed for that backward pass.
-
-\note{An important limit.}{A gradient means the network can learn to use a signal. It could also learn to erase both changes, or prefer one copy everywhere. Page 14 explains how we test reliance.}
-\pagefoot{\solverfile{descent.py}{Propose, release and update}\quad\textbullet\quad\solverfile{evidence/checks.json}{Replay and gradient checks}}
+\note{A serious rival.}{Inspired by \href{https://arxiv.org/html/2612.14915v1\#S3.SS2}{Dynamic-Width Looped Transformers}, we also train a model that chooses its own axis. It gets the same reader and parameter count. This tests the value of opposing particular tokens. It is an adaptation of the idea of local exchange.}
+\pagefoot{\solverfile{DESIGN.md}{Equations and training}\quad\textbullet\quad\solverfile{descent.py}{Solver}\quad\textbullet\quad\solverfile{REVIEW.md}{Related work}}
 \newpage
 \startpage{A TRAINING MISTAKE}{When a correct route is the wrong label}
 Maze-Hard gives one reference route per maze. Sometimes several routes are equally short. Exact match rewards only the supplied one. The dataset breaks ties using the fixed direction order \textbf{down, left, right, up}.
@@ -337,36 +284,16 @@ Start at S and finish at G. In the first picture either two-step path is shortes
 \textbf{Why the average loss looked better.} A model can be right about most walls and passages while hedging between routes. In all five fits, error measured by average log loss fell from roughly 0.22 to 0.059 per square. Each model scored zero complete answers over its last 2,400 training examples. This pattern is consistent with ambiguity. It does not establish the internal cause.
 
 \sub{Use the difficulty without changing the answer}
-Restart from the released weights. In eight of 24 fresh examples we allow a rotated or reflected input during the initial ungraded steps. Undo the rearrangement of the memory positions. All supervised steps then use the real maze and its original label. This gives the model a potentially difficult starting state. We never assume the hidden features rotate correctly.
+Restart from the released weights. In eight of 24 fresh examples we allow a rotated or reflected input during the initial ungraded steps. Undo the rearrangement of the memory positions. All supervised steps then use the real maze and original label. There is no assumption that the hidden features rotate correctly.
 
-\note{Keep the boundary clear.}{The route algorithm was used to audit labels. It supplies no training answers, proposals, corrections or selection scores.}
+\textbf{What teaches the solver?} Each fit updates all weights for 8,000 batches of 24. Gradients cover the last 15 units of work, including both writes. The loss rewards the reference tokens at the end and at four intermediate points. The reader learns which copies assigned more probability to the truth. A small convergence loss links final movement to correctness. The route algorithm supplies no gradients or inference decisions.
 \pagefoot{\href{https://arxiv.org/pdf/2611.08977\#page=20}{EBR, Appendix D}\quad\textbullet\quad\href{https://arxiv.org/pdf/2612.19383\#page=27}{AS-TRM, Table 15}\quad\textbullet\quad\solverfile{evidence/labels.json}{Training audit}}
 \newpage
-\startpage{THE LEARNING SYSTEM}{What does the model get rewarded for?}
-Every training run starts with the same published weights, averaged over recent training updates. We update \textbf{all} the weights. The two branching models have 1,910,476 parameters each. The serial solver has 1,773,064. All three are trained to produce one complete reference answer.
-
-\sub{One example through training}
-Begin from random noise. Run between 5 and 27 ordinary steps without recording a gradient. In the corrected runs, this is where the transformed prefix on page 11 can occur. The original maze is then available for the entire supervised calculation. The target stays outside the model until it has finished its prediction.
-
-For a branching model, two rounds each spend six updates on three copies. Three recovery updates bring the total to 15. The serial model spends all 15 in sequence. We take a gradient through these 15 updates. An example can continue into one or two more passes. The memory carries over, but gradients stop at each boundary. Later passes start with 27 ordinary steps.
-
-\sub{Four teaching signals}
-\textbf{Final answer.} The main loss is the average negative log probability of the reference tokens on all 900 squares. A miss anywhere still costs the whole maze at evaluation.
-
-\textbf{Intermediate progress.} Score the states just after each write and after each of the first two recovery steps. Weight them in proportion to 1, 2, 3 and 4. The serial model gets the same supervision at equal work counts. This term has weight 0.5.
-
-\textbf{Choice of copy.} At each square the training code can check which released copy assigned more probability to the correct token. A soft distribution over those three scores teaches the reader's weights. Its contribution shrinks when the copies agree. Weight 0.2. The serial solver has no reader.
-
-\textbf{Convergence.} A small auxiliary loss rewards a relationship between small final movements and a correct whole maze. Weight 0.02. No early stopping is used for the main comparison.
-
-\note{Training recovered.}{Each fit takes 8,000 updates with batches of 24. In the last 100 batches the serial model solved 99.71\%. Opposing answers reached 94.75\% and 94.54\%. After a transformed start, serial recovered 354 of 357 in one seed, versus 241 for opposing answers. Serial has 15 sequential steps here, branching has seven.}
-\pagefoot{\solverfile{fit.py}{Training loop}\quad\textbullet\quad\solverfile{DESIGN.md}{Learning rates and losses}\quad\textbullet\quad\solverfile{RECOVERY.md}{Correction}}
-\newpage
 \startpage{THE MAZE-HARD COMPARISON}{What did branching buy us?}
-We used the final averaged weights from every fit. Two paired seeds trained each branching model. One also trained the serial control. The original release stayed unchanged. Earlier work used 192 of the 1,000 test mazes, so we fixed the other \textbf{808} as the primary set.
+We used the final averaged weights from every fit. Two matched seeds trained each branching model. One trained a serial control. The original release stayed unchanged. Earlier work used 192 of the 1,000 test mazes, so we fixed the other \textbf{808} as the primary set.
 
 \sub{What we charged}
-A branching pass costs $27+2\times3\times2+3=42$ steps. The two middle rounds use three copies for two steps each. That gives 34 sequential steps per pass. The serial model spends all 42 steps on its own progress. At full budget every solver runs eight passes and five starts, then pays for five energy scores. Half budget uses four passes.
+A branching pass costs $27+2\times3\times2+3=42$ steps. The three copies run in parallel, giving 34 sequential steps. The serial model spends all 42 steps on its own progress. Full budget means eight passes per start, five starts and five energy readings. Half budget uses four passes.
 
 \begin{center}\small
 \begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -384,20 +311,90 @@ Exact match requires all 900 tokens. Strict shortest also accepts another shorte
 
 \textbf{Where the gap arose.} At least one of the five starts was exactly right 89.88\% of the time with opposing answers and 91.71\% with serial. The paired gap was $-1.83$ points $[-3.13,-0.59]$. Reranking can only recover answers present in the set.
 
-\note{A promising secondary result.}{At half budget, continued serial beat the release by 1.55 points $[+0.37,+2.72]$. At full budget the lead was 1.05 points $[-0.12,+2.23]$. This is one training seed. Page 14 explains the follow-up.}
-\pagefoot{\solverfile{LOCK.md}{Decision before training}\quad\textbullet\quad\solverfile{README.md}{Measurements and limits}}
+\textbf{Did the messages help?} Give the reader three copies of the neutral result at every write. With the messages restored, 36 outcomes improved and 38 worsened. Just before the last merge, 2,914 out of 3,232 sets had at least one exact answer among the fifteen guesses. The merge and recovery lost nine sets and gained none. Earlier messages could still have mattered.
+
+\note{What survived.}{At 168 steps, continuing to train the serial solver gave a lead of 1.55 points $[+0.37,+2.72]$ over the release. A single training run gave us this promising secondary result. It earned a separate test.}
+\pagefoot{\solverfile{evidence/final_pool.json}{Last merge}\quad\textbullet\quad\solverfile{README.md}{Measurements and limits}}
 \newpage
-\startpage{WHAT TO KEEP}{Should we combine guesses or choose one?}
-We repeated the trained computation with the same noise and starts. All three copies ran. At every write, we gave the reader three copies of the neutral result. This removed both proposed changes. The model solved 87.38\% with the messages withheld and 87.31\% with them present. Across 808 puzzles, two draws and two fits, the messages gained 36 and lost 38.
+\startpage{INDEPENDENT REPLICATION}{What did the serial solver learn?}
+Five 168-step attempts cost 840 steps plus five energy readings. In the first study, continued training raised exact accuracy from 87.75\% to 89.29\% at that clock. In 31 of its 50 gains and 10 of its 25 losses, both methods had an exact answer available. The candidates changed as well as their scores, so this cannot isolate the energy function.
 
-\sub{Could the last write recover a missing answer?}
-In each of the 3,232 runs there were five starts with three incoming answers each. We checked whether any of the fifteen already matched the reference, then looked again after the merge and recovery. The number of sets containing an exact answer fell from 2,914 to 2,905. Nine lost their only opportunity and \textbf{none gained a new one}. Earlier messages may have helped create the incoming answers. This last comparison cannot test that.
+\sub{The simplest competing explanation}
+Ordinary extra practice may suffice. Keep the published weights as a baseline. Start two more copies from the same weights. Give them identical training puzzles, noise draws, optimization and 8,000 updates. In one, occasionally disrupt the initial state as on page 9. In the other, leave every start in the original orientation. Repeat for two seeds. At inference neither model gets a disruption.
 
-\sub{Two experiments follow from this}
-\textbf{1. Check what the stronger serial model learned.} The 808 puzzles motivated the choice of 168 steps, so we need fresh data. We generated 12,800 other mazes. No wall pattern repeats across the sets, even under rotations or reflections. Every maze has at least 48 shortest routes. We will compare the release with two versions of continued training, with and without the disrupted starts on page 11. The second comparison tests whether ordinary extra practice explains the gain.
+\sub{A new test where the distinction matters}
+We had used the official data to choose this question. We fixed a new generator and seed before making 12,800 further mazes. No wall layout repeats across the studies, even after rotations and reflections. A separate program verified every route. The new mazes are for evaluation only.
 
-\textbf{2. Preserve attempts and learn from their histories.} On the original 808 mazes, ten independent serial starts of 168 steps contained an exact answer 92.95\% of the time. Five serial starts plus five released starts contained one 94.00\% of the time. Both use 1,680 steps. Only an oracle knows when the right route is present.
+All 12,800 have at least 48 shortest routes. The strict score accepts any one of them with the rest of the board intact. A model could get better at matching the preferred route without finding a valid route on more puzzles. We report both.
 
-\note{A test worth doing.}{Keep nine complete answers. A new network follows eight snapshots of the attempts and proposes a tenth answer. A trained judge picks one. Give the same judge ten independent attempts as a rival. Also train a reader that sees only the final guesses. A win over both would make the history interesting.}
-\pagefoot{\solverfile{evidence/final_pool.json}{Final merge}\quad\textbullet\quad\recordfile{maze_transfer/LOCK.md}{Serial comparison}\quad\textbullet\quad\recordfile{trajectory_reader/LOCK.md}{Reader experiment}}
+\sub{What will count as evidence}
+First compare disrupted starts with the release. Then, only if that succeeds, compare them with ordinary training. For both tests we require a positive lower bound of a paired 95\% interval and a positive change at each seed. We average draws and fits within maze, then resample whole mazes 20,000 times.
+
+\note{How to interpret this.}{A gain against the release would support the training recipe. The matched control tests whether disruption adds anything. Neither tests communication. The new evaluation addresses transfer to this generator, separate from the official benchmark.}
+\pagefoot{\recordfile{maze_transfer/LOCK.md}{Decision before generation}\quad\textbullet\quad\recordfile{maze_transfer/README.md}{Data and training}}
+\newpage
+\startpage{THE NEW ARCHITECTURE}{Keep nine attempts. Learn a tenth.}
+On the earlier 808 Maze-Hard puzzles, ten serial starts of 168 steps included the reference answer on 751 mazes. Five continued starts and five released starts contained it on 758 or 761, depending on how we paired the draws. Keeping only the winner from each solver cut the average ceiling from 94.00\% to 91.09\%.
+
+\textbf{Why use a common judge?} On maze 621 the release found the exact route with an energy of 596.67. Five failed attempts from the other solver scored between 532 and 536. Lower is better within each solver, but the scales differ. We need a fair way to compare all ten.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth,
+ b/.style={rounded corners=3pt,align=center,minimum height=.86cm,inner sep=5pt,fill=mist},
+ a/.style={->,semithick,draw=quiet}]
+\node[b] (p) at (1.14,0) {Five continued\\four released};
+\node[b,fill=mint] (x) at (4.38,.96) {Eight snapshots\\per attempt};
+\node[b,fill=peach] (y) at (4.38,-.96) {Nine complete\\answers};
+\node[b,fill=mint] (z) at (7.95,.96) {Recurrent reader\\new answer};
+\node[b] (q) at (11.41,0) {Judge all ten\\return one};
+\draw[a] (p.east)--(x.west);\draw[a] (p.east)--(y.west);
+\draw[a] (x)--(z);\draw[a] (z.east)--(q.west);
+\draw[a] (y.east)--(9.32,-.96)--(q.west);
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\sub{What the reader can see}
+During each attempt, record the six token probabilities and the most likely token at each square after steps 7, 14, 21, 42, 63, 84, 126 and 168. All nine attempts run independently. The reader can change its own conclusion. It cannot disturb any of the nine.
+
+\textbf{One square at one time.} Imagine three guesses of a path rising from 0.1 to 0.9 and six at 0.1 throughout. Majority vote stays negative. The reader gets all nine probabilities, their changes, the hard votes and how each differs from the group. A learned summary also tells it how that attempt is behaving elsewhere.
+
+\textbf{One round.} A 128-number memory at each square starts from the puzzle. It queries the nine local records and a tenth option to ignore them all. A weighted message updates that square. Two attention blocks then share information across the board. The new memory asks the next question. Repeat with the same weights across all eight times. The final decoder can name a token none of the nine proposed.
+
+\pagefoot{\recordfile{trajectory_reader/reader.py}{Reader equations in code}\quad\textbullet\quad\solverfile{evidence/mixed_pool.json}{Original mixed attempts}\quad\textbullet\quad\href{https://arxiv.org/html/2601.05593v1\#S2.SS1}{PaCoRe, Section 2}}
+\newpage
+\startpage{TEACHING THE READER}{Where do the wrong answers come from?}
+The frozen solvers have already learned nearly all 1,000 training mazes. Showing the reader ten identical correct answers would mostly teach it to copy. We need credible alternatives that fail in different ways.
+
+\sub{Generate attempts without adding training puzzles}
+For every training maze, each solver makes ten ordinary attempts and two in each of seven other orientations. Map each prediction back. A different orientation can produce a valid but less preferred route. We also sometimes stop an attempt early. Use the original reference as the only target.
+
+Each training example draws ten distinct runs, five per solver. Sometimes many come from one orientation. Identical predictions by independent attempts count as separate votes. The reader gets nine runs in shuffled order. The model sees no solver name, rotation ID, energy or route check.
+
+\sub{Train two different skills}
+\textbf{Produce an answer.} The reader predicts a complete board after every snapshot. Its loss is the final cross-entropy plus half a weighted average over earlier predictions, emphasizing later rounds. A position gets weight $1+16e+8d$, where $e$ is the fraction of terminal votes that are wrong and $d$ is one if the votes disagree. This still rewards correcting a unanimous mistake.
+
+\textbf{Pick an answer.} A separate judge sees the original puzzle, a candidate and the vote frequencies at every position. It applies the same two blocks of local convolution and global attention to each candidate and estimates errors at each square. Training rewards local error detection, recognition of exact boards and total probability assigned to the correct candidates. When all ten are wrong, the first two signals still teach it. It trains on independent attempts only.
+
+\textbf{How to tell what helped.} Give the same judge ten independent attempts. Then replace the last attempt with a reader that sees only the final guesses eight times, or a reader that gets just the original maze. Finally let the judge see the new guess but forbid it from choosing that guess. A change in votes alone can alter the ranking.
+
+\note{A concrete standard.}{Does the reader supply and win with a correct answer when the first nine were all wrong? To establish an overall gain, it must also protect answers the simpler policies already got right.}
+\pagefoot{\recordfile{trajectory_reader/DATA.md}{Training attempts}\quad\textbullet\quad\recordfile{trajectory_reader/ranker.py}{Judge}\quad\textbullet\quad\recordfile{trajectory_reader/LOCK.md}{Full decision rule}}
+\newpage
+\startpage{THE DECISION}{How much does a history buy?}
+The critical comparison pairs a recurrent reader with a learned judge. What would happen if we spent that computation on independent attempts instead?
+
+\sub{Keep the strongest alternatives}
+\textbf{Selection alone.} Take ten independent attempts from the release, ten from the continued solver or five of each. Give the same judge all ten answers. Also let the two single-model sets compete by their own terminal energies.
+
+\textbf{The last snapshot.} Use the same nine attempts as the proposed system. Train a second reader on just the final answers and probabilities. Let it see these eight times, so it has just as many rounds to think. If it wins, the trajectories themselves might be dispensable.
+
+\textbf{Just the puzzle.} Train the same architecture without any messages from the attempts. Its tenth guess is independent. A benefit here might mean we found a better solver.
+
+\sub{What the comparison costs}
+The reader uses nine starts of 168 updates each, or 1,512 total. It also reads eight snapshots, runs sixteen attention blocks and pays for the learned judge. Independent attempts spend 1,680 updates and pay for energy or judgment. The smaller number of steps does not guarantee faster inference. We time complete policies separately.
+
+\sub{Why we need fresh data again}
+The official 808 puzzles motivated the mixed group on page 12. We reserved 4,000 new mazes for this question, distinct from the 12,800 in the serial study. Two sets of random starts are shared across policies. Each of the four trainable networks gets two fits under the same schedule of 6,000 batches of 12. Only the final averaged weights count.
+
+\note{The standard.}{For a claim of overall superiority we require a positive paired lower bound against all seven rivals and positive gains at both training seeds. If a simpler way to use the attempts performs better, keep it and ask what the reader failed to supply.}
+\pagefoot{\recordfile{trajectory_reader/LOCK.md}{Seven comparisons}\quad\textbullet\quad\recordfile{trajectory_reader/report.py}{Paired analysis}\quad\textbullet\quad\recordfile{trajectory_reader/score_reader.py}{Scoring and time}}
 \end{document}

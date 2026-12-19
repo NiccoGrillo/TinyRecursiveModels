@@ -1,5 +1,9 @@
 # Status
 
+## 19 December 2026 · All official Maze-Hard replays complete
+
+All 27 evaluations finished. [Exactness and latency](../experiments/alternative_descent/README.md) favor serial search in this study. The last update did not add any correct sets at full budget. All 41 jobs together used 40,300 GPU-seconds. The two independent comparisons now have separate verified data. The [14-page reader](parallel_hypotheses/notebook.pdf) includes the new synthesis architecture and what could falsify the interpretation.
+
 ## 19 December 2026 · Keep complete attempts
 
 At the last full-budget merge on Maze-Hard, 2,914 sets contained an exact answer before and 2,905 afterward. Nine losses and zero gains over 3,232 repeated observations. Earlier exchanges remain a distinct question. The [14-page reader](parallel_hypotheses/notebook.pdf) explains why the [next learned reader](../experiments/trajectory_reader/LOCK.md) keeps the original attempts. The separate [replication](../experiments/maze_transfer/LOCK.md) uses 12,800 validated fresh mazes. No additional training puzzles.

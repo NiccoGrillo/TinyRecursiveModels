@@ -1,0 +1,3703 @@
+{
+  "recipe": "d4",
+  "decisive": false,
+  "draw_seeds": [
+    12341,
+    57251
+  ],
+  "test_sha": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+  "scorer_sha": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+  "code": {
+    "predict.py": "7615a278a585a4de7cc1bc146eddd7498bfa90bfb92d19040539537654190c53",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "descent.py": "c6e661ccbae5b4377b2c60be6fc165500a0889f9767045e6ee22cf731cbb40f5"
+  },
+  "rng": "draw + 100000*(9*block + pass), zero-based blocks, pass 0 for fresh",
+  "batch": 20,
+  "bootstrap": {
+    "unit": "puzzle",
+    "seed": 19261,
+    "resamples": 20000,
+    "method": "paired percentile, conditional on fits and draws"
+  },
+  "notes": [
+    "Counts pool aligned fit/draw pairs. One-fit references repeat for each opposing fit.",
+    "Intervals average draws and fits within puzzle. Only the original primary is decisive.",
+    "Single start uses index zero. Timings cover 1,000 rows and both draws. Timed accuracy uses 808.",
+    "Times are measured batch throughput. Each point includes its own endpoint selector.",
+    "All wrong refers to the three candidate answers before the second write of the final pass.",
+    "Self changes all writes. These counts do not identify a causal effect of the last write."
+  ],
+  "primary": {
+    "metric": "exact",
+    "budget": 336,
+    "starts": 5,
+    "first_row": 192,
+    "puzzles": 808,
+    "arms": {
+      "released": {
+        "percent": 87.62376237623762,
+        "mean_solved": 708.0,
+        "solved_by_draw": {
+          "0": [
+            710,
+            706
+          ]
+        }
+      },
+      "serial": {
+        "percent": 0.0,
+        "mean_solved": 0.0,
+        "solved_by_draw": {
+          "17": [
+            0,
+            0
+          ]
+        }
+      },
+      "width": {
+        "percent": 0.0,
+        "mean_solved": 0.0,
+        "solved_by_draw": {
+          "17": [
+            0,
+            0
+          ],
+          "53": [
+            0,
+            0
+          ]
+        }
+      },
+      "opposed": {
+        "percent": 0.0,
+        "mean_solved": 0.0,
+        "solved_by_draw": {
+          "17": [
+            0,
+            0
+          ],
+          "53": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "opposed_minus": {
+      "released": {
+        "delta_pp": -87.62376237623762,
+        "gains": 0,
+        "losses": 2832,
+        "net": -2832,
+        "pairs": 3232,
+        "fits": [
+          {
+            "delta_pp": -87.62376237623762,
+            "gains": 0,
+            "losses": 1416,
+            "net": -1416,
+            "pairs": 1616,
+            "seed": 17,
+            "reference_seed": 0,
+            "percent": 0.0,
+            "reference_percent": 87.62376237623762,
+            "gains_by_draw": [
+              0,
+              0
+            ],
+            "losses_by_draw": [
+              710,
+              706
+            ],
+            "ci95_pp": [
+              -89.72772277227723,
+              -85.45792079207921
+            ]
+          },
+          {
+            "delta_pp": -87.62376237623762,
+            "gains": 0,
+            "losses": 1416,
+            "net": -1416,
+            "pairs": 1616,
+            "seed": 53,
+            "reference_seed": 0,
+            "percent": 0.0,
+            "reference_percent": 87.62376237623762,
+            "gains_by_draw": [
+              0,
+              0
+            ],
+            "losses_by_draw": [
+              710,
+              706
+            ],
+            "ci95_pp": [
+              -89.72772277227723,
+              -85.45792079207921
+            ]
+          }
+        ],
+        "ci95_pp": [
+          -89.72772277227723,
+          -85.45792079207921
+        ]
+      },
+      "serial": {
+        "delta_pp": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "pairs": 3232,
+        "fits": [
+          {
+            "delta_pp": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "pairs": 1616,
+            "seed": 17,
+            "reference_seed": 17,
+            "percent": 0.0,
+            "reference_percent": 0.0,
+            "gains_by_draw": [
+              0,
+              0
+            ],
+            "losses_by_draw": [
+              0,
+              0
+            ],
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "delta_pp": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "pairs": 1616,
+            "seed": 53,
+            "reference_seed": 17,
+            "percent": 0.0,
+            "reference_percent": 0.0,
+            "gains_by_draw": [
+              0,
+              0
+            ],
+            "losses_by_draw": [
+              0,
+              0
+            ],
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "width": {
+        "delta_pp": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "pairs": 3232,
+        "fits": [
+          {
+            "delta_pp": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "pairs": 1616,
+            "seed": 17,
+            "reference_seed": 17,
+            "percent": 0.0,
+            "reference_percent": 0.0,
+            "gains_by_draw": [
+              0,
+              0
+            ],
+            "losses_by_draw": [
+              0,
+              0
+            ],
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "delta_pp": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "pairs": 1616,
+            "seed": 53,
+            "reference_seed": 53,
+            "percent": 0.0,
+            "reference_percent": 0.0,
+            "gains_by_draw": [
+              0,
+              0
+            ],
+            "losses_by_draw": [
+              0,
+              0
+            ],
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "additional": {
+      "width_minus_released": {
+        "delta_pp": -87.62376237623762,
+        "gains": 0,
+        "losses": 2832,
+        "net": -2832,
+        "pairs": 3232,
+        "fits": [
+          {
+            "delta_pp": -87.62376237623762,
+            "gains": 0,
+            "losses": 1416,
+            "net": -1416,
+            "pairs": 1616,
+            "seed": 17,
+            "reference_seed": 0,
+            "percent": 0.0,
+            "reference_percent": 87.62376237623762,
+            "gains_by_draw": [
+              0,
+              0
+            ],
+            "losses_by_draw": [
+              710,
+              706
+            ],
+            "ci95_pp": [
+              -89.72772277227723,
+              -85.45792079207921
+            ]
+          },
+          {
+            "delta_pp": -87.62376237623762,
+            "gains": 0,
+            "losses": 1416,
+            "net": -1416,
+            "pairs": 1616,
+            "seed": 53,
+            "reference_seed": 0,
+            "percent": 0.0,
+            "reference_percent": 87.62376237623762,
+            "gains_by_draw": [
+              0,
+              0
+            ],
+            "losses_by_draw": [
+              710,
+              706
+            ],
+            "ci95_pp": [
+              -89.72772277227723,
+              -85.45792079207921
+            ]
+          }
+        ],
+        "ci95_pp": [
+          -89.72772277227723,
+          -85.45792079207921
+        ]
+      },
+      "width_minus_serial": {
+        "delta_pp": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "pairs": 3232,
+        "fits": [
+          {
+            "delta_pp": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "pairs": 1616,
+            "seed": 17,
+            "reference_seed": 17,
+            "percent": 0.0,
+            "reference_percent": 0.0,
+            "gains_by_draw": [
+              0,
+              0
+            ],
+            "losses_by_draw": [
+              0,
+              0
+            ],
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "delta_pp": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "pairs": 1616,
+            "seed": 53,
+            "reference_seed": 17,
+            "percent": 0.0,
+            "reference_percent": 0.0,
+            "gains_by_draw": [
+              0,
+              0
+            ],
+            "losses_by_draw": [
+              0,
+              0
+            ],
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "serial_minus_released": {
+        "delta_pp": -87.62376237623762,
+        "gains": 0,
+        "losses": 1416,
+        "net": -1416,
+        "pairs": 1616,
+        "fits": [
+          {
+            "delta_pp": -87.62376237623762,
+            "gains": 0,
+            "losses": 1416,
+            "net": -1416,
+            "pairs": 1616,
+            "seed": 17,
+            "reference_seed": 0,
+            "percent": 0.0,
+            "reference_percent": 87.62376237623762,
+            "gains_by_draw": [
+              0,
+              0
+            ],
+            "losses_by_draw": [
+              710,
+              706
+            ],
+            "ci95_pp": [
+              -89.72772277227723,
+              -85.45792079207921
+            ]
+          }
+        ],
+        "ci95_pp": [
+          -89.72772277227723,
+          -85.45792079207921
+        ]
+      }
+    },
+    "positive_lower_bounds": false
+  },
+  "secondary": {
+    "retrospective": {
+      "metric": "exact",
+      "budget": 336,
+      "starts": 5,
+      "first_row": 0,
+      "puzzles": 1000,
+      "arms": {
+        "released": {
+          "percent": 87.9,
+          "mean_solved": 879.0,
+          "solved_by_draw": {
+            "0": [
+              877,
+              881
+            ]
+          }
+        },
+        "serial": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ]
+          }
+        },
+        "width": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ],
+            "53": [
+              0,
+              0
+            ]
+          }
+        },
+        "opposed": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ],
+            "53": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "opposed_minus": {
+        "released": {
+          "delta_pp": -87.9,
+          "gains": 0,
+          "losses": 3516,
+          "net": -3516,
+          "pairs": 4000,
+          "fits": [
+            {
+              "delta_pp": -87.9,
+              "gains": 0,
+              "losses": 1758,
+              "net": -1758,
+              "pairs": 2000,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 87.9,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                877,
+                881
+              ],
+              "ci95_pp": [
+                -89.75,
+                -85.95
+              ]
+            },
+            {
+              "delta_pp": -87.9,
+              "gains": 0,
+              "losses": 1758,
+              "net": -1758,
+              "pairs": 2000,
+              "seed": 53,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 87.9,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                877,
+                881
+              ],
+              "ci95_pp": [
+                -89.75,
+                -85.95
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -89.75,
+            -85.95
+          ]
+        },
+        "serial": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 4000,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 2000,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 2000,
+              "seed": 53,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "width": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 4000,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 2000,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 2000,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "additional": {
+        "width_minus_released": {
+          "delta_pp": -87.9,
+          "gains": 0,
+          "losses": 3516,
+          "net": -3516,
+          "pairs": 4000,
+          "fits": [
+            {
+              "delta_pp": -87.9,
+              "gains": 0,
+              "losses": 1758,
+              "net": -1758,
+              "pairs": 2000,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 87.9,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                877,
+                881
+              ],
+              "ci95_pp": [
+                -89.75,
+                -85.95
+              ]
+            },
+            {
+              "delta_pp": -87.9,
+              "gains": 0,
+              "losses": 1758,
+              "net": -1758,
+              "pairs": 2000,
+              "seed": 53,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 87.9,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                877,
+                881
+              ],
+              "ci95_pp": [
+                -89.75,
+                -85.95
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -89.75,
+            -85.95
+          ]
+        },
+        "width_minus_serial": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 4000,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 2000,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 2000,
+              "seed": 53,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "serial_minus_released": {
+          "delta_pp": -87.9,
+          "gains": 0,
+          "losses": 1758,
+          "net": -1758,
+          "pairs": 2000,
+          "fits": [
+            {
+              "delta_pp": -87.9,
+              "gains": 0,
+              "losses": 1758,
+              "net": -1758,
+              "pairs": 2000,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 87.9,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                877,
+                881
+              ],
+              "ci95_pp": [
+                -89.75,
+                -85.95
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -89.75,
+            -85.95
+          ]
+        }
+      }
+    },
+    "single": {
+      "metric": "exact",
+      "budget": 336,
+      "starts": 1,
+      "first_row": 192,
+      "puzzles": 808,
+      "arms": {
+        "released": {
+          "percent": 86.63366336633663,
+          "mean_solved": 700.0,
+          "solved_by_draw": {
+            "0": [
+              701,
+              699
+            ]
+          }
+        },
+        "serial": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ]
+          }
+        },
+        "width": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ],
+            "53": [
+              0,
+              0
+            ]
+          }
+        },
+        "opposed": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ],
+            "53": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "opposed_minus": {
+        "released": {
+          "delta_pp": -86.63366336633663,
+          "gains": 0,
+          "losses": 2800,
+          "net": -2800,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": -86.63366336633663,
+              "gains": 0,
+              "losses": 1400,
+              "net": -1400,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 86.63366336633663,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                701,
+                699
+              ],
+              "ci95_pp": [
+                -88.73762376237624,
+                -84.46782178217822
+              ]
+            },
+            {
+              "delta_pp": -86.63366336633663,
+              "gains": 0,
+              "losses": 1400,
+              "net": -1400,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 86.63366336633663,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                701,
+                699
+              ],
+              "ci95_pp": [
+                -88.73762376237624,
+                -84.46782178217822
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -88.73762376237624,
+            -84.46782178217822
+          ]
+        },
+        "serial": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "width": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "additional": {
+        "width_minus_released": {
+          "delta_pp": -86.63366336633663,
+          "gains": 0,
+          "losses": 2800,
+          "net": -2800,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": -86.63366336633663,
+              "gains": 0,
+              "losses": 1400,
+              "net": -1400,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 86.63366336633663,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                701,
+                699
+              ],
+              "ci95_pp": [
+                -88.73762376237624,
+                -84.46782178217822
+              ]
+            },
+            {
+              "delta_pp": -86.63366336633663,
+              "gains": 0,
+              "losses": 1400,
+              "net": -1400,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 86.63366336633663,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                701,
+                699
+              ],
+              "ci95_pp": [
+                -88.73762376237624,
+                -84.46782178217822
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -88.73762376237624,
+            -84.46782178217822
+          ]
+        },
+        "width_minus_serial": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "serial_minus_released": {
+          "delta_pp": -86.63366336633663,
+          "gains": 0,
+          "losses": 1400,
+          "net": -1400,
+          "pairs": 1616,
+          "fits": [
+            {
+              "delta_pp": -86.63366336633663,
+              "gains": 0,
+              "losses": 1400,
+              "net": -1400,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 86.63366336633663,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                701,
+                699
+              ],
+              "ci95_pp": [
+                -88.73762376237624,
+                -84.46782178217822
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -88.73762376237624,
+            -84.46782178217822
+          ]
+        }
+      }
+    },
+    "half": {
+      "metric": "exact",
+      "budget": 168,
+      "starts": 5,
+      "first_row": 192,
+      "puzzles": 808,
+      "arms": {
+        "released": {
+          "percent": 87.74752475247524,
+          "mean_solved": 709.0,
+          "solved_by_draw": {
+            "0": [
+              709,
+              709
+            ]
+          }
+        },
+        "serial": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ]
+          }
+        },
+        "width": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ],
+            "53": [
+              0,
+              0
+            ]
+          }
+        },
+        "opposed": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ],
+            "53": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "opposed_minus": {
+        "released": {
+          "delta_pp": -87.74752475247524,
+          "gains": 0,
+          "losses": 2836,
+          "net": -2836,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": -87.74752475247524,
+              "gains": 0,
+              "losses": 1418,
+              "net": -1418,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 87.74752475247524,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                709,
+                709
+              ],
+              "ci95_pp": [
+                -89.78960396039604,
+                -85.58168316831683
+              ]
+            },
+            {
+              "delta_pp": -87.74752475247524,
+              "gains": 0,
+              "losses": 1418,
+              "net": -1418,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 87.74752475247524,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                709,
+                709
+              ],
+              "ci95_pp": [
+                -89.78960396039604,
+                -85.58168316831683
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -89.78960396039604,
+            -85.58168316831683
+          ]
+        },
+        "serial": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "width": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "additional": {
+        "width_minus_released": {
+          "delta_pp": -87.74752475247524,
+          "gains": 0,
+          "losses": 2836,
+          "net": -2836,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": -87.74752475247524,
+              "gains": 0,
+              "losses": 1418,
+              "net": -1418,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 87.74752475247524,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                709,
+                709
+              ],
+              "ci95_pp": [
+                -89.78960396039604,
+                -85.58168316831683
+              ]
+            },
+            {
+              "delta_pp": -87.74752475247524,
+              "gains": 0,
+              "losses": 1418,
+              "net": -1418,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 87.74752475247524,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                709,
+                709
+              ],
+              "ci95_pp": [
+                -89.78960396039604,
+                -85.58168316831683
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -89.78960396039604,
+            -85.58168316831683
+          ]
+        },
+        "width_minus_serial": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "serial_minus_released": {
+          "delta_pp": -87.74752475247524,
+          "gains": 0,
+          "losses": 1418,
+          "net": -1418,
+          "pairs": 1616,
+          "fits": [
+            {
+              "delta_pp": -87.74752475247524,
+              "gains": 0,
+              "losses": 1418,
+              "net": -1418,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 87.74752475247524,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                709,
+                709
+              ],
+              "ci95_pp": [
+                -89.78960396039604,
+                -85.58168316831683
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -89.78960396039604,
+            -85.58168316831683
+          ]
+        }
+      }
+    },
+    "shortest": {
+      "metric": "shortest",
+      "budget": 336,
+      "starts": 5,
+      "first_row": 192,
+      "puzzles": 808,
+      "arms": {
+        "released": {
+          "percent": 95.17326732673267,
+          "mean_solved": 769.0,
+          "solved_by_draw": {
+            "0": [
+              772,
+              766
+            ]
+          }
+        },
+        "serial": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ]
+          }
+        },
+        "width": {
+          "percent": 0.03094059405940594,
+          "mean_solved": 0.25,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ],
+            "53": [
+              1,
+              0
+            ]
+          }
+        },
+        "opposed": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ],
+            "53": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "opposed_minus": {
+        "released": {
+          "delta_pp": -95.17326732673267,
+          "gains": 0,
+          "losses": 3076,
+          "net": -3076,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": -95.17326732673267,
+              "gains": 0,
+              "losses": 1538,
+              "net": -1538,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 95.17326732673267,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                772,
+                766
+              ],
+              "ci95_pp": [
+                -96.47277227722772,
+                -93.75
+              ]
+            },
+            {
+              "delta_pp": -95.17326732673267,
+              "gains": 0,
+              "losses": 1538,
+              "net": -1538,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 95.17326732673267,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                772,
+                766
+              ],
+              "ci95_pp": [
+                -96.47277227722772,
+                -93.75
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -96.47277227722772,
+            -93.75
+          ]
+        },
+        "serial": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "width": {
+          "delta_pp": -0.03094059405940594,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": -0.06188118811881188,
+              "gains": 0,
+              "losses": 1,
+              "net": -1,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.06188118811881188,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                1,
+                0
+              ],
+              "ci95_pp": [
+                -0.18564356435643564,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -0.09282178217821782,
+            0.0
+          ]
+        }
+      },
+      "additional": {
+        "width_minus_released": {
+          "delta_pp": -95.14232673267327,
+          "gains": 0,
+          "losses": 3075,
+          "net": -3075,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": -95.17326732673267,
+              "gains": 0,
+              "losses": 1538,
+              "net": -1538,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 95.17326732673267,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                772,
+                766
+              ],
+              "ci95_pp": [
+                -96.47277227722772,
+                -93.75
+              ]
+            },
+            {
+              "delta_pp": -95.11138613861387,
+              "gains": 0,
+              "losses": 1537,
+              "net": -1537,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 0,
+              "percent": 0.06188118811881188,
+              "reference_percent": 95.17326732673267,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                771,
+                766
+              ],
+              "ci95_pp": [
+                -96.4108910891089,
+                -93.6881188118812
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -96.44183168316832,
+            -93.7190594059406
+          ]
+        },
+        "width_minus_serial": {
+          "delta_pp": 0.03094059405940594,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.06188118811881188,
+              "gains": 1,
+              "losses": 0,
+              "net": 1,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 17,
+              "percent": 0.06188118811881188,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                1,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.18564356435643564
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.09282178217821782
+          ]
+        },
+        "serial_minus_released": {
+          "delta_pp": -95.17326732673267,
+          "gains": 0,
+          "losses": 1538,
+          "net": -1538,
+          "pairs": 1616,
+          "fits": [
+            {
+              "delta_pp": -95.17326732673267,
+              "gains": 0,
+              "losses": 1538,
+              "net": -1538,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 95.17326732673267,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                772,
+                766
+              ],
+              "ci95_pp": [
+                -96.47277227722772,
+                -93.75
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -96.47277227722772,
+            -93.75
+          ]
+        }
+      }
+    },
+    "strict": {
+      "metric": "strict",
+      "budget": 336,
+      "starts": 5,
+      "first_row": 192,
+      "puzzles": 808,
+      "arms": {
+        "released": {
+          "percent": 95.17326732673267,
+          "mean_solved": 769.0,
+          "solved_by_draw": {
+            "0": [
+              772,
+              766
+            ]
+          }
+        },
+        "serial": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ]
+          }
+        },
+        "width": {
+          "percent": 0.03094059405940594,
+          "mean_solved": 0.25,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ],
+            "53": [
+              1,
+              0
+            ]
+          }
+        },
+        "opposed": {
+          "percent": 0.0,
+          "mean_solved": 0.0,
+          "solved_by_draw": {
+            "17": [
+              0,
+              0
+            ],
+            "53": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "opposed_minus": {
+        "released": {
+          "delta_pp": -95.17326732673267,
+          "gains": 0,
+          "losses": 3076,
+          "net": -3076,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": -95.17326732673267,
+              "gains": 0,
+              "losses": 1538,
+              "net": -1538,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 95.17326732673267,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                772,
+                766
+              ],
+              "ci95_pp": [
+                -96.47277227722772,
+                -93.75
+              ]
+            },
+            {
+              "delta_pp": -95.17326732673267,
+              "gains": 0,
+              "losses": 1538,
+              "net": -1538,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 95.17326732673267,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                772,
+                766
+              ],
+              "ci95_pp": [
+                -96.47277227722772,
+                -93.75
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -96.47277227722772,
+            -93.75
+          ]
+        },
+        "serial": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "width": {
+          "delta_pp": -0.03094059405940594,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": -0.06188118811881188,
+              "gains": 0,
+              "losses": 1,
+              "net": -1,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.06188118811881188,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                1,
+                0
+              ],
+              "ci95_pp": [
+                -0.18564356435643564,
+                0.0
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -0.09282178217821782,
+            0.0
+          ]
+        }
+      },
+      "additional": {
+        "width_minus_released": {
+          "delta_pp": -95.14232673267327,
+          "gains": 0,
+          "losses": 3075,
+          "net": -3075,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": -95.17326732673267,
+              "gains": 0,
+              "losses": 1538,
+              "net": -1538,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 95.17326732673267,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                772,
+                766
+              ],
+              "ci95_pp": [
+                -96.47277227722772,
+                -93.75
+              ]
+            },
+            {
+              "delta_pp": -95.11138613861387,
+              "gains": 0,
+              "losses": 1537,
+              "net": -1537,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 0,
+              "percent": 0.06188118811881188,
+              "reference_percent": 95.17326732673267,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                771,
+                766
+              ],
+              "ci95_pp": [
+                -96.4108910891089,
+                -93.6881188118812
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -96.44183168316832,
+            -93.7190594059406
+          ]
+        },
+        "width_minus_serial": {
+          "delta_pp": 0.03094059405940594,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.06188118811881188,
+              "gains": 1,
+              "losses": 0,
+              "net": 1,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 17,
+              "percent": 0.06188118811881188,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                1,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.18564356435643564
+              ]
+            }
+          ],
+          "ci95_pp": [
+            0.0,
+            0.09282178217821782
+          ]
+        },
+        "serial_minus_released": {
+          "delta_pp": -95.17326732673267,
+          "gains": 0,
+          "losses": 1538,
+          "net": -1538,
+          "pairs": 1616,
+          "fits": [
+            {
+              "delta_pp": -95.17326732673267,
+              "gains": 0,
+              "losses": 1538,
+              "net": -1538,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 0,
+              "percent": 0.0,
+              "reference_percent": 95.17326732673267,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                772,
+                766
+              ],
+              "ci95_pp": [
+                -96.47277227722772,
+                -93.75
+              ]
+            }
+          ],
+          "ci95_pp": [
+            -96.47277227722772,
+            -93.75
+          ]
+        }
+      }
+    }
+  },
+  "interventions": {
+    "full_minus_replay": {
+      "self": {
+        "168": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "full_percent": 0.0,
+          "replay_percent": 0.0,
+          "replay_solved_by_draw": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "prewrite_by_seed": {
+            "17": {
+              "selected": {
+                "pairs": 1616,
+                "all_wrong": 1616,
+                "gains": 0,
+                "losses": 0,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 0,
+                "net_after_all_wrong": 0
+              },
+              "fixed_full_winner": {
+                "pairs": 1616,
+                "all_wrong": 1616,
+                "gains": 0,
+                "losses": 0,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 0,
+                "net_after_all_wrong": 0
+              },
+              "all_starts": {
+                "pairs": 8080,
+                "all_wrong": 8080,
+                "gains": 0,
+                "losses": 0,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 0,
+                "net_after_all_wrong": 0
+              },
+              "winner_changes": 441,
+              "gains_after_all_wrong_with_both_replays_failing": 0,
+              "first_examples": [],
+              "first_policy_losses": []
+            },
+            "53": {
+              "selected": {
+                "pairs": 1616,
+                "all_wrong": 1610,
+                "gains": 0,
+                "losses": 0,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 0,
+                "net_after_all_wrong": 0
+              },
+              "fixed_full_winner": {
+                "pairs": 1616,
+                "all_wrong": 1610,
+                "gains": 0,
+                "losses": 0,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 0,
+                "net_after_all_wrong": 0
+              },
+              "all_starts": {
+                "pairs": 8080,
+                "all_wrong": 8052,
+                "gains": 0,
+                "losses": 1,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 1,
+                "net_after_all_wrong": -1
+              },
+              "winner_changes": 440,
+              "gains_after_all_wrong_with_both_replays_failing": 0,
+              "first_examples": [],
+              "first_policy_losses": []
+            }
+          },
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "336": {
+          "delta_pp": -0.03094059405940594,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": -0.06188118811881188,
+              "gains": 0,
+              "losses": 1,
+              "net": -1,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.06188118811881188,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                1
+              ],
+              "ci95_pp": [
+                -0.18564356435643564,
+                0.0
+              ]
+            }
+          ],
+          "full_percent": 0.0,
+          "replay_percent": 0.03094059405940594,
+          "replay_solved_by_draw": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "prewrite_by_seed": {
+            "17": {
+              "selected": {
+                "pairs": 1616,
+                "all_wrong": 1616,
+                "gains": 0,
+                "losses": 0,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 0,
+                "net_after_all_wrong": 0
+              },
+              "fixed_full_winner": {
+                "pairs": 1616,
+                "all_wrong": 1616,
+                "gains": 0,
+                "losses": 0,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 0,
+                "net_after_all_wrong": 0
+              },
+              "all_starts": {
+                "pairs": 8080,
+                "all_wrong": 8079,
+                "gains": 0,
+                "losses": 1,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 1,
+                "net_after_all_wrong": -1
+              },
+              "winner_changes": 457,
+              "gains_after_all_wrong_with_both_replays_failing": 0,
+              "first_examples": [],
+              "first_policy_losses": []
+            },
+            "53": {
+              "selected": {
+                "pairs": 1616,
+                "all_wrong": 1613,
+                "gains": 0,
+                "losses": 1,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 1,
+                "net_after_all_wrong": -1
+              },
+              "fixed_full_winner": {
+                "pairs": 1616,
+                "all_wrong": 1613,
+                "gains": 0,
+                "losses": 2,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 2,
+                "net_after_all_wrong": -2
+              },
+              "all_starts": {
+                "pairs": 8080,
+                "all_wrong": 8062,
+                "gains": 0,
+                "losses": 4,
+                "full_solved_after_all_wrong": 0,
+                "gains_after_all_wrong": 0,
+                "losses_after_all_wrong": 4,
+                "net_after_all_wrong": -4
+              },
+              "winner_changes": 454,
+              "gains_after_all_wrong_with_both_replays_failing": 0,
+              "first_examples": [],
+              "first_policy_losses": [
+                {
+                  "draw": 57251,
+                  "row": 415,
+                  "start": 2
+                }
+              ]
+            }
+          },
+          "ci95_pp": [
+            -0.09282178217821782,
+            0.0
+          ]
+        }
+      },
+      "remove_a": {
+        "168": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "full_percent": 0.0,
+          "replay_percent": 0.0,
+          "replay_solved_by_draw": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "336": {
+          "delta_pp": -0.03094059405940594,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": -0.06188118811881188,
+              "gains": 0,
+              "losses": 1,
+              "net": -1,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.06188118811881188,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                1
+              ],
+              "ci95_pp": [
+                -0.18564356435643564,
+                0.0
+              ]
+            }
+          ],
+          "full_percent": 0.0,
+          "replay_percent": 0.03094059405940594,
+          "replay_solved_by_draw": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "ci95_pp": [
+            -0.09282178217821782,
+            0.0
+          ]
+        }
+      },
+      "remove_b": {
+        "168": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "full_percent": 0.0,
+          "replay_percent": 0.0,
+          "replay_solved_by_draw": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "336": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "full_percent": 0.0,
+          "replay_percent": 0.0,
+          "replay_solved_by_draw": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "displace": {
+        "168": {
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "full_percent": 0.0,
+          "replay_percent": 0.0,
+          "replay_solved_by_draw": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "336": {
+          "delta_pp": -0.03094059405940594,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 0.0,
+              "reference_percent": 0.0,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                0,
+                0
+              ],
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "delta_pp": -0.06188118811881188,
+              "gains": 0,
+              "losses": 1,
+              "net": -1,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 0.0,
+              "reference_percent": 0.06188118811881188,
+              "gains_by_draw": [
+                0,
+                0
+              ],
+              "losses_by_draw": [
+                1,
+                0
+              ],
+              "ci95_pp": [
+                -0.18564356435643564,
+                0.0
+              ]
+            }
+          ],
+          "full_percent": 0.0,
+          "replay_percent": 0.03094059405940594,
+          "replay_solved_by_draw": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ci95_pp": [
+            -0.09282178217821782,
+            0.0
+          ]
+        }
+      }
+    },
+    "missing": []
+  },
+  "runs": [
+    {
+      "job": "9634609",
+      "arm": "opposed",
+      "seed": 17,
+      "mode": "displace",
+      "model": "9630928",
+      "elapsed_seconds": 459.1297052570153,
+      "warmup_seconds": 10.187788985902444,
+      "ema_sha": "56e3ef90d923da39d1e57e3490b3a04400149aa23e557170e81c0654cde60d08",
+      "outcomes_sha": "ed5db24f1586a271fa02aa0c2bdb24ba7ba3cb1123858ffc419efed0688b6f3c",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 229.06825887877494,
+          "selector_seconds": 0.4753212606301531,
+          "seconds": 229.5435801394051,
+          "ms_per_puzzle": 114.77179006970255,
+          "exact_percent": 0.0,
+          "all_wrong": 1615,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 458.0703386045061,
+          "selector_seconds": 0.4759842843050137,
+          "seconds": 458.5463228888111,
+          "ms_per_puzzle": 229.27316144440556,
+          "exact_percent": 0.0,
+          "all_wrong": 1614,
+          "solved_after_all_wrong": 0
+        }
+      ]
+    },
+    {
+      "job": "9634279",
+      "arm": "opposed",
+      "seed": 17,
+      "mode": "full",
+      "model": "9630928",
+      "elapsed_seconds": 459.197145832004,
+      "warmup_seconds": 10.362458645016886,
+      "ema_sha": "56e3ef90d923da39d1e57e3490b3a04400149aa23e557170e81c0654cde60d08",
+      "outcomes_sha": "40c0ac94be39445ea0b13292c2489ad7a8bba6264d2778581d141a7bc54e0a5e",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 229.11755572957918,
+          "selector_seconds": 0.47765588242327794,
+          "seconds": 229.59521161200246,
+          "ms_per_puzzle": 114.79760580600123,
+          "exact_percent": 0.0,
+          "all_wrong": 1616,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 458.13312820572173,
+          "selector_seconds": 0.47757058503339067,
+          "seconds": 458.6106987907551,
+          "ms_per_puzzle": 229.30534939537756,
+          "exact_percent": 0.0,
+          "all_wrong": 1616,
+          "solved_after_all_wrong": 0
+        }
+      ]
+    },
+    {
+      "job": "9634516",
+      "arm": "opposed",
+      "seed": 17,
+      "mode": "remove_a",
+      "model": "9630928",
+      "elapsed_seconds": 455.1909657040378,
+      "warmup_seconds": 10.304589297971688,
+      "ema_sha": "56e3ef90d923da39d1e57e3490b3a04400149aa23e557170e81c0654cde60d08",
+      "outcomes_sha": "8d374a5b5ce2da147130bc3dbe1b472129f79f86a90c7d911bf6922070633430",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 227.06811305030715,
+          "selector_seconds": 0.4754896672675386,
+          "seconds": 227.5436027175747,
+          "ms_per_puzzle": 113.77180135878734,
+          "exact_percent": 0.0,
+          "all_wrong": 1604,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 454.13035457616206,
+          "selector_seconds": 0.4760450116591528,
+          "seconds": 454.6063995878212,
+          "ms_per_puzzle": 227.3031997939106,
+          "exact_percent": 0.0,
+          "all_wrong": 1607,
+          "solved_after_all_wrong": 0
+        }
+      ]
+    },
+    {
+      "job": "9634519",
+      "arm": "opposed",
+      "seed": 17,
+      "mode": "remove_b",
+      "model": "9630928",
+      "elapsed_seconds": 457.8218613800127,
+      "warmup_seconds": 10.332848346908577,
+      "ema_sha": "56e3ef90d923da39d1e57e3490b3a04400149aa23e557170e81c0654cde60d08",
+      "outcomes_sha": "cc3ec95a125f3651fc9a1a045b6086b5283bc21d361552049ad0c94346f096ca",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 228.38798565312754,
+          "selector_seconds": 0.47767758450936526,
+          "seconds": 228.8656632376369,
+          "ms_per_puzzle": 114.43283161881845,
+          "exact_percent": 0.0,
+          "all_wrong": 1616,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 456.75698328053113,
+          "selector_seconds": 0.47954398579895496,
+          "seconds": 457.2365272663301,
+          "ms_per_puzzle": 228.61826363316504,
+          "exact_percent": 0.0,
+          "all_wrong": 1616,
+          "solved_after_all_wrong": 0
+        }
+      ]
+    },
+    {
+      "job": "9634346",
+      "arm": "opposed",
+      "seed": 17,
+      "mode": "self",
+      "model": "9630928",
+      "elapsed_seconds": 458.5039797630161,
+      "warmup_seconds": 10.30530180002097,
+      "ema_sha": "56e3ef90d923da39d1e57e3490b3a04400149aa23e557170e81c0654cde60d08",
+      "outcomes_sha": "00db868d1f5a10184e348f78f6cbbd180ce581884f8df99b12640e8df34c369d",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 228.7356406187173,
+          "selector_seconds": 0.47755188832525164,
+          "seconds": 229.21319250704255,
+          "ms_per_puzzle": 114.60659625352127,
+          "exact_percent": 0.0,
+          "all_wrong": 1614,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 457.43854730483145,
+          "selector_seconds": 0.4779799818061292,
+          "seconds": 457.9165272866376,
+          "ms_per_puzzle": 228.9582636433188,
+          "exact_percent": 0.0,
+          "all_wrong": 1613,
+          "solved_after_all_wrong": 0
+        }
+      ]
+    },
+    {
+      "job": "9634613",
+      "arm": "opposed",
+      "seed": 53,
+      "mode": "displace",
+      "model": "9630930",
+      "elapsed_seconds": 455.61646888498217,
+      "warmup_seconds": 10.172774234088138,
+      "ema_sha": "9b578a8e395591670b1bdc8f6a2e37dc0cc9056e9d0df68ef0ee6adcea59a844",
+      "outcomes_sha": "7a68bb5f2b21674802934b92fff85d511105f90fe803be6077118fd096a4fe4b",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 227.320171069121,
+          "selector_seconds": 0.4755008409265429,
+          "seconds": 227.79567191004753,
+          "ms_per_puzzle": 113.89783595502377,
+          "exact_percent": 0.0,
+          "all_wrong": 1607,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 454.5563170139212,
+          "selector_seconds": 0.475125772645697,
+          "seconds": 455.0314427865669,
+          "ms_per_puzzle": 227.51572139328346,
+          "exact_percent": 0.06188118811881188,
+          "all_wrong": 1595,
+          "solved_after_all_wrong": 1
+        }
+      ]
+    },
+    {
+      "job": "9634335",
+      "arm": "opposed",
+      "seed": 53,
+      "mode": "full",
+      "model": "9630930",
+      "elapsed_seconds": 456.7059163709637,
+      "warmup_seconds": 10.528317562071607,
+      "ema_sha": "9b578a8e395591670b1bdc8f6a2e37dc0cc9056e9d0df68ef0ee6adcea59a844",
+      "outcomes_sha": "abb3493fcc9e503ee3586d705bce8f1f09ec08a48ad78d3a8ef921a401660a67",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 227.80483512277715,
+          "selector_seconds": 0.4892690173583105,
+          "seconds": 228.29410414013546,
+          "ms_per_puzzle": 114.14705207006773,
+          "exact_percent": 0.0,
+          "all_wrong": 1610,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 455.63104553415906,
+          "selector_seconds": 0.47778533794917166,
+          "seconds": 456.10883087210823,
+          "ms_per_puzzle": 228.05441543605411,
+          "exact_percent": 0.0,
+          "all_wrong": 1613,
+          "solved_after_all_wrong": 0
+        }
+      ]
+    },
+    {
+      "job": "9634517",
+      "arm": "opposed",
+      "seed": 53,
+      "mode": "remove_a",
+      "model": "9630930",
+      "elapsed_seconds": 455.0987233829219,
+      "warmup_seconds": 10.315832781954668,
+      "ema_sha": "9b578a8e395591670b1bdc8f6a2e37dc0cc9056e9d0df68ef0ee6adcea59a844",
+      "outcomes_sha": "5ffc62db7614169cbee2934407cc14fc6d2bab6c21cef8b20ce501d392a6b05b",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 227.04325296264142,
+          "selector_seconds": 0.47463971422985196,
+          "seconds": 227.51789267687127,
+          "ms_per_puzzle": 113.75894633843563,
+          "exact_percent": 0.0,
+          "all_wrong": 1574,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 454.04097033757716,
+          "selector_seconds": 0.47455099085345864,
+          "seconds": 454.5155213284306,
+          "ms_per_puzzle": 227.2577606642153,
+          "exact_percent": 0.06188118811881188,
+          "all_wrong": 1575,
+          "solved_after_all_wrong": 1
+        }
+      ]
+    },
+    {
+      "job": "9634521",
+      "arm": "opposed",
+      "seed": 53,
+      "mode": "remove_b",
+      "model": "9630930",
+      "elapsed_seconds": 454.2837174150627,
+      "warmup_seconds": 10.300987115013413,
+      "ema_sha": "9b578a8e395591670b1bdc8f6a2e37dc0cc9056e9d0df68ef0ee6adcea59a844",
+      "outcomes_sha": "376ca51db88e8ca2230f91c3cbee2a7fa367fd14549b4678ba884a0695783d73",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 226.6141938708024,
+          "selector_seconds": 0.4737946972018108,
+          "seconds": 227.08798856800422,
+          "ms_per_puzzle": 113.54399428400211,
+          "exact_percent": 0.0,
+          "all_wrong": 1613,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 453.2278907694854,
+          "selector_seconds": 0.4740411776583642,
+          "seconds": 453.70193194714375,
+          "ms_per_puzzle": 226.85096597357187,
+          "exact_percent": 0.0,
+          "all_wrong": 1613,
+          "solved_after_all_wrong": 0
+        }
+      ]
+    },
+    {
+      "job": "9634511",
+      "arm": "opposed",
+      "seed": 53,
+      "mode": "self",
+      "model": "9630930",
+      "elapsed_seconds": 458.12959400494583,
+      "warmup_seconds": 10.314863070030697,
+      "ema_sha": "9b578a8e395591670b1bdc8f6a2e37dc0cc9056e9d0df68ef0ee6adcea59a844",
+      "outcomes_sha": "14c603389b0329e1d94bdce70e5feaf2180dd22f4f3bd4334029843c602571ee",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 228.55416268657427,
+          "selector_seconds": 0.4765810865210369,
+          "seconds": 229.0307437730953,
+          "ms_per_puzzle": 114.51537188654765,
+          "exact_percent": 0.0,
+          "all_wrong": 1601,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 457.06730948912445,
+          "selector_seconds": 0.47625915019307286,
+          "seconds": 457.5435686393175,
+          "ms_per_puzzle": 228.77178431965876,
+          "exact_percent": 0.06188118811881188,
+          "all_wrong": 1598,
+          "solved_after_all_wrong": 1
+        }
+      ]
+    },
+    {
+      "job": "9633788",
+      "arm": "released",
+      "seed": 0,
+      "mode": "full",
+      "model": "released",
+      "elapsed_seconds": 442.3168609299464,
+      "warmup_seconds": 9.814150033984333,
+      "ema_sha": "812d1092870f30a7becc169a3526ec43b0c48a532107f69cd3cca2c8feb87cde",
+      "outcomes_sha": "e1bfbe66257aea4f0bfa9db383f75890549d9977516e498d4418901ffa077791",
+      "peak_bytes": 3042172416,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 168,
+          "exchanges": 0,
+          "core_seconds": 220.65939045289997,
+          "selector_seconds": 0.4782147778896615,
+          "seconds": 221.13760523078963,
+          "ms_per_puzzle": 110.56880261539482,
+          "exact_percent": 87.74752475247524
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 336,
+          "exchanges": 0,
+          "core_seconds": 441.29383486381266,
+          "selector_seconds": 0.4784691196400672,
+          "seconds": 441.77230398345273,
+          "ms_per_puzzle": 220.88615199172636,
+          "exact_percent": 87.62376237623762
+        }
+      ]
+    },
+    {
+      "job": "9634168",
+      "arm": "serial",
+      "seed": 17,
+      "mode": "full",
+      "model": "9630925",
+      "elapsed_seconds": 428.72367589594796,
+      "warmup_seconds": 9.829906429979019,
+      "ema_sha": "908c61e674e47f277d9623f86207b717ab48c0ec86dd69405f6fca8c8c34e72f",
+      "outcomes_sha": "3e30958424512bdb1917dce6a061e4bda6e6252e720c4ee7682e2d1ed426754d",
+      "peak_bytes": 3042172416,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 168,
+          "exchanges": 0,
+          "core_seconds": 213.84676171874162,
+          "selector_seconds": 0.4686819068156183,
+          "seconds": 214.31544362555724,
+          "ms_per_puzzle": 107.15772181277862,
+          "exact_percent": 0.0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 336,
+          "exchanges": 0,
+          "core_seconds": 427.71522937424015,
+          "selector_seconds": 0.4682098216144368,
+          "seconds": 428.1834391958546,
+          "ms_per_puzzle": 214.0917195979273,
+          "exact_percent": 0.0
+        }
+      ]
+    },
+    {
+      "job": "9634334",
+      "arm": "width",
+      "seed": 17,
+      "mode": "full",
+      "model": "9630929",
+      "elapsed_seconds": 451.0658482470317,
+      "warmup_seconds": 10.237838475964963,
+      "ema_sha": "293283e09e2d0bb119c2dc3babe332aa3f980230da2b5c304f9587250db4ea3b",
+      "outcomes_sha": "e8cf22139eee7e088e42befe62e7bd38e029c3e4b22aede40b6bdb22c983a1ee",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 225.01624064997304,
+          "selector_seconds": 0.4723567924229428,
+          "seconds": 225.48859744239599,
+          "ms_per_puzzle": 112.74429872119799,
+          "exact_percent": 0.0,
+          "all_wrong": 1616,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 450.01092342461925,
+          "selector_seconds": 0.47285374253988266,
+          "seconds": 450.48377716715913,
+          "ms_per_puzzle": 225.24188858357957,
+          "exact_percent": 0.0,
+          "all_wrong": 1616,
+          "solved_after_all_wrong": 0
+        }
+      ]
+    },
+    {
+      "job": "9634336",
+      "arm": "width",
+      "seed": 53,
+      "mode": "full",
+      "model": "9630931",
+      "elapsed_seconds": 459.03073004295584,
+      "warmup_seconds": 10.162295936024748,
+      "ema_sha": "62eafba8c0d85a22833d8b055af685266634fc0a0ec1bafca633119a35314a0b",
+      "outcomes_sha": "75a111e67616112936899a6182a04041e2829347ebdfa734bb6eca6f3cca1456",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 228.97200194525067,
+          "selector_seconds": 0.48151886311825365,
+          "seconds": 229.45352080836892,
+          "ms_per_puzzle": 114.72676040418446,
+          "exact_percent": 0.0,
+          "all_wrong": 1604,
+          "solved_after_all_wrong": 0
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 457.95965054328553,
+          "selector_seconds": 0.47969782701693475,
+          "seconds": 458.43934837030247,
+          "ms_per_puzzle": 229.21967418515123,
+          "exact_percent": 0.0,
+          "all_wrong": 1602,
+          "solved_after_all_wrong": 0
+        }
+      ]
+    }
+  ]
+}

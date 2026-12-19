@@ -2930,28 +2930,341 @@
             0.2165841584158416
           ]
         }
+      },
+      "remove_b": {
+        "168": {
+          "delta_pp": -0.18564356435643564,
+          "gains": 34,
+          "losses": 40,
+          "net": -6,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 16,
+              "losses": 16,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 87.74752475247524,
+              "reference_percent": 87.74752475247524,
+              "gains_by_draw": [
+                8,
+                8
+              ],
+              "losses_by_draw": [
+                9,
+                7
+              ],
+              "ci95_pp": [
+                -0.6806930693069307,
+                0.6188118811881188
+              ]
+            },
+            {
+              "delta_pp": -0.3712871287128713,
+              "gains": 18,
+              "losses": 24,
+              "net": -6,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 87.12871287128714,
+              "reference_percent": 87.5,
+              "gains_by_draw": [
+                11,
+                7
+              ],
+              "losses_by_draw": [
+                13,
+                11
+              ],
+              "ci95_pp": [
+                -1.1757425742574257,
+                0.4331683168316832
+              ]
+            }
+          ],
+          "full_percent": 87.4381188118812,
+          "replay_percent": 87.62376237623762,
+          "replay_solved_by_draw": [
+            [
+              713,
+              705
+            ],
+            [
+              706,
+              708
+            ]
+          ],
+          "ci95_pp": [
+            -0.6806930693069307,
+            0.3094059405940594
+          ]
+        },
+        "336": {
+          "delta_pp": -0.27846534653465344,
+          "gains": 29,
+          "losses": 38,
+          "net": -9,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 19,
+              "losses": 19,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 87.5618811881188,
+              "reference_percent": 87.5618811881188,
+              "gains_by_draw": [
+                10,
+                9
+              ],
+              "losses_by_draw": [
+                10,
+                9
+              ],
+              "ci95_pp": [
+                -0.8044554455445545,
+                0.8044554455445545
+              ]
+            },
+            {
+              "delta_pp": -0.5569306930693069,
+              "gains": 10,
+              "losses": 19,
+              "net": -9,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 87.06683168316832,
+              "reference_percent": 87.62376237623762,
+              "gains_by_draw": [
+                5,
+                5
+              ],
+              "losses_by_draw": [
+                10,
+                9
+              ],
+              "ci95_pp": [
+                -1.2376237623762376,
+                0.12376237623762376
+              ]
+            }
+          ],
+          "full_percent": 87.31435643564357,
+          "replay_percent": 87.59282178217822,
+          "replay_solved_by_draw": [
+            [
+              708,
+              707
+            ],
+            [
+              709,
+              707
+            ]
+          ],
+          "ci95_pp": [
+            -0.8663366336633664,
+            0.3094059405940594
+          ]
+        }
+      },
+      "displace": {
+        "168": {
+          "delta_pp": 0.09282178217821782,
+          "gains": 25,
+          "losses": 22,
+          "net": 3,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.06188118811881188,
+              "gains": 13,
+              "losses": 12,
+              "net": 1,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 87.74752475247524,
+              "reference_percent": 87.68564356435643,
+              "gains_by_draw": [
+                7,
+                6
+              ],
+              "losses_by_draw": [
+                6,
+                6
+              ],
+              "ci95_pp": [
+                -0.5569306930693069,
+                0.6806930693069307
+              ]
+            },
+            {
+              "delta_pp": 0.12376237623762376,
+              "gains": 12,
+              "losses": 10,
+              "net": 2,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 87.12871287128714,
+              "reference_percent": 87.0049504950495,
+              "gains_by_draw": [
+                5,
+                7
+              ],
+              "losses_by_draw": [
+                5,
+                5
+              ],
+              "ci95_pp": [
+                -0.4331683168316832,
+                0.6806930693069307
+              ]
+            }
+          ],
+          "full_percent": 87.4381188118812,
+          "replay_percent": 87.34529702970298,
+          "replay_solved_by_draw": [
+            [
+              711,
+              706
+            ],
+            [
+              704,
+              702
+            ]
+          ],
+          "ci95_pp": [
+            -0.34034653465346537,
+            0.5569306930693069
+          ]
+        },
+        "336": {
+          "delta_pp": 0.2165841584158416,
+          "gains": 31,
+          "losses": 24,
+          "net": 7,
+          "pairs": 3232,
+          "fits": [
+            {
+              "delta_pp": 0.0,
+              "gains": 16,
+              "losses": 16,
+              "net": 0,
+              "pairs": 1616,
+              "seed": 17,
+              "reference_seed": 17,
+              "percent": 87.5618811881188,
+              "reference_percent": 87.5618811881188,
+              "gains_by_draw": [
+                8,
+                8
+              ],
+              "losses_by_draw": [
+                11,
+                5
+              ],
+              "ci95_pp": [
+                -0.6806930693069307,
+                0.7425742574257426
+              ]
+            },
+            {
+              "delta_pp": 0.4331683168316832,
+              "gains": 15,
+              "losses": 8,
+              "net": 7,
+              "pairs": 1616,
+              "seed": 53,
+              "reference_seed": 53,
+              "percent": 87.06683168316832,
+              "reference_percent": 86.63366336633663,
+              "gains_by_draw": [
+                8,
+                7
+              ],
+              "losses_by_draw": [
+                4,
+                4
+              ],
+              "ci95_pp": [
+                -0.06188118811881188,
+                0.9900990099009901
+              ]
+            }
+          ],
+          "full_percent": 87.31435643564357,
+          "replay_percent": 87.09777227722772,
+          "replay_solved_by_draw": [
+            [
+              711,
+              704
+            ],
+            [
+              700,
+              700
+            ]
+          ],
+          "ci95_pp": [
+            -0.27846534653465344,
+            0.7116336633663367
+          ]
+        }
       }
     },
-    "missing": [
-      [
-        "remove_b",
-        17
-      ],
-      [
-        "remove_b",
-        53
-      ],
-      [
-        "displace",
-        17
-      ],
-      [
-        "displace",
-        53
-      ]
-    ]
+    "missing": []
   },
   "runs": [
+    {
+      "job": "9634166",
+      "arm": "opposed",
+      "seed": 17,
+      "mode": "displace",
+      "model": "9632857",
+      "elapsed_seconds": 467.5333188950317,
+      "warmup_seconds": 10.397843752987683,
+      "ema_sha": "7ae9b3dcf737b6686eb96463c30465f47afa468b072077ddecd0c2f37a6c8117",
+      "outcomes_sha": "8e5a59930fc9c341e6f2fe83577b5d003cd333fbdf18576b0a9ba701803f21b2",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 233.21560543903615,
+          "selector_seconds": 0.4842888393905014,
+          "seconds": 233.69989427842665,
+          "ms_per_puzzle": 116.84994713921333,
+          "exact_percent": 87.68564356435643,
+          "all_wrong": 198,
+          "solved_after_all_wrong": 4
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 466.4545173428487,
+          "selector_seconds": 0.484435401041992,
+          "seconds": 466.9389527438907,
+          "ms_per_puzzle": 233.46947637194535,
+          "exact_percent": 87.5618811881188,
+          "all_wrong": 202,
+          "solved_after_all_wrong": 4
+        }
+      ]
+    },
     {
       "job": "9633819",
       "arm": "opposed",
@@ -3037,6 +3350,48 @@
       ]
     },
     {
+      "job": "9634157",
+      "arm": "opposed",
+      "seed": 17,
+      "mode": "remove_b",
+      "model": "9632857",
+      "elapsed_seconds": 459.69384972698754,
+      "warmup_seconds": 10.117318150005303,
+      "ema_sha": "7ae9b3dcf737b6686eb96463c30465f47afa468b072077ddecd0c2f37a6c8117",
+      "outcomes_sha": "5171d931883e77ad98ad9bec8ca50de92a6468b63f148432cef99a7f25c884a7",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 229.38410412409576,
+          "selector_seconds": 0.47746154660126194,
+          "seconds": 229.86156567069702,
+          "ms_per_puzzle": 114.93078283534851,
+          "exact_percent": 87.74752475247524,
+          "all_wrong": 204,
+          "solved_after_all_wrong": 6
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 458.63291651615873,
+          "selector_seconds": 0.4771674174699001,
+          "seconds": 459.11008393362863,
+          "ms_per_puzzle": 229.55504196681431,
+          "exact_percent": 87.5618811881188,
+          "all_wrong": 200,
+          "solved_after_all_wrong": 1
+        }
+      ]
+    },
+    {
       "job": "9634017",
       "arm": "opposed",
       "seed": 17,
@@ -3075,6 +3430,48 @@
           "exact_percent": 87.19059405940595,
           "all_wrong": 207,
           "solved_after_all_wrong": 4
+        }
+      ]
+    },
+    {
+      "job": "9634167",
+      "arm": "opposed",
+      "seed": 53,
+      "mode": "displace",
+      "model": "9632859",
+      "elapsed_seconds": 456.7388164040167,
+      "warmup_seconds": 10.252510885940865,
+      "ema_sha": "d0f5a3775ed4200bc6dd42269f38bb98a49df08bb7e02f18664be56c8eafc907",
+      "outcomes_sha": "3f4ba8a89cbb5cbf53262231b0db4d1227af4986ca315b42d3c220d54751f673",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 227.84637632942759,
+          "selector_seconds": 0.47336175641976297,
+          "seconds": 228.31973808584735,
+          "ms_per_puzzle": 114.15986904292367,
+          "exact_percent": 87.0049504950495,
+          "all_wrong": 212,
+          "solved_after_all_wrong": 4
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 455.6842563621467,
+          "selector_seconds": 0.47338347788900137,
+          "seconds": 456.1576398400357,
+          "ms_per_puzzle": 228.07881992001785,
+          "exact_percent": 86.63366336633663,
+          "all_wrong": 212,
+          "solved_after_all_wrong": 1
         }
       ]
     },
@@ -3158,6 +3555,48 @@
           "ms_per_puzzle": 227.73877014988102,
           "exact_percent": 87.06683168316832,
           "all_wrong": 207,
+          "solved_after_all_wrong": 1
+        }
+      ]
+    },
+    {
+      "job": "9634165",
+      "arm": "opposed",
+      "seed": 53,
+      "mode": "remove_b",
+      "model": "9632859",
+      "elapsed_seconds": 460.6043512650067,
+      "warmup_seconds": 10.355316728004254,
+      "ema_sha": "d0f5a3775ed4200bc6dd42269f38bb98a49df08bb7e02f18664be56c8eafc907",
+      "outcomes_sha": "ed75e2b8d7177a1ba5df48c0c6114d5b21fd3cd00d231a363cac244f6a9154ef",
+      "peak_bytes": 9152611840,
+      "five_start_points": [
+        {
+          "budget": 168,
+          "charged_steps": 840,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 136,
+          "exchanges": 40,
+          "core_seconds": 229.79899604665115,
+          "selector_seconds": 0.480517566553317,
+          "seconds": 230.27951361320447,
+          "ms_per_puzzle": 115.13975680660224,
+          "exact_percent": 87.5,
+          "all_wrong": 202,
+          "solved_after_all_wrong": 4
+        },
+        {
+          "budget": 336,
+          "charged_steps": 1680,
+          "endpoint_energies": 5,
+          "sequential_steps_per_start": 272,
+          "exchanges": 80,
+          "core_seconds": 459.53269166499376,
+          "selector_seconds": 0.48044381593354046,
+          "seconds": 460.0131354809273,
+          "ms_per_puzzle": 230.00656774046365,
+          "exact_percent": 87.62376237623762,
+          "all_wrong": 200,
           "solved_after_all_wrong": 1
         }
       ]

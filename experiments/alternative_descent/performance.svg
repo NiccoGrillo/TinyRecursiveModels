@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="835" viewBox="0 0 1200 835" role="img" aria-labelledby="title description">
+<title id="title">Exact accuracy at two inference budgets</title><desc id="description">Each model takes five starts and returns the endpoint with the lowest energy. Lines connect the two measured budgets.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="40.00" y="35.00" text-anchor="start" fill="#007568" font-size="14" font-weight="700">MAZE-HARD     /     ORIGINAL TARGETS     /     808 PUZZLES</text>
+<text x="40.00" y="78.00" text-anchor="start" fill="#14394e" font-size="31" font-weight="700">Exact accuracy at two inference budgets</text>
+<text x="40.00" y="108.00" text-anchor="start" fill="#506a7b" font-size="17" font-weight="400">Each model takes five starts and returns the endpoint with the lowest energy. Lines connect the two measured budgets.</text>
+<text x="43.00" y="160.00" text-anchor="start" fill="#14394e" font-size="20" font-weight="700">A  ·  Charged descent steps per maze</text>
+<path d="M106.00 446.00 L565.00 446.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="92.00" y="451.00" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">87%</text>
+<path d="M106.00 404.17 L565.00 404.17" stroke="#d7e2e7" stroke-width="1"/>
+<text x="92.00" y="409.17" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">87.5%</text>
+<path d="M106.00 362.33 L565.00 362.33" stroke="#d7e2e7" stroke-width="1"/>
+<text x="92.00" y="367.33" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">88%</text>
+<path d="M106.00 320.50 L565.00 320.50" stroke="#d7e2e7" stroke-width="1"/>
+<text x="92.00" y="325.50" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">88.5%</text>
+<path d="M106.00 278.67 L565.00 278.67" stroke="#d7e2e7" stroke-width="1"/>
+<text x="92.00" y="283.67" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">89%</text>
+<path d="M106.00 236.83 L565.00 236.83" stroke="#d7e2e7" stroke-width="1"/>
+<text x="92.00" y="241.83" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">89.5%</text>
+<path d="M106.00 195.00 L565.00 195.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="92.00" y="200.00" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">90%</text>
+<path d="M124.00 195.00 L124.00 446.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="124.00" y="475.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">840</text>
+<path d="M547.00 195.00 L547.00 446.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="547.00" y="475.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">1,680</text>
+<path d="M124.00 383.46 L547.00 393.81" stroke="#14394e" stroke-width="2.6"/>
+<path d="M124.00 254.02 L547.00 305.80" stroke="#b04920" stroke-width="2.6" stroke-dasharray="9 5"/>
+<path d="M124.00 409.34 L547.00 404.17" stroke="#74519a" stroke-width="2.6" stroke-dasharray="3 4"/>
+<path d="M124.00 409.34 L547.00 419.70" stroke="#007568" stroke-width="2.6"/>
+<circle cx="124.00" cy="383.46" r="7" fill="white" stroke="#14394e" stroke-width="2.5"/>
+<circle cx="547.00" cy="393.81" r="7" fill="white" stroke="#14394e" stroke-width="2.5"/>
+<path transform="translate(124.00,254.02)" d="M0 -8L8 6 -8 6Z" fill="#b04920" stroke="white" stroke-width="1.3"/>
+<path transform="translate(547.00,305.80)" d="M0 -8L8 6 -8 6Z" fill="#b04920" stroke="white" stroke-width="1.3"/>
+<path transform="translate(124.00,409.34)" d="M-6 -6H6V6H-6Z" fill="#74519a" stroke="white" stroke-width="1.3"/>
+<path transform="translate(547.00,404.17)" d="M-6 -6H6V6H-6Z" fill="#74519a" stroke="white" stroke-width="1.3"/>
+<path transform="translate(124.00,409.34)" d="M0 -7L7 0 0 7 -7 0Z" fill="#007568" stroke="white" stroke-width="1.3"/>
+<path transform="translate(547.00,419.70)" d="M0 -7L7 0 0 7 -7 0Z" fill="#007568" stroke="white" stroke-width="1.3"/>
+<text x="620.00" y="160.00" text-anchor="start" fill="#14394e" font-size="20" font-weight="700">B  ·  GH200 milliseconds per maze</text>
+<path d="M683.00 446.00 L1142.00 446.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="669.00" y="451.00" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">87%</text>
+<path d="M683.00 404.17 L1142.00 404.17" stroke="#d7e2e7" stroke-width="1"/>
+<text x="669.00" y="409.17" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">87.5%</text>
+<path d="M683.00 362.33 L1142.00 362.33" stroke="#d7e2e7" stroke-width="1"/>
+<text x="669.00" y="367.33" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">88%</text>
+<path d="M683.00 320.50 L1142.00 320.50" stroke="#d7e2e7" stroke-width="1"/>
+<text x="669.00" y="325.50" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">88.5%</text>
+<path d="M683.00 278.67 L1142.00 278.67" stroke="#d7e2e7" stroke-width="1"/>
+<text x="669.00" y="283.67" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">89%</text>
+<path d="M683.00 236.83 L1142.00 236.83" stroke="#d7e2e7" stroke-width="1"/>
+<text x="669.00" y="241.83" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">89.5%</text>
+<path d="M683.00 195.00 L1142.00 195.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="669.00" y="200.00" text-anchor="end" fill="#506a7b" font-size="15" font-weight="400">90%</text>
+<path d="M701.00 195.00 L701.00 446.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="701.00" y="475.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">100</text>
+<path d="M771.50 195.00 L771.50 446.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="771.50" y="475.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">125</text>
+<path d="M842.00 195.00 L842.00 446.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="842.00" y="475.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">150</text>
+<path d="M912.50 195.00 L912.50 446.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="912.50" y="475.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">175</text>
+<path d="M983.00 195.00 L983.00 446.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="983.00" y="475.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">200</text>
+<path d="M1053.50 195.00 L1053.50 446.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="1053.50" y="475.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">225</text>
+<path d="M1124.00 195.00 L1124.00 446.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="1124.00" y="475.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">250</text>
+<path d="M730.80 383.46 L1041.90 393.81" stroke="#14394e" stroke-width="2.6"/>
+<path d="M724.14 254.02 L1028.60 305.80" stroke="#b04920" stroke-width="2.6" stroke-dasharray="9 5"/>
+<path d="M740.34 409.34 L1060.98 404.17" stroke="#74519a" stroke-width="2.6" stroke-dasharray="3 4"/>
+<path d="M739.92 409.34 L1060.12 419.70" stroke="#007568" stroke-width="2.6"/>
+<circle cx="730.80" cy="383.46" r="7" fill="white" stroke="#14394e" stroke-width="2.5"/>
+<circle cx="1041.90" cy="393.81" r="7" fill="white" stroke="#14394e" stroke-width="2.5"/>
+<path transform="translate(724.14,254.02)" d="M0 -8L8 6 -8 6Z" fill="#b04920" stroke="white" stroke-width="1.3"/>
+<path transform="translate(1028.60,305.80)" d="M0 -8L8 6 -8 6Z" fill="#b04920" stroke="white" stroke-width="1.3"/>
+<path transform="translate(740.34,409.34)" d="M-6 -6H6V6H-6Z" fill="#74519a" stroke="white" stroke-width="1.3"/>
+<path transform="translate(1060.98,404.17)" d="M-6 -6H6V6H-6Z" fill="#74519a" stroke="white" stroke-width="1.3"/>
+<path transform="translate(739.92,409.34)" d="M0 -7L7 0 0 7 -7 0Z" fill="#007568" stroke="white" stroke-width="1.3"/>
+<path transform="translate(1060.12,419.70)" d="M0 -7L7 0 0 7 -7 0Z" fill="#007568" stroke="white" stroke-width="1.3"/>
+<rect x="34" y="508" width="1132" height="60" fill="#edf4f6"/>
+<text x="46.00" y="547.00" text-anchor="start" fill="#14394e" font-size="16" font-weight="700">Model</text>
+<text x="548.00" y="531.00" text-anchor="middle" fill="#14394e" font-size="16" font-weight="700">840 charged steps</text>
+<text x="422.00" y="555.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">Exact</text>
+<text x="548.00" y="555.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">ms / maze</text>
+<text x="674.00" y="555.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">Mazes / s</text>
+<text x="948.00" y="531.00" text-anchor="middle" fill="#14394e" font-size="16" font-weight="700">1,680 charged steps</text>
+<text x="822.00" y="555.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">Exact</text>
+<text x="948.00" y="555.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">ms / maze</text>
+<text x="1074.00" y="555.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">Mazes / s</text>
+<path d="M44.00 588.00 L91.00 588.00" stroke="#14394e" stroke-width="2.6"/>
+<circle cx="68.00" cy="588.00" r="7" fill="white" stroke="#14394e" stroke-width="2.5"/>
+<text x="105.00" y="593.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Released EBR</text>
+<text x="422.00" y="593.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">87.75%</text>
+<text x="548.00" y="593.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">110.57</text>
+<text x="674.00" y="593.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">9.0</text>
+<text x="822.00" y="593.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">87.62%</text>
+<text x="948.00" y="593.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">220.89</text>
+<text x="1074.00" y="593.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">4.5</text>
+<path d="M44.00 625.00 L91.00 625.00" stroke="#b04920" stroke-width="2.6" stroke-dasharray="9 5"/>
+<path transform="translate(68.00,625.00)" d="M0 -8L8 6 -8 6Z" fill="#b04920" stroke="white" stroke-width="1.3"/>
+<text x="105.00" y="630.00" text-anchor="start" fill="#b04920" font-size="17" font-weight="700">Continued serial EBR</text>
+<text x="422.00" y="630.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">89.29%</text>
+<text x="548.00" y="630.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">108.21</text>
+<text x="674.00" y="630.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">9.2</text>
+<text x="822.00" y="630.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">88.68%</text>
+<text x="948.00" y="630.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">216.17</text>
+<text x="1074.00" y="630.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">4.6</text>
+<path d="M44.00 662.00 L91.00 662.00" stroke="#74519a" stroke-width="2.6" stroke-dasharray="3 4"/>
+<path transform="translate(68.00,662.00)" d="M-6 -6H6V6H-6Z" fill="#74519a" stroke="white" stroke-width="1.3"/>
+<text x="105.00" y="667.00" text-anchor="start" fill="#74519a" font-size="17" font-weight="700">Learned latent width</text>
+<text x="422.00" y="667.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">87.44%</text>
+<text x="548.00" y="667.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">113.95</text>
+<text x="674.00" y="667.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">8.8</text>
+<text x="822.00" y="667.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">87.50%</text>
+<text x="948.00" y="667.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">227.65</text>
+<text x="1074.00" y="667.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">4.4</text>
+<path d="M44.00 699.00 L91.00 699.00" stroke="#007568" stroke-width="2.6"/>
+<path transform="translate(68.00,699.00)" d="M0 -7L7 0 0 7 -7 0Z" fill="#007568" stroke="white" stroke-width="1.3"/>
+<text x="105.00" y="704.00" text-anchor="start" fill="#007568" font-size="17" font-weight="700">Opposed proposals</text>
+<text x="422.00" y="704.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">87.44%</text>
+<text x="548.00" y="704.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">113.80</text>
+<text x="674.00" y="704.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">8.8</text>
+<text x="822.00" y="704.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">87.31%</text>
+<text x="948.00" y="704.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">227.35</text>
+<text x="1074.00" y="704.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="400">4.4</text>
+<path d="M748.00 517.00 L748.00 716.00" stroke="#c2d3da" stroke-width="1"/>
+<path d="M40.00 725.00 L1160.00 725.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="40.00" y="755.00" text-anchor="start" fill="#506a7b" font-size="16" font-weight="400">Charged work counts steps across all starts and branches. Measured time also includes the writer and final selection.</text>
+<text x="40.00" y="782.00" text-anchor="start" fill="#506a7b" font-size="16" font-weight="400">Batch throughput uses all 1,000 mazes, two draws and batches of 20. Exact accuracy uses test rows 192 through 999.</text>
+<text x="40.00" y="809.00" text-anchor="start" fill="#506a7b" font-size="16" font-weight="400">Opposed proposals and latent width each average two fits. Rates use total inputs divided by total measured seconds.</text>
+</g></svg>
