@@ -1,0 +1,113 @@
+{
+  "code": {
+    "audit_reader.py": "44c040c77be0695a6a500ca5a6cbbafd91259c35369db16a47ae85593001ddca",
+    "DATA.md": "69e215adaffecb696f2694836440d43845fcb8cad3167142b987b9ee8f752344",
+    "reader.py": "ebbd209a2b85c4adf5e8b80c065518a45e9aafd7b5201fbaf5bb1b20be485736",
+    "ranker.py": "16c7dae92d76887b63fc7af85562c2a51e6cbd1dd2d3946cd1fbe9d39039dcf2",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "predict.py": "7615a278a585a4de7cc1bc146eddd7498bfa90bfb92d19040539537654190c53",
+    "capture.py": "b5e0bdb702f0e1dae35d3b3083ed95477b72736518bbb74f8d5ee65416e27175",
+    "train_reader.py": "62edbc01447803cf32786005c17b8f7e31a7767787e6182345775ad1196c3c89",
+    "descent.py": "c6e661ccbae5b4377b2c60be6fc165500a0889f9767045e6ee22cf731cbb40f5",
+    "reader.slurm": "bdd98843a3d348df2d5feaa8af547a6e2d9b67f9b9eb2979b669ab7cc242373a"
+  },
+  "ranker": {
+    "parameters": 142275,
+    "loss_correct_wrong_mixed": [
+      0.5631581544876099,
+      0.7101353406906128,
+      2.2833471298217773
+    ],
+    "min_grad_norm": 0.011980978772044182,
+    "score_permutation_max": 0.0,
+    "error_permutation_max": 0.0
+  },
+  "reader": {
+    "parameters": 348518,
+    "loss": 2.8309731483459473,
+    "first_message_grad": 0.0013422297779470682,
+    "min_parameter_grad": 0.0026770608965307474,
+    "permutation_relative_l2": 0.0014534163055941463,
+    "early_change_final_rms": 0.00401480495929718,
+    "detached_inputs": true,
+    "causal": true,
+    "endpoint_only": true,
+    "blind": true
+  },
+  "trace_jobs": [
+    "9634756",
+    "9634757"
+  ],
+  "correct_counts": [
+    494,
+    916,
+    957,
+    645,
+    517,
+    302,
+    237,
+    235,
+    312,
+    277,
+    1108
+  ],
+  "all_none_mixed": [
+    1108,
+    494,
+    4398
+  ],
+  "timing": {
+    "rank": {
+      "seconds_for_ten": 0.12115525302942842,
+      "stats": [
+        1.7759602069854736,
+        0.3333333432674408,
+        0.8333333730697632,
+        0.0833333358168602,
+        0.0,
+        0.960185170173645
+      ],
+      "grad": 2.210362195968628,
+      "peak_bytes": 5197640192
+    },
+    "time": {
+      "seconds_for_ten": 0.5227714320644736,
+      "stats": [
+        2.9115989208221436,
+        0.0,
+        0.8333333730697632,
+        0.0833333358168602,
+        0.0,
+        0.0
+      ],
+      "grad": 17.043533325195312,
+      "peak_bytes": 6326125056
+    },
+    "last": {
+      "seconds_for_ten": 0.5124888690188527,
+      "stats": [
+        2.8878726959228516,
+        0.0,
+        0.8333333730697632,
+        0.0833333358168602,
+        0.0,
+        0.0
+      ],
+      "grad": 16.638916015625,
+      "peak_bytes": 6327766528
+    },
+    "blind": {
+      "seconds_for_ten": 0.5167994829826057,
+      "stats": [
+        3.3058223724365234,
+        0.0,
+        0.8333333730697632,
+        0.0833333358168602,
+        0.0,
+        0.0
+      ],
+      "grad": 19.725980758666992,
+      "peak_bytes": 6327766528
+    }
+  }
+}

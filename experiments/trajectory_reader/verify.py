@@ -7,6 +7,7 @@ import numpy as np
 from ..alternative_descent.verify import close, read, require, sha
 from .history import history, ledger, EVIDENCE, TEACHERS, TRAIN, CLOCK, PREDICTION
 from .report import DRAWS, N, RIVALS, report
+from .diagnostics import diagnostic
 
 HERE = EVIDENCE.parent
 TEST = 'a0752c55c81bc4f180d8e0952f85659e67d54c9265292872cc3919ff5ddd4e76'
@@ -40,7 +41,7 @@ def combined():
     return dict(job_count=len(used),peak=peak,gpu_seconds=sum(used.values()),longest_seconds=max(used.values()))
 
 
-def provenance(hist,training_only=False):
+def provenance(hist,training_only=False,include_combined=True):
     code = package()
     test = read(EVIDENCE/'validation.json')
     require(test['candidate']['sha256']==TEST and test['candidate']['rows']==N and
@@ -98,14 +99,15 @@ def provenance(hist,training_only=False):
         costs[name]=dict(ms_per_maze=float(100*seconds.mean()),throughput=float(10/seconds.mean()),
                          batch=10,batches=len(rows),peak_bytes=int(peak.max()),
                          descents=168*(9 if name in ('time','last','blind') else 5 if name.endswith('5') else 10))
-    return dict(combined=combined(),methods=costs,
+    return dict(combined=combined() if include_combined else None,methods=costs,
                 note='Fully recomputed policies on the same training inputs, including retrieval and selection. '
                      'One warmup and four timed batches in each of two GH200 jobs. Peak includes resident models.')
 
 
 def replay(write=False):
     h = history()
-    result = {'history':h, 'cost':provenance(h), 'report':report(EVIDENCE/'jobs')}
+    result = {'history':h, 'cost':provenance(h), 'report':report(EVIDENCE/'jobs'),
+              'diagnostics':diagnostic(EVIDENCE)}
     for name,content in result.items():
         path = EVIDENCE/(name+'.json')
         if write:

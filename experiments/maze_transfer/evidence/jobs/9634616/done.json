@@ -1,0 +1,10 @@
+{
+  "arm": "serial",
+  "seed": 17,
+  "steps": 8000,
+  "seconds": 3103.976359354914,
+  "work": 7125648,
+  "episodes": 106896,
+  "schedule_sha": "4a6e6d64b42dc582f5bddc86ef1d05c486819dac6df2862b68a30455f3afa347",
+  "ema_sha": "525a0ac6f20f6c7c2cad2ee53f075ba3f84b9f5aacb64f194f7ef30c9917f2a2"
+}

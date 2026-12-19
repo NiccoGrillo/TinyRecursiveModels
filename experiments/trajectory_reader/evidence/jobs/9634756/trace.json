@@ -1,0 +1,96 @@
+{
+  "arm": "serial",
+  "seed": 17,
+  "recipe": "original",
+  "ema_sha": "1b563129de09000c2f79ccc5c52196e573db1bf86284c56ae4cb38710716682c",
+  "schedule_sha": "4a6e6d64b42dc582f5bddc86ef1d05c486819dac6df2862b68a30455f3afa347",
+  "fit_code": {
+    "check.py": "93745bc57f8ff5355ba2cba07d6e54f4acee3ddc8eddb9ba5bbce1e297997be0",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "fit.py": "76bd68e8ff0fcc52215d3fd86d39ab52833a86f0d2326e2bad80c9649253e83c",
+    "descent.py": "c6e661ccbae5b4377b2c60be6fc165500a0889f9767045e6ee22cf731cbb40f5",
+    "audit.py": "6175562921888a43f9b5ba7b2859a9486473724a9b702e9c45cdf84ceb3ea95c",
+    "run.slurm": "4730411853524a26ce53e01ace2446f6cd9e4626c6ecee86ae005d322c167bf4",
+    "LOCK.md": "b41b9027d7943cfb97d3f4a94c09c483ecf79bcc2aa06fba655eed4394e0681f",
+    "RECOVERY.md": "53fb9261eec618db545b54bc129063e26d0e2183f5b7b0e1cb58ec429ec6078f"
+  },
+  "job": "9634756",
+  "solver": "9632856",
+  "code": {
+    "audit_reader.py": "44c040c77be0695a6a500ca5a6cbbafd91259c35369db16a47ae85593001ddca",
+    "DATA.md": "69e215adaffecb696f2694836440d43845fcb8cad3167142b987b9ee8f752344",
+    "reader.py": "ebbd209a2b85c4adf5e8b80c065518a45e9aafd7b5201fbaf5bb1b20be485736",
+    "ranker.py": "16c7dae92d76887b63fc7af85562c2a51e6cbd1dd2d3946cd1fbe9d39039dcf2",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "predict.py": "7615a278a585a4de7cc1bc146eddd7498bfa90bfb92d19040539537654190c53",
+    "capture.py": "b5e0bdb702f0e1dae35d3b3083ed95477b72736518bbb74f8d5ee65416e27175",
+    "train_reader.py": "62edbc01447803cf32786005c17b8f7e31a7767787e6182345775ad1196c3c89",
+    "descent.py": "c6e661ccbae5b4377b2c60be6fc165500a0889f9767045e6ee22cf731cbb40f5",
+    "reader.slurm": "bdd98843a3d348df2d5feaa8af547a6e2d9b67f9b9eb2979b669ab7cc242373a"
+  },
+  "seed_trace": 36131,
+  "train_sha": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+  "clock": [
+    7,
+    14,
+    21,
+    42,
+    63,
+    84,
+    126,
+    168
+  ],
+  "shape": [
+    1000,
+    24,
+    8,
+    900,
+    6
+  ],
+  "seconds": 515.6199103640392,
+  "cache_sha": "f8d41d61fdd1df10a07d4279450ae9266a303744e9d552cbdaf502e9f67b9d67",
+  "peak_bytes": 5125111296,
+  "stats": {
+    "clean": [
+      0.15320001542568207,
+      0.9958000183105469,
+      0.9996000528335571,
+      0.9999000430107117,
+      0.9996000528335571,
+      1.0,
+      0.9999000430107117,
+      0.9999000430107117
+    ],
+    "other": [
+      0.011714286170899868,
+      0.11235715448856354,
+      0.1193571537733078,
+      0.12107144296169281,
+      0.12114287167787552,
+      0.12114287167787552,
+      0.12121429294347763,
+      0.12121429294347763
+    ],
+    "any_exact": [
+      0.3800000250339508,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "all_exact": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "nonconstant_pools": 1000
+  }
+}

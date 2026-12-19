@@ -1,0 +1,91 @@
+{
+  "combined": {
+    "job_count": 64,
+    "peak": 5,
+    "gpu_seconds": 71008,
+    "longest_seconds": 3121
+  },
+  "methods": {
+    "time": {
+      "ms_per_maze": 204.10502656159224,
+      "throughput": 4.899438376635142,
+      "batch": 10,
+      "batches": 8,
+      "peak_bytes": 1489657344,
+      "descents": 1512
+    },
+    "mixed": {
+      "ms_per_maze": 217.14181562274462,
+      "throughput": 4.605285247026619,
+      "batch": 10,
+      "batches": 8,
+      "peak_bytes": 1482633216,
+      "descents": 1680
+    },
+    "last": {
+      "ms_per_maze": 203.3511967616505,
+      "throughput": 4.917600761268731,
+      "batch": 10,
+      "batches": 8,
+      "peak_bytes": 1482272768,
+      "descents": 1512
+    },
+    "blind": {
+      "ms_per_maze": 203.5225404499215,
+      "throughput": 4.913460680027521,
+      "batch": 10,
+      "batches": 8,
+      "peak_bytes": 1482272768,
+      "descents": 1512
+    },
+    "serial": {
+      "ms_per_maze": 216.58745891181752,
+      "throughput": 4.617072498214889,
+      "batch": 10,
+      "batches": 8,
+      "peak_bytes": 2867857408,
+      "descents": 1680
+    },
+    "release": {
+      "ms_per_maze": 216.75509197375504,
+      "throughput": 4.613501767797368,
+      "batch": 10,
+      "batches": 8,
+      "peak_bytes": 2867857408,
+      "descents": 1680
+    },
+    "serial_energy": {
+      "ms_per_maze": 217.09813306224532,
+      "throughput": 4.606211881671432,
+      "batch": 10,
+      "batches": 8,
+      "peak_bytes": 2867857408,
+      "descents": 1680
+    },
+    "release_energy": {
+      "ms_per_maze": 216.97827851312468,
+      "throughput": 4.6087562628510375,
+      "batch": 10,
+      "batches": 8,
+      "peak_bytes": 2867857408,
+      "descents": 1680
+    },
+    "serial_energy5": {
+      "ms_per_maze": 109.16558757598978,
+      "throughput": 9.160395892193623,
+      "batch": 10,
+      "batches": 8,
+      "peak_bytes": 1482272768,
+      "descents": 840
+    },
+    "release_energy5": {
+      "ms_per_maze": 108.72797822521534,
+      "throughput": 9.197264736484247,
+      "batch": 10,
+      "batches": 8,
+      "peak_bytes": 1482272768,
+      "descents": 840
+    }
+  },
+  "note": "Fully recomputed policies on the same training inputs, including retrieval and selection. One warmup and four timed batches in each of two GH200 jobs. Peak includes resident models."
+}

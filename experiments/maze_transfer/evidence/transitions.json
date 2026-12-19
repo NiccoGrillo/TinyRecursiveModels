@@ -1,0 +1,813 @@
+{
+  "descriptive": true,
+  "source": {
+    "test_sha": "610b37ff1b7b34a3f5111e378d1f866297f130778336a087784cb755a22e5c5c",
+    "train_sha": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+    "release_sha": "812d1092870f30a7becc169a3526ec43b0c48a532107f69cd3cca2c8feb87cde",
+    "scorer_sha": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+    "rng": "draw + 100000*(9*block + pass), zero-based blocks, pass 0 for fresh",
+    "code": {
+      "predict.py": "1a32fc82560266c4d9e40f4a967cdade1fa0215dea110a8e814af8a49ffb1786",
+      "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+      "descent.py": "c6e661ccbae5b4377b2c60be6fc165500a0889f9767045e6ee22cf731cbb40f5"
+    },
+    "draw_seeds": [
+      61303,
+      77641
+    ],
+    "budgets": [
+      168
+    ],
+    "batch": 20,
+    "starts": 5,
+    "rows": 12800,
+    "mode": "full",
+    "unique_sha": "4308f75a9e0f28cf27588a9d3696d338f1c7e92fb800819b6b7a03cdab0863b1"
+  },
+  "unique_routes": 0,
+  "outcomes_sha": {
+    "9636118": "b1b59566ccaccfdbf3773a8c278b8bbd73fac344bd882d14b7ca47f74ae7b7f6",
+    "9636123": "534e6c2aad0753d5863142da5e28b881f2107a94850202f0f3194ecf6907cf0f",
+    "9636125": "6f316df9df11b251b100108b283de6e7b292323b71d5916646e0d718700bde05",
+    "9636535": "56015cbbcb3bc22a7478913d92ad1c29cf5fe47b4df9f4a53bc2e21f8330c2ce",
+    "9636584": "926c58647a7047cc6a818a8385953f57cb5a079d5ada561fbc0f9fb7eb40d91f"
+  },
+  "bootstrap": {
+    "unit": "maze",
+    "seed": 201212,
+    "resamples": 20000,
+    "method": "paired percentile, conditional on fits and draws"
+  },
+  "notes": [
+    "Each table uses reference rows and comparison columns. Original uses disrupted prefixes. Plain uses the matched ordinary continuation.",
+    "Counts include every fit and draw on each maze. The same release is reused in both fit comparisons. Only pooled effects have intervals, resampling whole mazes.",
+    "Other shortest is a strict shortest route differing from the reference answer. Not strict includes non-shortest routes and failures to preserve the grid.",
+    "Exact change equals strict change minus other shortest change. It also equals the sum of the two net transitions to exact, counting reverse transitions as losses.",
+    "Exact change also equals available change minus passed-over change. A positive passed-over change means more missed opportunities. Availability uses labels offline.",
+    "Candidate sets and scores both change across models. These tables cannot isolate the causal contribution of the selector or establish which rule a network learned."
+  ],
+  "comparisons": {
+    "original_minus_released": {
+      "pooled": {
+        "pairs": 51200,
+        "selected_routes": {
+          "not_strict": {
+            "not_strict": 1531,
+            "other_shortest": 37,
+            "exact": 652
+          },
+          "other_shortest": {
+            "not_strict": 63,
+            "other_shortest": 2465,
+            "exact": 808
+          },
+          "exact": {
+            "not_strict": 804,
+            "other_shortest": 734,
+            "exact": 44106
+          }
+        },
+        "exact_candidates": {
+          "absent": {
+            "absent": 2643,
+            "passed_over": 417,
+            "selected": 586
+          },
+          "passed_over": {
+            "absent": 481,
+            "passed_over": 555,
+            "selected": 874
+          },
+          "selected": {
+            "absent": 773,
+            "passed_over": 765,
+            "selected": 44106
+          }
+        },
+        "changes": {
+          "exact": {
+            "delta_pp": -0.15234375,
+            "gains": 1460,
+            "losses": 1538,
+            "ci95_pp": [
+              -0.48046875,
+              0.173828125
+            ]
+          },
+          "strict": {
+            "delta_pp": -0.34765625,
+            "gains": 689,
+            "losses": 867,
+            "ci95_pp": [
+              -0.587890625,
+              -0.10937500000000001
+            ]
+          },
+          "other_shortest": {
+            "delta_pp": -0.1953125,
+            "gains": 771,
+            "losses": 871,
+            "ci95_pp": [
+              -0.43559570312499996,
+              0.04296875
+            ]
+          },
+          "available": {
+            "delta_pp": -0.49023437499999994,
+            "gains": 1003,
+            "losses": 1254,
+            "ci95_pp": [
+              -0.77734375,
+              -0.203125
+            ]
+          },
+          "passed_over": {
+            "delta_pp": -0.337890625,
+            "gains": 1182,
+            "losses": 1355,
+            "ci95_pp": [
+              -0.6171875,
+              -0.0625
+            ]
+          },
+          "net_not_strict_to_exact": {
+            "delta_pp": -0.296875,
+            "gains": 652,
+            "losses": 804,
+            "ci95_pp": [
+              -0.52734375,
+              -0.06640625
+            ]
+          },
+          "net_other_shortest_to_exact": {
+            "delta_pp": 0.14453125,
+            "gains": 808,
+            "losses": 734,
+            "ci95_pp": [
+              -0.08984375,
+              0.376953125
+            ]
+          }
+        }
+      },
+      "fits": {
+        "17": {
+          "pairs": 25600,
+          "selected_routes": {
+            "not_strict": {
+              "not_strict": 763,
+              "other_shortest": 20,
+              "exact": 327
+            },
+            "other_shortest": {
+              "not_strict": 27,
+              "other_shortest": 1250,
+              "exact": 391
+            },
+            "exact": {
+              "not_strict": 415,
+              "other_shortest": 371,
+              "exact": 22036
+            }
+          },
+          "exact_candidates": {
+            "absent": {
+              "absent": 1320,
+              "passed_over": 217,
+              "selected": 286
+            },
+            "passed_over": {
+              "absent": 231,
+              "passed_over": 292,
+              "selected": 432
+            },
+            "selected": {
+              "absent": 382,
+              "passed_over": 404,
+              "selected": 22036
+            }
+          },
+          "changes": {
+            "exact": {
+              "delta_pp": -0.265625,
+              "gains": 718,
+              "losses": 786
+            },
+            "strict": {
+              "delta_pp": -0.37109375,
+              "gains": 347,
+              "losses": 442
+            },
+            "other_shortest": {
+              "delta_pp": -0.10546875,
+              "gains": 391,
+              "losses": 418
+            },
+            "available": {
+              "delta_pp": -0.42968750000000006,
+              "gains": 503,
+              "losses": 613
+            },
+            "passed_over": {
+              "delta_pp": -0.1640625,
+              "gains": 621,
+              "losses": 663
+            },
+            "net_not_strict_to_exact": {
+              "delta_pp": -0.34375,
+              "gains": 327,
+              "losses": 415
+            },
+            "net_other_shortest_to_exact": {
+              "delta_pp": 0.078125,
+              "gains": 391,
+              "losses": 371
+            }
+          }
+        },
+        "53": {
+          "pairs": 25600,
+          "selected_routes": {
+            "not_strict": {
+              "not_strict": 768,
+              "other_shortest": 17,
+              "exact": 325
+            },
+            "other_shortest": {
+              "not_strict": 36,
+              "other_shortest": 1215,
+              "exact": 417
+            },
+            "exact": {
+              "not_strict": 389,
+              "other_shortest": 363,
+              "exact": 22070
+            }
+          },
+          "exact_candidates": {
+            "absent": {
+              "absent": 1323,
+              "passed_over": 200,
+              "selected": 300
+            },
+            "passed_over": {
+              "absent": 250,
+              "passed_over": 263,
+              "selected": 442
+            },
+            "selected": {
+              "absent": 391,
+              "passed_over": 361,
+              "selected": 22070
+            }
+          },
+          "changes": {
+            "exact": {
+              "delta_pp": -0.0390625,
+              "gains": 742,
+              "losses": 752
+            },
+            "strict": {
+              "delta_pp": -0.32421875,
+              "gains": 342,
+              "losses": 425
+            },
+            "other_shortest": {
+              "delta_pp": -0.28515625,
+              "gains": 380,
+              "losses": 453
+            },
+            "available": {
+              "delta_pp": -0.55078125,
+              "gains": 500,
+              "losses": 641
+            },
+            "passed_over": {
+              "delta_pp": -0.51171875,
+              "gains": 561,
+              "losses": 692
+            },
+            "net_not_strict_to_exact": {
+              "delta_pp": -0.25,
+              "gains": 325,
+              "losses": 389
+            },
+            "net_other_shortest_to_exact": {
+              "delta_pp": 0.2109375,
+              "gains": 417,
+              "losses": 363
+            }
+          }
+        }
+      }
+    },
+    "original_minus_plain": {
+      "pooled": {
+        "pairs": 51200,
+        "selected_routes": {
+          "not_strict": {
+            "not_strict": 1396,
+            "other_shortest": 34,
+            "exact": 631
+          },
+          "other_shortest": {
+            "not_strict": 78,
+            "other_shortest": 2367,
+            "exact": 979
+          },
+          "exact": {
+            "not_strict": 924,
+            "other_shortest": 835,
+            "exact": 43956
+          }
+        },
+        "exact_candidates": {
+          "absent": {
+            "absent": 2540,
+            "passed_over": 410,
+            "selected": 737
+          },
+          "passed_over": {
+            "absent": 443,
+            "passed_over": 482,
+            "selected": 873
+          },
+          "selected": {
+            "absent": 914,
+            "passed_over": 845,
+            "selected": 43956
+          }
+        },
+        "changes": {
+          "exact": {
+            "delta_pp": -0.291015625,
+            "gains": 1610,
+            "losses": 1759,
+            "ci95_pp": [
+              -0.6015625,
+              0.0234375
+            ]
+          },
+          "strict": {
+            "delta_pp": -0.658203125,
+            "gains": 665,
+            "losses": 1002,
+            "ci95_pp": [
+              -0.884765625,
+              -0.43359375000000006
+            ]
+          },
+          "other_shortest": {
+            "delta_pp": -0.3671875,
+            "gains": 869,
+            "losses": 1057,
+            "ci95_pp": [
+              -0.603515625,
+              -0.138671875
+            ]
+          },
+          "available": {
+            "delta_pp": -0.41015625,
+            "gains": 1147,
+            "losses": 1357,
+            "ci95_pp": [
+              -0.689453125,
+              -0.130859375
+            ]
+          },
+          "passed_over": {
+            "delta_pp": -0.119140625,
+            "gains": 1255,
+            "losses": 1316,
+            "ci95_pp": [
+              -0.3671875,
+              0.123046875
+            ]
+          },
+          "net_not_strict_to_exact": {
+            "delta_pp": -0.572265625,
+            "gains": 631,
+            "losses": 924,
+            "ci95_pp": [
+              -0.791015625,
+              -0.357421875
+            ]
+          },
+          "net_other_shortest_to_exact": {
+            "delta_pp": 0.28125,
+            "gains": 979,
+            "losses": 835,
+            "ci95_pp": [
+              0.060546875,
+              0.5078613281249957
+            ]
+          }
+        }
+      },
+      "fits": {
+        "17": {
+          "pairs": 25600,
+          "selected_routes": {
+            "not_strict": {
+              "not_strict": 689,
+              "other_shortest": 24,
+              "exact": 303
+            },
+            "other_shortest": {
+              "not_strict": 42,
+              "other_shortest": 1226,
+              "exact": 546
+            },
+            "exact": {
+              "not_strict": 474,
+              "other_shortest": 391,
+              "exact": 21905
+            }
+          },
+          "exact_candidates": {
+            "absent": {
+              "absent": 1251,
+              "passed_over": 212,
+              "selected": 341
+            },
+            "passed_over": {
+              "absent": 237,
+              "passed_over": 281,
+              "selected": 508
+            },
+            "selected": {
+              "absent": 445,
+              "passed_over": 420,
+              "selected": 21905
+            }
+          },
+          "changes": {
+            "exact": {
+              "delta_pp": -0.0625,
+              "gains": 849,
+              "losses": 865
+            },
+            "strict": {
+              "delta_pp": -0.73828125,
+              "gains": 327,
+              "losses": 516
+            },
+            "other_shortest": {
+              "delta_pp": -0.67578125,
+              "gains": 415,
+              "losses": 588
+            },
+            "available": {
+              "delta_pp": -0.50390625,
+              "gains": 553,
+              "losses": 682
+            },
+            "passed_over": {
+              "delta_pp": -0.44140624999999994,
+              "gains": 632,
+              "losses": 745
+            },
+            "net_not_strict_to_exact": {
+              "delta_pp": -0.66796875,
+              "gains": 303,
+              "losses": 474
+            },
+            "net_other_shortest_to_exact": {
+              "delta_pp": 0.60546875,
+              "gains": 546,
+              "losses": 391
+            }
+          }
+        },
+        "53": {
+          "pairs": 25600,
+          "selected_routes": {
+            "not_strict": {
+              "not_strict": 707,
+              "other_shortest": 10,
+              "exact": 328
+            },
+            "other_shortest": {
+              "not_strict": 36,
+              "other_shortest": 1141,
+              "exact": 433
+            },
+            "exact": {
+              "not_strict": 450,
+              "other_shortest": 444,
+              "exact": 22051
+            }
+          },
+          "exact_candidates": {
+            "absent": {
+              "absent": 1289,
+              "passed_over": 198,
+              "selected": 396
+            },
+            "passed_over": {
+              "absent": 206,
+              "passed_over": 201,
+              "selected": 365
+            },
+            "selected": {
+              "absent": 469,
+              "passed_over": 425,
+              "selected": 22051
+            }
+          },
+          "changes": {
+            "exact": {
+              "delta_pp": -0.51953125,
+              "gains": 761,
+              "losses": 894
+            },
+            "strict": {
+              "delta_pp": -0.578125,
+              "gains": 338,
+              "losses": 486
+            },
+            "other_shortest": {
+              "delta_pp": -0.05859375,
+              "gains": 454,
+              "losses": 469
+            },
+            "available": {
+              "delta_pp": -0.31640625,
+              "gains": 594,
+              "losses": 675
+            },
+            "passed_over": {
+              "delta_pp": 0.203125,
+              "gains": 623,
+              "losses": 571
+            },
+            "net_not_strict_to_exact": {
+              "delta_pp": -0.4765625,
+              "gains": 328,
+              "losses": 450
+            },
+            "net_other_shortest_to_exact": {
+              "delta_pp": -0.04296875,
+              "gains": 433,
+              "losses": 444
+            }
+          }
+        }
+      }
+    },
+    "plain_minus_released": {
+      "pooled": {
+        "pairs": 51200,
+        "selected_routes": {
+          "not_strict": {
+            "not_strict": 1358,
+            "other_shortest": 64,
+            "exact": 798
+          },
+          "other_shortest": {
+            "not_strict": 47,
+            "other_shortest": 2458,
+            "exact": 831
+          },
+          "exact": {
+            "not_strict": 656,
+            "other_shortest": 902,
+            "exact": 44086
+          }
+        },
+        "exact_candidates": {
+          "absent": {
+            "absent": 2502,
+            "passed_over": 419,
+            "selected": 725
+          },
+          "passed_over": {
+            "absent": 469,
+            "passed_over": 537,
+            "selected": 904
+          },
+          "selected": {
+            "absent": 716,
+            "passed_over": 842,
+            "selected": 44086
+          }
+        },
+        "changes": {
+          "exact": {
+            "delta_pp": 0.138671875,
+            "gains": 1629,
+            "losses": 1558,
+            "ci95_pp": [
+              -0.1796875,
+              0.458984375
+            ]
+          },
+          "strict": {
+            "delta_pp": 0.310546875,
+            "gains": 862,
+            "losses": 703,
+            "ci95_pp": [
+              0.080078125,
+              0.54296875
+            ]
+          },
+          "other_shortest": {
+            "delta_pp": 0.171875,
+            "gains": 966,
+            "losses": 878,
+            "ci95_pp": [
+              -0.06640625,
+              0.4140625
+            ]
+          },
+          "available": {
+            "delta_pp": -0.080078125,
+            "gains": 1144,
+            "losses": 1185,
+            "ci95_pp": [
+              -0.357421875,
+              0.1953125
+            ]
+          },
+          "passed_over": {
+            "delta_pp": -0.21875000000000003,
+            "gains": 1261,
+            "losses": 1373,
+            "ci95_pp": [
+              -0.49414062499999994,
+              0.052734375
+            ]
+          },
+          "net_not_strict_to_exact": {
+            "delta_pp": 0.27734375,
+            "gains": 798,
+            "losses": 656,
+            "ci95_pp": [
+              0.05664062499999999,
+              0.5
+            ]
+          },
+          "net_other_shortest_to_exact": {
+            "delta_pp": -0.138671875,
+            "gains": 831,
+            "losses": 902,
+            "ci95_pp": [
+              -0.37109375,
+              0.091796875
+            ]
+          }
+        }
+      },
+      "fits": {
+        "17": {
+          "pairs": 25600,
+          "selected_routes": {
+            "not_strict": {
+              "not_strict": 672,
+              "other_shortest": 30,
+              "exact": 408
+            },
+            "other_shortest": {
+              "not_strict": 24,
+              "other_shortest": 1269,
+              "exact": 375
+            },
+            "exact": {
+              "not_strict": 320,
+              "other_shortest": 515,
+              "exact": 21987
+            }
+          },
+          "exact_candidates": {
+            "absent": {
+              "absent": 1237,
+              "passed_over": 223,
+              "selected": 363
+            },
+            "passed_over": {
+              "absent": 234,
+              "passed_over": 301,
+              "selected": 420
+            },
+            "selected": {
+              "absent": 333,
+              "passed_over": 502,
+              "selected": 21987
+            }
+          },
+          "changes": {
+            "exact": {
+              "delta_pp": -0.203125,
+              "gains": 783,
+              "losses": 835
+            },
+            "strict": {
+              "delta_pp": 0.3671875,
+              "gains": 438,
+              "losses": 344
+            },
+            "other_shortest": {
+              "delta_pp": 0.5703125,
+              "gains": 545,
+              "losses": 399
+            },
+            "available": {
+              "delta_pp": 0.07421875,
+              "gains": 586,
+              "losses": 567
+            },
+            "passed_over": {
+              "delta_pp": 0.27734375,
+              "gains": 725,
+              "losses": 654
+            },
+            "net_not_strict_to_exact": {
+              "delta_pp": 0.34375,
+              "gains": 408,
+              "losses": 320
+            },
+            "net_other_shortest_to_exact": {
+              "delta_pp": -0.546875,
+              "gains": 375,
+              "losses": 515
+            }
+          }
+        },
+        "53": {
+          "pairs": 25600,
+          "selected_routes": {
+            "not_strict": {
+              "not_strict": 686,
+              "other_shortest": 34,
+              "exact": 390
+            },
+            "other_shortest": {
+              "not_strict": 23,
+              "other_shortest": 1189,
+              "exact": 456
+            },
+            "exact": {
+              "not_strict": 336,
+              "other_shortest": 387,
+              "exact": 22099
+            }
+          },
+          "exact_candidates": {
+            "absent": {
+              "absent": 1265,
+              "passed_over": 196,
+              "selected": 362
+            },
+            "passed_over": {
+              "absent": 235,
+              "passed_over": 236,
+              "selected": 484
+            },
+            "selected": {
+              "absent": 383,
+              "passed_over": 340,
+              "selected": 22099
+            }
+          },
+          "changes": {
+            "exact": {
+              "delta_pp": 0.48046875,
+              "gains": 846,
+              "losses": 723
+            },
+            "strict": {
+              "delta_pp": 0.25390625,
+              "gains": 424,
+              "losses": 359
+            },
+            "other_shortest": {
+              "delta_pp": -0.22656249999999997,
+              "gains": 421,
+              "losses": 479
+            },
+            "available": {
+              "delta_pp": -0.234375,
+              "gains": 558,
+              "losses": 618
+            },
+            "passed_over": {
+              "delta_pp": -0.71484375,
+              "gains": 536,
+              "losses": 719
+            },
+            "net_not_strict_to_exact": {
+              "delta_pp": 0.2109375,
+              "gains": 390,
+              "losses": 336
+            },
+            "net_other_shortest_to_exact": {
+              "delta_pp": 0.26953125,
+              "gains": 456,
+              "losses": 387
+            }
+          }
+        }
+      }
+    }
+  }
+}

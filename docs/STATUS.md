@@ -1,5 +1,9 @@
 # Status
 
+## 19 December 2026 · Independent training and reader results
+
+The [serial continuation](../experiments/maze_transfer/README.md) did not repeat the earlier exact gain. The [nine-attempt reader](../experiments/trajectory_reader/README.md) gave 88.00% versus 89.69% for energy on ten continued attempts. It supplied zero missing exact solutions in 886 repeated observations. The new [crossover](../experiments/energy_transfer/LOCK.md) tests the one encouraging secondary result on strict shortest with ordinary continuation. [Reader](parallel_hypotheses/notebook.pdf) updated, 14 pages.
+
 ## 19 December 2026 · All official Maze-Hard replays complete
 
 All 27 evaluations finished. [Exactness and latency](../experiments/alternative_descent/README.md) favor serial search in this study. The last update did not add any correct sets at full budget. All 41 jobs together used 40,300 GPU-seconds. The two independent comparisons now have separate verified data. The [14-page reader](parallel_hypotheses/notebook.pdf) includes the new synthesis architecture and what could falsify the interpretation.

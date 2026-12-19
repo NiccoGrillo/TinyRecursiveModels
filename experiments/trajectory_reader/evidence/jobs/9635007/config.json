@@ -1,0 +1,28 @@
+{
+  "job": "9635007",
+  "steps": 6000,
+  "batch": 12,
+  "seed": 31,
+  "mode": "blind",
+  "code": {
+    "audit_reader.py": "44c040c77be0695a6a500ca5a6cbbafd91259c35369db16a47ae85593001ddca",
+    "DATA.md": "69e215adaffecb696f2694836440d43845fcb8cad3167142b987b9ee8f752344",
+    "reader.py": "ebbd209a2b85c4adf5e8b80c065518a45e9aafd7b5201fbaf5bb1b20be485736",
+    "ranker.py": "16c7dae92d76887b63fc7af85562c2a51e6cbd1dd2d3946cd1fbe9d39039dcf2",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "predict.py": "7615a278a585a4de7cc1bc146eddd7498bfa90bfb92d19040539537654190c53",
+    "capture.py": "b5e0bdb702f0e1dae35d3b3083ed95477b72736518bbb74f8d5ee65416e27175",
+    "train_reader.py": "62edbc01447803cf32786005c17b8f7e31a7767787e6182345775ad1196c3c89",
+    "descent.py": "c6e661ccbae5b4377b2c60be6fc165500a0889f9767045e6ee22cf731cbb40f5",
+    "reader.slurm": "bdd98843a3d348df2d5feaa8af547a6e2d9b67f9b9eb2979b669ab7cc242373a"
+  },
+  "train_sha": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+  "cache": {
+    "9634756": "f8d41d61fdd1df10a07d4279450ae9266a303744e9d552cbdaf502e9f67b9d67",
+    "9634757": "bad914c0dcd6ffcbef96e0b4b8c7b07e592f06a43fe4dc9b4b78d5b1e8cfc3ea"
+  },
+  "lr": 0.0004,
+  "warmup": 250,
+  "ema": 0.99,
+  "parameters": 348518
+}

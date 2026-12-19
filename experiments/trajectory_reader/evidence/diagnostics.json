@@ -1,0 +1,596 @@
+{
+  "exploratory": true,
+  "runs": [
+    {
+      "job": "9637316",
+      "draw": 71317,
+      "groups_sha": "a8577c48715c2d1e191b2288d13a4ce56ac6e76940573255326965f4d07536db"
+    },
+    {
+      "job": "9637317",
+      "draw": 151931,
+      "groups_sha": "8a547738859d9f2e9cf39caa402c8ce5dd0b1843359b84a61c647e1974ce25c6"
+    }
+  ],
+  "notes": [
+    "Layout counts collapse draw and fit repeats. Observations count them.",
+    "Failure to supply means no candidate of this type when all nine lacked one.",
+    "Tenth selected uses first maximum. A correct answer tied with an earlier copy loses that tie.",
+    "Examples are the first three matching observations in seed, draw, zero-based data row order.",
+    "The last 100 training batches contain repeated familiar problems and are only a diagnostic."
+  ],
+  "exact": {
+    "absent_by_draw": [
+      220,
+      223
+    ],
+    "absent_layouts": 264,
+    "absent_both": 179,
+    "all_correct_by_draw": [
+      3060,
+      3043
+    ],
+    "time": {
+      "tenth_chosen": 116,
+      "correct_when_chosen": 0,
+      "all_nine_correct_but_lost": 0,
+      "all_nine_correct_but_lost_layouts": 0,
+      "first_losses": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 485
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 809
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 842
+        }
+      ],
+      "first_vote_gains": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 71
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 132
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 133
+        }
+      ],
+      "first_losses_all_nine_correct": [],
+      "supplied": 0,
+      "correct_standalone": 13924
+    },
+    "last": {
+      "tenth_chosen": 129,
+      "correct_when_chosen": 0,
+      "all_nine_correct_but_lost": 0,
+      "all_nine_correct_but_lost_layouts": 0,
+      "first_losses": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 132
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 258
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 796
+        }
+      ],
+      "first_vote_gains": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 71
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 132
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 133
+        }
+      ],
+      "first_losses_all_nine_correct": [],
+      "supplied": 0,
+      "correct_standalone": 13997
+    },
+    "blind": {
+      "tenth_chosen": 33,
+      "correct_when_chosen": 0,
+      "all_nine_correct_but_lost": 6,
+      "all_nine_correct_but_lost_layouts": 3,
+      "first_losses": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1177
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1182
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 3370
+        }
+      ],
+      "first_vote_gains": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 71
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 352
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 804
+        }
+      ],
+      "first_losses_all_nine_correct": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 3370
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 3661
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 3959
+        }
+      ],
+      "supplied": 1,
+      "correct_standalone": 358
+    },
+    "shuffle": {
+      "tenth_chosen": 194,
+      "correct_when_chosen": 0,
+      "all_nine_correct_but_lost": 0,
+      "all_nine_correct_but_lost_layouts": 0,
+      "first_losses": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 809
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1163
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1388
+        }
+      ],
+      "first_vote_gains": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 67
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 71
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 132
+        }
+      ],
+      "first_losses_all_nine_correct": [],
+      "supplied": 0,
+      "correct_standalone": 13897
+    }
+  },
+  "strict": {
+    "absent_by_draw": [
+      108,
+      110
+    ],
+    "absent_layouts": 134,
+    "absent_both": 84,
+    "all_correct_by_draw": [
+      3428,
+      3429
+    ],
+    "time": {
+      "tenth_chosen": 116,
+      "correct_when_chosen": 0,
+      "all_nine_correct_but_lost": 40,
+      "all_nine_correct_but_lost_layouts": 27,
+      "first_losses": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 485
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 651
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 783
+        }
+      ],
+      "first_vote_gains": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 71
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 132
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 385
+        }
+      ],
+      "first_losses_all_nine_correct": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 485
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 651
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 783
+        }
+      ],
+      "supplied": 0,
+      "correct_standalone": 14538
+    },
+    "last": {
+      "tenth_chosen": 129,
+      "correct_when_chosen": 0,
+      "all_nine_correct_but_lost": 44,
+      "all_nine_correct_but_lost_layouts": 26,
+      "first_losses": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 10
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 132
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 258
+        }
+      ],
+      "first_vote_gains": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 71
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 132
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 410
+        }
+      ],
+      "first_losses_all_nine_correct": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 10
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 258
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 796
+        }
+      ],
+      "supplied": 0,
+      "correct_standalone": 14536
+    },
+    "blind": {
+      "tenth_chosen": 33,
+      "correct_when_chosen": 0,
+      "all_nine_correct_but_lost": 11,
+      "all_nine_correct_but_lost_layouts": 7,
+      "first_losses": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 133
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1177
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1182
+        }
+      ],
+      "first_vote_gains": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 71
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 804
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1177
+        }
+      ],
+      "first_losses_all_nine_correct": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 133
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1182
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 3370
+        }
+      ],
+      "supplied": 0,
+      "correct_standalone": 372
+    },
+    "shuffle": {
+      "tenth_chosen": 194,
+      "correct_when_chosen": 0,
+      "all_nine_correct_but_lost": 83,
+      "all_nine_correct_but_lost_layouts": 59,
+      "first_losses": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 809
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1163
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1388
+        }
+      ],
+      "first_vote_gains": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 67
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 71
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 132
+        }
+      ],
+      "first_losses_all_nine_correct": [
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 809
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1163
+        },
+        {
+          "seed": 31,
+          "draw": 71317,
+          "row": 1388
+        }
+      ],
+      "supplied": 0,
+      "correct_standalone": 14573
+    }
+  },
+  "ranking": {
+    "serial": {
+      "gains": 297,
+      "losses": 558,
+      "gain_other_shortest": 283,
+      "gain_previously_not_strict": 14,
+      "loss_other_shortest": 57,
+      "loss_now_not_strict": 501
+    },
+    "release": {
+      "gains": 311,
+      "losses": 616,
+      "gain_other_shortest": 270,
+      "gain_previously_not_strict": 41,
+      "loss_other_shortest": 86,
+      "loss_now_not_strict": 530
+    }
+  },
+  "witnesses": [
+    {
+      "row": 309,
+      "draw": 71317,
+      "fit": 31,
+      "nine_exact": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nine_strict": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "nine_only": 0,
+      "vote_only": 1,
+      "tenth_allowed": 1,
+      "scores": [
+        3.1023125648498535,
+        5.900477886199951,
+        3.1023125648498535,
+        3.1023125648498535,
+        5.900477886199951,
+        3.1023125648498535,
+        3.1023125648498535,
+        3.1023125648498535,
+        3.1023125648498535,
+        2.219839096069336
+      ],
+      "tenth_exact": false,
+      "tenth_strict": false
+    },
+    {
+      "row": 485,
+      "draw": 71317,
+      "fit": 31,
+      "nine_exact": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "nine_strict": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "nine_only": 3,
+      "vote_only": 3,
+      "tenth_allowed": 9,
+      "scores": [
+        -5.14976692199707,
+        -5.14976692199707,
+        -5.14976692199707,
+        7.441584587097168,
+        7.441584587097168,
+        7.441584587097168,
+        7.441584587097168,
+        -5.14976692199707,
+        7.441584587097168,
+        7.545442581176758
+      ],
+      "tenth_exact": false,
+      "tenth_strict": false
+    }
+  ],
+  "time_exact_tied_existing": 13924,
+  "training": {
+    "time": {
+      "observations": 2400,
+      "missing": 241,
+      "supplied": 148
+    },
+    "last": {
+      "observations": 2400,
+      "missing": 241,
+      "supplied": 156
+    },
+    "blind": {
+      "observations": 2400,
+      "missing": 241,
+      "supplied": 5
+    }
+  }
+}

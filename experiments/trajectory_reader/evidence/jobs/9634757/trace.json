@@ -1,0 +1,86 @@
+{
+  "arm": "released",
+  "recipe": "released",
+  "seed": 0,
+  "ema_sha": "812d1092870f30a7becc169a3526ec43b0c48a532107f69cd3cca2c8feb87cde",
+  "schedule_sha": null,
+  "job": "9634757",
+  "solver": "released",
+  "code": {
+    "audit_reader.py": "44c040c77be0695a6a500ca5a6cbbafd91259c35369db16a47ae85593001ddca",
+    "DATA.md": "69e215adaffecb696f2694836440d43845fcb8cad3167142b987b9ee8f752344",
+    "reader.py": "ebbd209a2b85c4adf5e8b80c065518a45e9aafd7b5201fbaf5bb1b20be485736",
+    "ranker.py": "16c7dae92d76887b63fc7af85562c2a51e6cbd1dd2d3946cd1fbe9d39039dcf2",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "predict.py": "7615a278a585a4de7cc1bc146eddd7498bfa90bfb92d19040539537654190c53",
+    "capture.py": "b5e0bdb702f0e1dae35d3b3083ed95477b72736518bbb74f8d5ee65416e27175",
+    "train_reader.py": "62edbc01447803cf32786005c17b8f7e31a7767787e6182345775ad1196c3c89",
+    "descent.py": "c6e661ccbae5b4377b2c60be6fc165500a0889f9767045e6ee22cf731cbb40f5",
+    "reader.slurm": "bdd98843a3d348df2d5feaa8af547a6e2d9b67f9b9eb2979b669ab7cc242373a"
+  },
+  "seed_trace": 89191,
+  "train_sha": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+  "clock": [
+    7,
+    14,
+    21,
+    42,
+    63,
+    84,
+    126,
+    168
+  ],
+  "shape": [
+    1000,
+    24,
+    8,
+    900,
+    6
+  ],
+  "seconds": 521.0672933349852,
+  "cache_sha": "bad914c0dcd6ffcbef96e0b4b8c7b07e592f06a43fe4dc9b4b78d5b1e8cfc3ea",
+  "peak_bytes": 5125111296,
+  "stats": {
+    "clean": [
+      0.32850000262260437,
+      0.9915000796318054,
+      0.9978000521659851,
+      0.9980999827384949,
+      0.9986001253128052,
+      0.9982000589370728,
+      0.9987000823020935,
+      0.9986000061035156
+    ],
+    "other": [
+      0.025428572669625282,
+      0.11428572982549667,
+      0.11978572607040405,
+      0.12164286524057388,
+      0.12192858010530472,
+      0.12185715138912201,
+      0.12214286625385284,
+      0.12221429497003555
+    ],
+    "any_exact": [
+      0.6670000553131104,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "all_exact": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "nonconstant_pools": 1000
+  }
+}

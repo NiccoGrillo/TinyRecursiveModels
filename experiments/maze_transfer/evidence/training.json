@@ -1,0 +1,442 @@
+{
+  "9632856": {
+    "arm": "serial",
+    "seed": 17,
+    "steps": 8000,
+    "seconds": 3062.08563715301,
+    "work": 7125648,
+    "episodes": 106896,
+    "schedule_sha": "4a6e6d64b42dc582f5bddc86ef1d05c486819dac6df2862b68a30455f3afa347",
+    "ema_sha": "1b563129de09000c2f79ccc5c52196e573db1bf86284c56ae4cb38710716682c",
+    "parameters": 1773064,
+    "peak_bytes": 25587845120,
+    "sha256": {
+      "config.json": "57d7387908533854afc57b9f7d4df274e4d9ecd51fda3cd3365cd51b00f3594b",
+      "environment.json": "1f995f3967e872e43dd1889c4523bc66c053847e036d32d42a1242640a72d512",
+      "done.json": "af844f57fd0faa5ac1573c5b1d033d62dc7f0adaf00f63b3137b2579136788bd",
+      "train.jsonl": "e4e5d7be8c3eee87d8b70ff5ae074e9bb83da8e8e890940f773dcaf7fc5d911d"
+    },
+    "summary": {
+      "early": {
+        "start": 1,
+        "end": 100,
+        "nll": 0.021021035481244326,
+        "exact": 0.8529166666666667,
+        "solves": 2047,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            897,
+            899
+          ],
+          "transformed": [
+            157,
+            373
+          ],
+          "carry": [
+            993,
+            1128
+          ]
+        }
+      },
+      "middle": {
+        "start": 3901,
+        "end": 4000,
+        "nll": 0.0010620562825351954,
+        "exact": 0.9933333333333333,
+        "solves": 2384,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            998,
+            999
+          ],
+          "transformed": [
+            402,
+            417
+          ],
+          "carry": [
+            984,
+            984
+          ]
+        }
+      },
+      "late": {
+        "start": 7901,
+        "end": 8000,
+        "nll": 0.0015630415873602033,
+        "exact": 0.9970833333333333,
+        "solves": 2393,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            866,
+            867
+          ],
+          "transformed": [
+            354,
+            357
+          ],
+          "carry": [
+            1173,
+            1176
+          ]
+        }
+      },
+      "all": {
+        "start": 1,
+        "end": 8000,
+        "nll": 0.0017634074208617676,
+        "exact": 0.987640625,
+        "solves": 189627,
+        "segments": 192000,
+        "strata": {
+          "native": [
+            75432,
+            75764
+          ],
+          "transformed": [
+            29730,
+            31132
+          ],
+          "carry": [
+            84465,
+            85104
+          ]
+        }
+      }
+    },
+    "package": "native2",
+    "recipe": "original"
+  },
+  "9634614": {
+    "arm": "serial",
+    "seed": 53,
+    "steps": 8000,
+    "seconds": 2976.8307577639353,
+    "work": 7127496,
+    "episodes": 106368,
+    "schedule_sha": "cc45b30b096a6a9894daf78b4b1319e0f15fc1b5d3cff072691b54428e03afba",
+    "ema_sha": "4c242cb817f2bc299680b991e04eda8b14ab3b5d366e14781ccf74662a2daaae",
+    "parameters": 1773064,
+    "peak_bytes": 25595588096,
+    "sha256": {
+      "config.json": "909d0e25b551337e127a43ca3ef6da869701bb0f6a4efca26267371170622efb",
+      "environment.json": "360d95de5422eabee455c63c727962166b43f7bc999f366d2c9a77d99ce14e51",
+      "done.json": "9d3ba2b9654db63fe5e4c038172be1d8bc264b2ef2d674545ebe7efb43843732",
+      "train.jsonl": "1fc8c7d3ef003ea3a65fe7d9064d86198eb10718e4d0aedd54a271c0136e27ff"
+    },
+    "summary": {
+      "early": {
+        "start": 1,
+        "end": 100,
+        "nll": 0.026345307249575855,
+        "exact": 0.8291666666666667,
+        "solves": 1990,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            930,
+            931
+          ],
+          "transformed": [
+            146,
+            389
+          ],
+          "carry": [
+            914,
+            1080
+          ]
+        }
+      },
+      "middle": {
+        "start": 3901,
+        "end": 4000,
+        "nll": 0.001955274026840925,
+        "exact": 0.9916666666666667,
+        "solves": 2380,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            927,
+            927
+          ],
+          "transformed": [
+            354,
+            369
+          ],
+          "carry": [
+            1099,
+            1104
+          ]
+        }
+      },
+      "late": {
+        "start": 7901,
+        "end": 8000,
+        "nll": 0.0006884263129904866,
+        "exact": 0.9979166666666667,
+        "solves": 2395,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            886,
+            886
+          ],
+          "transformed": [
+            358,
+            362
+          ],
+          "carry": [
+            1151,
+            1152
+          ]
+        }
+      },
+      "all": {
+        "start": 1,
+        "end": 8000,
+        "nll": 0.0018465703732799738,
+        "exact": 0.9903020833333334,
+        "solves": 190138,
+        "segments": 192000,
+        "strata": {
+          "native": [
+            75361,
+            75426
+          ],
+          "transformed": [
+            29599,
+            30942
+          ],
+          "carry": [
+            85178,
+            85632
+          ]
+        }
+      }
+    },
+    "package": "native2",
+    "recipe": "original"
+  },
+  "9634616": {
+    "arm": "serial",
+    "seed": 17,
+    "steps": 8000,
+    "seconds": 3103.976359354914,
+    "work": 7125648,
+    "episodes": 106896,
+    "schedule_sha": "4a6e6d64b42dc582f5bddc86ef1d05c486819dac6df2862b68a30455f3afa347",
+    "ema_sha": "525a0ac6f20f6c7c2cad2ee53f075ba3f84b9f5aacb64f194f7ef30c9917f2a2",
+    "parameters": 1773064,
+    "peak_bytes": 25587845120,
+    "sha256": {
+      "config.json": "01eb30c3878f24b76b6385d1dcb9c1de965e2132d611eda9533859759395b389",
+      "environment.json": "1f995f3967e872e43dd1889c4523bc66c053847e036d32d42a1242640a72d512",
+      "done.json": "040820e2ba47839496d9beccbda8e56d57d4fd785f968a9c68a66dbec153b3dd",
+      "train.jsonl": "a5a2a94de5628d18153cf7bc62434a260304b8d9e29186353be219a7dc7079d9"
+    },
+    "summary": {
+      "early": {
+        "start": 1,
+        "end": 100,
+        "nll": 0.0013016957079526037,
+        "exact": 0.9983333333333333,
+        "solves": 2396,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            1269,
+            1272
+          ],
+          "transformed": [
+            0,
+            0
+          ],
+          "carry": [
+            1127,
+            1128
+          ]
+        }
+      },
+      "middle": {
+        "start": 3901,
+        "end": 4000,
+        "nll": 0.0010375420097261667,
+        "exact": 0.9983333333333333,
+        "solves": 2396,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            1414,
+            1416
+          ],
+          "transformed": [
+            0,
+            0
+          ],
+          "carry": [
+            982,
+            984
+          ]
+        }
+      },
+      "late": {
+        "start": 7901,
+        "end": 8000,
+        "nll": 0.0013626975705847144,
+        "exact": 0.9975,
+        "solves": 2394,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            1221,
+            1224
+          ],
+          "transformed": [
+            0,
+            0
+          ],
+          "carry": [
+            1173,
+            1176
+          ]
+        }
+      },
+      "all": {
+        "start": 1,
+        "end": 8000,
+        "nll": 0.0009613353042223025,
+        "exact": 0.9945520833333333,
+        "solves": 190954,
+        "segments": 192000,
+        "strata": {
+          "native": [
+            106259,
+            106896
+          ],
+          "transformed": [
+            0,
+            0
+          ],
+          "carry": [
+            84695,
+            85104
+          ]
+        }
+      }
+    },
+    "package": "plain2",
+    "recipe": "plain"
+  },
+  "9634617": {
+    "arm": "serial",
+    "seed": 53,
+    "steps": 8000,
+    "seconds": 3037.065573858097,
+    "work": 7127496,
+    "episodes": 106368,
+    "schedule_sha": "cc45b30b096a6a9894daf78b4b1319e0f15fc1b5d3cff072691b54428e03afba",
+    "ema_sha": "d01f8721fb972181a98bfe3e34716e9f23113ec1a2a891170816f9be5c5e1aa3",
+    "parameters": 1773064,
+    "peak_bytes": 25587845120,
+    "sha256": {
+      "config.json": "4e310422d23f71385a8ebab19f52c159c5279d9628a9b7a7bab23a1d192deaa8",
+      "environment.json": "360d95de5422eabee455c63c727962166b43f7bc999f366d2c9a77d99ce14e51",
+      "done.json": "623c2c2daf10e7fc7f8aa85b2e45321fa23bb661e9920f69d549f7403d319e6a",
+      "train.jsonl": "043a979133b93da5bd7d9f797b130c8c8a25f68d54271663ee956c89fd638c1a"
+    },
+    "summary": {
+      "early": {
+        "start": 1,
+        "end": 100,
+        "nll": 0.0011727376852650195,
+        "exact": 0.9991666666666666,
+        "solves": 2398,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            1318,
+            1320
+          ],
+          "transformed": [
+            0,
+            0
+          ],
+          "carry": [
+            1080,
+            1080
+          ]
+        }
+      },
+      "middle": {
+        "start": 3901,
+        "end": 4000,
+        "nll": 0.0008601772133260965,
+        "exact": 0.9979166666666667,
+        "solves": 2395,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            1292,
+            1296
+          ],
+          "transformed": [
+            0,
+            0
+          ],
+          "carry": [
+            1103,
+            1104
+          ]
+        }
+      },
+      "late": {
+        "start": 7901,
+        "end": 8000,
+        "nll": 0.0005755414604209363,
+        "exact": 0.9983333333333333,
+        "solves": 2396,
+        "segments": 2400,
+        "strata": {
+          "native": [
+            1246,
+            1248
+          ],
+          "transformed": [
+            0,
+            0
+          ],
+          "carry": [
+            1150,
+            1152
+          ]
+        }
+      },
+      "all": {
+        "start": 1,
+        "end": 8000,
+        "nll": 0.000957344346184982,
+        "exact": 0.9956458333333333,
+        "solves": 191164,
+        "segments": 192000,
+        "strata": {
+          "native": [
+            105812,
+            106368
+          ],
+          "transformed": [
+            0,
+            0
+          ],
+          "carry": [
+            85352,
+            85632
+          ]
+        }
+      }
+    },
+    "package": "plain2",
+    "recipe": "plain"
+  }
+}

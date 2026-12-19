@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">What does the tenth answer add?</title><desc id="desc">Compare a nine-attempt reader with independent attempts, ranking alone and two matched readers.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="40.00" y="36.00" text-anchor="start" fill="#007568" font-size="15" font-weight="700">GENERATED MAZES     /     READER STUDY     /     4,000 PROBLEMS</text>
+<text x="40.00" y="80.00" text-anchor="start" fill="#14394e" font-size="31" font-weight="700">What does the tenth answer add?</text>
+<text x="40.00" y="111.00" text-anchor="start" fill="#506a7b" font-size="17" font-weight="400">Compare a nine-attempt reader with independent attempts, ranking alone and two matched readers.</text>
+<rect x="34" y="138" width="1132" height="33" fill="#edf4f6"/>
+<text x="42.00" y="160.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Policy</text>
+<text x="432.00" y="160.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">Exact</text>
+<text x="557.00" y="160.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">Strict</text>
+<text x="687.00" y="160.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">Available</text>
+<text x="830.00" y="160.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">Updates</text>
+<text x="985.00" y="160.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">ms / maze</text>
+<text x="1148.00" y="160.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">Mazes / s</text>
+<text x="42.00" y="201.00" text-anchor="start" fill="#007568" font-size="17" font-weight="700">Read eight snapshots</text>
+<text x="432.00" y="201.00" text-anchor="end" fill="#007568" font-size="17" font-weight="700">88.00%</text>
+<text x="557.00" y="201.00" text-anchor="end" fill="#007568" font-size="17" font-weight="700">92.31%</text>
+<text x="687.00" y="201.00" text-anchor="end" fill="#007568" font-size="17" font-weight="700">94.46%</text>
+<text x="830.00" y="201.00" text-anchor="end" fill="#007568" font-size="17" font-weight="700">1,512</text>
+<text x="985.00" y="201.00" text-anchor="end" fill="#007568" font-size="17" font-weight="700">204.11</text>
+<text x="1148.00" y="201.00" text-anchor="end" fill="#007568" font-size="17" font-weight="700">4.90</text>
+<text x="42.00" y="234.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Read only the last snapshot</text>
+<text x="432.00" y="234.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">87.92%</text>
+<text x="557.00" y="234.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">92.05%</text>
+<text x="687.00" y="234.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">94.46%</text>
+<text x="830.00" y="234.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">1,512</text>
+<text x="985.00" y="234.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">203.35</text>
+<text x="1148.00" y="234.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">4.92</text>
+<text x="42.00" y="267.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Read only the puzzle</text>
+<text x="432.00" y="267.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">87.60%</text>
+<text x="557.00" y="267.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">92.01%</text>
+<text x="687.00" y="267.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">94.47%</text>
+<text x="830.00" y="267.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">1,512</text>
+<text x="985.00" y="267.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">203.52</text>
+<text x="1148.00" y="267.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">4.91</text>
+<path d="M40.00 278.00 L1157.00 278.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="42.00" y="300.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Judge five of each</text>
+<text x="432.00" y="300.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">88.02%</text>
+<text x="557.00" y="300.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">92.60%</text>
+<text x="687.00" y="300.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">94.75%</text>
+<text x="830.00" y="300.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">1,680</text>
+<text x="985.00" y="300.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">217.14</text>
+<text x="1148.00" y="300.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">4.61</text>
+<text x="42.00" y="333.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Judge ten continued</text>
+<text x="432.00" y="333.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">88.06%</text>
+<text x="557.00" y="333.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">92.73%</text>
+<text x="687.00" y="333.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">93.61%</text>
+<text x="830.00" y="333.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">1,680</text>
+<text x="985.00" y="333.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">216.59</text>
+<text x="1148.00" y="333.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">4.62</text>
+<text x="42.00" y="366.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Judge ten released</text>
+<text x="432.00" y="366.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">87.53%</text>
+<text x="557.00" y="366.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">92.62%</text>
+<text x="687.00" y="366.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">94.30%</text>
+<text x="830.00" y="366.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">1,680</text>
+<text x="985.00" y="366.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">216.76</text>
+<text x="1148.00" y="366.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">4.61</text>
+<path d="M40.00 377.00 L1157.00 377.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="42.00" y="399.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Ten continued by energy</text>
+<text x="432.00" y="399.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">89.69%</text>
+<text x="557.00" y="399.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">95.91%</text>
+<text x="687.00" y="399.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">93.61%</text>
+<text x="830.00" y="399.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">1,680</text>
+<text x="985.00" y="399.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">217.10</text>
+<text x="1148.00" y="399.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">4.61</text>
+<text x="42.00" y="432.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Ten released by energy</text>
+<text x="432.00" y="432.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">89.44%</text>
+<text x="557.00" y="432.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">95.88%</text>
+<text x="687.00" y="432.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">94.30%</text>
+<text x="830.00" y="432.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">1,680</text>
+<text x="985.00" y="432.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">216.98</text>
+<text x="1148.00" y="432.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">4.61</text>
+<path d="M40.00 443.00 L1157.00 443.00" stroke="#d7e2e7" stroke-width="1"/>
+<text x="42.00" y="465.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Five continued by energy</text>
+<text x="432.00" y="465.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">89.10%</text>
+<text x="557.00" y="465.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">95.06%</text>
+<text x="687.00" y="465.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">92.29%</text>
+<text x="830.00" y="465.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">840</text>
+<text x="985.00" y="465.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">109.17</text>
+<text x="1148.00" y="465.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">9.16</text>
+<text x="42.00" y="498.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Five released by energy</text>
+<text x="432.00" y="498.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">88.78%</text>
+<text x="557.00" y="498.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">95.28%</text>
+<text x="687.00" y="498.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">92.77%</text>
+<text x="830.00" y="498.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">840</text>
+<text x="985.00" y="498.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">108.73</text>
+<text x="1148.00" y="498.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="400">9.20</text>
+<rect x="34" y="537" width="1132" height="33" fill="#edf4f6"/>
+<text x="42.00" y="559.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Rival</text>
+<text x="545.00" y="559.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">Exact gain over rival, points</text>
+<text x="924.00" y="559.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">Estimate and 95% interval</text>
+<text x="1155.00" y="559.00" text-anchor="end" fill="#14394e" font-size="17" font-weight="700">Won / lost</text>
+<path d="M335.00 570.00 L335.00 822.00" stroke="#d3e2e8" stroke-width="1.3"/>
+<text x="335.00" y="845.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">-3</text>
+<path d="M439.75 570.00 L439.75 822.00" stroke="#d3e2e8" stroke-width="1.3"/>
+<text x="439.75" y="845.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">-2</text>
+<path d="M544.50 570.00 L544.50 822.00" stroke="#d3e2e8" stroke-width="1.3"/>
+<text x="544.50" y="845.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">-1</text>
+<path d="M649.25 570.00 L649.25 822.00" stroke="#14394e" stroke-width="1.3"/>
+<text x="649.25" y="845.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">0</text>
+<path d="M754.00 570.00 L754.00 822.00" stroke="#d3e2e8" stroke-width="1.3"/>
+<text x="754.00" y="845.00" text-anchor="middle" fill="#506a7b" font-size="15" font-weight="400">1</text>
+<text x="42.00" y="596.00" text-anchor="start" fill="#007568" font-size="17" font-weight="700">Judge five of each</text>
+<path d="M626.34 590.00 L666.93 590.00" stroke="#007568" stroke-width="2.1"/>
+<path d="M626.34 584.00 L626.34 596.00" stroke="#007568" stroke-width="1.9"/>
+<path d="M666.93 584.00 L666.93 596.00" stroke="#007568" stroke-width="1.9"/>
+<path transform="translate(646.63,590.00)" d="M0 -7L7 0 0 7 -7 0Z" fill="#007568" stroke="white" stroke-width="1.3"/>
+<text x="924.00" y="596.00" text-anchor="middle" fill="#007568" font-size="17" font-weight="700">−0.03  [−0.22, +0.17]</text>
+<text x="1155.00" y="596.00" text-anchor="end" fill="#007568" font-size="16" font-weight="400">81 / 85</text>
+<text x="42.00" y="631.00" text-anchor="start" fill="#007568" font-size="17" font-weight="700">Read only the last snapshot</text>
+<path d="M640.74 625.00 L673.47 625.00" stroke="#007568" stroke-width="2.1"/>
+<path d="M640.74 619.00 L640.74 631.00" stroke="#007568" stroke-width="1.9"/>
+<path d="M673.47 619.00 L673.47 631.00" stroke="#007568" stroke-width="1.9"/>
+<path transform="translate(657.11,625.00)" d="M0 -7L7 0 0 7 -7 0Z" fill="#007568" stroke="white" stroke-width="1.3"/>
+<text x="924.00" y="631.00" text-anchor="middle" fill="#007568" font-size="17" font-weight="700">+0.07  [−0.08, +0.23]</text>
+<text x="1155.00" y="631.00" text-anchor="end" fill="#007568" font-size="16" font-weight="400">78 / 66</text>
+<text x="42.00" y="666.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Read only the puzzle</text>
+<path d="M669.55 660.00 L713.41 660.00" stroke="#14394e" stroke-width="2.1"/>
+<path d="M669.55 654.00 L669.55 666.00" stroke="#14394e" stroke-width="1.9"/>
+<path d="M713.41 654.00 L713.41 666.00" stroke="#14394e" stroke-width="1.9"/>
+<path transform="translate(691.15,660.00)" d="M0 -7L7 0 0 7 -7 0Z" fill="#14394e" stroke="white" stroke-width="1.3"/>
+<text x="924.00" y="666.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">+0.40  [+0.19, +0.61]</text>
+<text x="1155.00" y="666.00" text-anchor="end" fill="#14394e" font-size="16" font-weight="400">140 / 76</text>
+<text x="42.00" y="701.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Judge ten continued</text>
+<path d="M607.35 695.00 L679.37 695.00" stroke="#14394e" stroke-width="2.1"/>
+<path d="M607.35 689.00 L607.35 701.00" stroke="#14394e" stroke-width="1.9"/>
+<path d="M679.37 689.00 L679.37 701.00" stroke="#14394e" stroke-width="1.9"/>
+<path transform="translate(643.36,695.00)" d="M0 -7L7 0 0 7 -7 0Z" fill="#14394e" stroke="white" stroke-width="1.3"/>
+<text x="924.00" y="701.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">−0.06  [−0.40, +0.29]</text>
+<text x="1155.00" y="701.00" text-anchor="end" fill="#14394e" font-size="16" font-weight="400">194 / 203</text>
+<text x="42.00" y="736.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Judge ten released</text>
+<path d="M650.56 730.00 L746.14 730.00" stroke="#14394e" stroke-width="2.1"/>
+<path d="M650.56 724.00 L650.56 736.00" stroke="#14394e" stroke-width="1.9"/>
+<path d="M746.14 724.00 L746.14 736.00" stroke="#14394e" stroke-width="1.9"/>
+<path transform="translate(698.35,730.00)" d="M0 -7L7 0 0 7 -7 0Z" fill="#14394e" stroke="white" stroke-width="1.3"/>
+<text x="924.00" y="736.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">+0.47  [+0.01, +0.92]</text>
+<text x="1155.00" y="736.00" text-anchor="end" fill="#14394e" font-size="16" font-weight="400">337 / 262</text>
+<text x="42.00" y="771.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Ten continued by energy</text>
+<path d="M407.02 765.00 L537.95 765.00" stroke="#14394e" stroke-width="2.1"/>
+<path d="M407.02 759.00 L407.02 771.00" stroke="#14394e" stroke-width="1.9"/>
+<path d="M537.95 759.00 L537.95 771.00" stroke="#14394e" stroke-width="1.9"/>
+<path transform="translate(472.48,765.00)" d="M0 -7L7 0 0 7 -7 0Z" fill="#14394e" stroke="white" stroke-width="1.3"/>
+<text x="924.00" y="771.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">−1.69  [−2.31, −1.06]</text>
+<text x="1155.00" y="771.00" text-anchor="end" fill="#14394e" font-size="16" font-weight="400">324 / 594</text>
+<text x="42.00" y="806.00" text-anchor="start" fill="#14394e" font-size="17" font-weight="700">Ten released by energy</text>
+<path d="M425.35 800.00 L571.34 800.00" stroke="#14394e" stroke-width="2.1"/>
+<path d="M425.35 794.00 L425.35 806.00" stroke="#14394e" stroke-width="1.9"/>
+<path d="M571.34 794.00 L571.34 806.00" stroke="#14394e" stroke-width="1.9"/>
+<path transform="translate(498.67,800.00)" d="M0 -7L7 0 0 7 -7 0Z" fill="#14394e" stroke="white" stroke-width="1.3"/>
+<text x="924.00" y="806.00" text-anchor="middle" fill="#14394e" font-size="17" font-weight="700">−1.44  [−2.14, −0.74]</text>
+<text x="1155.00" y="806.00" text-anchor="end" fill="#14394e" font-size="16" font-weight="400">435 / 665</text>
+<text x="41.00" y="893.00" text-anchor="start" fill="#506a7b" font-size="16" font-weight="400">The estimate is the eight-snapshot reader minus each rival. Intervals resample puzzles. Wins and losses count repeated runs.</text>
+<text x="41.00" y="923.00" text-anchor="start" fill="#506a7b" font-size="16" font-weight="400">Available means at least one candidate matched the reference. Strict counts any intact shortest route. Updates sum over all starts.</text>
+<text x="41.00" y="953.00" text-anchor="start" fill="#506a7b" font-size="16" font-weight="400">Time is measured separately on training inputs in batches of ten on GH200. It includes decoding and final selection.</text>
+<text x="41.00" y="981.00" text-anchor="start" fill="#506a7b" font-size="16" font-weight="400">The learned policies average two fit seeds and two draw streams. Each energy policy uses a single frozen model and two streams.</text>
+</g></svg>

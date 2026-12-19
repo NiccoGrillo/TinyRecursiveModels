@@ -1,5 +1,11 @@
 # Parallel hypotheses · 19 December 2026
 
+## 19 December 2026 · Independent training and reader results
+
+Three complete studies, 64 single-GH200 requests, 71,008 GPU-seconds, longest 3,121 s, peak five, zero outstanding at this decision. Retain the protected Sudoku cohort. On [12,800 independent layouts](../../experiments/maze_transfer/README.md), disrupted starts reached 89.00% exact versus 89.15% released and 89.29% ordinary. The original replication failed. Ordinary training improved strict shortest in both fits by 0.311 points on average, a secondary comparison. [On 4,000 other layouts](../../experiments/trajectory_reader/README.md) history beat only two of seven required rivals. It changed votes usefully, then selecting its own output erased the gain. The judge also lost to energy on identical candidates. Inspect the paired records, generator checks and [14-page reader](notebook.pdf).
+
+The [frozen crossover](../../experiments/energy_transfer/LOCK.md) independently checks the strict gain, with only a scorer change on fixed banks as a secondary question. Use ph-rank-f6157ef on Isambard, staged training sources but no new files generated or jobs at lock. No further split search.
+
 ## 19 December 2026 · All official Maze-Hard replays complete
 
 The original study is closed. [Reproduction and hashes](../../experiments/alternative_descent/REPRODUCE.md), including 27 evaluations and all ten checkpoints. No branch replay produced a clear positive effect. The training error yielded zero exact scores on official mazes. Costs include the earlier failed setup. Total 40,300 GPU-seconds, longest job 3,090 s, peak five. 224 tests passed. The [updated notebook](notebook.pdf) links to the studies.

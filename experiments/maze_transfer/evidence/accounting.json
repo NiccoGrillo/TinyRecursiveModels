@@ -1,0 +1,13 @@
+{
+  "job_count": 8,
+  "gpu_seconds": 23415,
+  "by_stage": {
+    "prediction": 14239,
+    "training": 9176
+  },
+  "max_outstanding": 5,
+  "longest_seconds": 3121,
+  "combined_peak": 5,
+  "reused": "9632856",
+  "combined_gpu_seconds": 63715
+}
