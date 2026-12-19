@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{Where the evidence stands.}{A second proposal later in search raised final Sudoku accuracy from \textbf{95.94\% to 96.23\%}. On Maze-Hard our learned branches lost to continued serial reasoning on average. A new reader learned to combine guesses on training puzzles, then failed to supply a missing solution on new mazes. Keep the energy baseline. Pages 2--6 cover Sudoku, 7--11 examine the Maze results, and 12--14 explain the new reader.}
+\note{What I would bet on.}{Saving a different proposal for later raised Sudoku accuracy from \textbf{95.94\% to 96.23\%} on an internal sample. A correct set of clues often failed to help. I would train the two proposals together using the grid the solver returns. Pages 2--6 show why. On Maze-Hard, both exchanging hidden states and combining nine attempts lost to simpler alternatives. Pages 7--14 show where each design failed.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -174,11 +174,11 @@ Guesses and responses & 1 & \ok{4} & \ok{B solved} & \ok{Solved after 18 steps}\
 \end{center}
 This was the first case in run 1 where the new method solved immediately and nine specified rivals missed both now and at the end. In the other two runs, the new method also missed this puzzle. The test shows what is possible.
 
-\sub{The reverse happened too}
-On puzzle 214 the original proposal gave copy B five correct clues and solved in 18 steps. The new reader kept the same disputed digits but replaced two of the shared clues in run 1. Its B now had one error. All three new fits failed after 126 steps.
+\sub{Correct clues can still lose}
+On puzzle 816, the reader gave one copy five correct clues. Neither copy solved and the final grid was wrong. The simpler proposer put two mistakes into each copy. Its B solved after clue removal. This reversal repeated in all three fits.
 
 \note{The rival caught up.}{Among 11,206 first-round failures, the new reader solved 99 more puzzles immediately on average. By the end on all 81,920 puzzles, it solved 95.667\% versus 95.668\% for guesses alone. Could we keep both proposals and use one much later?}
-\pagefoot{\recordfile{consequence_reader/TEST.md}{Example selection}\quad\textbullet\quad\recordfile{consequence_reader/README.md}{Traces and controls}}
+\pagefoot{\recordfile{consequence_reader/TEST.md}{Example selection}\quad\textbullet\quad\recordfile{parked_trial/OUTCOMES.md}{Clues versus outcomes}}
 \newpage
 \startpage{SUDOKU RESULT}{Keep another proposal in reserve}
 On \textbf{81,920 more Sudoku-Extreme puzzles}, we tested a change to the full search. The original solver still runs independently. In the first trial, we skip B if the best saved answer after A is at least 98\% confident. At step 10 we now have two plans for five clues. The old network suggests one. The new network revises it using the first two responses.
@@ -198,10 +198,10 @@ Hide responses from the reader, retry from saved state & 78,831 & 96.229\%\\\bot
 \end{center}
 \textbf{The late trial helped.} The saved retry beat the first two rows in every fit. Keeping the revised proposal fixed, it gained 192, 172 and 194 final solves. That is $+0.227$ percentage points, with a paired 95\% interval of $[+0.185,+0.268]$. The late trial itself produced about 409 exact answers versus 214. At the same work ceiling the timed run took 5.55 seconds per 1,024 on one GH200, close to the prior 5.57.
 
-\textbf{What earned the improvement?} The current state worked at least as well in these runs. Hiding the earlier responses cost less than one solve on average. Trying a different learned proposal later is useful. We still have no reliable evidence that the solver needs to associate each first guess with its consequences.
+\textbf{What earned the improvement?} Hiding earlier responses cost less than one solve on average. Repeating the very same inputs sometimes worked on a later state. On puzzle 600 both inputs repeated. The saved trial failed. The live trial solved and kept the correct answer in every fit.
 
-\note{What to keep.}{Use the live retry as a strong search strategy. All Sudoku results on pages 2--6 use internal samples. The next comparison asks whether training the solver itself can improve on independent attempts.}
-\pagefoot{\recordfile{parked_trial/LOCK.md}{Test design}\quad\textbullet\quad\recordfile{parked_trial/README.md}{Results, costs and limits}}
+\note{How to train the next pair.}{Look back at the 11,206 failures on page 5. In fit 1, at least one proposal had five correct clues on 3,092 puzzles. Both copies still failed immediately on 1,558. Conversely, 756 of 2,290 immediate solves came from pairs with mistakes in both copies. Reward the final grid. Test against two independently trained proposers and the live retry.}
+\pagefoot{\recordfile{parked_trial/OUTCOMES.md}{Replays and next design}\quad\textbullet\quad\recordfile{parked_trial/README.md}{Results, costs and limits}}
 \newpage
 \startpage{FROM SUDOKU TO MAZE-HARD}{Could two mistakes contain a solution?}
 In Sudoku we kept whichever attempt looked best. Imagine two routes through a maze. One goes wrong near the goal. The other finishes well but starts badly. Even perfect selection fails. We would like the solver to use different parts of the two answers and work out what belongs between them.
@@ -410,6 +410,6 @@ On maze 485 all nine were again shortest. Five matched the reference. The new gu
 
 \textbf{Across 16,000 paired observations}, letting the judge see the extra guess but forbidding it to win gained 82 exact solves and lost 28 against nine alone. Letting it win then gained zero and lost 56. All 13,924 exact guesses from the reader tied an earlier correct answer. The first candidate wins a tie.
 
-\note{What to change.}{Keep the solver's energy. A new judge should learn on failures from mazes its teachers have never seen. The first test is whether it can improve the choice on identical attempts without losing valid routes.}
+\note{Decision.}{Keep independent Maze attempts and energy selection. For Sudoku there is a simpler rival to learning which proposal to try. Some puzzles have enough time to try the same clues on both the live and the earlier state. Test this first against spending those steps on ordinary trials.}
 \pagefoot{\recordfile{trajectory_reader/README.md}{Full comparison and costs}\quad\textbullet\quad\recordfile{trajectory_reader/LOCK.md}{Decision rule}\quad\textbullet\quad\recordfile{trajectory_reader/evidence/diagnostics.json}{Examples}}
 \end{document}

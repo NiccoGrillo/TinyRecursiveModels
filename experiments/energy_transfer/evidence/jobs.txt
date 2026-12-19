@@ -1,0 +1,5 @@
+9638971 rank1 120 score 0
+9638978 rank1 120 score 1
+9638991 rank1 120 score 2
+9638998 rank1 120 score 3
+9639011 rank1 120 score 4

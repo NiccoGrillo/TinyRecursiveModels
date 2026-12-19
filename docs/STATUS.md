@@ -1,5 +1,9 @@
 # Status
 
+## 19 December 2026 · Reward the solver's actual answer
+
+[Replayed two Sudoku archives](../experiments/parked_trial/OUTCOMES.md). In three fits, about half the pairs with a fully correct bundle failed to release a correct grid. About a third of immediate correct releases used pairs with mistakes in both copies. Prefer solver outcomes when learning the next pair of proposals. The new proposal is untrained. [Notebook](parallel_hypotheses/notebook.pdf) updated on pages 1, 5, 6 and 14.
+
 ## 19 December 2026 · Independent training and reader results
 
 The [serial continuation](../experiments/maze_transfer/README.md) did not repeat the earlier exact gain. The [nine-attempt reader](../experiments/trajectory_reader/README.md) gave 88.00% versus 89.69% for energy on ten continued attempts. It supplied zero missing exact solutions in 886 repeated observations. The new [crossover](../experiments/energy_transfer/LOCK.md) tests the one encouraging secondary result on strict shortest with ordinary continuation. [Reader](parallel_hypotheses/notebook.pdf) updated, 14 pages.

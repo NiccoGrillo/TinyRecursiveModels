@@ -1,6 +1,6 @@
 # What a second proposal bought late in the solve
 
-[Six-page explanation](../../docs/parallel_hypotheses/notebook.pdf) · [Decision before evaluation](LOCK.md) · [Full report](evidence/report.json) · [Reproduction](REPRODUCE.md)
+[Notebook, pages 1–6](../../docs/parallel_hypotheses/notebook.pdf) · [When correct clues fail](OUTCOMES.md) · [Decision before evaluation](LOCK.md) · [Full report](evidence/report.json) · [Reproduction](REPRODUCE.md)
 
 **19 December 2026.** The policy passed both primary comparisons. On 81,920 fresh Sudoku-Extreme training-file puzzles, returning to a saved proposal at a later funded trial achieved **96.229%** versus 96.002% with the ordinary late action and 95.941% with the prior search. The change over the prior search is 236 grids on average, +0.288 points [0.237, 0.339]. This is a useful search improvement. We did not establish that it requires saving a hidden state, reading previous responses, binding a guess to an outcome, or a particular order. Applying the same unused clues to the live state reached 96.262%. It avoids saving a second state and is a strong practical reference.
 

@@ -1,0 +1,529 @@
+{
+  "scope": "Descriptive only. Each study uses distinct internal training-file puzzles. Fits repeat the same puzzles within a study. Indices are zero-based, 1024 times the wave number plus the row in that wave.",
+  "ledger_sha256": {
+    "consequence_reader": "e2efd9fad0214f491fc565e8c3ec4bf20f41f385b45111ef8993601456e29104",
+    "parked_trial": "04fb23992a5217d8ad5d9a3c471b59fad3660b99dbca3eb7b36ef99fdf1c431c"
+  },
+  "coverage": {
+    "study": "consequence_reader",
+    "total": 81920,
+    "funded": 11328,
+    "cohort": "Funded at depth 10, neither copy from depth 6 released an exact grid, and the best archive immediately before the depth-10 trial was wrong.",
+    "definitions": "Each copy gets five temporary clues. Complete means zero wrong guesses in at least one bundle. Immediate means either copy released an exact grid after clue removal, before selection. Final means the selected grid at exit. The minimum error count and the release can come from different copies.",
+    "policies": {
+      "frozen": {
+        "rows": 11206,
+        "any_complete_bundle": 2440,
+        "complete_bundle_pct": 21.774049616276994,
+        "any_immediate_exact": 2030,
+        "immediate_exact_pct": 18.11529537747635,
+        "both": 1196,
+        "complete_without_immediate_exact": 1244,
+        "immediate_exact_without_complete": 834,
+        "immediate_exact_pct_given_complete": 49.01639344262295,
+        "incomplete_pct_given_immediate_exact": 41.083743842364534,
+        "by_min_errors": [
+          {
+            "min_errors": 0,
+            "rows": 2440,
+            "missed_both": 785,
+            "final_only": 459,
+            "immediate_only": 2,
+            "both": 1194
+          },
+          {
+            "min_errors": 1,
+            "rows": 2676,
+            "missed_both": 1017,
+            "final_only": 1200,
+            "immediate_only": 0,
+            "both": 459
+          },
+          {
+            "min_errors": 2,
+            "rows": 2392,
+            "missed_both": 794,
+            "final_only": 1409,
+            "immediate_only": 0,
+            "both": 189
+          },
+          {
+            "min_errors": 3,
+            "rows": 1923,
+            "missed_both": 537,
+            "final_only": 1288,
+            "immediate_only": 0,
+            "both": 98
+          },
+          {
+            "min_errors": 4,
+            "rows": 1313,
+            "missed_both": 319,
+            "final_only": 922,
+            "immediate_only": 0,
+            "both": 72
+          },
+          {
+            "min_errors": 5,
+            "rows": 462,
+            "missed_both": 71,
+            "final_only": 375,
+            "immediate_only": 0,
+            "both": 16
+          }
+        ]
+      },
+      "paired-101": {
+        "rows": 11206,
+        "any_complete_bundle": 3092,
+        "complete_bundle_pct": 27.59236123505265,
+        "any_immediate_exact": 2290,
+        "immediate_exact_pct": 20.43548099232554,
+        "both": 1534,
+        "complete_without_immediate_exact": 1558,
+        "immediate_exact_without_complete": 756,
+        "immediate_exact_pct_given_complete": 49.61190168175938,
+        "incomplete_pct_given_immediate_exact": 33.01310043668122,
+        "by_min_errors": [
+          {
+            "min_errors": 0,
+            "rows": 3092,
+            "missed_both": 905,
+            "final_only": 653,
+            "immediate_only": 0,
+            "both": 1534
+          },
+          {
+            "min_errors": 1,
+            "rows": 2713,
+            "missed_both": 969,
+            "final_only": 1297,
+            "immediate_only": 0,
+            "both": 447
+          },
+          {
+            "min_errors": 2,
+            "rows": 2235,
+            "missed_both": 758,
+            "final_only": 1316,
+            "immediate_only": 0,
+            "both": 161
+          },
+          {
+            "min_errors": 3,
+            "rows": 1646,
+            "missed_both": 497,
+            "final_only": 1070,
+            "immediate_only": 0,
+            "both": 79
+          },
+          {
+            "min_errors": 4,
+            "rows": 1147,
+            "missed_both": 295,
+            "final_only": 796,
+            "immediate_only": 0,
+            "both": 56
+          },
+          {
+            "min_errors": 5,
+            "rows": 373,
+            "missed_both": 63,
+            "final_only": 297,
+            "immediate_only": 1,
+            "both": 12
+          }
+        ]
+      },
+      "paired-151": {
+        "rows": 11206,
+        "any_complete_bundle": 3136,
+        "complete_bundle_pct": 27.985008031411745,
+        "any_immediate_exact": 2284,
+        "immediate_exact_pct": 20.381938247367483,
+        "both": 1563,
+        "complete_without_immediate_exact": 1573,
+        "immediate_exact_without_complete": 721,
+        "immediate_exact_pct_given_complete": 49.8405612244898,
+        "incomplete_pct_given_immediate_exact": 31.567425569176883,
+        "by_min_errors": [
+          {
+            "min_errors": 0,
+            "rows": 3136,
+            "missed_both": 929,
+            "final_only": 644,
+            "immediate_only": 0,
+            "both": 1563
+          },
+          {
+            "min_errors": 1,
+            "rows": 2675,
+            "missed_both": 921,
+            "final_only": 1329,
+            "immediate_only": 0,
+            "both": 425
+          },
+          {
+            "min_errors": 2,
+            "rows": 2281,
+            "missed_both": 789,
+            "final_only": 1322,
+            "immediate_only": 0,
+            "both": 170
+          },
+          {
+            "min_errors": 3,
+            "rows": 1681,
+            "missed_both": 520,
+            "final_only": 1095,
+            "immediate_only": 0,
+            "both": 66
+          },
+          {
+            "min_errors": 4,
+            "rows": 1099,
+            "missed_both": 267,
+            "final_only": 783,
+            "immediate_only": 0,
+            "both": 49
+          },
+          {
+            "min_errors": 5,
+            "rows": 334,
+            "missed_both": 63,
+            "final_only": 260,
+            "immediate_only": 0,
+            "both": 11
+          }
+        ]
+      },
+      "paired-211": {
+        "rows": 11206,
+        "any_complete_bundle": 3119,
+        "complete_bundle_pct": 27.83330358736391,
+        "any_immediate_exact": 2289,
+        "immediate_exact_pct": 20.426557201499197,
+        "both": 1549,
+        "complete_without_immediate_exact": 1570,
+        "immediate_exact_without_complete": 740,
+        "immediate_exact_pct_given_complete": 49.663353638986855,
+        "incomplete_pct_given_immediate_exact": 32.32852774137178,
+        "by_min_errors": [
+          {
+            "min_errors": 0,
+            "rows": 3119,
+            "missed_both": 922,
+            "final_only": 648,
+            "immediate_only": 0,
+            "both": 1549
+          },
+          {
+            "min_errors": 1,
+            "rows": 2668,
+            "missed_both": 981,
+            "final_only": 1241,
+            "immediate_only": 0,
+            "both": 446
+          },
+          {
+            "min_errors": 2,
+            "rows": 2287,
+            "missed_both": 794,
+            "final_only": 1341,
+            "immediate_only": 0,
+            "both": 152
+          },
+          {
+            "min_errors": 3,
+            "rows": 1656,
+            "missed_both": 495,
+            "final_only": 1084,
+            "immediate_only": 0,
+            "both": 77
+          },
+          {
+            "min_errors": 4,
+            "rows": 1114,
+            "missed_both": 279,
+            "final_only": 782,
+            "immediate_only": 0,
+            "both": 53
+          },
+          {
+            "min_errors": 5,
+            "rows": 362,
+            "missed_both": 62,
+            "final_only": 288,
+            "immediate_only": 0,
+            "both": 12
+          }
+        ]
+      }
+    },
+    "reversal_rule": "Only the losing policy has a complete bundle. The winner alone achieves both an immediate exact release and a final exact selection. First by index.",
+    "reversals": {
+      "paired-101": {
+        "frozen_wins": {
+          "count": 14,
+          "first": {
+            "index": 816,
+            "paired": {
+              "bundle_errors": [
+                1,
+                0
+              ],
+              "immediate_exact": [
+                0,
+                0
+              ],
+              "selected_after_trial": 0,
+              "final_exact": 0,
+              "final_work": 118
+            },
+            "frozen": {
+              "bundle_errors": [
+                2,
+                2
+              ],
+              "immediate_exact": [
+                0,
+                1
+              ],
+              "selected_after_trial": 1,
+              "final_exact": 1,
+              "final_work": 126
+            }
+          }
+        },
+        "paired_wins": {
+          "count": 9,
+          "first": {
+            "index": 10442,
+            "paired": {
+              "bundle_errors": [
+                1,
+                2
+              ],
+              "immediate_exact": [
+                1,
+                0
+              ],
+              "selected_after_trial": 1,
+              "final_exact": 1,
+              "final_work": 18
+            },
+            "frozen": {
+              "bundle_errors": [
+                0,
+                1
+              ],
+              "immediate_exact": [
+                0,
+                0
+              ],
+              "selected_after_trial": 0,
+              "final_exact": 0,
+              "final_work": 126
+            }
+          }
+        }
+      },
+      "paired-151": {
+        "frozen_wins": {
+          "count": 11,
+          "first": {
+            "index": 816,
+            "paired": {
+              "bundle_errors": [
+                1,
+                0
+              ],
+              "immediate_exact": [
+                0,
+                0
+              ],
+              "selected_after_trial": 0,
+              "final_exact": 0,
+              "final_work": 114
+            },
+            "frozen": {
+              "bundle_errors": [
+                2,
+                2
+              ],
+              "immediate_exact": [
+                0,
+                1
+              ],
+              "selected_after_trial": 1,
+              "final_exact": 1,
+              "final_work": 126
+            }
+          }
+        },
+        "paired_wins": {
+          "count": 10,
+          "first": {
+            "index": 1874,
+            "paired": {
+              "bundle_errors": [
+                2,
+                3
+              ],
+              "immediate_exact": [
+                1,
+                0
+              ],
+              "selected_after_trial": 1,
+              "final_exact": 1,
+              "final_work": 18
+            },
+            "frozen": {
+              "bundle_errors": [
+                0,
+                1
+              ],
+              "immediate_exact": [
+                0,
+                0
+              ],
+              "selected_after_trial": 0,
+              "final_exact": 0,
+              "final_work": 126
+            }
+          }
+        }
+      },
+      "paired-211": {
+        "frozen_wins": {
+          "count": 18,
+          "first": {
+            "index": 816,
+            "paired": {
+              "bundle_errors": [
+                1,
+                0
+              ],
+              "immediate_exact": [
+                0,
+                0
+              ],
+              "selected_after_trial": 0,
+              "final_exact": 0,
+              "final_work": 114
+            },
+            "frozen": {
+              "bundle_errors": [
+                2,
+                2
+              ],
+              "immediate_exact": [
+                0,
+                1
+              ],
+              "selected_after_trial": 1,
+              "final_exact": 1,
+              "final_work": 126
+            }
+          }
+        },
+        "paired_wins": {
+          "count": 6,
+          "first": {
+            "index": 1874,
+            "paired": {
+              "bundle_errors": [
+                2,
+                3
+              ],
+              "immediate_exact": [
+                1,
+                0
+              ],
+              "selected_after_trial": 1,
+              "final_exact": 1,
+              "final_work": 18
+            },
+            "frozen": {
+              "bundle_errors": [
+                0,
+                1
+              ],
+              "immediate_exact": [
+                0,
+                0
+              ],
+              "selected_after_trial": 0,
+              "final_exact": 0,
+              "final_work": 126
+            }
+          }
+        }
+      }
+    }
+  },
+  "repeats": {
+    "study": "parked_trial",
+    "cohort": "Funded at work 62 with a wrong archive. Both repeated means each of the two late inputs exactly matched one of the depth-10 inputs. The release counts refer only to these repeated pairs on the live versus saved state.",
+    "counts": {
+      "101": {
+        "wrong_before_late": 4153,
+        "both_repeated": 196,
+        "repeat_live_exact": 19,
+        "repeat_saved_exact": 0
+      },
+      "151": {
+        "wrong_before_late": 4101,
+        "both_repeated": 235,
+        "repeat_live_exact": 20,
+        "repeat_saved_exact": 0
+      },
+      "211": {
+        "wrong_before_late": 4152,
+        "both_repeated": 204,
+        "repeat_live_exact": 19,
+        "repeat_saved_exact": 0
+      }
+    },
+    "witness_rule": "First row across all three fits where both inputs repeat, live releases and finishes exact and saved misses both.",
+    "index": 600,
+    "witness_by_fit": {
+      "101": {
+        "live_release": [
+          1,
+          0
+        ],
+        "saved_release": [
+          0,
+          0
+        ],
+        "live_work": 66,
+        "saved_work": 90
+      },
+      "151": {
+        "live_release": [
+          1,
+          0
+        ],
+        "saved_release": [
+          0,
+          0
+        ],
+        "live_work": 66,
+        "saved_work": 94
+      },
+      "211": {
+        "live_release": [
+          1,
+          0
+        ],
+        "saved_release": [
+          0,
+          0
+        ],
+        "live_work": 66,
+        "saved_work": 94
+      }
+    }
+  }
+}

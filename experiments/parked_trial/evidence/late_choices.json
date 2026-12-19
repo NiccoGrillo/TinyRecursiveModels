@@ -1,0 +1,113 @@
+{
+  "rows": 81920,
+  "fixed_pairs": {
+    "101": {
+      "liveA+liveB": 443,
+      "liveA+savedA": 378,
+      "liveA+savedB": 437,
+      "liveA+ordinaryA": 349,
+      "liveA+ordinaryB": 363,
+      "liveB+savedA": 438,
+      "liveB+savedB": 358,
+      "liveB+ordinaryA": 333,
+      "liveB+ordinaryB": 348,
+      "savedA+savedB": 401,
+      "savedA+ordinaryA": 321,
+      "savedA+ordinaryB": 334,
+      "savedB+ordinaryA": 296,
+      "savedB+ordinaryB": 315,
+      "ordinaryA+ordinaryB": 198
+    },
+    "151": {
+      "liveA+liveB": 426,
+      "liveA+savedA": 368,
+      "liveA+savedB": 420,
+      "liveA+ordinaryA": 347,
+      "liveA+ordinaryB": 352,
+      "liveB+savedA": 414,
+      "liveB+savedB": 328,
+      "liveB+ordinaryA": 315,
+      "liveB+ordinaryB": 324,
+      "savedA+savedB": 380,
+      "savedA+ordinaryA": 313,
+      "savedA+ordinaryB": 320,
+      "savedB+ordinaryA": 284,
+      "savedB+ordinaryB": 295,
+      "ordinaryA+ordinaryB": 199
+    },
+    "211": {
+      "liveA+liveB": 446,
+      "liveA+savedA": 376,
+      "liveA+savedB": 437,
+      "liveA+ordinaryA": 353,
+      "liveA+ordinaryB": 363,
+      "liveB+savedA": 440,
+      "liveB+savedB": 351,
+      "liveB+ordinaryA": 337,
+      "liveB+ordinaryB": 347,
+      "savedA+savedB": 404,
+      "savedA+ordinaryA": 326,
+      "savedA+ordinaryB": 336,
+      "savedB+ordinaryA": 301,
+      "savedB+ordinaryB": 314,
+      "ordinaryA+ordinaryB": 208
+    }
+  },
+  "by_seed": {
+    "101": {
+      "recipients": 4234,
+      "pre_correct": 81,
+      "live": 524,
+      "saved": 480,
+      "ordinary": 278,
+      "any": 877,
+      "extra_saved_only": 180,
+      "extra_ordinary_only": 166,
+      "extra_both": 7,
+      "extra_with_prior_correct": 0,
+      "extra_still_missing_at_live_exit": 227,
+      "additional_immediate": 353,
+      "additional_pp_over_all_puzzles": 0.430908203125
+    },
+    "151": {
+      "recipients": 4178,
+      "pre_correct": 77,
+      "live": 503,
+      "saved": 455,
+      "ordinary": 275,
+      "any": 848,
+      "extra_saved_only": 172,
+      "extra_ordinary_only": 165,
+      "extra_both": 8,
+      "extra_with_prior_correct": 0,
+      "extra_still_missing_at_live_exit": 229,
+      "additional_immediate": 345,
+      "additional_pp_over_all_puzzles": 0.421142578125
+    },
+    "211": {
+      "recipients": 4226,
+      "pre_correct": 74,
+      "live": 519,
+      "saved": 476,
+      "ordinary": 282,
+      "any": 873,
+      "extra_saved_only": 177,
+      "extra_ordinary_only": 169,
+      "extra_both": 8,
+      "extra_with_prior_correct": 0,
+      "extra_still_missing_at_live_exit": 236,
+      "additional_immediate": 354,
+      "additional_pp_over_all_puzzles": 0.43212890625
+    }
+  },
+  "notes": [
+    "All three policies share the same prefix including which rows reached work 62.",
+    "Compare the selected archive immediately after the four-step trial at work 66.",
+    "live and saved use the same old five-clue plan, ordinary uses a one-cell pair.",
+    "Fixed pairs count either immediate release correct before selection, on wrong",
+    "archives only. Mixing across states could require extra memory and dispatches.",
+    "Any is an oracle over exactly these three actions, including possible repeat guesses.",
+    "No later work or spillovers are simulated. No final performance ceiling follows.",
+    "The same 81,920 puzzles recur at each seed. Do not treat repeats as independent."
+  ]
+}

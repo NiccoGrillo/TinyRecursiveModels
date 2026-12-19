@@ -1,5 +1,11 @@
 # Parallel hypotheses · 19 December 2026
 
+## 19 December 2026 · Reward the solver's actual answer
+
+Independent reviews and a [new retrospective check](../../experiments/parked_trial/OUTCOMES.md) changed the next training target. Puzzle 816 reverses the relative merits of clue accuracy and solver performance. Puzzle 600 shows why duplicate inputs can be useful on the live state. Among all 15 fixed combinations the current pair has the most immediate solves in all three fits on late recipients with a wrong archive. This is a descriptive replay. The new design would reward selected solutions after actual trials. It has no performance result.
+
+[Five independent scorer jobs](../../experiments/energy_transfer/LOCK.md) in ph-rank-f6157ef, IDs 9638971, 9638978, 9638991, 9638998 and 9639011. All passed native parity on training inputs. A critic proposed a [two-slot rival](../../experiments/dual_retry/LOCK.md). Test it separately after the five jobs complete, before fitting a chooser. No pending submissions at lock. Check squeue and the ledger before resuming. Keep the 896 Sudoku problems sealed.
+
 ## 19 December 2026 · Independent training and reader results
 
 Three complete studies, 64 single-GH200 requests, 71,008 GPU-seconds, longest 3,121 s, peak five, zero outstanding at this decision. Retain the protected Sudoku cohort. On [12,800 independent layouts](../../experiments/maze_transfer/README.md), disrupted starts reached 89.00% exact versus 89.15% released and 89.29% ordinary. The original replication failed. Ordinary training improved strict shortest in both fits by 0.311 points on average, a secondary comparison. [On 4,000 other layouts](../../experiments/trajectory_reader/README.md) history beat only two of seven required rivals. It changed votes usefully, then selecting its own output erased the gain. The judge also lost to energy on identical candidates. Inspect the paired records, generator checks and [14-page reader](notebook.pdf).
