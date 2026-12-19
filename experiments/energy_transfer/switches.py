@@ -42,8 +42,24 @@ def diagnostic(data):
                 ('continued_confidence',i+1,picked['native'][:,i],picked['plain_by_confidence'][:,i])]:
             result[f'{name}_{seed}'] = describe(data,source,before,after)
     result['release_confidence'] = describe(data,0,picked['release'][:,0],picked['release_by_confidence'][:,0])
-    return dict(notes=[
-        'Within the same five answers, rows show native energy and columns the alternative.',
+    for g, label in enumerate(('release','17','53')):
+        # Additional retrospective comparison. Fix the source and compare fits
+        # of the same continuation recipe, irrespective of the native scorer.
+        low = data['energy'][:,g].argmin(-1)
+        result[f'fit17_vs_fit53_on_{label}'] = describe(data,g,low[:,2],low[:,1])
+    # After the fixed tests, stratify within generator by the count of valid routes.
+    # A bin compares policies on the same states. Across generators its members differ.
+    strata = {}
+    for g, label in enumerate(('release','17','53')):
+        flags = data['strict'][:,g]
+        wins = np.take_along_axis(flags, data['energy'][:,g].argmin(-1), axis=1)
+        strata[label] = []
+        for n in range(6):
+            subset = flags.sum(1)==n
+            strata[label].append(dict(valid=n, count=int(subset.sum()),
+                                      hits_by_energy=wins[subset].sum(0).tolist()))
+    return dict(strict_by_count=strata, notes=[
+        'Rows use native energy and columns the alternative except for fit17_vs_fit53, where rows use fit 53 and columns fit 17.',
         'Class order 0 fails strict, 1 strict but nonreference, 2 reference exact.',
         'Switching starts need not change decoded tokens. Changed restricts to different indices.',
         'Examples show the first zero-based row of each transition and zero-based start indices.',

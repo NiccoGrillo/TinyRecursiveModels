@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="935" viewBox="0 0 1160 935" role="img" aria-labelledby="title desc">
+<title id="title">Does the improvement transfer with the score?</title>
+<desc id="desc">Seven policies and five contrasts. Values are percentages, percentage points and synchronized time per maze.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="38" y="39" text-anchor="start" font-size="15" font-weight="700" fill="#007568">MAZE-HARD     /     25,000 NEW LAYOUTS     /     FIVE STARTS OF 168 STEPS</text>
+<text x="38" y="86" text-anchor="start" font-size="32" font-weight="700" fill="#14394e">What changes when only the scorer changes?</text>
+<text x="38" y="121" text-anchor="start" font-size="18" font-weight="400" fill="#51697a">Each scorer sees the same five terminal states from a given generator. It can only choose among them.</text>
+<text x="38" y="170" text-anchor="start" font-size="16" font-weight="700" fill="#51697a">Generator</text>
+<text x="220" y="170" text-anchor="start" font-size="16" font-weight="700" fill="#51697a">Choice</text>
+<text x="610" y="170" text-anchor="end" font-size="16" font-weight="700" fill="#51697a">Strict %</text>
+<text x="775" y="170" text-anchor="end" font-size="16" font-weight="700" fill="#51697a">Exact %</text>
+<text x="950" y="170" text-anchor="end" font-size="16" font-weight="700" fill="#51697a">ms / maze</text>
+<text x="1120" y="170" text-anchor="end" font-size="16" font-weight="700" fill="#51697a">Weights¹</text>
+<line x1="38.00" x2="1120.00" y1="184.00" y2="184.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="38" y="214" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Released</text>
+<text x="220" y="214" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Own energy</text>
+<text x="610" y="214" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">95.68</text>
+<text x="775" y="214" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">89.04</text>
+<text x="950" y="214" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">107.81</text>
+<text x="1120" y="214" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">1</text>
+<text x="38" y="255" text-anchor="start" font-size="18" font-weight="700" fill="#007568">Continued</text>
+<text x="220" y="255" text-anchor="start" font-size="18" font-weight="700" fill="#007568">Own energy</text>
+<text x="610" y="255" text-anchor="end" font-size="18" font-weight="700" fill="#007568">96.06</text>
+<text x="775" y="255" text-anchor="end" font-size="18" font-weight="700" fill="#007568">89.45</text>
+<text x="950" y="255" text-anchor="end" font-size="18" font-weight="700" fill="#007568">107.77</text>
+<text x="1120" y="255" text-anchor="end" font-size="18" font-weight="700" fill="#007568">1</text>
+<line x1="38.00" x2="1120.00" y1="269.00" y2="269.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="38" y="296" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Released</text>
+<text x="220" y="296" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Continued energy</text>
+<text x="610" y="296" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">95.23</text>
+<text x="775" y="296" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">88.71</text>
+<text x="950" y="296" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">107.81</text>
+<text x="1120" y="296" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">2</text>
+<text x="38" y="337" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Continued</text>
+<text x="220" y="337" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Released energy</text>
+<text x="610" y="337" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">94.72</text>
+<text x="775" y="337" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">88.12</text>
+<text x="950" y="337" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">107.79</text>
+<text x="1120" y="337" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">2</text>
+<text x="38" y="378" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Continued</text>
+<text x="220" y="378" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Other fit’s energy</text>
+<text x="610" y="378" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">95.96</text>
+<text x="775" y="378" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">89.32</text>
+<text x="950" y="378" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">107.79</text>
+<text x="1120" y="378" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">2</text>
+<line x1="38.00" x2="1120.00" y1="392.00" y2="392.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="38" y="419" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Released</text>
+<text x="220" y="419" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Confidence</text>
+<text x="610" y="419" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">93.65</text>
+<text x="775" y="419" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">87.21</text>
+<text x="950" y="419" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">107.58</text>
+<text x="1120" y="419" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">1</text>
+<text x="38" y="460" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Continued</text>
+<text x="220" y="460" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Confidence</text>
+<text x="610" y="460" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">92.74</text>
+<text x="775" y="460" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">86.20</text>
+<text x="950" y="460" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">107.56</text>
+<text x="1120" y="460" text-anchor="end" font-size="18" font-weight="400" fill="#14394e">1</text>
+<line x1="38.00" x2="1120.00" y1="474.00" y2="474.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="38" y="521" text-anchor="start" font-size="25" font-weight="700" fill="#14394e">Change in strict shortest routes</text>
+<text x="38" y="553" text-anchor="start" font-size="17" font-weight="400" fill="#51697a">Percentage points with paired 95% intervals. The first three comparisons use the released solver as reference.</text>
+<line x1="425.00" x2="425.00" y1="605.00" y2="809.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="425.0" y="593" text-anchor="middle" font-size="15" font-weight="400" fill="#51697a">-1.31</text>
+<line x1="585.00" x2="585.00" y1="605.00" y2="809.00" stroke="#51697a" stroke-width="1"/>
+<text x="585.0" y="593" text-anchor="middle" font-size="15" font-weight="400" fill="#51697a">0</text>
+<line x1="745.00" x2="745.00" y1="605.00" y2="809.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="745.0" y="593" text-anchor="middle" font-size="15" font-weight="400" fill="#51697a">+1.31</text>
+<line x1="610.12" x2="654.52" y1="627.00" y2="627.00" stroke="#007568" stroke-width="3"/>
+<circle cx="632.08" cy="627" r="6" fill="#007568"/>
+<text x="38" y="633" text-anchor="start" font-size="18" font-weight="700" fill="#14394e">Generator and scorer updated</text>
+<text x="1120" y="633" text-anchor="end" font-size="18" font-weight="700" fill="#007568">+0.386   [+0.206, +0.570]</text>
+<line x1="520.36" x2="540.11" y1="669.00" y2="669.00" stroke="#a54828" stroke-width="3"/>
+<circle cx="530.36" cy="669" r="6" fill="#a54828"/>
+<text x="38" y="675" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Only scorer updated</text>
+<text x="1120" y="675" text-anchor="end" font-size="18" font-weight="700" fill="#a54828">-0.448   [-0.530, -0.368]</text>
+<line x1="443.76" x2="493.52" y1="711.00" y2="711.00" stroke="#a54828" stroke-width="3"/>
+<circle cx="468.64" cy="711" r="6" fill="#a54828"/>
+<text x="38" y="717" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Only generator updated</text>
+<text x="1120" y="717" text-anchor="end" font-size="18" font-weight="700" fill="#a54828">-0.954   [-1.158, -0.750]</text>
+<line x1="733.56" x2="763.57" y1="753.00" y2="753.00" stroke="#007568" stroke-width="3"/>
+<circle cx="748.44" cy="753" r="6" fill="#007568"/>
+<text x="38" y="759" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Scorer on continued states</text>
+<text x="1120" y="759" text-anchor="end" font-size="18" font-weight="700" fill="#007568">+1.340   [+1.218, +1.464]</text>
+<line x1="593.54" x2="602.32" y1="795.00" y2="795.00" stroke="#007568" stroke-width="3"/>
+<circle cx="597.93" cy="795" r="6" fill="#007568"/>
+<text x="38" y="801" text-anchor="start" font-size="18" font-weight="400" fill="#14394e">Own vs other continued fit</text>
+<text x="1120" y="801" text-anchor="end" font-size="18" font-weight="700" fill="#007568">+0.106   [+0.070, +0.142]</text>
+<line x1="38.00" x2="1120.00" y1="826.00" y2="826.00" stroke="#d2dee2" stroke-width="1"/>
+<text x="38" y="858" text-anchor="start" font-size="16" font-weight="400" fill="#51697a">¹ Distinct sets of weights per deployment. Two continued training seeds are averaged within layout.</text>
+<text x="38" y="886" text-anchor="start" font-size="16" font-weight="400" fill="#51697a">GH200, batch 20. Measurements include generating answers and choosing one. All policies use 840 descents.</text>
+<text x="38" y="913" text-anchor="start" font-size="16" font-weight="400" fill="#51697a">Strict accepts any shortest route preserving all other cells. Exact also requires matching the reference.</text>
+</g></svg>

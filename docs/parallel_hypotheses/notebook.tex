@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{What I would bet on.}{Saving a different proposal for later raised Sudoku accuracy from \textbf{95.94\% to 96.23\%} on an internal sample. A correct set of clues often failed to help. I would train the two proposals together using the grid the solver returns. Pages 2--6 show why. On Maze-Hard, both exchanging hidden states and combining nine attempts lost to simpler alternatives. Pages 7--14 show where each design failed.}
+\note{What I would bet on.}{Saving a different proposal for later raised Sudoku accuracy from \textbf{95.94\% to 96.23\%} on an internal sample. A correct set of clues often failed to help. I would train the two proposals together using the grid the solver returns. Pages 2--6 show why. On Maze-Hard, ordinary continued training improved valid routes from 95.68\% to 96.06\%. Our two new architectures lost to simpler alternatives. Pages 7--14 explain why.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -316,29 +316,28 @@ Exact match requires all 900 tokens. Strict shortest also accepts another shorte
 \note{What survived.}{At 168 steps, continuing to train the serial solver gave a lead of 1.55 points $[+0.37,+2.72]$ over the release. A single training run gave us this promising secondary result. It earned a separate test.}
 \pagefoot{\solverfile{evidence/final_pool.json}{Last merge}\quad\textbullet\quad\solverfile{README.md}{Measurements and limits}}
 \newpage
-\startpage{INDEPENDENT REPLICATION}{What did the serial solver learn?}
-The 1.55-point gain on page 10 came from one training seed on a secondary measure. The official data had helped us choose the shorter clock. We needed a new test, including the possibility that ordinary practice explained the gain.
+\startpage{INDEPENDENT REPLICATION}{Better choices from weaker guesses}
+The earlier 1.55-point exact gain came from one training seed on a secondary measure. We repeated training from the released weights for 8,000 updates with two seeds. For each seed we held the mazes, noise and optimizer fixed. One model sometimes started from a disrupted state as on page 9. The other always practiced normally.
 
-\sub{Change one thing in training}
-Keep the published model as a baseline. Start two more copies from the same weights. Give them identical training puzzles, noise draws, optimization and 8,000 updates. In one, occasionally disrupt the initial state as on page 9. In the other, leave every start in the original orientation. Repeat for two seeds. At inference neither model gets a disruption.
-
-\textbf{New data.} We fixed an independent generator before making 12,800 more mazes. No wall layout repeats across the sets, even after rotations and reflections. A separate program verified every route. All 12,800 have at least 48 shortest routes. Matching the reference and finding a valid shortest route are different achievements.
-
+\sub{First test, 12,800 new mazes}
+A separate generator produced layouts with no repeated walls, even after rotations and reflections. Each has at least 48 shortest routes. We gave every model five starts of 168 steps and kept the answer with the lowest energy.
 \begin{center}\small
-\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-Five starts of 168 steps & Exact & Strict shortest & Exact available\\\midrule
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Training & Exact & Strict shortest & Exact available\\\midrule
 Released weights & 89.15\% & 95.66\% & 92.88\%\\
-Disrupted starts during training & 89.00\% & 95.32\% & 92.39\%\\
-Ordinary continued training & 89.29\% & 95.97\% & 92.80\%\\\bottomrule
+Disrupted starts & 89.00\% & 95.32\% & 92.39\%\\
+Ordinary continuation & 89.29\% & 95.97\% & 92.80\%\\\bottomrule
 \end{tabular*}
 \end{center}
-\textbf{The exact gain did not repeat.} Disrupted starts trailed the release by 0.15 points, paired 95\% interval $[-0.48,+0.17]$. Both training seeds trailed. Ordinary training led by 0.14 points $[-0.18,+0.46]$. Availability counts sets in which at least one of the five attempts matched the reference.
+\textbf{The exact gain did not repeat.} Disrupted starts trailed the release by 0.15 points $[-0.48,+0.17]$. But ordinary practice improved strict shortest by 0.31 points $[+0.08,+0.54]$. We fixed that as the primary prediction on new data.
 
-\sub{One clue from a secondary measure}
-Ordinary continued training improved strict shortest by 0.31 points $[+0.08,+0.54]$. Both fits improved, even though the average individual attempt got worse. The guesses and the way they were scored had both changed.
+\sub{Independent check, 25,000 further mazes}
+\textbf{The strict gain repeated.} The same two fits improved by 0.47 and 0.30 points. The average rose from 95.676\% to \ok{96.062\%}, a gain of $+0.386$ points with paired 95\% interval $[+0.206,+0.570]$. Both cost about 108 ms per maze. Exact match also rose from 89.04\% to 89.45\%, a secondary result.
 
-\note{A separate check.}{On fresh mazes, first try to repeat the strict gain. Then hold the five answers fixed and change only which network measures their terminal energy. That separates better ranking on fixed states from a change in which answers are proposed.}
-\pagefoot{\recordfile{maze_transfer/README.md}{Replication}\quad\textbullet\quad\recordfile{maze_transfer/evidence/transitions.json}{Paths gained and lost}\quad\textbullet\quad\recordfile{energy_transfer/LOCK.md}{Fixed choices}}
+How? The average attempt got worse, from 93.07\% to 92.45\% strict. Sets of five contained a valid answer slightly less often, 96.83\% versus 96.64\%. But the fraction of all sets where the solver overlooked a valid answer fell from 1.15\% to 0.58\%. That more than paid for the loss in available answers.
+
+\note{Could we just swap scorers?}{Freeze the release's five states and answers. Let the continued model measure their energies. Strict accuracy fell to 95.23\%. On 407 sets with only one valid answer, the original scorer found it 224 times. The new scorers managed 189 and 168. On their own models' attempts the order reversed. Keep generation and scoring together.}
+\pagefoot{\recordfile{maze_transfer/README.md}{First test}\quad\textbullet\quad\recordfile{energy_transfer/README.md}{Confirmation and scoring}\quad\textbullet\quad\recordfile{energy_transfer/evidence/switches.json}{Individual decisions}}
 \newpage
 \startpage{THE NEW ARCHITECTURE}{Keep nine attempts. Learn a tenth.}
 On the earlier 808 Maze-Hard puzzles, ten serial starts of 168 steps included the reference answer on 751 mazes. Five continued starts and five released starts contained it on 758 or 761, depending on how we paired the draws. Keeping only the winner from each solver cut the average ceiling from 94.00\% to 91.09\%.

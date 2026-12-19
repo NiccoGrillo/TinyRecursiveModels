@@ -1,5 +1,11 @@
 # Parallel hypotheses · 19 December 2026
 
+## 19 December 2026 · Independent Maze confirmation
+
+The [25,000-layout test](../../experiments/energy_transfer/README.md) passed for the intact solver. Strict accuracy +0.386 points [0.206, 0.570], both fits positive. The scorer swap failed −0.448 [−0.530, −0.368]. A critic independently reproduced the comparisons. A post hoc stratification shows the scorer ordering reverses with generator even when the number of valid candidates is fixed. Keep the energy selector when changing search. Across these four Maze studies, 79,339 GPU-seconds for 69 single-GH200 requests including setup, longest 3,121 seconds, maximum five outstanding. All closed.
+
+The [two-retry Sudoku test](../../experiments/dual_retry/LOCK.md) is in ph-dual-acf92f8, package dual1, jobs 9640311, 9640313, 9640314, 9640316 and 9640317, two hours each. Warmup checks passed. No further submitter. The generator excluded 892,928 prior IDs and the entire 1,024-ID matched reserve including all 896 protected puzzles. Evaluate the rules frozen in acf92f8 on the one new 81,920-puzzle sample. See f1df865 for the execution sources.
+
 ## 19 December 2026 · Reward the solver's actual answer
 
 Independent reviews and a [new retrospective check](../../experiments/parked_trial/OUTCOMES.md) changed the next training target. Puzzle 816 reverses the relative merits of clue accuracy and solver performance. Puzzle 600 shows why duplicate inputs can be useful on the live state. Among all 15 fixed combinations the current pair has the most immediate solves in all three fits on late recipients with a wrong archive. This is a descriptive replay. The new design would reward selected solutions after actual trials. It has no performance result.

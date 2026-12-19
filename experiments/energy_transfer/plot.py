@@ -14,7 +14,7 @@ ROWS = [('release','Released','Own energy'),
         ('plain_by_other','Continued','Other fit’s energy'),
         ('release_by_confidence','Released','Confidence'),
         ('plain_by_confidence','Continued','Confidence')]
-DIFFS = [('native_minus_release','Both networks updated'),
+DIFFS = [('native_minus_release','Generator and scorer updated'),
          ('release_by_plain_minus_release','Only scorer updated'),
          ('plain_by_release_minus_release','Only generator updated'),
          ('native_minus_plain_by_release','Scorer on continued states'),

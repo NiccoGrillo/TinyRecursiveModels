@@ -1,5 +1,9 @@
 # Status
 
+## 19 December 2026 · Independent Maze confirmation
+
+[On 25,000 new layouts](../experiments/energy_transfer/README.md), ordinary continuation improved strict shortest from 95.676% to 96.062%, +0.386 points [0.206, 0.570]. Secondary exact match also rose, by 0.412 points. Changing only the scorer on the release's fixed attempts lost 0.448 strict points. The learned branches and trajectory reader still have no verified advantage. See [page 11](parallel_hypotheses/notebook.pdf).
+
 ## 19 December 2026 · Reward the solver's actual answer
 
 [Replayed two Sudoku archives](../experiments/parked_trial/OUTCOMES.md). In three fits, about half the pairs with a fully correct bundle failed to release a correct grid. About a third of immediate correct releases used pairs with mistakes in both copies. Prefer solver outcomes when learning the next pair of proposals. The new proposal is untrained. [Notebook](parallel_hypotheses/notebook.pdf) updated on pages 1, 5, 6 and 14.

@@ -1,0 +1,62 @@
+{
+  "study": {
+    "job_count": 5,
+    "gpu_seconds": 8331,
+    "by_stage": {
+      "evaluation": 8331
+    },
+    "max_outstanding": 5,
+    "longest_seconds": 1689
+  },
+  "combined": {
+    "job_count": 69,
+    "gpu_seconds": 79339,
+    "by_stage": {
+      "alternative_descent": 40300,
+      "energy_transfer": 8331,
+      "maze_transfer": 23415,
+      "trajectory_reader": 7293
+    },
+    "max_outstanding": 5,
+    "longest_seconds": 3121
+  },
+  "timings": {
+    "model_order": [
+      "released",
+      "9634616",
+      "9634617"
+    ],
+    "layouts": 25000,
+    "elapsed_seconds": 8123.5011321720085,
+    "warmup_seconds": 92.05632987013087,
+    "grading_seconds": 57.24951335199876,
+    "core_ms": [
+      107.57181878479663,
+      107.54364759911317,
+      107.54179867874598
+    ],
+    "energy_ms": [
+      [
+        107.80619809082243,
+        107.81462886204245,
+        107.81408897931222
+      ],
+      [
+        107.7866093034204,
+        107.77622602407821,
+        107.78667662288528
+      ],
+      [
+        107.78475451012608,
+        107.78414199202322,
+        107.77338260524441
+      ]
+    ],
+    "confidence_ms": [
+      107.58480792372953,
+      107.55658490406815,
+      107.55470422986197
+    ],
+    "notes": "Synchronized GH200 time per maze. Rows generate. Columns select. Core includes decoding. Each policy adds only its own choice costs."
+  }
+}

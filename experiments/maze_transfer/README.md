@@ -17,7 +17,7 @@ A result from a failed architecture comparison deserves a separate test. At the 
 * Pooling both draws into ten candidates gave a descriptive strict gain of 0.402 points [0.145, 0.660] for ordinary continuation over release. This reuses the same layouts. Neither the ten-way policy nor the five-way strict result can replace the primary exact endpoint. These intervals are unadjusted across the secondary comparisons.
 * The eight new jobs used 23,415 GPU-seconds. The prior continuation at seed 17 is charged only in its original study. All estimates at five starts use 840 updates plus five final energy measurements. Mean synchronized time was 109–110 ms per maze in batches of 20.
 
-The [independent confirmation and scorer swap](../energy_transfer/LOCK.md) separates better use of fixed attempts from a change to the attempts themselves. We retain the exact endpoint as a separate outcome.
+The [independent test on 25,000 further layouts](../energy_transfer/README.md) confirmed the strict improvement. Substituting the continued energy on the release’s own fixed attempts reduced performance. This leaves the original exact test unchanged.
 
 ## One change to the same training program
 

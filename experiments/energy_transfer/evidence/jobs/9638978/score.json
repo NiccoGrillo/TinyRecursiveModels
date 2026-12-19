@@ -1,0 +1,69 @@
+{
+  "elapsed_seconds": 1647.2177146079484,
+  "peak_bytes": 3088859648,
+  "core_seconds": [
+    545.3523984943749,
+    545.1866692545591,
+    545.1596303136321
+  ],
+  "selector_seconds": [
+    [
+      1.1825142372399569,
+      1.2312343775993213,
+      1.2293154069921002
+    ],
+    [
+      1.2316698256181553,
+      1.1707364704925567,
+      1.226742493105121
+    ],
+    [
+      1.231390711502172,
+      1.2268702257424593,
+      1.1661372717935592
+    ]
+  ],
+  "confidence_seconds": [
+    0.06296089699026197,
+    0.06284578831400722,
+    0.06275313987862319
+  ],
+  "job": "9638978",
+  "shard": 1,
+  "first": 5000,
+  "rows": 5000,
+  "seeds": [
+    0,
+    17,
+    53
+  ],
+  "models": [
+    "released",
+    "9634616",
+    "9634617"
+  ],
+  "native_parity": true,
+  "ema_sha": [
+    "812d1092870f30a7becc169a3526ec43b0c48a532107f69cd3cca2c8feb87cde",
+    "525a0ac6f20f6c7c2cad2ee53f075ba3f84b9f5aacb64f194f7ef30c9917f2a2",
+    "d01f8721fb972181a98bfe3e34716e9f23113ec1a2a891170816f9be5c5e1aa3"
+  ],
+  "train_sha": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+  "test_sha": "a9339d06509c36912e9c9c600f3aa0a4952092360fdf57c70dacb38f3e62dd06",
+  "code": {
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "score.py": "a3312d27c7cf68e1bcdf25e4f77d6d6316cf6120811d13c9c8121fab69f995ff",
+    "predict.py": "1a32fc82560266c4d9e40f4a967cdade1fa0215dea110a8e814af8a49ffb1786",
+    "rank.slurm": "60733dd82879231129d14a0f3250401e4dee8d6bdfedaefb61507aacdbf163f6",
+    "LOCK.md": "b9c2f1c26af372b560d6d84b3805c89eac822819ccf608d2c02a7c97649a7610",
+    "descent.py": "c6e661ccbae5b4377b2c60be6fc165500a0889f9767045e6ee22cf731cbb40f5"
+  },
+  "groups_sha": "5ba7543db5249081fa9c7107b1d4581c9780b946fedaf4096aca2783c4c28515",
+  "scorer_sha": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+  "warmup_seconds": 18.42961097508669,
+  "grading_seconds": 11.164475060999393,
+  "batch": 20,
+  "starts": 5,
+  "draw": 147181,
+  "work": 168
+}
