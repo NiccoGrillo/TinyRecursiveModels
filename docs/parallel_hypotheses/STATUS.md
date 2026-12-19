@@ -1,5 +1,9 @@
 # Parallel hypotheses · 19 December 2026
 
+## 19 December 2026 · Keep complete attempts
+
+The [last merge](../../experiments/alternative_descent/evidence/final_pool.json) failed to rescue a single set at full budget when all fifteen candidates were wrong. [Mixed attempts](../../experiments/alternative_descent/evidence/mixed_pool.json) retained more correct answers than continued serial alone in an exploratory comparison. This is potential coverage only. Two follow-ups are fixed. The [serial comparison](../../experiments/maze_transfer/README.md) has 12,800 validated test-only inputs and a queued three-fit launcher in ph-transfer-b409792. Inspect src/fit.tsv before resuming. The [reader](../../experiments/trajectory_reader/LOCK.md) will use separate data, Isambard root ph-reader-755d1c0, package reader2. Two superseded packages were staged without execution. Check the user queue and both activity ledgers before submitting. Last official replays pending. The 896 protected Sudoku puzzles remain closed.
+
 ## 19 December 2026 · Serial depth leads on Maze-Hard
 
 The updated 14-page reader reports the corrected primary result. In 808 observed test mazes, the deployed policy lost candidate availability and did not earn its extra cost. The ten fits and four checks used 27,171 GPU-seconds. Score1 remains active for the additional interventions and retrospective controls. All 1,000 test mazes now have project exposure. [Transfer protocol](../../experiments/maze_transfer/LOCK.md) fixed before the new data and three additional fits. Retain the protected Sudoku cohort. Original data moved only in private project storage.

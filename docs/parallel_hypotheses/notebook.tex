@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{Where the evidence stands.}{A second proposal later in search raised final Sudoku accuracy from \textbf{95.94\% to 96.23\%}. A simpler version did as well. Pages 2--6 show why. Pages 7--10 build the trainable model from first principles. Pages 11--14 cover the training mistake, its repair and the Maze-Hard comparison.}
+\note{Where the evidence stands.}{A second proposal later in search raised final Sudoku accuracy from \textbf{95.94\% to 96.23\%}. On Maze-Hard our learned branches lost to continued serial reasoning on average. We now keep whole attempts and ask if reading their histories helps. Pages 2--6 cover Sudoku, 7--10 explain the Maze model, and 11--14 test it.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -380,29 +380,24 @@ Opposing answers & 87.44\% & 87.31\% & 93.35\% & 227\\\bottomrule
 \end{center}
 Exact match requires all 900 tokens. Strict shortest also accepts another shortest route with every other square preserved. Time is average batch throughput on one GH200 with 20 mazes per batch, including proposal and selection.
 
-\textbf{The proposed model missed its target.} We required positive lower bounds against all three rivals at full budget. Opposing answers trailed serial by 1.36 percentage points, paired 95\% interval $[-2.91,+0.15]$. Against free directions the difference was $-0.19$ points $[-0.93,+0.53]$. We cannot establish an advantage or exact equivalence.
+\textbf{The proposed model missed its target.} We required positive lower bounds against all three rivals at full budget. Opposing answers trailed serial by 1.36 percentage points, paired 95\% interval $[-2.91,+0.15]$. Against free directions the difference was $-0.19$ points $[-0.93,+0.53]$. Intervals use 20,000 resamples of whole puzzles, averaging draws and fits within each. They condition on these trained weights.
 
 \textbf{Where the gap arose.} At least one of the five starts was exactly right 89.88\% of the time with opposing answers and 91.71\% with serial. The paired gap was $-1.83$ points $[-3.13,-0.59]$. Reranking can only recover answers present in the set.
 
 \note{A promising secondary result.}{At half budget, continued serial beat the release by 1.55 points $[+0.37,+2.72]$. At full budget the lead was 1.05 points $[-0.12,+2.23]$. This is one training seed. Page 14 explains the follow-up.}
 \pagefoot{\solverfile{LOCK.md}{Decision before training}\quad\textbullet\quad\solverfile{README.md}{Measurements and limits}}
 \newpage
-\startpage{INTERPRETATION}{Did the solver use the two answers?}
-A copy can alter a prediction without improving the final score. To separate those effects, we reran the trained solver with the same starts and noise. The copies still ran. At every update the reader received three copies of the neutral record, so both proposed changes vanished.
+\startpage{WHAT TO KEEP}{Should we combine guesses or choose one?}
+We repeated the trained computation with the same noise and starts. All three copies ran. At every write, we gave the reader three copies of the neutral result. This removed both proposed changes. The model solved 87.38\% with the messages withheld and 87.31\% with them present. Across 808 puzzles, two draws and two fits, the messages gained 36 and lost 38.
 
-\sub{What disappeared when we withheld the messages?}
-The normal model reached 87.31\%. The neutral replay reached 87.38\%. Over two training fits and two sets of draws, the messages gained 36 whole solves and lost 38. Those are paired outcomes from repeated runs on the same 808 mazes.
+\sub{Could the last write recover a missing answer?}
+In each of the 3,232 runs there were five starts with three incoming answers each. We checked whether any of the fifteen already matched the reference, then looked again after the merge and recovery. The number of sets containing an exact answer fell from 2,914 to 2,905. Nine lost their only opportunity and \textbf{none gained a new one}. Earlier messages may have helped create the incoming answers. This last comparison cannot test that.
 
-We also inspected the winning start just before its last write. In 407 observations the neutral answer and both alternatives were wrong. In four of those, the normal computation then solved. In all four the neutral replay also solved. There was \textbf{no additional final win} of this kind. Earlier writes also changed in the replay, so this cannot isolate the last update.
+\sub{Two experiments follow from this}
+\textbf{1. Check what the stronger serial model learned.} The 808 puzzles motivated the choice of 168 steps, so we need fresh data. We generated 12,800 other mazes. No wall pattern repeats across the sets, even under rotations or reflections. Every maze has at least 48 shortest routes. We will compare the release with two versions of continued training, with and without the disrupted starts on page 11. The second comparison tests whether ordinary extra practice explains the gain.
 
-\sub{Could ordinary depth do better?}
-In the serial model, extending the five starts from 168 to 336 steps created no additional sets containing a correct reference answer and lost two. Energy selection changed more often. It gained seven correct answers and lost 17. On these mazes, simply doubling the length had little value.
+\textbf{2. Preserve attempts and learn from their histories.} On the original 808 mazes, ten independent serial starts of 168 steps contained an exact answer 92.95\% of the time. Five serial starts plus five released starts contained one 94.00\% of the time. Both use 1,680 steps. Only an oracle knows when the right route is present.
 
-\textbf{A second use of the same work.} Pooling two sets of five starts at 168 steps and choosing once gave 89.73\% exact and 96.16\% strict shortest. This exploratory calculation spent five more energy readings. We chose the comparison after seeing the results. It sets a useful target for a new model.
-
-\sub{How we quantify uncertainty}
-For each puzzle we average the zero-or-one outcome across draws and fits. We resample whole puzzles 20,000 times and report the central 95\% of paired differences. These intervals condition on the trained weights. Repeating a puzzle gives no additional independent maze.
-
-\note{Independent check.}{The 808 mazes have now influenced the next decision. On a fresh generated set we will test the shorter serial solver with two training seeds, against both the release and the same extra training without disrupted starts. These mazes are for evaluation only.}
-\pagefoot{\solverfile{REVIEW.md}{Independent critiques}\quad\textbullet\quad\recordfile{maze_transfer/LOCK.md}{New test and decision rules}}
+\note{A test worth doing.}{Keep nine complete answers. A new network follows eight snapshots of the attempts and proposes a tenth answer. A trained judge picks one. Give the same judge ten independent attempts as a rival. Also train a reader that sees only the final guesses. A win over both would make the history interesting.}
+\pagefoot{\solverfile{evidence/final_pool.json}{Final merge}\quad\textbullet\quad\recordfile{maze_transfer/LOCK.md}{Serial comparison}\quad\textbullet\quad\recordfile{trajectory_reader/LOCK.md}{Reader experiment}}
 \end{document}

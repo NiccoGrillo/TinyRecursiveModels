@@ -1,0 +1,426 @@
+{
+  "exploratory": true,
+  "recipe": "original",
+  "first_row": 192,
+  "puzzles": 808,
+  "steps_per_start": 168,
+  "starts_per_bank": 5,
+  "charged_steps": 1680,
+  "test_sha": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+  "runs": {
+    "serial": {
+      "job": "9633790",
+      "model": "9632856",
+      "ema_sha": "1b563129de09000c2f79ccc5c52196e573db1bf86284c56ae4cb38710716682c",
+      "outcomes_sha": "6d35c2e46370ff02dc30028d639416dd1d3963aab0bb807893e5f4578923cb8b"
+    },
+    "released": {
+      "job": "9633788",
+      "model": "released",
+      "ema_sha": "812d1092870f30a7becc169a3526ec43b0c48a532107f69cd3cca2c8feb87cde",
+      "outcomes_sha": "e1bfbe66257aea4f0bfa9db383f75890549d9977516e498d4418901ffa077791"
+    }
+  },
+  "assignments": [
+    {
+      "serial": 12341,
+      "released": 57251
+    },
+    {
+      "serial": 57251,
+      "released": 12341
+    }
+  ],
+  "bootstrap": {
+    "unit": "puzzle",
+    "seed": 201212,
+    "resamples": 20000,
+    "method": "paired percentile, conditional on weights and draws"
+  },
+  "notes": [
+    "Post hoc on the 808 official mazes. No additional inference, new data or timing.",
+    "Homogeneous uses both draws from one checkpoint. Mixed takes a different draw from each checkpoint. Lists of mixed counts use the two assignments in order. Average the assignments per maze before resampling. They share the same 808 mazes.",
+    "Available is an oracle ceiling before selection. Either five-way winner is another oracle ceiling after each checkpoint selects locally. Neither chooses a mixed answer.",
+    "Selected uses the first minimum energy within a single checkpoint. Energies have different scales. A common verifier and its measured cost remain untested.",
+    "Examples were chosen after inspection. Rows and starts are zero-based, with the CSV header excluded. Bit strings follow start order. Winners precede energy rounding."
+  ],
+  "metrics": {
+    "exact": {
+      "mixed": {
+        "available": {
+          "solved": [
+            758,
+            761
+          ],
+          "percent": 93.99752475247524
+        },
+        "either_five_way_winner": {
+          "solved": [
+            735,
+            737
+          ],
+          "percent": 91.0891089108911
+        },
+        "selected": null
+      },
+      "mixed_minus_homogeneous_available": {
+        "serial": {
+          "delta_pp": 1.051980198019802,
+          "gains": [
+            11,
+            14
+          ],
+          "losses": [
+            4,
+            4
+          ],
+          "ci95_pp": [
+            0.3094059405940594,
+            1.8564356435643563
+          ]
+        },
+        "released": {
+          "delta_pp": 0.3094059405940594,
+          "gains": [
+            11,
+            11
+          ],
+          "losses": [
+            10,
+            7
+          ],
+          "ci95_pp": [
+            -0.5569306930693069,
+            1.2376237623762376
+          ]
+        }
+      },
+      "serial": {
+        "available": {
+          "solved": 751,
+          "percent": 92.94554455445545
+        },
+        "selected": {
+          "solved": 725,
+          "percent": 89.72772277227723
+        },
+        "available_five": {
+          "solved": [
+            742,
+            742
+          ],
+          "percent": 91.83168316831683
+        },
+        "selected_five": {
+          "solved": [
+            722,
+            721
+          ],
+          "percent": 89.29455445544554
+        }
+      },
+      "released": {
+        "available": {
+          "solved": 757,
+          "percent": 93.6881188118812
+        },
+        "selected": {
+          "solved": 715,
+          "percent": 88.49009900990099
+        },
+        "available_five": {
+          "solved": [
+            745,
+            740
+          ],
+          "percent": 91.89356435643565
+        },
+        "selected_five": {
+          "solved": [
+            709,
+            709
+          ],
+          "percent": 87.74752475247524
+        }
+      }
+    },
+    "strict": {
+      "mixed": {
+        "available": {
+          "solved": [
+            789,
+            787
+          ],
+          "percent": 97.52475247524752
+        },
+        "either_five_way_winner": {
+          "solved": [
+            783,
+            782
+          ],
+          "percent": 96.8440594059406
+        },
+        "selected": null
+      },
+      "mixed_minus_homogeneous_available": {
+        "serial": {
+          "delta_pp": 0.6188118811881188,
+          "gains": [
+            7,
+            7
+          ],
+          "losses": [
+            1,
+            3
+          ],
+          "ci95_pp": [
+            0.06188118811881188,
+            1.2376237623762376
+          ]
+        },
+        "released": {
+          "delta_pp": 0.3712871287128713,
+          "gains": [
+            9,
+            7
+          ],
+          "losses": [
+            5,
+            5
+          ],
+          "ci95_pp": [
+            -0.3094059405940594,
+            1.1138613861386137
+          ]
+        }
+      },
+      "serial": {
+        "available": {
+          "solved": 783,
+          "percent": 96.9059405940594
+        },
+        "selected": {
+          "solved": 777,
+          "percent": 96.16336633663366
+        },
+        "available_five": {
+          "solved": [
+            781,
+            777
+          ],
+          "percent": 96.4108910891089
+        },
+        "selected_five": {
+          "solved": [
+            775,
+            772
+          ],
+          "percent": 95.73019801980197
+        }
+      },
+      "released": {
+        "available": {
+          "solved": 785,
+          "percent": 97.15346534653465
+        },
+        "selected": {
+          "solved": 776,
+          "percent": 96.03960396039604
+        },
+        "available_five": {
+          "solved": [
+            779,
+            776
+          ],
+          "percent": 96.22524752475248
+        },
+        "selected_five": {
+          "solved": [
+            771,
+            767
+          ],
+          "percent": 95.17326732673267
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "row": 621,
+      "serial": [
+        {
+          "draw": 12341,
+          "exact": "00000",
+          "strict": "00000",
+          "energy": [
+            535.932,
+            535.0896,
+            533.6646,
+            533.0962,
+            532.186
+          ],
+          "winner": 4
+        },
+        {
+          "draw": 57251,
+          "exact": "00000",
+          "strict": "00000",
+          "energy": [
+            532.2797,
+            533.8077,
+            534.3556,
+            533.8387,
+            532.9128
+          ],
+          "winner": 0
+        }
+      ],
+      "released": [
+        {
+          "draw": 12341,
+          "exact": "00000",
+          "strict": "00000",
+          "energy": [
+            597.861,
+            598.3341,
+            596.9293,
+            595.8906,
+            594.9395
+          ],
+          "winner": 4
+        },
+        {
+          "draw": 57251,
+          "exact": "00010",
+          "strict": "00010",
+          "energy": [
+            597.8479,
+            599.3573,
+            597.9792,
+            596.6724,
+            596.7552
+          ],
+          "winner": 3
+        }
+      ]
+    },
+    {
+      "row": 241,
+      "serial": [
+        {
+          "draw": 12341,
+          "exact": "01111",
+          "strict": "01111",
+          "energy": [
+            598.1276,
+            559.6348,
+            558.2123,
+            557.4729,
+            566.7247
+          ],
+          "winner": 3
+        },
+        {
+          "draw": 57251,
+          "exact": "01000",
+          "strict": "01000",
+          "energy": [
+            619.5828,
+            570.2416,
+            604.0918,
+            603.0918,
+            596.6125
+          ],
+          "winner": 1
+        }
+      ],
+      "released": [
+        {
+          "draw": 12341,
+          "exact": "00110",
+          "strict": "00110",
+          "energy": [
+            687.6023,
+            679.7517,
+            631.106,
+            636.713,
+            690.444
+          ],
+          "winner": 2
+        },
+        {
+          "draw": 57251,
+          "exact": "00000",
+          "strict": "00000",
+          "energy": [
+            684.4814,
+            704.6335,
+            685.2383,
+            686.789,
+            705.0729
+          ],
+          "winner": 0
+        }
+      ]
+    },
+    {
+      "row": 401,
+      "serial": [
+        {
+          "draw": 12341,
+          "exact": "01100",
+          "strict": "01100",
+          "energy": [
+            534.5165,
+            524.7851,
+            522.8097,
+            533.1022,
+            615.0494
+          ],
+          "winner": 2
+        },
+        {
+          "draw": 57251,
+          "exact": "00001",
+          "strict": "00001",
+          "energy": [
+            533.2531,
+            536.3523,
+            535.8544,
+            541.1681,
+            524.7954
+          ],
+          "winner": 4
+        }
+      ],
+      "released": [
+        {
+          "draw": 12341,
+          "exact": "00000",
+          "strict": "00000",
+          "energy": [
+            598.0361,
+            621.0438,
+            603.6575,
+            605.7402,
+            596.6716
+          ],
+          "winner": 4
+        },
+        {
+          "draw": 57251,
+          "exact": "00000",
+          "strict": "00000",
+          "energy": [
+            598.4641,
+            594.8111,
+            596.6106,
+            613.5753,
+            599.0108
+          ],
+          "winner": 1
+        }
+      ]
+    }
+  ]
+}

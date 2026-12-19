@@ -1,5 +1,9 @@
 # Status
 
+## 19 December 2026 · Keep complete attempts
+
+At the last full-budget merge on Maze-Hard, 2,914 sets contained an exact answer before and 2,905 afterward. Nine losses and zero gains over 3,232 repeated observations. Earlier exchanges remain a distinct question. The [14-page reader](parallel_hypotheses/notebook.pdf) explains why the [next learned reader](../experiments/trajectory_reader/LOCK.md) keeps the original attempts. The separate [replication](../experiments/maze_transfer/LOCK.md) uses 12,800 validated fresh mazes. No additional training puzzles.
+
 ## 19 December 2026 · Serial depth leads on Maze-Hard
 
 [Notebook](parallel_hypotheses/notebook.pdf) · [Results](../experiments/alternative_descent/README.md) · [Prospective transfer check](../experiments/maze_transfer/LOCK.md)

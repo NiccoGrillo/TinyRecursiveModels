@@ -75,10 +75,12 @@ def outcomes(path, meta, unique):
 def timing(m):
     seconds = np.asarray(m['seconds_by_budget'], dtype=float)
     costs = np.asarray([m['core_seconds'], m['selector_seconds']], dtype=float)
+    elapsed = np.asarray([m['elapsed_seconds'], m['warmup_seconds']], dtype=float)
     if (seconds.shape != (1,) or costs.shape != (2, len(DRAWS), 1)
             or not np.isfinite(costs).all() or (costs <= 0).any()
+            or not np.isfinite(elapsed).all() or (elapsed < 0).any()
             or not np.allclose(seconds, costs.sum(axis=(0, 1)))
-            or not seconds[0] <= m['elapsed_seconds'] or m['peak_bytes'] <= 0):
+            or seconds[0] > elapsed[0] or m['peak_bytes'] <= 0):
         raise ValueError(f"{m['job']}: inconsistent timings or peak memory")
     keys = ('job', 'recipe', 'seed', 'model', 'ema_sha', 'schedule_sha', 'outcomes_sha',
             'elapsed_seconds', 'warmup_seconds', 'peak_bytes')
@@ -191,8 +193,10 @@ def report(root, flags):
     jobs, unique, runs, source = read_jobs(root, flags)
     full = summarize(jobs, np.ones(N, dtype=bool), jobs['released', 0].keys())
     primary = full.pop('exact')
-    strata = {k: summarize(jobs, mask, ('exact', 'strict'))
-              for k, mask in [('unique', unique), ('ties', ~unique)]}
+    strata = {}
+    for k, mask in [('unique', unique), ('ties', ~unique)]:
+        strata[k] = (dict(exact=primary, strict=full['strict']) if mask.all()
+                     else summarize(jobs, mask, ('exact', 'strict')))
     return dict(source=source, runs=runs, charged_steps=BUDGET*STARTS, endpoint_energies=STARTS,
                 bootstrap=dict(unit='maze', seed=BOOT_SEED, resamples=RESAMPLES,
                                method='paired percentile, conditional on fits and draws'),

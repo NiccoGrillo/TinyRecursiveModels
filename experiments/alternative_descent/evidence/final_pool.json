@@ -1,0 +1,748 @@
+{
+  "exploratory": true,
+  "recipe": "original",
+  "first_row": 192,
+  "puzzles": 808,
+  "draw_seeds": [
+    12341,
+    57251
+  ],
+  "test_sha": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+  "outcomes_sha": {
+    "9633788": "e1bfbe66257aea4f0bfa9db383f75890549d9977516e498d4418901ffa077791",
+    "9633790": "6d35c2e46370ff02dc30028d639416dd1d3963aab0bb807893e5f4578923cb8b",
+    "9633819": "bed65ae09ef4804e43626326c2809fb27d1513ed31accbb135b44a63de555dba",
+    "9633825": "7d845aa31a416d92798ea1e75811823381d353bd71107549e8f65d8385ce2f1f",
+    "9633823": "31d464b443e5c61b223fd278c4a841fcfad4347d92cf508f98c52322fdc53327",
+    "9634015": "e3c3c9f32b09f73e6a2be1dd5818ea71e1fba25352d70b4dfd46063bc2919c83",
+    "9634017": "10acc34293a475356407f735d738ae46b1aee6b9e0c9bf46d72c3b47d42dff75",
+    "9634018": "e11823c7fada04d2aa6d81a53e363aaacdb34f7fb383ba4e1ed42ced11da6771"
+  },
+  "notes": [
+    "Each observation is one maze, draw and fit. Only 808 distinct mazes contribute.",
+    "Pre means at least one exact answer among the last three lanes of any of five starts. Final means any of five exact endpoints after merging and recovery. Union means either.",
+    "Selection uses the first minimum-energy endpoint. Availability is an oracle diagnostic. The last triplets already depend on earlier writes. These counts cannot isolate their effects.",
+    "Two-by-two tables follow key order. First only in pre_vs_final means a lost pool. Second only means a rescue. The self replay selects its own winner. The subset without an exact pre-merge answer is defined by the intact model. Differences within that subset cannot estimate the average causal effect of messages.",
+    "Illustrations were picked after inspection. Rows and starts are zero-based. Bit strings run from start 0 to 4. Matching scores do not imply identical candidate paths. Compare energy only within each run. Branch selected flags follow draw_seeds."
+  ],
+  "budgets": {
+    "168": {
+      "serial": {
+        "observations": 1616,
+        "final": 1484,
+        "final_percent": 91.83168316831683
+      },
+      "opposed": {
+        "pooled": {
+          "observations": 3232,
+          "pre": 2929,
+          "final": 2925,
+          "union": 2932,
+          "union_percent": 90.71782178217822,
+          "pre_vs_final": {
+            "neither": 300,
+            "first_only": 7,
+            "second_only": 3,
+            "both": 2922
+          },
+          "selected_without_pre": 2,
+          "intact_vs_self_selected_when_intact_pre_absent": {
+            "neither": 296,
+            "first_only": 1,
+            "second_only": 5,
+            "both": 1
+          }
+        },
+        "fits": {
+          "17": {
+            "observations": 1616,
+            "pre": 1465,
+            "final": 1463,
+            "union": 1466,
+            "union_percent": 90.71782178217822,
+            "pre_vs_final": {
+              "neither": 150,
+              "first_only": 3,
+              "second_only": 1,
+              "both": 1462
+            },
+            "selected_without_pre": 1,
+            "intact_vs_self_selected_when_intact_pre_absent": {
+              "neither": 147,
+              "first_only": 1,
+              "second_only": 3,
+              "both": 0
+            },
+            "discordant_without_pre": [
+              {
+                "draw": 12341,
+                "row": 301,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 57251,
+                "row": 345,
+                "exact_policy": "intact"
+              },
+              {
+                "draw": 57251,
+                "row": 470,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 57251,
+                "row": 861,
+                "exact_policy": "self"
+              }
+            ]
+          },
+          "53": {
+            "observations": 1616,
+            "pre": 1464,
+            "final": 1462,
+            "union": 1466,
+            "union_percent": 90.71782178217822,
+            "pre_vs_final": {
+              "neither": 150,
+              "first_only": 4,
+              "second_only": 2,
+              "both": 1460
+            },
+            "selected_without_pre": 1,
+            "intact_vs_self_selected_when_intact_pre_absent": {
+              "neither": 149,
+              "first_only": 0,
+              "second_only": 2,
+              "both": 1
+            },
+            "discordant_without_pre": [
+              {
+                "draw": 12341,
+                "row": 377,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 12341,
+                "row": 680,
+                "exact_policy": "self"
+              }
+            ]
+          }
+        }
+      },
+      "width": {
+        "pooled": {
+          "observations": 3232,
+          "pre": 2936,
+          "final": 2937,
+          "union": 2940,
+          "union_percent": 90.96534653465346,
+          "pre_vs_final": {
+            "neither": 292,
+            "first_only": 3,
+            "second_only": 4,
+            "both": 2933
+          },
+          "selected_without_pre": 2
+        },
+        "fits": {
+          "17": {
+            "observations": 1616,
+            "pre": 1466,
+            "final": 1466,
+            "union": 1468,
+            "union_percent": 90.84158415841584,
+            "pre_vs_final": {
+              "neither": 148,
+              "first_only": 2,
+              "second_only": 2,
+              "both": 1464
+            },
+            "selected_without_pre": 1
+          },
+          "53": {
+            "observations": 1616,
+            "pre": 1470,
+            "final": 1471,
+            "union": 1472,
+            "union_percent": 91.0891089108911,
+            "pre_vs_final": {
+              "neither": 144,
+              "first_only": 1,
+              "second_only": 2,
+              "both": 1469
+            },
+            "selected_without_pre": 1
+          }
+        }
+      },
+      "release_vs_serial": {
+        "selected": {
+          "neither": 148,
+          "first_only": 25,
+          "second_only": 50,
+          "both": 1393
+        },
+        "selected_when_both_available": {
+          "neither": 19,
+          "first_only": 10,
+          "second_only": 31,
+          "both": 1393
+        },
+        "selected_when_exact_masks_match": {
+          "neither": 104,
+          "first_only": 2,
+          "second_only": 4,
+          "both": 1230
+        }
+      }
+    },
+    "336": {
+      "serial": {
+        "observations": 1616,
+        "final": 1482,
+        "final_percent": 91.70792079207921
+      },
+      "opposed": {
+        "pooled": {
+          "observations": 3232,
+          "pre": 2914,
+          "final": 2905,
+          "union": 2914,
+          "union_percent": 90.1608910891089,
+          "pre_vs_final": {
+            "neither": 318,
+            "first_only": 9,
+            "second_only": 0,
+            "both": 2905
+          },
+          "selected_without_pre": 0,
+          "intact_vs_self_selected_when_intact_pre_absent": {
+            "neither": 306,
+            "first_only": 0,
+            "second_only": 12,
+            "both": 0
+          }
+        },
+        "fits": {
+          "17": {
+            "observations": 1616,
+            "pre": 1454,
+            "final": 1450,
+            "union": 1454,
+            "union_percent": 89.97524752475248,
+            "pre_vs_final": {
+              "neither": 162,
+              "first_only": 4,
+              "second_only": 0,
+              "both": 1450
+            },
+            "selected_without_pre": 0,
+            "intact_vs_self_selected_when_intact_pre_absent": {
+              "neither": 153,
+              "first_only": 0,
+              "second_only": 9,
+              "both": 0
+            },
+            "discordant_without_pre": [
+              {
+                "draw": 12341,
+                "row": 285,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 12341,
+                "row": 301,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 12341,
+                "row": 875,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 12341,
+                "row": 994,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 57251,
+                "row": 353,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 57251,
+                "row": 470,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 57251,
+                "row": 861,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 57251,
+                "row": 950,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 57251,
+                "row": 994,
+                "exact_policy": "self"
+              }
+            ]
+          },
+          "53": {
+            "observations": 1616,
+            "pre": 1460,
+            "final": 1455,
+            "union": 1460,
+            "union_percent": 90.34653465346535,
+            "pre_vs_final": {
+              "neither": 156,
+              "first_only": 5,
+              "second_only": 0,
+              "both": 1455
+            },
+            "selected_without_pre": 0,
+            "intact_vs_self_selected_when_intact_pre_absent": {
+              "neither": 153,
+              "first_only": 0,
+              "second_only": 3,
+              "both": 0
+            },
+            "discordant_without_pre": [
+              {
+                "draw": 57251,
+                "row": 285,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 57251,
+                "row": 875,
+                "exact_policy": "self"
+              },
+              {
+                "draw": 57251,
+                "row": 950,
+                "exact_policy": "self"
+              }
+            ]
+          }
+        }
+      },
+      "width": {
+        "pooled": {
+          "observations": 3232,
+          "pre": 2938,
+          "final": 2933,
+          "union": 2940,
+          "union_percent": 90.96534653465346,
+          "pre_vs_final": {
+            "neither": 292,
+            "first_only": 7,
+            "second_only": 2,
+            "both": 2931
+          },
+          "selected_without_pre": 1
+        },
+        "fits": {
+          "17": {
+            "observations": 1616,
+            "pre": 1467,
+            "final": 1463,
+            "union": 1468,
+            "union_percent": 90.84158415841584,
+            "pre_vs_final": {
+              "neither": 148,
+              "first_only": 5,
+              "second_only": 1,
+              "both": 1462
+            },
+            "selected_without_pre": 0
+          },
+          "53": {
+            "observations": 1616,
+            "pre": 1471,
+            "final": 1470,
+            "union": 1472,
+            "union_percent": 91.0891089108911,
+            "pre_vs_final": {
+              "neither": 144,
+              "first_only": 2,
+              "second_only": 1,
+              "both": 1469
+            },
+            "selected_without_pre": 1
+          }
+        }
+      },
+      "release_vs_serial": {
+        "selected": {
+          "neither": 152,
+          "first_only": 31,
+          "second_only": 48,
+          "both": 1385
+        },
+        "selected_when_both_available": {
+          "neither": 20,
+          "first_only": 16,
+          "second_only": 31,
+          "both": 1385
+        },
+        "selected_when_exact_masks_match": {
+          "neither": 107,
+          "first_only": 1,
+          "second_only": 6,
+          "both": 1229
+        }
+      }
+    }
+  },
+  "opposed_union_across_both_budgets": {
+    "observations": 3232,
+    "available": 2933,
+    "percent": 90.74876237623762
+  },
+  "selection_examples": [
+    {
+      "row": 817,
+      "budget": 168,
+      "draw": 12341,
+      "released": {
+        "job": "9633788",
+        "exact": "11101",
+        "strict": "11111",
+        "winner": 3,
+        "energy": 596.6271
+      },
+      "serial": {
+        "job": "9633790",
+        "exact": "11101",
+        "strict": "11111",
+        "winner": 4,
+        "energy": 529.4973
+      }
+    },
+    {
+      "row": 897,
+      "budget": 168,
+      "draw": 12341,
+      "released": {
+        "job": "9633788",
+        "exact": "11110",
+        "strict": "11111",
+        "winner": 2,
+        "energy": 626.2338
+      },
+      "serial": {
+        "job": "9633790",
+        "exact": "11110",
+        "strict": "11111",
+        "winner": 4,
+        "energy": 555.7844
+      }
+    },
+    {
+      "row": 817,
+      "budget": 336,
+      "draw": 12341,
+      "released": {
+        "job": "9633788",
+        "exact": "11101",
+        "strict": "11111",
+        "winner": 3,
+        "energy": 600.8816
+      },
+      "serial": {
+        "job": "9633790",
+        "exact": "11101",
+        "strict": "11111",
+        "winner": 1,
+        "energy": 527.7267
+      }
+    },
+    {
+      "row": 314,
+      "budget": 336,
+      "draw": 12341,
+      "released": {
+        "job": "9633788",
+        "exact": "11101",
+        "strict": "11111",
+        "winner": 4,
+        "energy": 678.332
+      },
+      "serial": {
+        "job": "9633790",
+        "exact": "11101",
+        "strict": "11111",
+        "winner": 3,
+        "energy": 595.3948
+      }
+    }
+  ],
+  "branch_examples": [
+    {
+      "row": 609,
+      "budget": 336,
+      "starts_per_run": 10,
+      "runs": {
+        "released": {
+          "job": "9633788",
+          "exact": 7,
+          "strict": 7,
+          "starts_with_exact_pre": null,
+          "selected": [
+            1,
+            1
+          ]
+        },
+        "serial17": {
+          "job": "9633790",
+          "exact": 10,
+          "strict": 10,
+          "starts_with_exact_pre": null,
+          "selected": [
+            1,
+            1
+          ]
+        },
+        "opposed17": {
+          "job": "9633819",
+          "exact": 0,
+          "strict": 0,
+          "starts_with_exact_pre": 0,
+          "selected": [
+            0,
+            0
+          ]
+        },
+        "opposed53": {
+          "job": "9633825",
+          "exact": 0,
+          "strict": 0,
+          "starts_with_exact_pre": 0,
+          "selected": [
+            0,
+            0
+          ]
+        },
+        "width17": {
+          "job": "9633823",
+          "exact": 0,
+          "strict": 0,
+          "starts_with_exact_pre": 0,
+          "selected": [
+            0,
+            0
+          ]
+        },
+        "width53": {
+          "job": "9634015",
+          "exact": 1,
+          "strict": 1,
+          "starts_with_exact_pre": 1,
+          "selected": [
+            0,
+            0
+          ]
+        },
+        "self17": {
+          "job": "9634017",
+          "exact": 0,
+          "strict": 0,
+          "starts_with_exact_pre": 0,
+          "selected": [
+            0,
+            0
+          ]
+        },
+        "self53": {
+          "job": "9634018",
+          "exact": 0,
+          "strict": 0,
+          "starts_with_exact_pre": 0,
+          "selected": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "row": 660,
+      "budget": 336,
+      "starts_per_run": 10,
+      "runs": {
+        "released": {
+          "job": "9633788",
+          "exact": 8,
+          "strict": 10,
+          "starts_with_exact_pre": null,
+          "selected": [
+            0,
+            1
+          ]
+        },
+        "serial17": {
+          "job": "9633790",
+          "exact": 10,
+          "strict": 10,
+          "starts_with_exact_pre": null,
+          "selected": [
+            1,
+            1
+          ]
+        },
+        "opposed17": {
+          "job": "9633819",
+          "exact": 0,
+          "strict": 0,
+          "starts_with_exact_pre": 3,
+          "selected": [
+            0,
+            0
+          ]
+        },
+        "opposed53": {
+          "job": "9633825",
+          "exact": 0,
+          "strict": 0,
+          "starts_with_exact_pre": 2,
+          "selected": [
+            0,
+            0
+          ]
+        },
+        "width17": {
+          "job": "9633823",
+          "exact": 1,
+          "strict": 1,
+          "starts_with_exact_pre": 3,
+          "selected": [
+            1,
+            0
+          ]
+        },
+        "width53": {
+          "job": "9634015",
+          "exact": 1,
+          "strict": 1,
+          "starts_with_exact_pre": 2,
+          "selected": [
+            1,
+            0
+          ]
+        },
+        "self17": {
+          "job": "9634017",
+          "exact": 1,
+          "strict": 1,
+          "starts_with_exact_pre": 1,
+          "selected": [
+            0,
+            0
+          ]
+        },
+        "self53": {
+          "job": "9634018",
+          "exact": 0,
+          "strict": 0,
+          "starts_with_exact_pre": 0,
+          "selected": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "row": 255,
+      "budget": 336,
+      "starts_per_run": 10,
+      "runs": {
+        "released": {
+          "job": "9633788",
+          "exact": 2,
+          "strict": 2,
+          "starts_with_exact_pre": null,
+          "selected": [
+            0,
+            0
+          ]
+        },
+        "serial17": {
+          "job": "9633790",
+          "exact": 0,
+          "strict": 0,
+          "starts_with_exact_pre": null,
+          "selected": [
+            0,
+            0
+          ]
+        },
+        "opposed17": {
+          "job": "9633819",
+          "exact": 4,
+          "strict": 4,
+          "starts_with_exact_pre": 5,
+          "selected": [
+            1,
+            1
+          ]
+        },
+        "opposed53": {
+          "job": "9633825",
+          "exact": 9,
+          "strict": 9,
+          "starts_with_exact_pre": 9,
+          "selected": [
+            1,
+            1
+          ]
+        },
+        "width17": {
+          "job": "9633823",
+          "exact": 5,
+          "strict": 5,
+          "starts_with_exact_pre": 4,
+          "selected": [
+            1,
+            1
+          ]
+        },
+        "width53": {
+          "job": "9634015",
+          "exact": 10,
+          "strict": 10,
+          "starts_with_exact_pre": 10,
+          "selected": [
+            1,
+            1
+          ]
+        },
+        "self17": {
+          "job": "9634017",
+          "exact": 5,
+          "strict": 5,
+          "starts_with_exact_pre": 6,
+          "selected": [
+            1,
+            1
+          ]
+        },
+        "self53": {
+          "job": "9634018",
+          "exact": 9,
+          "strict": 9,
+          "starts_with_exact_pre": 8,
+          "selected": [
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

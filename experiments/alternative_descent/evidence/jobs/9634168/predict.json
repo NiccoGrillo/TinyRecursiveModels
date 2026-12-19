@@ -1,0 +1,69 @@
+{
+  "arm": "serial",
+  "seed": 17,
+  "recipe": "d4",
+  "ema_sha": "908c61e674e47f277d9623f86207b717ab48c0ec86dd69405f6fca8c8c34e72f",
+  "schedule_sha": "4a6e6d64b42dc582f5bddc86ef1d05c486819dac6df2862b68a30455f3afa347",
+  "fit_code": {
+    "check.py": "93745bc57f8ff5355ba2cba07d6e54f4acee3ddc8eddb9ba5bbce1e297997be0",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "fit.py": "df6b2c9e9d33ab836e1281da2085dfbe8c5292f68532c89cdd644924b570479a",
+    "descent.py": "c6e661ccbae5b4377b2c60be6fc165500a0889f9767045e6ee22cf731cbb40f5",
+    "audit.py": "6175562921888a43f9b5ba7b2859a9486473724a9b702e9c45cdf84ceb3ea95c",
+    "run.slurm": "4730411853524a26ce53e01ace2446f6cd9e4626c6ecee86ae005d322c167bf4",
+    "LOCK.md": "b41b9027d7943cfb97d3f4a94c09c483ecf79bcc2aa06fba655eed4394e0681f"
+  },
+  "elapsed_seconds": 428.72367589594796,
+  "peak_bytes": 3042172416,
+  "core_seconds": [
+    [
+      106.81617823743727,
+      213.666594401584
+    ],
+    [
+      107.03058348130435,
+      214.04863497265615
+    ]
+  ],
+  "selector_seconds": [
+    [
+      0.234660035232082,
+      0.23447219701483846
+    ],
+    [
+      0.23402187158353627,
+      0.23373762459959835
+    ]
+  ],
+  "seconds_by_budget": [
+    214.31544362555724,
+    428.1834391958546
+  ],
+  "model": "9630925",
+  "mode": "full",
+  "job": "9634168",
+  "draw_seeds": [
+    12341,
+    57251
+  ],
+  "budgets": [
+    168,
+    336
+  ],
+  "starts": 5,
+  "batch": 20,
+  "rows": 1000,
+  "rng": "draw + 100000*(9*block + pass), zero-based blocks, pass 0 for fresh",
+  "warmup_seconds": 9.829906429979019,
+  "train_sha": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+  "test_sha": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+  "release_sha": "812d1092870f30a7becc169a3526ec43b0c48a532107f69cd3cca2c8feb87cde",
+  "scorer_sha": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+  "code": {
+    "predict.py": "7615a278a585a4de7cc1bc146eddd7498bfa90bfb92d19040539537654190c53",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "descent.py": "c6e661ccbae5b4377b2c60be6fc165500a0889f9767045e6ee22cf731cbb40f5"
+  },
+  "predictions_sha": "32af7883eced257d164206bbc7c19dc238490ca83b083865a33cc040ee90efa0",
+  "outcomes_sha": "3e30958424512bdb1917dce6a061e4bda6e6252e720c4ee7682e2d1ed426754d"
+}
