@@ -2,7 +2,7 @@
 
 [Training and primary endpoint](LOCK.md) · [Evaluation design](SCORING.md) · [Data audit](evidence/validation.json) · [Requests](evidence/jobs.txt) · [Slurm snapshot](evidence/allocation.psv) · [Reproduction](REPRODUCE.md)
 
-**Launch record, 19 December 2026.** The first check stopped on a three-layout sensitivity assertion. Slurm cancelled its four dependents before they started. The second audit retains these three examples and measures post-cast changes on a fixed larger training panel. See the [live study record](../../docs/parallel_hypotheses/STATUS.md) for run status. There is no held-out accuracy claim.
+**Launch record, 19 December 2026.** The first check stopped on a three-layout sensitivity assertion. Slurm cancelled its four dependents before they started. The [second audit](evidence/jobs/9643102/audit.json) passed on a GH200. The same three cases produced 0 different endpoint tokens against private reads and 1 against disabled writes. On 192 additional training cases the respective counts were 31 and 179 out of 1,382,400 token predictions after 42 steps. Crossing earlier forecasts changed 13. The ordinary root matched the native replay, and the first four lanes were identical under crossing. Both writes and the first forecast received nonzero gradient from endpoint loss alone. The absolute norms of 3.54e−5, 2.48e−5 and 2.01e−8 establish connectivity. The especially small forecast gradient makes relying on that channel an open question. The two memory variants have 1,847,991 parameters each, compared with 1,773,064 for ordinary EBR. See the [live study record](../../docs/parallel_hypotheses/STATUS.md) for run status. There is no held-out accuracy claim.
 
 ## Why this design
 

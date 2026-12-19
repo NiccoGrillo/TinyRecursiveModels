@@ -401,6 +401,7 @@ Give eight attempts the same puzzle, different initial memories and independent 
 \]
 \textbf{Act.} Path 2 gates each summary, combines it with its own record and proposes a direction through a 32-number bottleneck. A second gate controls the size of the move. We preserve the length of its state vector and run six ordinary steps. At 18 the solver sees the consequences and repeats. It may keep pursuing a different route.
 
+\note{Did a message really get through?}{Before training, changing the reader to use only its own history changed zero final symbols on the first three mazes. On a fixed panel of 192 more training mazes it changed 31 symbols across the eight paths. Both writes received gradients from the eventual answer. We know the channel works. A changed symbol could still be wrong.}
 \pagefoot{\recordfile{prefix_memory/memory.py}{Memory equations}\quad\textbullet\quad\recordfile{prefix_memory/solver.py}{Loop}\quad\textbullet\quad\href{https://arxiv.org/html/2612.14915v1\#S3.SS2}{Related cross-slot attention, §3.2}}
 \newpage
 \startpage{THE DECISION EXPERIMENT}{Does sharing help as we add paths?}

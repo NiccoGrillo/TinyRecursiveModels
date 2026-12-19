@@ -1,0 +1,806 @@
+{
+  "arms": {
+    "exchange": {
+      "parameters": 1847991,
+      "replay": {
+        "initial": {
+          "native": true,
+          "prefix": true,
+          "endpoint_token_changes": {
+            "vs_self": 0,
+            "vs_off": 1,
+            "vs_cross": 0
+          },
+          "state_changes": {
+            "vs_self": {
+              "after_cast": 3199360,
+              "rms": 0.004855564795434475,
+              "recovered": 3556055
+            },
+            "vs_off": {
+              "after_cast": 4730010,
+              "rms": 0.08161173015832901,
+              "recovered": 4133297
+            },
+            "vs_cross": {
+              "after_cast": 37679,
+              "rms": 0.0001672133948886767,
+              "recovered": 1955088
+            }
+          }
+        },
+        "panels": [
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8449787,
+                "rms": 0.004779141861945391,
+                "recovered": 9200228
+              },
+              "vs_off": {
+                "after_cast": 12617871,
+                "rms": 0.0820881575345993,
+                "recovered": 10679292
+              },
+              "vs_cross": {
+                "after_cast": 101334,
+                "rms": 0.00017029813898261636,
+                "recovered": 5045496
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8350729,
+                "rms": 0.004647011868655682,
+                "recovered": 9447188
+              },
+              "vs_off": {
+                "after_cast": 12611174,
+                "rms": 0.08072497695684433,
+                "recovered": 10650432
+              },
+              "vs_cross": {
+                "after_cast": 98753,
+                "rms": 0.00016675665392540395,
+                "recovered": 5342277
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 14,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8478999,
+                "rms": 0.0048362258821725845,
+                "recovered": 9569345
+              },
+              "vs_off": {
+                "after_cast": 12614344,
+                "rms": 0.08091631531715393,
+                "recovered": 10788943
+              },
+              "vs_cross": {
+                "after_cast": 102072,
+                "rms": 0.00017069281602744013,
+                "recovered": 5349127
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8495536,
+                "rms": 0.004831372294574976,
+                "recovered": 9199829
+              },
+              "vs_off": {
+                "after_cast": 12623980,
+                "rms": 0.08224406838417053,
+                "recovered": 10739571
+              },
+              "vs_cross": {
+                "after_cast": 100853,
+                "rms": 0.00016892966232262552,
+                "recovered": 5103340
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 14,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8507987,
+                "rms": 0.004819374531507492,
+                "recovered": 9427663
+              },
+              "vs_off": {
+                "after_cast": 12617842,
+                "rms": 0.08120458573102951,
+                "recovered": 10769972
+              },
+              "vs_cross": {
+                "after_cast": 99988,
+                "rms": 0.0001656172244111076,
+                "recovered": 5156962
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8456895,
+                "rms": 0.004799223970621824,
+                "recovered": 9241732
+              },
+              "vs_off": {
+                "after_cast": 12614713,
+                "rms": 0.08101639151573181,
+                "recovered": 10624947
+              },
+              "vs_cross": {
+                "after_cast": 101354,
+                "rms": 0.00017019757069647312,
+                "recovered": 5155729
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 2
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8451991,
+                "rms": 0.004779862705618143,
+                "recovered": 9375740
+              },
+              "vs_off": {
+                "after_cast": 12615593,
+                "rms": 0.08097165822982788,
+                "recovered": 10656247
+              },
+              "vs_cross": {
+                "after_cast": 101635,
+                "rms": 0.0001667306642048061,
+                "recovered": 5185356
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8442245,
+                "rms": 0.004768392536789179,
+                "recovered": 9005858
+              },
+              "vs_off": {
+                "after_cast": 12616670,
+                "rms": 0.08063949644565582,
+                "recovered": 10518880
+              },
+              "vs_cross": {
+                "after_cast": 98803,
+                "rms": 0.00016710454656276852,
+                "recovered": 5061861
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8388236,
+                "rms": 0.004766047932207584,
+                "recovered": 9251549
+              },
+              "vs_off": {
+                "after_cast": 12612910,
+                "rms": 0.08127127587795258,
+                "recovered": 10661926
+              },
+              "vs_cross": {
+                "after_cast": 99123,
+                "rms": 0.00016556732589378953,
+                "recovered": 5145574
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 10,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8483712,
+                "rms": 0.0048142713494598866,
+                "recovered": 9431138
+              },
+              "vs_off": {
+                "after_cast": 12616719,
+                "rms": 0.08065804094076157,
+                "recovered": 10647206
+              },
+              "vs_cross": {
+                "after_cast": 99892,
+                "rms": 0.0001671873324085027,
+                "recovered": 5276161
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 7,
+              "vs_off": 9,
+              "vs_cross": 3
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8460838,
+                "rms": 0.004793244414031506,
+                "recovered": 9186503
+              },
+              "vs_off": {
+                "after_cast": 12616551,
+                "rms": 0.08064791560173035,
+                "recovered": 10620606
+              },
+              "vs_cross": {
+                "after_cast": 99785,
+                "rms": 0.00016745636821724474,
+                "recovered": 5149981
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8534668,
+                "rms": 0.00487987557426095,
+                "recovered": 9100784
+              },
+              "vs_off": {
+                "after_cast": 12617173,
+                "rms": 0.0808739885687828,
+                "recovered": 10635629
+              },
+              "vs_cross": {
+                "after_cast": 98361,
+                "rms": 0.00016840698663145304,
+                "recovered": 5112448
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8463869,
+                "rms": 0.004764006473124027,
+                "recovered": 9035762
+              },
+              "vs_off": {
+                "after_cast": 12615748,
+                "rms": 0.08013374358415604,
+                "recovered": 10490175
+              },
+              "vs_cross": {
+                "after_cast": 97044,
+                "rms": 0.0001662877039052546,
+                "recovered": 5102604
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8497044,
+                "rms": 0.00487583689391613,
+                "recovered": 9005948
+              },
+              "vs_off": {
+                "after_cast": 12614732,
+                "rms": 0.08136105537414551,
+                "recovered": 10510567
+              },
+              "vs_cross": {
+                "after_cast": 97655,
+                "rms": 0.0001658906548982486,
+                "recovered": 5130982
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8477609,
+                "rms": 0.0048488168977200985,
+                "recovered": 9337303
+              },
+              "vs_off": {
+                "after_cast": 12614282,
+                "rms": 0.07985527068376541,
+                "recovered": 10632806
+              },
+              "vs_cross": {
+                "after_cast": 98599,
+                "rms": 0.0001647600729484111,
+                "recovered": 5148984
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 26,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8367186,
+                "rms": 0.004660479724407196,
+                "recovered": 9249243
+              },
+              "vs_off": {
+                "after_cast": 12617358,
+                "rms": 0.08141446858644485,
+                "recovered": 10568361
+              },
+              "vs_cross": {
+                "after_cast": 98952,
+                "rms": 0.00016849434177856892,
+                "recovered": 5174002
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 34,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8543828,
+                "rms": 0.00496078422293067,
+                "recovered": 9166526
+              },
+              "vs_off": {
+                "after_cast": 12614915,
+                "rms": 0.08167602866888046,
+                "recovered": 10625478
+              },
+              "vs_cross": {
+                "after_cast": 98985,
+                "rms": 0.00016747458721511066,
+                "recovered": 5140906
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8528804,
+                "rms": 0.004860565531998873,
+                "recovered": 9139276
+              },
+              "vs_off": {
+                "after_cast": 12621442,
+                "rms": 0.0814824253320694,
+                "recovered": 10620496
+              },
+              "vs_cross": {
+                "after_cast": 100182,
+                "rms": 0.000167666410561651,
+                "recovered": 5136129
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 1,
+              "vs_off": 1,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8587142,
+                "rms": 0.0049803960137069225,
+                "recovered": 9159434
+              },
+              "vs_off": {
+                "after_cast": 12616461,
+                "rms": 0.0822262242436409,
+                "recovered": 10616771
+              },
+              "vs_cross": {
+                "after_cast": 100172,
+                "rms": 0.00016733109077904373,
+                "recovered": 5128384
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 14,
+              "vs_off": 15,
+              "vs_cross": 3
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8502459,
+                "rms": 0.00484489044174552,
+                "recovered": 9327354
+              },
+              "vs_off": {
+                "after_cast": 12618893,
+                "rms": 0.08130159974098206,
+                "recovered": 10613952
+              },
+              "vs_cross": {
+                "after_cast": 98524,
+                "rms": 0.0001660845591686666,
+                "recovered": 5112745
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8593487,
+                "rms": 0.005035493988543749,
+                "recovered": 9306672
+              },
+              "vs_off": {
+                "after_cast": 12616229,
+                "rms": 0.08102557063102722,
+                "recovered": 10687450
+              },
+              "vs_cross": {
+                "after_cast": 100872,
+                "rms": 0.000166998608619906,
+                "recovered": 5211422
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 8,
+              "vs_off": 10,
+              "vs_cross": 3
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8455283,
+                "rms": 0.004754815250635147,
+                "recovered": 9366334
+              },
+              "vs_off": {
+                "after_cast": 12619384,
+                "rms": 0.08121709525585175,
+                "recovered": 10646835
+              },
+              "vs_cross": {
+                "after_cast": 98873,
+                "rms": 0.00016858550952747464,
+                "recovered": 5099543
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 1,
+              "vs_off": 46,
+              "vs_cross": 2
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8451308,
+                "rms": 0.004773106426000595,
+                "recovered": 9309145
+              },
+              "vs_off": {
+                "after_cast": 12618536,
+                "rms": 0.08224532008171082,
+                "recovered": 10717313
+              },
+              "vs_cross": {
+                "after_cast": 99432,
+                "rms": 0.00016854202840477228,
+                "recovered": 5243559
+              }
+            }
+          },
+          {
+            "native": true,
+            "prefix": true,
+            "endpoint_token_changes": {
+              "vs_self": 0,
+              "vs_off": 0,
+              "vs_cross": 0
+            },
+            "state_changes": {
+              "vs_self": {
+                "after_cast": 8537300,
+                "rms": 0.004920686595141888,
+                "recovered": 9577061
+              },
+              "vs_off": {
+                "after_cast": 12612547,
+                "rms": 0.08147170394659042,
+                "recovered": 10739643
+              },
+              "vs_cross": {
+                "after_cast": 100079,
+                "rms": 0.00016753814998082817,
+                "recovered": 5228086
+              }
+            }
+          }
+        ],
+        "totals": {
+          "vs_self": {
+            "after_cast": 203506942,
+            "recovered": 222417615,
+            "tokens": 31
+          },
+          "vs_off": {
+            "after_cast": 302796067,
+            "recovered": 255463498,
+            "tokens": 179
+          },
+          "vs_cross": {
+            "after_cast": 2391322,
+            "recovered": 123941658,
+            "tokens": 13
+          }
+        },
+        "cases": 192
+      },
+      "endpoint_grad": {
+        "base.level.energy.layers.0.mlp.down_proj.weight": 0.006793800741434097,
+        "memory.update.weight": 0.00010200771066593006,
+        "memory.value.weight": 1.9974992028437555e-05,
+        "memory.weight.weight": 3.4656775937946804e-07,
+        "memory.query.weight": 1.7236086478078505e-06,
+        "memory.gate.weight": 4.448527761269361e-05,
+        "memory.write.2.weight": 7.525151158915833e-05,
+        "memory.forecast.weight": 1.0842333608707122e-07,
+        "first_forecast": 2.005636368096475e-08,
+        "write_0": 3.541961996234022e-05,
+        "write_1": 2.481376941432245e-05
+      },
+      "timings": [
+        {
+          "width": 1,
+          "seconds": 0.4429115704842843,
+          "grad": 0.1974041759967804,
+          "loss": 0.0541263185441494
+        },
+        {
+          "width": 2,
+          "seconds": 0.40767849650001153,
+          "grad": 0.026729142293334007,
+          "loss": 0.0028657657094299793
+        },
+        {
+          "width": 4,
+          "seconds": 0.4094090909929946,
+          "grad": 0.02148284763097763,
+          "loss": 0.002742851385846734
+        },
+        {
+          "width": 8,
+          "seconds": 0.4079962164978497,
+          "grad": 0.13168750703334808,
+          "loss": 0.023051852360367775
+        }
+      ],
+      "peak_bytes": 21691115008
+    },
+    "private": {
+      "parameters": 1847991,
+      "endpoint_grad": {
+        "base.level.energy.layers.0.mlp.down_proj.weight": 0.008230050094425678,
+        "memory.update.weight": 0.00011504459689604118,
+        "memory.value.weight": 2.4895927708712406e-05,
+        "memory.weight.weight": 4.082547775396961e-07,
+        "memory.query.weight": 2.314104676770512e-06,
+        "memory.gate.weight": 5.485748260980472e-05,
+        "memory.write.2.weight": 7.71337072364986e-05,
+        "memory.forecast.weight": 2.2238558017306786e-07,
+        "first_forecast": 3.162554307323262e-08,
+        "write_0": 6.158914038678631e-05,
+        "write_1": 2.4840643163770437e-05
+      },
+      "timings": [
+        {
+          "width": 1,
+          "seconds": 0.40075610246276483,
+          "grad": 0.1974041759967804,
+          "loss": 0.0541263185441494
+        },
+        {
+          "width": 2,
+          "seconds": 0.40636489901226014,
+          "grad": 0.026540758088231087,
+          "loss": 0.0028643023688346148
+        },
+        {
+          "width": 4,
+          "seconds": 0.40769374452065676,
+          "grad": 0.022002974525094032,
+          "loss": 0.002752970904111862
+        },
+        {
+          "width": 8,
+          "seconds": 0.40624941448913887,
+          "grad": 0.131410613656044,
+          "loss": 0.02306313067674637
+        }
+      ],
+      "peak_bytes": 21687431680
+    },
+    "plain": {
+      "parameters": 1773064,
+      "endpoint_grad": {
+        "base.level.energy.layers.0.mlp.down_proj.weight": 0.006722754333168268
+      },
+      "timings": [
+        {
+          "width": 1,
+          "seconds": 0.38045474799582735,
+          "grad": 0.19745884835720062,
+          "loss": 0.05356898903846741
+        },
+        {
+          "width": 2,
+          "seconds": 0.38073030952364206,
+          "grad": 0.0251556858420372,
+          "loss": 0.0023252409882843494
+        },
+        {
+          "width": 4,
+          "seconds": 0.37940405652625486,
+          "grad": 0.021053118631243706,
+          "loss": 0.0022325459867715836
+        },
+        {
+          "width": 8,
+          "seconds": 0.38010526954894885,
+          "grad": 0.1546972244977951,
+          "loss": 0.024861769750714302
+        }
+      ],
+      "peak_bytes": 21056352768
+    }
+  },
+  "code": {
+    "LOCK.md": "9cfb16d39dc773759f49f3061787e8932eadbc9ab2aa7eb08a51249127924c9e",
+    "audit.py": "e995b597feab697b3162b05c179e3c66ffb2e304a655e8ca2f5ee7d174a85e8e",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+    "memory.py": "676d1b5d2909ce1e6cbbbd4edc9ed2b3bd10508a3bea882b0227aedffb816465",
+    "protocol.py": "067fab25289041291b73ed4a15a59f04847b187eed0cedab8ea9310f67a468bd",
+    "run.slurm": "4e5e92daf8068891315036c3b723555ccddb84bda327243eb3474bfdf5dda48b",
+    "solver.py": "3e855586de6e651790e40cfd6e79c4402cbe249b0c3702dcc1b4f20378a361fe",
+    "validation.json": "517703f4c8cce2d948eafccb6358f196bed491228af5a3127864ad68a8c07e45"
+  }
+}
