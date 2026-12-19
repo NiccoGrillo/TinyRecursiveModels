@@ -11,6 +11,7 @@ import time
 import torch
 
 from audit import prime, new_state
+from backbone import advance
 from backbone import released, training, setup, WEIGHTS, TRAIN
 from descent import Solver, objective, ARMS, d4, PREFIX, GRADED
 
@@ -45,12 +46,34 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def maps(device):
+    # At transformed location j, perm[f,j] identifies the original position.
+    index = torch.arange(900, device=device).unsqueeze(0)
+    perm = d4(index)
+    undo = perm.argsort(1)
+    assert torch.equal(perm.gather(1, undo), index.expand(8,-1))
+    return perm, undo
+
+
+@torch.no_grad()
+def initialize(base, x, ids, prefix, perm, undo):
+    # Draw the same fresh state and perturbations as the previous curriculum.
+    # Only the first third of each *fresh* batch uses a random prefix frame.
+    f = torch.where(torch.arange(len(x), device=x.device) < len(x)//3, ids//1000, 0)
+    frame, back = perm[f], undo[f]
+    xp = x.gather(1, frame)
+    z = advance(base, new_state(base, xp), base.input_embeddings(xp), prefix)
+    return z.gather(1, back.unsqueeze(-1).expand_as(z))
+
+
 def fit(data, run, arm, seed):
     assert arm in ARMS and seed in (17, 53)
     setup(run, seed)
     model = Solver(released(data), arm).cuda()
     prime(model)
-    train_x, train_y = [d4(v) for v in training(data)]
+    train_x, train_y = training(data)
+    perm, undo = maps(train_x.device)
+    assert torch.equal(train_x[:8].gather(1, perm).gather(1, undo), train_x[:8])
     groups = [dict(params=model.base.parameters(), lr=LR[0])]
     if arm != 'serial':
         groups.append(dict(params=model.exchange.parameters(), lr=LR[1]))
@@ -60,13 +83,15 @@ def fit(data, run, arm, seed):
     ema = {k:p.detach().clone() for k,p in named.items()}
     plan_hash = hashlib.sha256()
     cfg = dict(arm=arm, seed=seed, steps=STEPS, batch=BATCH, peak_lr=LR, ema=EMA,
+               curriculum='original_targets_v1', prefix_transform_rows=BATCH//3,
                warmup=WARM, parameters=sum(p.numel() for p in params),
                base=model.base.config.model_dump(), train_source=TRAIN, release=WEIGHTS,
-               code={f.name:digest(f) for f in [*Path.cwd().glob('*.py'), Path('run.slurm'), Path('LOCK.md')]})
+               code={f.name:digest(f) for f in [*Path.cwd().glob('*.py'), Path('run.slurm'), Path('LOCK.md'), Path('RECOVERY.md')]})
     (run/'config.json').write_text(json.dumps(cfg, indent=2)+'\n')
     print(arm, seed, cfg['parameters'])
     start = time.monotonic()
     metrics, episodes, work = [], 0, 0
+    strata = torch.zeros(3, 2, device='cuda', dtype=torch.long)
     model.train()
     for k, renew, idx, prefix in plan(seed):
         plan_hash.update(bytes((int(renew),prefix))+idx.numpy().tobytes())
@@ -75,15 +100,20 @@ def fit(data, run, arm, seed):
         torch.cuda.manual_seed(seed*100000 + k)
         if renew:
             ids = idx.cuda()
-            x, y = train_x[ids], train_y[ids]
-            with torch.no_grad():
-                z = new_state(model.base, x)
+            native = ids % 1000
+            x, y = train_x[native], train_y[native]
+            z = initialize(model.base, x, ids, prefix, perm, undo)
             episodes += BATCH
         opt.zero_grad(set_to_none=True)
         for group, peak in zip(opt.param_groups, LR):
             group['lr'] = peak*schedule(k)
-        out = model(x,z,prefix=prefix)
+        out = model(x,z,prefix=0 if renew else prefix)
         loss, stats = objective(out,y)
+        with torch.no_grad():
+            # Clean reset, transformed reset, carried. Identity frames count as clean.
+            group = ((torch.arange(BATCH,device=x.device) < BATCH//3) & (ids >= 1000)).long() if renew else torch.full_like(ids,2)
+            exact = (out[1].argmax(-1)==y).all(-1).long()
+            strata.index_add_(0, group, torch.stack((exact, torch.ones_like(exact)), -1))
         z = out[0].detach()
         with torch.no_grad():
             if out[2]:
@@ -107,7 +137,8 @@ def fit(data, run, arm, seed):
             names = ('loss','nll','exact','ramp','convergence','guide','grad','mass','write','disagree','neutral')
             mean = dict(zip(names, torch.stack(metrics).mean(0).cpu().tolist()))
             row = dict(step=k, rounds=len(metrics), seconds=time.monotonic()-start, episodes=episodes,
-                       depth_work=work, peak_bytes=torch.cuda.max_memory_allocated(), **mean)
+                       depth_work=work, peak_bytes=torch.cuda.max_memory_allocated(), strata=strata.tolist(), **mean)
+            strata.zero_()
             line = json.dumps(row, allow_nan=False)
             with (run/'train.jsonl').open('a') as f:
                 print(line, file=f)

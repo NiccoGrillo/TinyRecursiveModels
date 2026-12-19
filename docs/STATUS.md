@@ -1,5 +1,11 @@
 # Status
 
+## 19 December 2026 · Corrected Maze-Hard training
+
+[Expanded 14-page notebook](parallel_hypotheses/notebook.pdf) · [New protocol](../experiments/alternative_descent/RECOVERY.md) · [Implementation](../experiments/alternative_descent/DESIGN.md)
+
+Restarted from released EBR weights with original supervision in every trained step. All five fits share the same training clock as the earlier runs. During early training, ordinary examples are nearly saturated. Recovery after a difficult prefix is still stronger with serial depth. No held-out conclusion yet.
+
 ## 19 December 2026 · Training alternatives inside the solver
 
 [New model](../experiments/alternative_descent/README.md) · [Reader](parallel_hypotheses/notebook.pdf) · [Handoff](parallel_hypotheses/STATUS.md)

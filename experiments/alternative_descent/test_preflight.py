@@ -6,12 +6,20 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 META = json.loads((HERE/'evidence'/'manifest.json').read_text())
+RECOVERY = json.loads((HERE/'evidence'/'recovery.json').read_text())
 CHECKS = json.loads((HERE/'evidence'/'checks.json').read_text())
 
 
 def test_launch_inputs_locked():
-    for name, digest in META['common']['code'].items():
+    for name, digest in RECOVERY['common']['code'].items():
         assert hashlib.sha256((HERE/name).read_bytes()).hexdigest() == digest
+    assert RECOVERY['common']['curriculum'] == 'original_targets_v1'
+    assert RECOVERY['common']['prefix_transform_rows'] == 8
+    for name, digest in META['common']['code'].items():
+        if name != 'fit.py':
+            assert RECOVERY['common']['code'][name] == digest
+    assert list(RECOVERY['fits'].values()) == list(META['fits'].values())
+    assert META['common']['code']['fit.py'] != RECOVERY['common']['code']['fit.py']
     fits = list(META['fits'].values())
     assert sorted((r['arm'],r['seed']) for r in fits) == [
         ('opposed',17),('opposed',53),('serial',17),('width',17),('width',53)]

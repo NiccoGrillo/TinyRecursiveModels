@@ -1,5 +1,13 @@
 # Parallel hypotheses · 19 December 2026
 
+## 19 December 2026 · Corrected Maze-Hard training
+
+[Notebook](notebook.pdf) · [Manifest](../../experiments/alternative_descent/evidence/recovery.json) · [Protocol](../../experiments/alternative_descent/RECOVERY.md) · [Reproduction](../../experiments/alternative_descent/REPRODUCE.md)
+
+Use ph-energy-6f2d7e1 on Isambard. Five fits 9632856–9632860 are the corrected run, train2 with 8,000 updates. The previous five reached 8,000 and their final training windows scored zero. Keep the released baseline throughout. Four preflight checks plus five original jobs used 13,624 GPU-seconds. Five further requests are capped at three hours each. The user's limits are ten GPU-hours per individual job and five outstanding jobs, with no total cap.
+
+An active watcher in the originating session checks all ten job records before staging test.csv and starting the score1 controller. Inspect squeue and src/score1/jobs.tsv before acting. Avoid duplicate submission. This is the first evaluation of these models. Use the fixed final EMAs and precommitted 808-row endpoint. There are 27 planned single-GPU evaluations including 16 message replays, with 90-minute limits and up to five at once. Keep individual predictions private. The previous 896 Sudoku holdout remains closed.
+
 ## 19 December 2026 · Training alternatives inside the solver
 
 [Plan](../../experiments/alternative_descent/LOCK.md) · [Implementation](../../experiments/alternative_descent/DESIGN.md) · [Audit](../../experiments/alternative_descent/evidence/labels.json)
