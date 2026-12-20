@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{What we are testing.}{Temporary guesses helped on Sudoku. On Maze, parallel attempts often repeated each other's mistakes. Sometimes they found a solution and lost it. We now ask two questions. Can a partner help decide when to change a guess? Can we recognize a good answer while it is still available? Pages 12--14 explain the tests.}
+\note{Where we stand.}{Temporary guesses helped on Sudoku. On Maze, asking other attempts when to edit produced little change. Keeping earlier guesses raised accuracy from 96.60\% to 96.78\%. Can a learned reader do better after just 42 steps than the original scorer after 168? Pages 10--14 explain why this might work.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -254,56 +254,22 @@ After 27 ordinary updates we copy the same memory three times. One stays neutral
 \vspace{-5pt}
 
 
-\sub{Choose where to intervene}
-A small network reads the current memory, input and probabilities. It uses 64 features per square and a weighted summary across squares to predict scores $s$. The strength at square $i$ is $a_i=1-\exp(-48\,\mathrm{softmax}(s)_i)$. A 2\% share gives $a_i\simeq0.62$. Total strength is at most 48 since $1-e^{-u}\leq u$ for $u\geq0$. The model still computes at every square.
+\textbf{Intervene.} A small network reads memory, input and probabilities. For example, suppose the memory projects to 3 along the direction separating two decoder tokens. Moving 62\% toward $+5$ in one copy and $-5$ in the other gives 4.24 and $-1.96$. A third symbol could still win.
 
-\textbf{Example.} Take the unit vector along the difference between the two decoder rows. Suppose the projection of the current memory is 3. The network sets opposite targets $+5$ and $-5$. Moving 62\% of the way gives 4.24 and $-1.96$. A third token could still win.
+\textbf{Observe and merge.} Each copy takes one step with the intervention and another after its release. A reader compares both with neutral, assigns weights to the changes and writes a learned correction into one memory. Repeat the two-step round and take three ordinary steps. This costs $27+2\times3\times2+3=42$ steps. A rival learns its own directions with the same capacity.
 
-\sub{Apply, release and read}
-For a proposed state $b$ let $d=N(b)-N(z)$. Start at $b$ and use $x-2d$ in the first energy step. This changes where the gradient is measured. Restore $x$ for the second step. Compare both stages with the neutral copy at every square.
+\sub{A mistake in our first five training runs}
+Maze-Hard gives one reference route. Several routes can be equally short. At a tie, the reference prefers down, left, right, then up. Consider two diagonal endpoints in an open two-by-two grid. Either shortest route takes two steps. The original goes down first. Rotate both maze and answer clockwise. The marked route now goes left first even though down remains possible.
 
-A learned reader gives each copy a weight and uses those weights to average changes relative to neutral. It also learns a correction from differences in the copies' features. Remove the component along the neutral vector because normalization would erase a pure rescaling. Write the gated change into neutral memory. Repeat the round on that memory, then take three ordinary steps.
+In 6,062 of 8,000 orientations of the training answers, transforming the reference in this way broke the tie convention. The first fits reduced average token loss but got zero answers exactly right in their final 2,400 examples. Ambiguity is one possible explanation.
 
-\note{A serious rival.}{Inspired by \href{https://arxiv.org/html/2612.14915v1\#S3.SS2}{Dynamic-Width Looped Transformers}, we also train a model that chooses its own axis. It gets the same reader and parameter count. This tests the value of opposing particular tokens. It is an adaptation of the idea of local exchange.}
-\pagefoot{\solverfile{DESIGN.md}{Equations and training}\quad\textbullet\quad\solverfile{descent.py}{Solver}\quad\textbullet\quad\solverfile{REVIEW.md}{Related work}}
+We restarted from the released weights. In eight of 24 examples we disrupted the initial memory with a transformed input and undid the rearrangement before supervision. Each fit ran 8,000 updates. We trained on original tokens, backpropagating through both writes in the final 15 units of work.
+
+\note{Two measures.}{\textbf{Exact} requires all 900 tokens of the reference. \textbf{Strict} accepts any shortest route with every other square preserved. On later pages, success means strict unless the text specifies exact.}
+\pagefoot{\solverfile{DESIGN.md}{Equations}\quad\textbullet\quad\solverfile{evidence/labels.json}{Training audit}\quad\textbullet\quad\href{https://arxiv.org/html/2612.14915v1\#S3.SS2}{Related dynamic-width work}}
 \newpage
-\startpage{A TRAINING MISTAKE}{When a correct route is the wrong label}
-Maze-Hard gives one reference route per maze. Sometimes several routes are equally short. Exact match rewards only the supplied one. The dataset breaks ties using the fixed direction order \textbf{down, left, right, up}.
-
-\sub{A two-by-two example}
-Start at S and finish at G. In the first picture either two-step path is shortest. Going down first wins. Rotate both maze and route clockwise. The marked route now goes left first. Going down is still possible, so the benchmark prefers a different answer.
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth]
-\foreach \x/\title in {0/Original,4.55/Rotated answer,9.1/Preferred answer}{
-\begin{scope}[xshift=\x cm]
-\fill[mist] (0,0) rectangle (2.15,2.15);
-\draw[quiet!50] (0,0) rectangle (2.15,2.15) (.0,1.075)--(2.15,1.075) (1.075,.0)--(1.075,2.15);
-\node at (1.075,-.34) {\title};
-\end{scope}}
-\foreach \x/\y/\a/\b/\c/\d/\col in {.5375/1.6125/.5375/.5375/1.6125/.5375/ocean,6.1625/1.6125/5.0875/1.6125/5.0875/.5375/ochre,10.7125/1.6125/10.7125/.5375/9.6375/.5375/ocean}{
-\draw[\col,line width=2pt,rounded corners=3pt] (\x,\y)--(\a,\b)--(\c,\d);
-\fill[\col] (\a,\b) circle(3pt);
-\node[draw=\col,fill=white,circle,inner sep=3pt] at (\x,\y) {S};
-\node[draw=\col,fill=white,circle,inner sep=3pt] at (\c,\d) {G};}
-\draw[quiet,->,thick] (2.52,1.08)--(4.18,1.08) node[midway,above] {rotate};
-\draw[quiet,->,thick] (7.07,1.08)--(8.73,1.08) node[midway,above] {check};
-\end{tikzpicture}
-\end{center}
-\textbf{I made this mistake in the first five fits.} The transformed pairs still described valid shortest routes. But the references no longer followed a consistent choice of route. We reproduced the original answer on all 1,000 training mazes by following the published convention. Across the eight orientations, \textbf{6,062 of 8,000} transformed answers disagreed with it, at 279,162 squares in total.
-
-\textbf{Why the average loss looked better.} A model can be right about most walls and passages while hedging between routes. In all five fits, error measured by average log loss fell from roughly 0.22 to 0.059 per square. Each model scored zero complete answers over its last 2,400 training examples. This pattern is consistent with ambiguity. It does not establish the internal cause.
-
-\sub{Use the difficulty without changing the answer}
-Restart from the released weights. In eight of 24 fresh examples we allow a rotated or reflected input during the initial ungraded steps. Undo the rearrangement of the memory positions. All supervised steps then use the real maze and original label. There is no assumption that the hidden features rotate correctly.
-
-\textbf{What teaches the solver?} Each fit updates all weights for 8,000 batches of 24. Gradients cover the last 15 units of work, including both writes. The loss rewards the reference tokens at the end and at four intermediate points. The reader learns which copies assigned more probability to the truth. A small convergence loss links final movement to correctness. The route algorithm supplies no gradients or inference decisions.
-\pagefoot{\href{https://arxiv.org/pdf/2611.08977\#page=20}{EBR, Appendix D}\quad\textbullet\quad\href{https://arxiv.org/pdf/2612.19383\#page=27}{AS-TRM, Table 15}\quad\textbullet\quad\solverfile{evidence/labels.json}{Training audit}}
-\newpage
-\startpage{THE MAZE-HARD COMPARISON}{What did branching buy us?}
-We used the final averaged weights from every fit. Two matched seeds trained each branching model. One trained a serial control. The original release stayed unchanged. Earlier work used 192 of the 1,000 test mazes, so we fixed the other \textbf{808} as the primary set.
-
-\sub{What we charged}
-A branching pass costs $27+2\times3\times2+3=42$ steps. The three copies run in parallel, giving 34 sequential steps. The serial model spends all 42 steps on its own progress. Full budget means eight passes per start, five starts and five energy readings. Half budget uses four passes.
+\startpage{TESTS OF BRANCHING AND CONTINUATION}{Where the original branching model fell short}
+We reserved 808 of the 1,000 Maze-Hard test mazes because earlier work had used the other 192. Two training runs tested each branching model, one tested serial continuation. All used five random starts. Full budget means 336 steps per start and five final energy readings. Half budget uses 168.
 
 \begin{center}\small
 \begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -315,39 +281,15 @@ Free directions & 87.44\% & 87.50\% & 93.87\% & 228\\
 Opposing answers & 87.44\% & 87.31\% & 93.35\% & 227\\\bottomrule
 \end{tabular*}
 \end{center}
-Exact match requires all 900 tokens. Strict shortest also accepts another shortest route with every other square preserved. Time is average batch throughput on one GH200 with 20 mazes per batch, including proposal and selection.
+Times include proposal and selection on one GH200, batch 20. Both branching models fell short. With opposing answers at full budget at least one of the five was exactly right on 89.88\% of cases, versus 91.71\% for serial. Giving the reader the branch messages instead of three identical copies improved 36 outcomes and worsened 38.
 
-\textbf{The proposed model missed its target.} We required positive lower bounds against all three rivals at full budget. Opposing answers trailed serial by 1.36 percentage points, paired 95\% interval $[-2.91,+0.15]$. Against free directions the difference was $-0.19$ points $[-0.93,+0.53]$. Intervals use 20,000 resamples of whole puzzles, averaging draws and fits within each. They condition on these trained weights.
+\sub{Did serial continuation really help?}
+At half budget a single fit gained 1.55 exact points over the release. On 12,800 new mazes we repeated the training twice. Starting with disrupted states as on page 8 gave 89.00\% exact versus 89.15\% with the release. The gain did not replicate. Ordinary continuation raised strict accuracy from 95.66\% to 95.97\%. We fixed that prediction for a new test.
 
-\textbf{Where the gap arose.} At least one of the five starts was exactly right 89.88\% of the time with opposing answers and 91.71\% with serial. The paired gap was $-1.83$ points $[-3.13,-0.59]$. Reranking can only recover answers present in the set.
+\textbf{On 25,000 further mazes}, the same two ordinary fits raised strict success from 95.68\% to \ok{96.06\%}. The gain was $+0.386$ points, paired 95\% interval $[+0.206,+0.570]$. Both cost about 108 ms per maze. Exact rose from 89.04\% to 89.45\%.
 
-\textbf{Did the messages help?} Give the reader three copies of the neutral result at every write. With the messages restored, 36 outcomes improved and 38 worsened. Just before the last merge, 2,914 out of 3,232 sets had at least one exact answer among the fifteen guesses. The merge and recovery lost nine sets and gained none. Earlier messages could still have mattered.
-
-\note{What survived.}{At 168 steps, continuing to train the serial solver gave a lead of 1.55 points $[+0.37,+2.72]$ over the release. A single training run gave us this promising secondary result. It earned a separate test.}
-\pagefoot{\solverfile{evidence/final_pool.json}{Last merge}\quad\textbullet\quad\solverfile{README.md}{Measurements and limits}}
-\newpage
-\startpage{INDEPENDENT REPLICATION}{Better choices from weaker guesses}
-The earlier 1.55-point exact gain came from one training seed on a secondary measure. We repeated training from the released weights for 8,000 updates with two seeds. For each seed we held the mazes, noise and optimizer fixed. One model sometimes started from a disrupted state as on page 9. The other always practiced normally.
-
-\sub{First test, 12,800 new mazes}
-A separate generator produced layouts with no repeated walls, even after rotations and reflections. Each has at least 48 shortest routes. We gave every model five starts of 168 steps and kept the answer with the lowest energy.
-\begin{center}\small
-\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-Training & Exact & Strict shortest & Exact available\\\midrule
-Released weights & 89.15\% & 95.66\% & 92.88\%\\
-Disrupted starts & 89.00\% & 95.32\% & 92.39\%\\
-Ordinary continuation & 89.29\% & 95.97\% & 92.80\%\\\bottomrule
-\end{tabular*}
-\end{center}
-\textbf{The exact gain did not repeat.} Disrupted starts trailed the release by 0.15 points $[-0.48,+0.17]$. But ordinary practice improved strict shortest by 0.31 points $[+0.08,+0.54]$. We fixed that as the primary prediction on new data.
-
-\sub{Independent check, 25,000 further mazes}
-\textbf{The strict gain repeated.} The same two fits improved by 0.47 and 0.30 points. The average rose from 95.676\% to \ok{96.062\%}, a gain of $+0.386$ points with paired 95\% interval $[+0.206,+0.570]$. Both cost about 108 ms per maze. Exact match also rose from 89.04\% to 89.45\%, a secondary result.
-
-How? The average attempt got worse, from 93.07\% to 92.45\% strict. Sets of five contained a valid answer slightly less often, 96.83\% versus 96.64\%. But the fraction of all sets where the solver overlooked a valid answer fell from 1.15\% to 0.58\%. That more than paid for the loss in available answers.
-
-\note{Could we just swap scorers?}{Freeze the release's five states and answers. Let the continued model measure their energies. Strict accuracy fell to 95.23\%. On 407 sets with only one valid answer, the original scorer found it 224 times. The new scorers managed 189 and 168. On their own models' attempts the order reversed. Keep generation and scoring together.}
-\pagefoot{\recordfile{maze_transfer/README.md}{First test}\quad\textbullet\quad\recordfile{energy_transfer/README.md}{Confirmation and scoring}\quad\textbullet\quad\recordfile{energy_transfer/evidence/switches.json}{Individual decisions}}
+\note{How could weaker guesses win?}{The fraction with at least one correct answer fell from 96.83\% to 96.64\%. But the share of all cases where the solver overlooked a solution fell from 1.15\% to 0.58\%. Choosing well can outweigh a small loss in coverage. Swapping the new scorer onto the release's states gave just 95.23\%.}
+\pagefoot{\solverfile{README.md}{First test}\quad\textbullet\quad\recordfile{maze_transfer/README.md}{Replication}\quad\textbullet\quad\recordfile{energy_transfer/README.md}{Confirmation and scoring}}
 \newpage
 \startpage{EARLIER ATTEMPTS AT SHARING}{More correct guesses, fewer mazes solved}
 Suppose nine complete routes are all wrong. Even a perfect judge cannot select the solution. A model that sees how those routes evolved might construct a tenth answer that gets the maze right. We tried giving it that chance.
@@ -376,7 +318,7 @@ Against private memory, sharing produced 367 more correct attempts but covered 1
 \pagefoot{\recordfile{trajectory_reader/README.md}{Reader experiment}\quad\textbullet\quad\recordfile{prefix_memory/README.md}{Shared memory}\quad\textbullet\quad\recordfile{prefix_memory/evidence/failures.json}{Individual cases}}
 \newpage
 \startpage{CONDITIONAL EDITS}{Teach a solver when to change its mind}
-Use the same frozen ordinary solver and its own energy scorer for both models. Give it four pairs of attempts. In each pair A solves normally. B can try a temporary change. Both see the complete maze. Repeat the following 42 steps four times.
+Freeze the ordinary solver from page 10. Run four pairs of attempts. In each pair A solves normally. B can try a change. Repeat this block four times.
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth,
@@ -396,7 +338,7 @@ Use the same frozen ordinary solver and its own energy scorer for both models. G
 \end{tikzpicture}
 \end{center}
 \vspace{-5pt}
-\textbf{Observe.} B sees its recent states and probabilities, its fixed random role and what happened after its last decision. The \ok{peer model} also sees A's current state, how A's predictions changed and where a group of ordinary attempts disagree. The \textbf{temporal model} uses B's own earlier states and changes in those channels. It has the same capacity and training feedback. Its strongest argument is that B can already tell when it is stuck.
+\textbf{Observe.} B sees its recent states and probabilities, its fixed random role and what happened after its last decision. The \ok{peer model} also sees A's current state, how A's predictions changed and where a group of ordinary attempts disagree. The \textbf{temporal model} uses B's own earlier states and changes in those channels. Both have 423,304 trainable parameters and the same feedback.
 
 \textbf{Decide.} Two layers of attention connect distant squares. At each square the controller proposes a distribution over six symbols and how strongly to apply it. One further score for the whole grid decides whether to act. If accepted, we move B's state toward the suggested symbols along directions the decoder can read before steps 31--33. Then B has nine ordinary steps to recover. Only its chosen history survives. At step 168 return the lowest-energy complete answer among all eight.
 
@@ -405,31 +347,83 @@ Suppose A is wrong at energy 3. Left alone, B fails at 4. With the edit, B succe
 
 In training we run both endings with identical noise. Because B's cannot affect one another, these eight endings plus four A's tell us what all 16 combinations would select at step 42. We reward selected success most, then finding a valid answer anywhere. This measures the immediate effect. The next 126 steps can change it. Only training gets the additional shortest-route feedback.
 
-\note{Development only.}{Both models trained twice for 20,000 updates on 65,536 new mazes. At 10,000, all declined every edit on a development replay. At the end, acceptance in the last stretch ranged from 15\% to 87\%. Three returned 250 correct grids out of 256, one returned 251. We reserved 16,384 mazes to resolve the comparison.}
+\note{The new test.}{Each model trained twice for 20,000 updates on 65,536 new mazes. On 16,384 unseen mazes, peer scored 96.61\%, temporal 96.59\%, ordinary 96.60\%. Peer versus temporal gained 18 and lost 13 decisions across the fits, $+0.015$ points $[-0.018,+0.049]$. The two fits disagreed on the sign.}
 \pagefoot{\recordfile{conditional_paths/README.md}{Proposal and credit}\quad\textbullet\quad\recordfile{conditional_paths/LOCK.md}{Decision criteria}\quad\textbullet\quad\href{https://arxiv.org/pdf/1705.08926\#page=4}{Related credit assignment, §4}}
 \newpage
-\startpage{KEEPING EARLIER ANSWERS}{What if an earlier answer was right?}
-Suppose a correct answer at step 84 has energy 2. At 168 the best we get is a wrong route at 3. Keeping the earlier grid saves this maze. But an earlier mistake at 1 could also displace a correct final answer.
+\startpage{WHEN A GOOD ANSWER DISAPPEARS}{Keep a record before taking another step}
+\textbf{Why the edits barely mattered.} The peer controller acted at least once on 70,418 of 131,072 challenger trajectories. Compared with leaving them alone, only 919 ended with a different grid. It repaired 140 incorrect guesses and spoiled 140 correct ones. Forcing every proposal reduced selected success to 96.46\%. The gate avoided much of that damage.
 
-\sub{A simple rule worth testing}
-At steps 42, 84 and 168, read the eight full answers and their energies. Return the earliest answer with the lowest energy among all 24. A running minimum needs to retain only one grid and its energy. The solver still takes 1,344 descent steps. The extra 16 energy evaluations and decodes cost time.
+Suppose we leave all eight attempts alone. At steps 42, 84 and 168 we could read every answer and keep whichever complete grid has the lowest energy so far. We only need one extra grid and one number per maze. What could this buy?
 
+\sub{Two real mazes, opposite outcomes}
+Here is the lowest energy at each reading from the first ordinary fit. The number in parentheses counts correct answers out of eight. Color indicates whether the lowest-energy answer itself was correct.
 \begin{center}\small
-\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-Earlier 8,192 mazes & Any valid & Selected & Net solves\\\midrule
-Last eight only & 97.63\% & 95.94\% & baseline\\
-All three readings & \ok{98.27\%} & \ok{96.22\%} & $+46$\\\bottomrule
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}\toprule
+Maze & Step 42 & Step 84 & Step 168 & Archive\\\midrule
+123 & \ok{632.31} (4) & \ok{683.70} (1) & \bad{732.58} (0) & \ok{Saves it}\\
+860 & \bad{695.80} (0) & \bad{686.40} (1) & \ok{691.53} (3) & \bad{Loses it}\\\bottomrule
 \end{tabular*}
 \end{center}
-There were 90 gains and 44 losses. Only 28 gains required keeping an answer that disappeared. In the other 62 cases a correct final answer lost on energy. We noticed this improvement after inspection. We froze a separate test on 16,384 new layouts.
+For maze 123, attempt five already had a shortest answer at 42. None was correct by the end. On maze 860, the incorrect grid at 84 beat a better final answer. Keeping every nomination can only raise the chance a solution is \emph{available}, since the solver continues unchanged. Energy ranking can still choose poorly.
 
-\sub{Could a learned reader close the remaining gap?}
-Even with all three readings there were 335 cases where a shortest solution was present and a wrong answer won. Of the 335 chosen routes, 253 were broken and 82 were legal but too long. We trained three readers on 16,384 new sets. Each starts from energy ordering and learns to choose any valid shortest answer.
+\sub{An improvement that repeated}
+On the earlier 8,192 layouts, keeping earlier answers raised accuracy from 95.94\% to 96.22\%. We noticed this after inspection. We froze the rule before the independent 16,384-maze test on page 11.
 
-\textbf{Individual.} Read the input and one answer. Learn local patterns and a cost for each symbol. This alone might suffice. \textbf{Votes.} Also see what fraction of attempts support each symbol at a square at each time. \textbf{Linked.} Follow individual attempts through time before combining their evidence.
+\begin{center}\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+New mazes & Any valid & Selected & Exact\\\midrule
+Last eight only & 97.92\% & 96.60\% & 93.23\%\\
+All three readings & \ok{98.52\%} & \ok{96.78\%} & 93.35\%\\\bottomrule
+\end{tabular*}
+\end{center}
+The two fits gained 144 and lost 84 decisions. The gain was \ok{0.183 points} $[0.092,0.272]$. Only 54 gains required an answer that disappeared. In the other 90 a correct final answer lost on energy. Across 32,768 decisions there were still \textbf{571 mistakes with a correct alternative}. Could we learn to recognize it?
+\pagefoot{\recordfile{conditional_paths/evidence/report.json}{Edit diagnostics}\quad\textbullet\quad\recordfile{answer_archive/evidence/examples.json}{Both examples}\quad\textbullet\quad\recordfile{answer_archive/evidence/confirmation.json}{Fresh test}}
+\newpage
+\startpage{LEARNING TO CHOOSE}{What can the other attempts tell us?}
+Suppose two attempts disagree at a square. Each time we look, one says \emph{route} and the other says \emph{empty}. Are they both uncertain? Votes alone cannot tell us.
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
+Reading of that square & 42 & 84 & 168\\\midrule
+A and B stay committed & route / empty & route / empty & route / empty\\
+A and B switch sides & route / empty & empty / route & route / empty\\\bottomrule
+\end{tabular*}
+\end{center}
+We trained a small network to choose one of the 24 complete answers from page 12. It can never draw a new route. For duplicate grids keep the lowest-energy occurrence, taking the earliest on a tie. Every score starts with a preference for lower energy.
 
-When two attempts disagree at every reading, the same one might always support a symbol or they could take turns. Only the linked reader can tell. A critic warned that shuffling histories might contradict a candidate's own symbols. Our strictest check retains its whole history and shuffles only the other seven.
+\sub{From one square to a whole-answer score}
+Give each square six indicators for the proposed symbol and six for the input. Add two learned vectors of 12 numbers each. What goes into those vectors defines the experiment.
 
-\note{Does linking help?}{On 512 development mazes, 507 had a solution in the set. The individual reader found 507 in one fit and 501 in the other. The linked reader found 506 and 505. To test whether it simply learns faster we will triple the training budget and add a rival that knows its own history and the group's votes.}
-\pagefoot{\recordfile{answer_archive/LOCK.md}{Confirmation rule}\quad\textbullet\quad\recordfile{answer_archive/READERS.md}{Three readers}\quad\textbullet\quad\recordfile{history_control/PLAN.md}{Longer comparison}}
+\textbf{Individual.} Read the candidate at the square and average over nearby $3\times3$ and $7\times7$ windows. Supply this local record and its mean over the grid. This reader can detect a break without consulting another attempt.
+
+\textbf{Votes.} Supply support for proposed symbols and a record of the group's vote fractions at each clock. \textbf{Linked.} Follow one attempt through all three times. Supply its record and a mixture of the pooled records and the votes. A nonlinear transformation before averaging can distinguish the rows above.
+
+Three residual convolution blocks inspect these features. A network reads the minimum, mean and maximum of eight learned maps, the clock, energy and changes in symbol counts. Its score gets a learned penalty for energy and a separate learned weight for each count. Return the highest-scoring intact grid. There is no built-in length, move or connectivity check.
+
+\sub{How the reader learns}
+The frozen solver produced 16,384 training sets. In 2,150, some answers were right and some wrong. Each update draws eight such sets, two all right and two all wrong. Training rewards detecting correct grids, putting every correct grid above every mistake and assigning high total probability to valid choices. Only training and later measurement see the shortest-route grader.
+
+\note{The strongest objection.}{The linked reader might rely entirely on its own stability. We also trained a rival with its own complete history and the group's votes. It cannot tell whether other attempts have switched sides.}
+\pagefoot{\recordfile{answer_archive/reader.py}{Reader and losses}\quad\textbullet\quad\recordfile{answer_archive/DIAGNOSTICS.md}{Interventions}\quad\textbullet\quad\href{https://arxiv.org/html/2603.03417v1}{Related verification work}}
+\newpage
+\startpage{FRESH TESTS}{How many steps does a good reader need?}
+\sub{Is learning to select enough?}
+On 512 development mazes, the original energy archive selected 501 correct answers out of 507 available. After 3,200 updates, individual readers selected 507 and 501, voting readers 507 and 502, linked readers 506 and 505. There were only six opportunities for improvement. Performance varied from one training run to the next.
+
+\sub{Could we stop after 42 steps?}
+The first 1,024 layouts in a new random draw support different divisions of the same 1,344 solver steps. These numbers use energy among the answers at the chosen stopping point.
+\begin{center}\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Attempts and steps & Any valid & Energy & Net solves\\\midrule
+$8\times168$ & 97.95\% & 96.83\% & baseline\\
+$16\times84$ & 98.78\% & 97.71\% & $+18$\\
+$32\times42$ & 99.07\% & 97.31\% & $+10$\\\bottomrule
+\end{tabular*}
+\end{center}
+Widening uncovered more correct routes. The highest availability did not give the best selection. At the same descent count, the widest run needs four times as many final decodes as the narrowest.
+
+\sub{Longer training, separate data}
+We tripled training to 9,600 updates with four seeds for all five readers. The individual reader reached the development ceiling in all four fits. We fixed a new test using 16,384 other mazes. We will compare an individual reader on the eight guesses at step 42 against energy over all 24 answers through 168. That is a quarter of the solver work and a separate question about elapsed time.
+
+\note{What would change our next move?}{If the reader selects most correct answers, most remaining errors require generating a new solution. We could then teach the solver to choose which attempts to continue and which should start fresh. This remains a proposal.}
+\pagefoot{\recordfile{history_control/PLAN.md}{Fresh protocol}\quad\textbullet\quad\recordfile{history_control/evidence/training.json}{Longer training}\quad\textbullet\quad\recordfile{conditional_paths/SCORING.md}{Width comparison}}
 \end{document}

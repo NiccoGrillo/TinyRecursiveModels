@@ -1,6 +1,6 @@
 # When should one solver try a different answer?
 
-[Decision and protocol](LOCK.md) · [Data audit](evidence/validation.json) · [Reproduction](REPRODUCE.md) · [Current status](../../docs/parallel_hypotheses/STATUS.md)
+[Held-out result](OUTCOMES.md) · [Decision and protocol](LOCK.md) · [Data audit](evidence/validation.json) · [Reproduction](REPRODUCE.md) · [Current status](../../docs/parallel_hypotheses/STATUS.md)
 
 Give two attempts at a maze the same complete input and independent initial states. A continues normally. B gets one chance every 42 steps to change its current hypothesis. The model must learn where to change it, what to put there and whether to try the change at all. The most useful B solves a maze on which A gets stuck. A wrong B can also steal the final decision from a right A. Train on both consequences.
 
@@ -56,7 +56,7 @@ We train the proposal even when the gate declines it. Preserve an already succes
 * [COMA, §4](https://arxiv.org/pdf/1705.08926#page=4) uses a centralized critic to vary one agent's decision. Here paired rollouts supply both outcomes directly for one short segment. There is no learned critic or assumption of exact long-horizon credit.
 * [DivSkill-SQL, §3.2](https://arxiv.org/html/2605.21792v1#S3.SS2) optimizes further skills on unresolved cases. Here the remaining errors are identified during the current segment and used to weight a shared neural proposal. [Dynamic-Width Looped Transformers, §3.2](https://arxiv.org/html/2612.14915v1#S3.SS2) also exchange information across parallel states. We protect ordinary trajectories and learn a selective action conditioned on their live predictions.
 
-The proposed contribution is to train the decision to change a continuing trajectory on its observed effect on a complete, energy-selected answer. Whether cross-trajectory information helps remains open.
+The proposed contribution is to train the decision to change a continuing trajectory on its observed effect on a complete, energy-selected answer. The held-out comparison found no reliable advantage for peer information at this budget.
 
 ## Development and test separation
 

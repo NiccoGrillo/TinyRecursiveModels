@@ -1,0 +1,43 @@
+{
+  "bank": "9673365",
+  "bank_sha": "90af5c665c3519a435eed989103ce7ae3dbf57badfc1f6e326cee8e8c1a384c6",
+  "seeds": [
+    17,
+    53,
+    79,
+    107
+  ],
+  "arms": [
+    "private",
+    "votes",
+    "own",
+    "ownvotes",
+    "joint"
+  ],
+  "steps": 9600,
+  "lr": 0.001,
+  "warm": 150,
+  "ema": 0.99,
+  "code": {
+    "LOCK.md": "97d6c0214874c2b0e51b4ec47549df5ec15ca7f8624e198a9f2553eaf7ba2686",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+    "budget.py": "51e503400c99c497e4674abbde00ffead3a2b8b089dd9a87d0e4db37bbdd95f3",
+    "collect.py": "1aa66cdac39e9345bdd16dc05bf3953ab37538e2682f2db381a773b1caea71db",
+    "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+    "fit.py": "dea41181f1c2024eadddc82c6a56f39807fd10fa3f37935a9c275844038ddb02",
+    "history.py": "517b6287381c11c5becc0a9c2dd5ebf2d3a403c017f0c950ba0235e36b777d53",
+    "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+    "longfit.py": "eb118e802ec59aac5674d37935bbe7b48e0447ead038243e0e4e9d68fe1fe1e1",
+    "longscore.py": "30ba8b71c4a9fa31c63caaadd2d51bc8830698e2d9bb8953338ec106285459d5",
+    "metrics.py": "faa87422533d902ab38ec75cf6509f9d61e209e40a5a03d60e594fb553b3192d",
+    "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+    "reader.py": "e5b5c48956f4dd7fe3f28959dc1ffb176f58edd80fed1204a2eeae91e0048d96",
+    "run.slurm": "985501754ba63fc14da55fd858a348af96820fec3702929718d529d25e7f6057",
+    "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9",
+    "READERS.md": "d01ceafcbfd22d4228e8f5be6f7483202c94d07a52cb3559a6f64cd7793b0534",
+    "PLAN.md": "c13ad52aa312ac51cc40941c1c1ed84b51e9ab94896abcb5ffa2c90d2fa11cd1",
+    "long.slurm": "25a62bd0625b15d4aab025e4aeb88f472f0e0af79847bf23078f66c05a253544",
+    "fresh.json": "b52525db3edcba021ed8ff878a8392aa7a29cac40540b50d76d99fc77cbbc895"
+  }
+}

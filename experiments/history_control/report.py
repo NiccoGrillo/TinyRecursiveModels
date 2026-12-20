@@ -16,12 +16,15 @@ EVIDENCE = HERE/"evidence"
 JOBS = EVIDENCE/"jobs"
 
 
-def code():
+def code(training=False):
     result = archive.sources("fit")
     result["budget.py"] = sha(HERE.parent/"answer_archive/budget.py")
     result["fresh.json"] = sha(EVIDENCE/"fresh.json")
     for p in ("PLAN.md","long.slurm","history.py","longfit.py","longscore.py"):
         result[p] = sha(HERE/p)
+    if training:
+        for name in ("budget.py","longscore.py"):
+            result[name] = sha(EVIDENCE/"history1"/(name+".txt"))
     return result
 
 
@@ -54,7 +57,7 @@ def training():
     config,done,audit = [read(path/f"{name}.json") for name in ("config","done","audit")]
     bank = archive.collection("9673365")
     require(config==done["config"]==dict(bank=bank["job"],bank_sha=bank["sha"],seeds=list(FIT_SEEDS),
-        arms=list(READERS),steps=STEPS,lr=.001,warm=150,ema=.99,code=code()),"training config")
+        arms=list(READERS),steps=STEPS,lr=.001,warm=150,ema=.99,code=code(training=True)),"training config")
     history = [json.loads(v) for v in (path/"train.jsonl").read_text().splitlines()]
     steps = [1,20,*range(200,STEPS+1,200)]
     expected = [(s,r) for s in FIT_SEEDS for r in READERS]

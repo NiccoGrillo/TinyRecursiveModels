@@ -1,0 +1,84 @@
+{
+  "code": {
+    "LOCK.md": "8b7c83e00cab65597cc13b15d519cc04cacd10d488b71fdc025814b8e63b891e",
+    "audit.py": "9f931051c4d8edc43393d085e17db060ee9240925d9ab721b14ff64630096c22",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+    "checks.py": "4c635f6ee5e2b00792ab6804042e313047b06d922e97a10aab1f7d8c3520ef8d",
+    "evaluate.py": "685a6d66b0330c6ca70dafc4efb6e83714c6f2e79b62aded537ce67254bddf1c",
+    "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+    "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+    "metrics.py": "faa87422533d902ab38ec75cf6509f9d61e209e40a5a03d60e594fb553b3192d",
+    "objective.py": "a949ab6ed3b02c4a10621e0dfb4c61377c3ca74e5b371b19d4bb29448ac8ea0b",
+    "paired_rollout.py": "b9f27ffeb63c4ec427f3232fa2f6083b8ac6c1a48d6b43b5bc94741f5531d98c",
+    "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+    "run.slurm": "d32886b3a44329ebf33df424272e2893637f51673e71e600287803907dc8555a",
+    "schedule.py": "328ff10156b8974a6e9499df39253ff7cf4fbf20e88f9ad5b783716b581db926",
+    "train.py": "09cff8c20629f01557e231b57452eb3c38baac53662608770b96019c7153418f",
+    "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9",
+    "score.slurm": "be6e37b68cdc413177a5157822ba937021c27cad7aba0381b15ed8736f8da133",
+    "SCORING.md": "e97b30e317888fc061b6a010f6c38941bf17c35dd2454bfab3fc19f6a8106425"
+  },
+  "scorer": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+  "job": "9677538",
+  "split": "test",
+  "table_sha": "0edd62ba1bb0b5344029f5d918907eefc5d6a54622e0ade9c34db344ff80001a",
+  "checkpoint": 20000,
+  "part": "first",
+  "runs": {
+    "53": {
+      "root": 7072253,
+      "start": 0,
+      "size": 8192,
+      "k": 8,
+      "batch": 16,
+      "checked_first": true,
+      "names": [
+        "never",
+        "peer",
+        "temporal",
+        "peer_all",
+        "temporal_all",
+        "cross"
+      ],
+      "seconds": 6351.385836167261,
+      "peak_bytes": 4855487488,
+      "calls": [
+        [
+          512,
+          3072
+        ],
+        [
+          3072,
+          3072
+        ],
+        [
+          3072,
+          3072
+        ],
+        [
+          3072,
+          3072
+        ]
+      ],
+      "fits": [
+        {
+          "fit": "9666883",
+          "arm": "peer",
+          "ema": "04da02787b7bd0d635e4736fc237a239316ed70bdc82c7e179081632bf5cd7cb",
+          "schedule": "703c7988b05814216caab857dc573b397798d905acea319348f0a948cc8b12ae"
+        },
+        {
+          "fit": "9666884",
+          "arm": "temporal",
+          "ema": "a4760bf34020a905b19bc293179ff098de348474bf975c769e448bc285481700",
+          "schedule": "703c7988b05814216caab857dc573b397798d905acea319348f0a948cc8b12ae"
+        }
+      ],
+      "seed": 53,
+      "outcomes_sha": "e8fd25e1bf3bd6b7da84f7638292b666f928b7e59b655f94908dd9fc0e31dca2",
+      "private_sha": "ea1614d7457775423507db4696ceae75173cffa054960d863c0ea97ddb562f44",
+      "protected_sha": "84e85492e68b9ad2fc7bbc13669cf66a01f8c8fa7fb4c46d869c2ff616d22e1c"
+    }
+  }
+}

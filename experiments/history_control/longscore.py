@@ -33,7 +33,11 @@ def read(p):
 def models(root):
     cfg = read(root/"config.json")
     done = read(root/"done.json")
-    require(cfg==done["config"] and cfg["code"]==code() and cfg["bank"]==BANK and
+    # Training included the original inference-only files in its package digest.
+    fit_code = code()
+    fit_code["budget.py"] = "51e503400c99c497e4674abbde00ffead3a2b8b089dd9a87d0e4db37bbdd95f3"
+    fit_code["longscore.py"] = "30ba8b71c4a9fa31c63caaadd2d51bc8830698e2d9bb8953338ec106285459d5"
+    require(cfg==done["config"] and cfg["code"]==fit_code and cfg["bank"]==BANK and
             cfg["bank_sha"]==DIGEST and cfg["steps"]==STEPS,"training provenance")
     expected = [(s,r) for s in FIT_SEEDS for r in READERS]
     result = {}
@@ -128,7 +132,9 @@ def main(data,run,job,seed,part):
     sources = code()
     readers = models(data.parent/"readers"/job)
     base = load_base(data,seed).cuda().eval()
-    prime(base)
+    # The released attention kernel validates derivatives before inference.
+    with torch.enable_grad():
+        prime(base)
     offset = 0 if part=="first" else HALF
     clock = benchmark(base,table(data,"dev","question"),readers,9533000+seed)
     print("verified timings",seed,part)

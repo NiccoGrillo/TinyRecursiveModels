@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "longscore.py", line 190, in <module>
+    main(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3],int(sys.argv[4]),sys.argv[5])
+  File "_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "longscore.py", line 131, in main
+    prime(base)
+  File "branches.py", line 49, in prime
+    m._ensure_verified(torch.device("cuda"), torch.bfloat16)
+  File "attention.py", line 205, in _ensure_verified
+    verify_second_order(
+  File "attention.py", line 135, in verify_second_order
+    ref_g, ref_hz, ref_ht = probe(math_attention)
+                            ^^^^^^^^^^^^^^^^^^^^^
+  File "attention.py", line 129, in probe
+    g = torch.autograd.grad(energy(z, fn), z, create_graph=True)[0]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "__init__.py", line 502, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn

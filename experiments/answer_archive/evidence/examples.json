@@ -1,0 +1,59 @@
+{
+  "job": "9677537",
+  "seed": 17,
+  "numbering": "Zero-based layouts, one-based lanes.",
+  "cases": {
+    "earlier_only": {
+      "layout": 123,
+      "readings": [
+        {
+          "step": 42,
+          "right_of_eight": 4,
+          "lane": 5,
+          "correct": true,
+          "energy": 632.3138427734375
+        },
+        {
+          "step": 84,
+          "right_of_eight": 1,
+          "lane": 5,
+          "correct": true,
+          "energy": 683.69921875
+        },
+        {
+          "step": 168,
+          "right_of_eight": 0,
+          "lane": 2,
+          "correct": false,
+          "energy": 732.58251953125
+        }
+      ]
+    },
+    "displaced": {
+      "layout": 860,
+      "readings": [
+        {
+          "step": 42,
+          "right_of_eight": 0,
+          "lane": 8,
+          "correct": false,
+          "energy": 695.7952880859375
+        },
+        {
+          "step": 84,
+          "right_of_eight": 1,
+          "lane": 4,
+          "correct": false,
+          "energy": 686.399658203125
+        },
+        {
+          "step": 168,
+          "right_of_eight": 3,
+          "lane": 5,
+          "correct": true,
+          "energy": 691.5323486328125
+        }
+      ]
+    }
+  }
+}

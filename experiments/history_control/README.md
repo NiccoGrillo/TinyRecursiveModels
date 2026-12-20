@@ -30,20 +30,20 @@ python -m experiments.history_control.data "$OLD" "$PRIVATE/test.csv" "$PRIVATE/
 cmp "$PRIVATE/fresh.json" experiments/history_control/evidence/fresh.json
 ```
 
-Package history1 uses exactly the files in [the source map](report.py) at their original basenames. Start with the flat judge1 training package. Add budget.py from answer_archive, PLAN.md, long.slurm, history.py, longfit.py, longscore.py and evidence/fresh.json from here. Regenerate hashes.txt covering all 20 files. Put [the launcher](queue.sh) in src/history_queue.sh. Use the same image as before. The training job runs all 20 fits serially to keep the scheduler footprint small. It requires the complete bank with matching digest and no test file.
+Training package history1 uses the [original budget.py](evidence/history1/budget.py.txt) and [original longscore.py](evidence/history1/longscore.py.txt), with the .txt suffixes removed. Its code map uses exactly the files in [the source map](report.py) at their original basenames. Start with the flat judge1 training package. Add budget.py from answer_archive, PLAN.md, long.slurm, history.py, longfit.py, longscore.py and evidence/fresh.json from here. Regenerate hashes.txt covering all 20 files. Put [the launcher](queue.sh) in src/history_queue.sh. Use the same image as before. The training job runs all 20 fits serially to keep the scheduler footprint small. It requires the complete bank with matching digest and no test file.
 
 ```bash
 bash src/history_queue.sh history1 train
 ```
 
-For scoring, stage the identical package in ph-history-ca4b400. Copy the frozen solver inputs, upstream source and dev.csv from training. Include only the independently audited fresh test as data/test.csv. Carry the corresponding checksums in data/source.sha256. Copy config.json, done.json and final 9,600-step checkpoints to readers/FIT, preserving the numeric ID. Verify all recorded digests before issuing jobs, in a single foreground process subject to the five-job ceiling.
+For scoring, stage history2 in ph-history-ca4b400. The [first test startup](evidence/history1/startup.txt) failed before any predictions. EBR verifies a derivative on artificial inputs before solving. The inference wrapper had turned gradients off too early. Rerun with gradients enabled only during the verification call in budget.py and longscore.py. The scorer checks the original training package digests and keeps the new scoring digests separately. All four partitions use the updated scoring package. The training code, weights, data and comparisons are unchanged. Copy the frozen solver inputs, upstream source and dev.csv from training. Include only the independently audited fresh test as data/test.csv. Carry the corresponding checksums in data/source.sha256. Copy config.json, done.json and final 9,600-step checkpoints to readers/FIT, preserving the numeric ID. Verify all recorded digests before issuing jobs, in a single foreground process subject to the five-job ceiling.
 
 ```bash
 sha256sum readers/*/done.json readers/*/config.json readers/*/*_9600.pt > readers.sha256
-bash src/history_queue.sh history1 score "$FIT" 17 first
-bash src/history_queue.sh history1 score "$FIT" 53 first
-bash src/history_queue.sh history1 score "$FIT" 17 last
-bash src/history_queue.sh history1 score "$FIT" 53 last
+bash src/history_queue.sh history2 score "$FIT" 17 first
+bash src/history_queue.sh history2 score "$FIT" 53 first
+bash src/history_queue.sh history2 score "$FIT" 17 last
+bash src/history_queue.sh history2 score "$FIT" 53 last
 ```
 
 Record the two src/history.txt ledgers as evidence/jobs.txt and scoring.txt. Store standard Slurm accounting in allocation.psv and scoring.psv. Under evidence/jobs/ID preserve environment.json and the corresponding config, audit, train log and completion record or score.json and groups.npz. The latter contains choices, scores for correctness, ranks summarized as pair counts and energy, without grids or reference strings. Raw predictions, weights and generated data stay private. Reproduce the report from the repository root.

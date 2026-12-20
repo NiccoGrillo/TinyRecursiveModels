@@ -2,11 +2,19 @@
 
 [Ordinary archive criterion](LOCK.md) · [Reader design](READERS.md) · [Reader controls and matched budgets](DIAGNOSTICS.md) · [Discovery comparison](evidence/discovery.json) · [Failure counts](../prefix_memory/evidence/misses.json) · [Study status](../../docs/parallel_hypotheses/STATUS.md)
 
+### Confirmed on new layouts
+
+Keeping earlier answers **improved strict accuracy from 96.597% to 96.780%** on the reserved 16,384 layouts. The paired change was +0.183 percentage points [+0.092,+0.272], positive in both fits. Seed 17 gained 81 and lost 32, seed 53 gained 63 and lost 52. Reference exact rose from 93.225% to 93.347%. Shortest agreed with strict. Both methods used eight ordinary attempts of 168 descents. The collector's paired development timings were about 176.3 and 177.1 ms per maze, batch 16 on one GH200. The larger bank requires more reads.
+
+Of the 144 gains, 54 needed an earlier solution. Ninety had a correct terminal candidate as well. The share of cases with an available solution rose from 97.919% to 98.523%. After selecting by archive energy, 571 decisions missed a present solution and 484 sets contained no valid shortest answer. The simple archive gain confirmed the prespecified rule. It does not show that learning requires histories.
+
+[Paired confirmation](evidence/confirmation.json) · [Actual save and loss](evidence/examples.json) · [Example selection](examples.py). The examples use the first eligible layout of each type in seed 17's first half, with layouts indexed from zero.
+
 ### Why remember an earlier answer?
 
 Consider eight ordinary trajectories and a fixed energy function. One trajectory can be correct at step 84 and wrong at 168. A different trajectory might be correct at both times but lose the final energy competition. Saving answers from 42, 84 and 168 gives 24 nominations from the same amount of descent. Return the earliest one attaining the lowest energy. The additional reads cost work. A streaming implementation keeps one incumbent per maze, while the learned readers require the whole set.
 
-On the earlier, already examined [8,192 layouts](../prefix_memory/README.md), this **exploratory** change raised ordinary strict success from 95.94% to 96.22%. Seed 17 gained 51 and lost 19, seed 53 gained 39 and lost 25. The two-fit difference was +0.281 percentage points [+0.146,+0.421] over layouts. The interval describes a rule noticed while studying these outcomes. A separate [fixed comparison](confirmation.py) will reuse only the never-edit runs on new layouts for confirmation.
+On the earlier, already examined [8,192 layouts](../prefix_memory/README.md), this **exploratory** change raised ordinary strict success from 95.94% to 96.22%. Seed 17 gained 51 and lost 19, seed 53 gained 39 and lost 25. The two-fit difference was +0.281 percentage points [+0.146,+0.421] over layouts. The interval describes a rule noticed while studying these outcomes. A separate [fixed comparison](confirmation.py) used only the never-edit runs on new layouts for confirmation.
 
 Only 28 of the 90 gains required recovering a lost answer. In the other 62 cases at least one final answer was already correct. A lower-energy earlier nomination displaced an incorrect final choice. The archive also spoiled 44 decisions. Thus retaining a solution is a guarantee about availability under unchanged trajectories. No corresponding guarantee protects the selected answer.
 

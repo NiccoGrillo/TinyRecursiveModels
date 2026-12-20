@@ -106,7 +106,9 @@ def speed(data,dev,model,seed):
     from branches import load_base, prime
     from collect import simulate
     base = load_base(data,seed).cuda().eval()
-    prime(base)
+    # The released attention kernel validates derivatives before inference.
+    with torch.enable_grad():
+        prime(base)
     x = dev[:16]
     e,y,_ = simulate(base,x,68900+seed)
     g,h = generate(base,x,8,168,68900+seed)

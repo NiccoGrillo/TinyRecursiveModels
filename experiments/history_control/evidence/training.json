@@ -1,0 +1,715 @@
+{
+  "gpu_seconds": 2174,
+  "job": "9682669",
+  "models": {
+    "107": {
+      "joint": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.16993147134780884,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.15304598212242126,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 0,
+            "mean_batch_loss": 0.15941853821277618,
+            "n": 512,
+            "selected": 506
+          }
+        },
+        "ema_sha": "8252eccb395a934c2afe1293e88f02231a2904d8da81f11b8bb0229accec7f6c",
+        "last_loss": 0.19440673291683197,
+        "peak_bytes": 861060608,
+        "seconds": 109.35195243009366
+      },
+      "own": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.2051459401845932,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.1996077299118042,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.19841790199279785,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "bb4d9a5aecbcc7f6da7eafe57be0e8b09a74ad66356fac8623cf689f4bedd5e1",
+        "last_loss": 0.2331889420747757,
+        "peak_bytes": 853232128,
+        "seconds": 106.43791517801583
+      },
+      "ownvotes": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 0,
+            "losses": 1,
+            "mean_batch_loss": 0.6898730397224426,
+            "n": 512,
+            "selected": 500
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 2,
+            "mean_batch_loss": 0.22834059596061707,
+            "n": 512,
+            "selected": 504
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 1,
+            "mean_batch_loss": 0.19124186038970947,
+            "n": 512,
+            "selected": 505
+          }
+        },
+        "ema_sha": "e7f4b78516aa3ad5fd3bfe3235d2409a1e85a8aadca929e0aed99d9b5dc876f4",
+        "last_loss": 0.22624100744724274,
+        "peak_bytes": 854910976,
+        "seconds": 108.54684073093813
+      },
+      "private": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 0,
+            "losses": 0,
+            "mean_batch_loss": 0.673362135887146,
+            "n": 512,
+            "selected": 501
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.24795633554458618,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.22051139175891876,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "5b2a3b87ada2ffbde9b2671018f26b07988c937757e925959042eefc415da281",
+        "last_loss": 0.2515576183795929,
+        "peak_bytes": 876041728,
+        "seconds": 106.82797131699044
+      },
+      "votes": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.17475612461566925,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.14131517708301544,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.1380145102739334,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "3f8651f37e48b4208a3925608f884a0d730776e005a295c089f54cfab318f88e",
+        "last_loss": 0.2002546191215515,
+        "peak_bytes": 877861888,
+        "seconds": 108.88011938391719
+      }
+    },
+    "17": {
+      "joint": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.15835639834403992,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.11998641490936279,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 0,
+            "mean_batch_loss": 0.1589307337999344,
+            "n": 512,
+            "selected": 506
+          }
+        },
+        "ema_sha": "d270894e7f2184d3dd5c4f3763b73463166e0868cfd7fff9664258d0c7d275fc",
+        "last_loss": 0.19119620323181152,
+        "peak_bytes": 861060608,
+        "seconds": 109.46811375301331
+      },
+      "own": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.21633067727088928,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.19844256341457367,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.20146262645721436,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "f0221a4d6cd6fa9414cdb258919b189427e248e32cfed44d03b14465e36db759",
+        "last_loss": 0.2342384159564972,
+        "peak_bytes": 853232128,
+        "seconds": 106.65217997995205
+      },
+      "ownvotes": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.1615704745054245,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.12603402137756348,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.1194811761379242,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "f68d706de8acda09a623dce3d3a47e6cd698849ad2a8afeb77f1f80eabef41d8",
+        "last_loss": 0.18581250309944153,
+        "peak_bytes": 854910976,
+        "seconds": 108.64506542996969
+      },
+      "private": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.20392301678657532,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.20154006779193878,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.19937610626220703,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "26c250a7d9687088a15f5f59c911d740f2cce9d564234502f54bf3ce4657897c",
+        "last_loss": 0.23737260699272156,
+        "peak_bytes": 876041728,
+        "seconds": 107.24941518192645
+      },
+      "votes": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.17308861017227173,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.1313750296831131,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.13162554800510406,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "ba91c37f1520579d9523e76f2d5226de8f922fbfd5272ef259ef88a7f86ebce6",
+        "last_loss": 0.19469794631004333,
+        "peak_bytes": 877861888,
+        "seconds": 109.0128429000033
+      }
+    },
+    "53": {
+      "joint": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 1,
+            "mean_batch_loss": 0.20517957210540771,
+            "n": 512,
+            "selected": 505
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.139972522854805,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.1322067677974701,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "0c0c5191356b7dfd137c3a0c44d7adea64bcca7228210381830b47b1a5366145",
+        "last_loss": 0.1980149745941162,
+        "peak_bytes": 861060608,
+        "seconds": 109.47171637404244
+      },
+      "own": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 0,
+            "mean_batch_loss": 0.2818085551261902,
+            "n": 512,
+            "selected": 506
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.20091670751571655,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.19470061361789703,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "e9a932d8a17464343d3198c10fa2c640d7ae945632f5c4a7c33b4cd20f671c39",
+        "last_loss": 0.23202167451381683,
+        "peak_bytes": 853232128,
+        "seconds": 106.49746192095336
+      },
+      "ownvotes": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.16718262434005737,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.13610140979290009,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.13450971245765686,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "66785973c6454a3d04ea3e51af269d36216e9628a40fa65e468b43a37b96c1cc",
+        "last_loss": 0.19676251709461212,
+        "peak_bytes": 854910976,
+        "seconds": 108.6125946569955
+      },
+      "private": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.22997567057609558,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.19990181922912598,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.20026898384094238,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "5ced62c4f9d45b882076a55a6993b0114ad8d1838a97d9f27baabf201ad9774d",
+        "last_loss": 0.2426484227180481,
+        "peak_bytes": 876041728,
+        "seconds": 106.97080828796607
+      },
+      "votes": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 1,
+            "mean_batch_loss": 0.22857323288917542,
+            "n": 512,
+            "selected": 505
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.14784619212150574,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.14700178802013397,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "37e6ed52c4e7dcd45338469a7076f1679bb970a4c761b472010b0bb3d3ce23d1",
+        "last_loss": 0.1966782957315445,
+        "peak_bytes": 877861888,
+        "seconds": 109.00772671098821
+      }
+    },
+    "79": {
+      "joint": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.1907188594341278,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.14982327818870544,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.1333206295967102,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "8f909b0e72823ee63f37b6d542891e0d159d1ef49707978e8ca771cc143248a1",
+        "last_loss": 0.20155543088912964,
+        "peak_bytes": 861060608,
+        "seconds": 109.1215849230066
+      },
+      "own": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.3043179214000702,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.2053990364074707,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 0,
+            "mean_batch_loss": 0.2593649923801422,
+            "n": 512,
+            "selected": 506
+          }
+        },
+        "ema_sha": "df81dbcbaffc6b859a0751623b8c47dd4db00dfd0e0b057f90527b043e195a56",
+        "last_loss": 0.22526463866233826,
+        "peak_bytes": 853232128,
+        "seconds": 106.37266185798217
+      },
+      "ownvotes": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 2,
+            "mean_batch_loss": 0.3075614273548126,
+            "n": 512,
+            "selected": 504
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.16093133389949799,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.14131906628608704,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "e40de7efeb98c9303705d3764af6c6e1633f0aaf4e0e9bc2fd9e9eb549e8d246",
+        "last_loss": 0.2066061794757843,
+        "peak_bytes": 854910976,
+        "seconds": 108.30703020398505
+      },
+      "private": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 0,
+            "mean_batch_loss": 0.3075079619884491,
+            "n": 512,
+            "selected": 506
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.204424649477005,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.19813299179077148,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "1c6380fe602e3b549c9b30c6564301480ca1c231be9a93b1af312ea61469721a",
+        "last_loss": 0.23920680582523346,
+        "peak_bytes": 876041728,
+        "seconds": 107.55618303793017
+      },
+      "votes": {
+        "dev": {
+          "3200": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.19524453580379486,
+            "n": 512,
+            "selected": 507
+          },
+          "6400": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.1555858850479126,
+            "n": 512,
+            "selected": 507
+          },
+          "9600": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.13909663259983063,
+            "n": 512,
+            "selected": 507
+          }
+        },
+        "ema_sha": "ffb051636cc4bf8b0dd2afa6d4b1946224bc4d451adc3de81f06033ab6c89300",
+        "last_loss": 0.19938132166862488,
+        "peak_bytes": 877861888,
+        "seconds": 108.84334121202119
+      }
+    }
+  },
+  "sha": "ab0b384a95e8a643996174afc7d7a742b52874ca519e2c50b180fed39bf80c95"
+}
