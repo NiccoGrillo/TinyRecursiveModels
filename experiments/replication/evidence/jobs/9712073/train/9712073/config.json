@@ -1,0 +1,56 @@
+{
+  "arms": [
+    "calibrated",
+    "counts",
+    "combined",
+    "histogram",
+    "patch",
+    "no_energy",
+    "no_counts",
+    "neither"
+  ],
+  "bank": "90af5c665c3519a435eed989103ce7ae3dbf57badfc1f6e326cee8e8c1a384c6",
+  "batch": 12,
+  "clocks": [
+    42,
+    84,
+    168
+  ],
+  "code": {
+    "PLAN.md": "ef8adcafc074b5cd01f67a6e65ab23d26ecc88dca22de55cf228dfe59b059b45",
+    "budget.py": "157b70f7a59a07c187effcb69a7c9d7cde629347418e41971b5018f24e4d9ca5",
+    "challenge.py": "9a6b0bc3c40834e6c39ff620050a5916310ccee60e4c502eefd6250dda9a0a11",
+    "challengers.py": "525e6d02e20e32039af45ef21351ad9c1b07bb56a2a3498ad9a5aa04d8ce2d42",
+    "history.py": "517b6287381c11c5becc0a9c2dd5ebf2d3a403c017f0c950ba0235e36b777d53",
+    "reader.py": "e5b5c48956f4dd7fe3f28959dc1ffb176f58edd80fed1204a2eeae91e0048d96"
+  },
+  "deployment": {
+    "batch": 16,
+    "clock": 42,
+    "lanes": 8,
+    "methods": [
+      "native",
+      "mode",
+      "private",
+      "calibrated",
+      "counts",
+      "combined",
+      "histogram",
+      "patch",
+      "no_energy",
+      "no_counts",
+      "neither"
+    ]
+  },
+  "ema": 0.99,
+  "peak": 0.001,
+  "reference": "ab0b384a95e8a643996174afc7d7a742b52874ca519e2c50b180fed39bf80c95",
+  "seeds": [
+    17,
+    53,
+    79,
+    107
+  ],
+  "steps": 9600,
+  "warm": 150
+}

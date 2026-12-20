@@ -1,0 +1,99 @@
+{
+  "audits": {
+    "9716625": {
+      "estimated_update_hours": 3.0823216227064325,
+      "parameters": 280598,
+      "peak_bytes": 38703305728,
+      "replay": {
+        "action_rms": 0.07206376641988754,
+        "changed_tokens": [
+          20,
+          23
+        ],
+        "displace": 0.09048086404800415,
+        "left": 0.023181127384305,
+        "moved": 1152,
+        "plans": 81,
+        "private": 0.06404388695955276,
+        "reverse": 0.0,
+        "right": 0.02203407697379589,
+        "support": 1152
+      },
+      "seed": 17,
+      "train_groups": [
+        1519,
+        3367,
+        40960
+      ]
+    },
+    "9716921": {
+      "estimated_update_hours": 3.2176968895105853,
+      "parameters": 280598,
+      "peak_bytes": 38703305728,
+      "replay": {
+        "action_rms": 0.03207932040095329,
+        "changed_tokens": [
+          5,
+          3
+        ],
+        "displace": 0.04084109142422676,
+        "left": 0.004360415507107973,
+        "moved": 1152,
+        "plans": 81,
+        "private": 0.020441049709916115,
+        "reverse": 0.0,
+        "right": 0.004571107681840658,
+        "support": 1152
+      },
+      "seed": 53,
+      "train_groups": [
+        1358,
+        3064,
+        40960
+      ]
+    }
+  },
+  "fits": {},
+  "ledger": {
+    "completed_seconds": {
+      "9716625": 48,
+      "9716921": 44
+    },
+    "elapsed_gpu_seconds": 1365,
+    "failed": [],
+    "pending": [
+      {
+        "args": [
+          "9702898",
+          "9716625",
+          "paired"
+        ],
+        "exit_code": "0:0",
+        "job": "9717038",
+        "seconds": 1273,
+        "seed": 17,
+        "stage": "train",
+        "state": "RUNNING"
+      }
+    ]
+  },
+  "missing_fits": [
+    "17/paired",
+    "17/private",
+    "17/single",
+    "53/paired",
+    "53/private",
+    "53/single"
+  ],
+  "nominal_per_fit": {
+    "derivative_replays": 6912000,
+    "layouts_with_replacement": 24000,
+    "native_descents": 10944000,
+    "updates": 6000
+  },
+  "notes": [
+    "Completed fits only. Reserved panels contain 128 initial failures and 128 mixed panels.",
+    "Diagnostic additions are an upper bound over three times as many recipient outputs.",
+    "Timings exclude the separately trained solver, reader and reused cached source records."
+  ]
+}

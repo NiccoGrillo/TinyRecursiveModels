@@ -1,17 +1,17 @@
 {
   "total": {
-    "job_count": 13,
-    "completed": 8,
+    "job_count": 18,
+    "completed": 13,
     "active": [
-      "9707276",
       "9703861",
       "9703863",
       "9707339",
-      "9712073"
+      "9717038",
+      "9717122"
     ],
     "failed": [],
-    "elapsed_gpu_seconds": 52164,
-    "open_reservation_seconds": 103931,
+    "elapsed_gpu_seconds": 71116,
+    "open_reservation_seconds": 72114,
     "peak_running": 5
   },
   "groups": {
@@ -35,13 +35,11 @@
     },
     "marginal_value/evidence": {
       "job_count": 1,
-      "completed": 0,
-      "active": [
-        "9707276"
-      ],
+      "completed": 1,
+      "active": [],
       "failed": [],
-      "elapsed_gpu_seconds": 5998,
-      "open_reservation_seconds": 22802,
+      "elapsed_gpu_seconds": 8137,
+      "open_reservation_seconds": 0,
       "peak_running": 1
     },
     "paired_generation/evidence": {
@@ -53,19 +51,39 @@
         "9707339"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 28459,
-      "open_reservation_seconds": 60309,
+      "elapsed_gpu_seconds": 40003,
+      "open_reservation_seconds": 48765,
       "peak_running": 3
     },
     "replication/evidence": {
       "job_count": 1,
-      "completed": 0,
+      "completed": 1,
+      "active": [],
+      "failed": [],
+      "elapsed_gpu_seconds": 3435,
+      "open_reservation_seconds": 0,
+      "peak_running": 1
+    },
+    "recovery_generator/evidence": {
+      "job_count": 3,
+      "completed": 2,
       "active": [
-        "9712073"
+        "9717038"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 780,
-      "open_reservation_seconds": 20820,
+      "elapsed_gpu_seconds": 1365,
+      "open_reservation_seconds": 18527,
+      "peak_running": 1
+    },
+    "family_transfer/evidence": {
+      "job_count": 2,
+      "completed": 1,
+      "active": [
+        "9717122"
+      ],
+      "failed": [],
+      "elapsed_gpu_seconds": 1249,
+      "open_reservation_seconds": 4822,
       "peak_running": 1
     }
   },

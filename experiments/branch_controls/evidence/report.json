@@ -1,0 +1,1964 @@
+{
+  "broad_pass": false,
+  "elapsed_seconds": 1187.2103286919883,
+  "flags": "e5cf0f8a1ada5aa285428ae3db1ce6329d31a3ec8db77c7420f3fca5a486a6f8",
+  "job": "9712073",
+  "locked": "5abf61982bf1afbf6b1fc8570d95e32f2b0c63f2cc1be8478b56537c10e8b052",
+  "notes": [
+    "Each comparison averages paired differences within a puzzle before resampling.",
+    "Random reports a single-run expectation over three draws. Gains and losses are per draw.",
+    "The two strata have equal weight. Per-stratum intervals resample only within that stratum.",
+    "Null limits mean zero observed variance. Secondary intervals are descriptive.",
+    "Aggregate accuracy is conditional on a generated stress test and one frozen checkpoint.",
+    "Dependency depth assumes ideal concurrency. The recorded GPU timings execute paths serially."
+  ],
+  "overall": {
+    "accuracy": {
+      "alternating": {
+        "pct": 99.566650390625,
+        "solved": 16313
+      },
+      "archive": {
+        "pct": 99.359130859375,
+        "solved": 16279
+      },
+      "hybrid": {
+        "pct": 99.71923828125,
+        "solved": 16338
+      },
+      "random": {
+        "expected_solved": 16302.0,
+        "pct": 99.49951171875
+      },
+      "random0": {
+        "pct": 99.462890625,
+        "solved": 16296
+      },
+      "random1": {
+        "pct": 99.54833984375,
+        "solved": 16310
+      },
+      "random2": {
+        "pct": 99.4873046875,
+        "solved": 16300
+      },
+      "serial16": {
+        "pct": 99.169921875,
+        "solved": 16248
+      },
+      "serial26": {
+        "pct": 99.359130859375,
+        "solved": 16279
+      },
+      "uncertainty": {
+        "pct": 99.615478515625,
+        "solved": 16321
+      },
+      "views": {
+        "pct": 99.59716796875,
+        "solved": 16318
+      }
+    },
+    "availability": {
+      "alternating": {
+        "pct": 99.566650390625,
+        "solved": 16313
+      },
+      "archive": {
+        "pct": 99.359130859375,
+        "solved": 16279
+      },
+      "hybrid": {
+        "pct": 99.749755859375,
+        "solved": 16343
+      },
+      "random": {
+        "expected_solved": 16302.0,
+        "pct": 99.49951171875
+      },
+      "random0": {
+        "pct": 99.462890625,
+        "solved": 16296
+      },
+      "random1": {
+        "pct": 99.54833984375,
+        "solved": 16310
+      },
+      "random2": {
+        "pct": 99.4873046875,
+        "solved": 16300
+      },
+      "serial16": {
+        "pct": 99.169921875,
+        "solved": 16248
+      },
+      "serial26": {
+        "pct": 99.359130859375,
+        "solved": 16279
+      },
+      "uncertainty": {
+        "pct": 99.615478515625,
+        "solved": 16321
+      },
+      "views": {
+        "pct": 99.609375,
+        "solved": 16320
+      }
+    },
+    "availability_contrasts": {
+      "alternating": {
+        "by_trial_pp": [
+          0.048828125
+        ],
+        "change_pp": 0.048828125,
+        "gains": [
+          15
+        ],
+        "high_pp": 0.103759765625,
+        "losses": [
+          7
+        ],
+        "low_pp": -0.006103515625,
+        "positive": false,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "archive": {
+        "by_trial_pp": [
+          0.25634765625
+        ],
+        "change_pp": 0.25634765625,
+        "gains": [
+          48
+        ],
+        "high_pp": 0.347900390625,
+        "losses": [
+          6
+        ],
+        "low_pp": 0.1708984375,
+        "positive": true,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "hybrid": {
+        "by_trial_pp": [
+          -0.13427734375
+        ],
+        "change_pp": -0.13427734375,
+        "gains": [
+          21
+        ],
+        "high_pp": -0.03662109375,
+        "losses": [
+          43
+        ],
+        "low_pp": -0.23193359375,
+        "positive": false,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "random": {
+        "by_trial_pp": [
+          0.152587890625,
+          0.067138671875,
+          0.128173828125
+        ],
+        "change_pp": 0.115966796875,
+        "gains": [
+          37,
+          28,
+          39
+        ],
+        "high_pp": 0.18513997395833331,
+        "losses": [
+          12,
+          17,
+          18
+        ],
+        "low_pp": 0.04882812499999999,
+        "positive": true,
+        "puzzles": 16384,
+        "trials": 3
+      },
+      "serial16": {
+        "by_trial_pp": [
+          0.445556640625
+        ],
+        "change_pp": 0.445556640625,
+        "gains": [
+          74
+        ],
+        "high_pp": 0.54931640625,
+        "losses": [
+          1
+        ],
+        "low_pp": 0.341796875,
+        "positive": true,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "serial26": {
+        "by_trial_pp": [
+          0.25634765625
+        ],
+        "change_pp": 0.25634765625,
+        "gains": [
+          48
+        ],
+        "high_pp": 0.347900390625,
+        "losses": [
+          6
+        ],
+        "low_pp": 0.1708984375,
+        "positive": true,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "views": {
+        "by_trial_pp": [
+          0.006103515625
+        ],
+        "change_pp": 0.006103515625,
+        "gains": [
+          31
+        ],
+        "high_pp": 0.09765625,
+        "losses": [
+          30
+        ],
+        "low_pp": -0.08544921875,
+        "positive": false,
+        "puzzles": 16384,
+        "trials": 1
+      }
+    },
+    "contrasts": {
+      "hybrid-archive": {
+        "by_trial_pp": [
+          0.360107421875
+        ],
+        "change_pp": 0.360107421875,
+        "gains": [
+          73
+        ],
+        "high_pp": 0.469970703125,
+        "losses": [
+          14
+        ],
+        "low_pp": 0.250244140625,
+        "positive": true,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "hybrid-views": {
+        "by_trial_pp": [
+          0.1220703125
+        ],
+        "change_pp": 0.1220703125,
+        "gains": [
+          29
+        ],
+        "high_pp": 0.1953125,
+        "losses": [
+          9
+        ],
+        "low_pp": 0.048828125,
+        "positive": true,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "uncertainty-alternating": {
+        "by_trial_pp": [
+          0.048828125
+        ],
+        "change_pp": 0.048828125,
+        "gains": [
+          15
+        ],
+        "high_pp": 0.103759765625,
+        "losses": [
+          7
+        ],
+        "low_pp": -0.006103515625,
+        "positive": false,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "uncertainty-archive": {
+        "by_trial_pp": [
+          0.25634765625
+        ],
+        "change_pp": 0.25634765625,
+        "gains": [
+          48
+        ],
+        "high_pp": 0.347900390625,
+        "losses": [
+          6
+        ],
+        "low_pp": 0.1708984375,
+        "positive": true,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "uncertainty-hybrid": {
+        "by_trial_pp": [
+          -0.103759765625
+        ],
+        "change_pp": -0.103759765625,
+        "gains": [
+          25
+        ],
+        "high_pp": -0.006103515625,
+        "losses": [
+          42
+        ],
+        "low_pp": -0.201416015625,
+        "positive": false,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "uncertainty-random": {
+        "by_trial_pp": [
+          0.152587890625,
+          0.067138671875,
+          0.128173828125
+        ],
+        "change_pp": 0.115966796875,
+        "gains": [
+          37,
+          28,
+          39
+        ],
+        "high_pp": 0.18513997395833331,
+        "losses": [
+          12,
+          17,
+          18
+        ],
+        "low_pp": 0.04882812499999999,
+        "positive": true,
+        "puzzles": 16384,
+        "trials": 3
+      },
+      "uncertainty-serial16": {
+        "by_trial_pp": [
+          0.445556640625
+        ],
+        "change_pp": 0.445556640625,
+        "gains": [
+          74
+        ],
+        "high_pp": 0.54931640625,
+        "losses": [
+          1
+        ],
+        "low_pp": 0.341796875,
+        "positive": true,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "uncertainty-serial26": {
+        "by_trial_pp": [
+          0.25634765625
+        ],
+        "change_pp": 0.25634765625,
+        "gains": [
+          48
+        ],
+        "high_pp": 0.347900390625,
+        "losses": [
+          6
+        ],
+        "low_pp": 0.1708984375,
+        "positive": true,
+        "puzzles": 16384,
+        "trials": 1
+      },
+      "uncertainty-views": {
+        "by_trial_pp": [
+          0.018310546875
+        ],
+        "change_pp": 0.018310546875,
+        "gains": [
+          33
+        ],
+        "high_pp": 0.115966796875,
+        "losses": [
+          30
+        ],
+        "low_pp": -0.079345703125,
+        "positive": false,
+        "puzzles": 16384,
+        "trials": 1
+      }
+    },
+    "diagnostics": {
+      "alternating": {
+        "correct_by_candidate": [
+          16045,
+          16153,
+          16137,
+          16193,
+          16184,
+          16231,
+          16209,
+          16239,
+          16233,
+          16257,
+          16248
+        ],
+        "different": 330,
+        "diverse_failures": 62,
+        "missed_correct": 0,
+        "mixed": 268
+      },
+      "archive": {
+        "correct_by_candidate": [
+          7204,
+          14260,
+          15399,
+          15766,
+          15938,
+          16045,
+          16102,
+          16137,
+          16162,
+          16184,
+          16202,
+          16209,
+          16222,
+          16233,
+          16239,
+          16248,
+          16252,
+          16257,
+          16260,
+          16265,
+          16268,
+          16273,
+          16274,
+          16277,
+          16279,
+          16279
+        ],
+        "different": 9180,
+        "diverse_failures": 105,
+        "missed_correct": 0,
+        "mixed": 9075
+      },
+      "hybrid": {
+        "correct_by_candidate": [
+          16162,
+          16205,
+          16215,
+          16152,
+          16212,
+          16206
+        ],
+        "different": 367,
+        "diverse_failures": 41,
+        "missed_correct": 5,
+        "mixed": 326
+      },
+      "random0": {
+        "correct_by_candidate": [
+          16045,
+          16149,
+          16137,
+          16184,
+          16222,
+          16223,
+          16233,
+          16254,
+          16254
+        ],
+        "different": 330,
+        "diverse_failures": 79,
+        "missed_correct": 0,
+        "mixed": 251
+      },
+      "random1": {
+        "correct_by_candidate": [
+          16045,
+          16158,
+          16139,
+          16184,
+          16230,
+          16224,
+          16233,
+          16257,
+          16257
+        ],
+        "different": 330,
+        "diverse_failures": 65,
+        "missed_correct": 0,
+        "mixed": 265
+      },
+      "random2": {
+        "correct_by_candidate": [
+          16045,
+          16140,
+          16140,
+          16184,
+          16228,
+          16228,
+          16233,
+          16255,
+          16250
+        ],
+        "different": 330,
+        "diverse_failures": 75,
+        "missed_correct": 0,
+        "mixed": 255
+      },
+      "serial16": {
+        "correct_by_candidate": [
+          16248
+        ],
+        "different": 0,
+        "diverse_failures": 0,
+        "missed_correct": 0,
+        "mixed": 0
+      },
+      "serial26": {
+        "correct_by_candidate": [
+          16279
+        ],
+        "different": 0,
+        "diverse_failures": 0,
+        "missed_correct": 0,
+        "mixed": 0
+      },
+      "uncertainty": {
+        "correct_by_candidate": [
+          16045,
+          16153,
+          16149,
+          16184,
+          16231,
+          16230,
+          16233,
+          16257,
+          16259
+        ],
+        "different": 330,
+        "diverse_failures": 54,
+        "missed_correct": 0,
+        "mixed": 276
+      },
+      "views": {
+        "correct_by_candidate": [
+          7204,
+          14260,
+          15399,
+          15766,
+          15938,
+          16045,
+          16102,
+          16137,
+          16162,
+          16184,
+          16202,
+          16209,
+          16222,
+          7300,
+          14205,
+          15317,
+          15749,
+          15926,
+          16021,
+          16083,
+          16125,
+          16152,
+          16172,
+          16183,
+          16196,
+          16204
+        ],
+        "different": 10874,
+        "diverse_failures": 64,
+        "missed_correct": 2,
+        "mixed": 10810
+      }
+    },
+    "halt": {
+      "alternating": {
+        "pct": 99.566650390625,
+        "solved": 16313
+      },
+      "archive": {
+        "pct": 99.359130859375,
+        "solved": 16279
+      },
+      "hybrid": {
+        "pct": 99.69482421875,
+        "solved": 16334
+      },
+      "random": {
+        "expected_solved": 16302.0,
+        "pct": 99.49951171875
+      },
+      "random0": {
+        "pct": 99.462890625,
+        "solved": 16296
+      },
+      "random1": {
+        "pct": 99.54833984375,
+        "solved": 16310
+      },
+      "random2": {
+        "pct": 99.4873046875,
+        "solved": 16300
+      },
+      "serial16": {
+        "pct": 99.169921875,
+        "solved": 16248
+      },
+      "serial26": {
+        "pct": 99.359130859375,
+        "solved": 16279
+      },
+      "uncertainty": {
+        "pct": 99.615478515625,
+        "solved": 16321
+      },
+      "views": {
+        "pct": 99.591064453125,
+        "solved": 16317
+      }
+    },
+    "n": 16384,
+    "new_over_serial": {
+      "both": 12,
+      "one_grid": 33,
+      "parent_available": 0,
+      "second_only": 16,
+      "top_only": 20,
+      "total": 48
+    }
+  },
+  "primary_pass": true,
+  "raw_eval_seconds": 1122.901368090068,
+  "setup_seconds": 60.82181094808038,
+  "strata": {
+    "high_search24": {
+      "accuracy": {
+        "alternating": {
+          "pct": 99.32861328125,
+          "solved": 8137
+        },
+        "archive": {
+          "pct": 99.01123046875,
+          "solved": 8111
+        },
+        "hybrid": {
+          "pct": 99.51171875,
+          "solved": 8152
+        },
+        "random": {
+          "expected_solved": 8130.0,
+          "pct": 99.2431640625
+        },
+        "random0": {
+          "pct": 99.18212890625,
+          "solved": 8125
+        },
+        "random1": {
+          "pct": 99.31640625,
+          "solved": 8136
+        },
+        "random2": {
+          "pct": 99.23095703125,
+          "solved": 8129
+        },
+        "serial16": {
+          "pct": 98.74267578125,
+          "solved": 8089
+        },
+        "serial26": {
+          "pct": 99.01123046875,
+          "solved": 8111
+        },
+        "uncertainty": {
+          "pct": 99.42626953125,
+          "solved": 8145
+        },
+        "views": {
+          "pct": 99.365234375,
+          "solved": 8140
+        }
+      },
+      "availability": {
+        "alternating": {
+          "pct": 99.32861328125,
+          "solved": 8137
+        },
+        "archive": {
+          "pct": 99.01123046875,
+          "solved": 8111
+        },
+        "hybrid": {
+          "pct": 99.54833984375,
+          "solved": 8155
+        },
+        "random": {
+          "expected_solved": 8130.0,
+          "pct": 99.2431640625
+        },
+        "random0": {
+          "pct": 99.18212890625,
+          "solved": 8125
+        },
+        "random1": {
+          "pct": 99.31640625,
+          "solved": 8136
+        },
+        "random2": {
+          "pct": 99.23095703125,
+          "solved": 8129
+        },
+        "serial16": {
+          "pct": 98.74267578125,
+          "solved": 8089
+        },
+        "serial26": {
+          "pct": 99.01123046875,
+          "solved": 8111
+        },
+        "uncertainty": {
+          "pct": 99.42626953125,
+          "solved": 8145
+        },
+        "views": {
+          "pct": 99.3896484375,
+          "solved": 8142
+        }
+      },
+      "availability_contrasts": {
+        "alternating": {
+          "by_trial_pp": [
+            0.09765625
+          ],
+          "change_pp": 0.09765625,
+          "gains": [
+            13
+          ],
+          "high_pp": 0.1953125,
+          "losses": [
+            5
+          ],
+          "low_pp": 0.0,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "archive": {
+          "by_trial_pp": [
+            0.4150390625
+          ],
+          "change_pp": 0.4150390625,
+          "gains": [
+            40
+          ],
+          "high_pp": 0.5859375,
+          "losses": [
+            6
+          ],
+          "low_pp": 0.25634765625,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "hybrid": {
+          "by_trial_pp": [
+            -0.1220703125
+          ],
+          "change_pp": -0.1220703125,
+          "gains": [
+            20
+          ],
+          "high_pp": 0.03662109375,
+          "losses": [
+            30
+          ],
+          "low_pp": -0.29296875,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "random": {
+          "by_trial_pp": [
+            0.244140625,
+            0.10986328125,
+            0.1953125
+          ],
+          "change_pp": 0.18310546875,
+          "gains": [
+            30,
+            24,
+            31
+          ],
+          "high_pp": 0.3133138020833333,
+          "losses": [
+            10,
+            15,
+            15
+          ],
+          "low_pp": 0.05696614583333333,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 3
+        },
+        "serial16": {
+          "by_trial_pp": [
+            0.68359375
+          ],
+          "change_pp": 0.68359375,
+          "gains": [
+            57
+          ],
+          "high_pp": 0.86669921875,
+          "losses": [
+            1
+          ],
+          "low_pp": 0.5123901367187502,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "serial26": {
+          "by_trial_pp": [
+            0.4150390625
+          ],
+          "change_pp": 0.4150390625,
+          "gains": [
+            40
+          ],
+          "high_pp": 0.5859375,
+          "losses": [
+            6
+          ],
+          "low_pp": 0.25634765625,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "views": {
+          "by_trial_pp": [
+            0.03662109375
+          ],
+          "change_pp": 0.03662109375,
+          "gains": [
+            25
+          ],
+          "high_pp": 0.1953125,
+          "losses": [
+            22
+          ],
+          "low_pp": -0.1220703125,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        }
+      },
+      "contrasts": {
+        "hybrid-archive": {
+          "by_trial_pp": [
+            0.50048828125
+          ],
+          "change_pp": 0.50048828125,
+          "gains": [
+            52
+          ],
+          "high_pp": 0.69580078125,
+          "losses": [
+            11
+          ],
+          "low_pp": 0.3173828125,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "hybrid-views": {
+          "by_trial_pp": [
+            0.146484375
+          ],
+          "change_pp": 0.146484375,
+          "gains": [
+            19
+          ],
+          "high_pp": 0.2685546875,
+          "losses": [
+            7
+          ],
+          "low_pp": 0.0244140625,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-alternating": {
+          "by_trial_pp": [
+            0.09765625
+          ],
+          "change_pp": 0.09765625,
+          "gains": [
+            13
+          ],
+          "high_pp": 0.1953125,
+          "losses": [
+            5
+          ],
+          "low_pp": 0.0,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-archive": {
+          "by_trial_pp": [
+            0.4150390625
+          ],
+          "change_pp": 0.4150390625,
+          "gains": [
+            40
+          ],
+          "high_pp": 0.5859375,
+          "losses": [
+            6
+          ],
+          "low_pp": 0.25634765625,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-hybrid": {
+          "by_trial_pp": [
+            -0.08544921875
+          ],
+          "change_pp": -0.08544921875,
+          "gains": [
+            22
+          ],
+          "high_pp": 0.08544921875,
+          "losses": [
+            29
+          ],
+          "low_pp": -0.25634765625,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-random": {
+          "by_trial_pp": [
+            0.244140625,
+            0.10986328125,
+            0.1953125
+          ],
+          "change_pp": 0.18310546875,
+          "gains": [
+            30,
+            24,
+            31
+          ],
+          "high_pp": 0.3133138020833333,
+          "losses": [
+            10,
+            15,
+            15
+          ],
+          "low_pp": 0.05696614583333333,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 3
+        },
+        "uncertainty-serial16": {
+          "by_trial_pp": [
+            0.68359375
+          ],
+          "change_pp": 0.68359375,
+          "gains": [
+            57
+          ],
+          "high_pp": 0.86669921875,
+          "losses": [
+            1
+          ],
+          "low_pp": 0.5123901367187502,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-serial26": {
+          "by_trial_pp": [
+            0.4150390625
+          ],
+          "change_pp": 0.4150390625,
+          "gains": [
+            40
+          ],
+          "high_pp": 0.5859375,
+          "losses": [
+            6
+          ],
+          "low_pp": 0.25634765625,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-views": {
+          "by_trial_pp": [
+            0.06103515625
+          ],
+          "change_pp": 0.06103515625,
+          "gains": [
+            27
+          ],
+          "high_pp": 0.2197265625,
+          "losses": [
+            22
+          ],
+          "low_pp": -0.10986328125,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        }
+      },
+      "diagnostics": {
+        "alternating": {
+          "correct_by_candidate": [
+            7938,
+            8015,
+            8006,
+            8044,
+            8041,
+            8078,
+            8062,
+            8084,
+            8080,
+            8099,
+            8089
+          ],
+          "different": 248,
+          "diverse_failures": 49,
+          "missed_correct": 0,
+          "mixed": 199
+        },
+        "archive": {
+          "correct_by_candidate": [
+            2293,
+            6690,
+            7468,
+            7739,
+            7861,
+            7938,
+            7979,
+            8006,
+            8024,
+            8041,
+            8057,
+            8062,
+            8072,
+            8080,
+            8085,
+            8089,
+            8092,
+            8095,
+            8098,
+            8101,
+            8104,
+            8107,
+            8108,
+            8109,
+            8111,
+            8111
+          ],
+          "different": 5899,
+          "diverse_failures": 81,
+          "missed_correct": 0,
+          "mixed": 5818
+        },
+        "hybrid": {
+          "correct_by_candidate": [
+            8024,
+            8056,
+            8064,
+            8008,
+            8053,
+            8048
+          ],
+          "different": 285,
+          "diverse_failures": 37,
+          "missed_correct": 3,
+          "mixed": 248
+        },
+        "random0": {
+          "correct_by_candidate": [
+            7938,
+            8015,
+            8006,
+            8041,
+            8069,
+            8070,
+            8080,
+            8094,
+            8096
+          ],
+          "different": 248,
+          "diverse_failures": 61,
+          "missed_correct": 0,
+          "mixed": 187
+        },
+        "random1": {
+          "correct_by_candidate": [
+            7938,
+            8021,
+            8007,
+            8041,
+            8079,
+            8072,
+            8080,
+            8099,
+            8094
+          ],
+          "different": 248,
+          "diverse_failures": 50,
+          "missed_correct": 0,
+          "mixed": 198
+        },
+        "random2": {
+          "correct_by_candidate": [
+            7938,
+            8005,
+            8009,
+            8041,
+            8076,
+            8078,
+            8080,
+            8098,
+            8089
+          ],
+          "different": 248,
+          "diverse_failures": 57,
+          "missed_correct": 0,
+          "mixed": 191
+        },
+        "serial16": {
+          "correct_by_candidate": [
+            8089
+          ],
+          "different": 0,
+          "diverse_failures": 0,
+          "missed_correct": 0,
+          "mixed": 0
+        },
+        "serial26": {
+          "correct_by_candidate": [
+            8111
+          ],
+          "different": 0,
+          "diverse_failures": 0,
+          "missed_correct": 0,
+          "mixed": 0
+        },
+        "uncertainty": {
+          "correct_by_candidate": [
+            7938,
+            8015,
+            8015,
+            8041,
+            8078,
+            8075,
+            8080,
+            8099,
+            8098
+          ],
+          "different": 248,
+          "diverse_failures": 41,
+          "missed_correct": 0,
+          "mixed": 207
+        },
+        "views": {
+          "correct_by_candidate": [
+            2293,
+            6690,
+            7468,
+            7739,
+            7861,
+            7938,
+            7979,
+            8006,
+            8024,
+            8041,
+            8057,
+            8062,
+            8072,
+            2377,
+            6662,
+            7418,
+            7716,
+            7848,
+            7917,
+            7956,
+            7990,
+            8008,
+            8025,
+            8035,
+            8046,
+            8052
+          ],
+          "different": 6757,
+          "diverse_failures": 50,
+          "missed_correct": 2,
+          "mixed": 6707
+        }
+      },
+      "halt": {
+        "alternating": {
+          "pct": 99.32861328125,
+          "solved": 8137
+        },
+        "archive": {
+          "pct": 99.01123046875,
+          "solved": 8111
+        },
+        "hybrid": {
+          "pct": 99.4873046875,
+          "solved": 8150
+        },
+        "random": {
+          "expected_solved": 8130.0,
+          "pct": 99.2431640625
+        },
+        "random0": {
+          "pct": 99.18212890625,
+          "solved": 8125
+        },
+        "random1": {
+          "pct": 99.31640625,
+          "solved": 8136
+        },
+        "random2": {
+          "pct": 99.23095703125,
+          "solved": 8129
+        },
+        "serial16": {
+          "pct": 98.74267578125,
+          "solved": 8089
+        },
+        "serial26": {
+          "pct": 99.01123046875,
+          "solved": 8111
+        },
+        "uncertainty": {
+          "pct": 99.42626953125,
+          "solved": 8145
+        },
+        "views": {
+          "pct": 99.37744140625,
+          "solved": 8141
+        }
+      },
+      "n": 8192,
+      "new_over_serial": {
+        "both": 9,
+        "one_grid": 28,
+        "parent_available": 0,
+        "second_only": 13,
+        "top_only": 18,
+        "total": 40
+      }
+    },
+    "random26": {
+      "accuracy": {
+        "alternating": {
+          "pct": 99.8046875,
+          "solved": 8176
+        },
+        "archive": {
+          "pct": 99.70703125,
+          "solved": 8168
+        },
+        "hybrid": {
+          "pct": 99.9267578125,
+          "solved": 8186
+        },
+        "random": {
+          "expected_solved": 8172.0,
+          "pct": 99.755859375
+        },
+        "random0": {
+          "pct": 99.74365234375,
+          "solved": 8171
+        },
+        "random1": {
+          "pct": 99.7802734375,
+          "solved": 8174
+        },
+        "random2": {
+          "pct": 99.74365234375,
+          "solved": 8171
+        },
+        "serial16": {
+          "pct": 99.59716796875,
+          "solved": 8159
+        },
+        "serial26": {
+          "pct": 99.70703125,
+          "solved": 8168
+        },
+        "uncertainty": {
+          "pct": 99.8046875,
+          "solved": 8176
+        },
+        "views": {
+          "pct": 99.8291015625,
+          "solved": 8178
+        }
+      },
+      "availability": {
+        "alternating": {
+          "pct": 99.8046875,
+          "solved": 8176
+        },
+        "archive": {
+          "pct": 99.70703125,
+          "solved": 8168
+        },
+        "hybrid": {
+          "pct": 99.951171875,
+          "solved": 8188
+        },
+        "random": {
+          "expected_solved": 8172.0,
+          "pct": 99.755859375
+        },
+        "random0": {
+          "pct": 99.74365234375,
+          "solved": 8171
+        },
+        "random1": {
+          "pct": 99.7802734375,
+          "solved": 8174
+        },
+        "random2": {
+          "pct": 99.74365234375,
+          "solved": 8171
+        },
+        "serial16": {
+          "pct": 99.59716796875,
+          "solved": 8159
+        },
+        "serial26": {
+          "pct": 99.70703125,
+          "solved": 8168
+        },
+        "uncertainty": {
+          "pct": 99.8046875,
+          "solved": 8176
+        },
+        "views": {
+          "pct": 99.8291015625,
+          "solved": 8178
+        }
+      },
+      "availability_contrasts": {
+        "alternating": {
+          "by_trial_pp": [
+            0.0
+          ],
+          "change_pp": 0.0,
+          "gains": [
+            2
+          ],
+          "high_pp": 0.048828125,
+          "losses": [
+            2
+          ],
+          "low_pp": -0.048828125,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "archive": {
+          "by_trial_pp": [
+            0.09765625
+          ],
+          "change_pp": 0.09765625,
+          "gains": [
+            8
+          ],
+          "high_pp": 0.1708984375,
+          "losses": [
+            0
+          ],
+          "low_pp": 0.03662109375,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "hybrid": {
+          "by_trial_pp": [
+            -0.146484375
+          ],
+          "change_pp": -0.146484375,
+          "gains": [
+            1
+          ],
+          "high_pp": -0.06103515625,
+          "losses": [
+            13
+          ],
+          "low_pp": -0.244140625,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "random": {
+          "by_trial_pp": [
+            0.06103515625,
+            0.0244140625,
+            0.06103515625
+          ],
+          "change_pp": 0.04882812499999999,
+          "gains": [
+            7,
+            4,
+            8
+          ],
+          "high_pp": 0.10172526041666666,
+          "losses": [
+            2,
+            2,
+            3
+          ],
+          "low_pp": 1.3552527156068805e-18,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 3
+        },
+        "serial16": {
+          "by_trial_pp": [
+            0.20751953125
+          ],
+          "change_pp": 0.20751953125,
+          "gains": [
+            17
+          ],
+          "high_pp": 0.3173828125,
+          "losses": [
+            0
+          ],
+          "low_pp": 0.10986328125,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "serial26": {
+          "by_trial_pp": [
+            0.09765625
+          ],
+          "change_pp": 0.09765625,
+          "gains": [
+            8
+          ],
+          "high_pp": 0.1708984375,
+          "losses": [
+            0
+          ],
+          "low_pp": 0.03662109375,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "views": {
+          "by_trial_pp": [
+            -0.0244140625
+          ],
+          "change_pp": -0.0244140625,
+          "gains": [
+            6
+          ],
+          "high_pp": 0.06103515625,
+          "losses": [
+            8
+          ],
+          "low_pp": -0.10986328125,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        }
+      },
+      "contrasts": {
+        "hybrid-archive": {
+          "by_trial_pp": [
+            0.2197265625
+          ],
+          "change_pp": 0.2197265625,
+          "gains": [
+            21
+          ],
+          "high_pp": 0.341796875,
+          "losses": [
+            3
+          ],
+          "low_pp": 0.10986328125,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "hybrid-views": {
+          "by_trial_pp": [
+            0.09765625
+          ],
+          "change_pp": 0.09765625,
+          "gains": [
+            10
+          ],
+          "high_pp": 0.18310546875,
+          "losses": [
+            2
+          ],
+          "low_pp": 0.01220703125,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-alternating": {
+          "by_trial_pp": [
+            0.0
+          ],
+          "change_pp": 0.0,
+          "gains": [
+            2
+          ],
+          "high_pp": 0.048828125,
+          "losses": [
+            2
+          ],
+          "low_pp": -0.048828125,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-archive": {
+          "by_trial_pp": [
+            0.09765625
+          ],
+          "change_pp": 0.09765625,
+          "gains": [
+            8
+          ],
+          "high_pp": 0.1708984375,
+          "losses": [
+            0
+          ],
+          "low_pp": 0.03662109375,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-hybrid": {
+          "by_trial_pp": [
+            -0.1220703125
+          ],
+          "change_pp": -0.1220703125,
+          "gains": [
+            3
+          ],
+          "high_pp": -0.03662109375,
+          "losses": [
+            13
+          ],
+          "low_pp": -0.2197265625,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-random": {
+          "by_trial_pp": [
+            0.06103515625,
+            0.0244140625,
+            0.06103515625
+          ],
+          "change_pp": 0.04882812499999999,
+          "gains": [
+            7,
+            4,
+            8
+          ],
+          "high_pp": 0.10172526041666666,
+          "losses": [
+            2,
+            2,
+            3
+          ],
+          "low_pp": 1.3552527156068805e-18,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 3
+        },
+        "uncertainty-serial16": {
+          "by_trial_pp": [
+            0.20751953125
+          ],
+          "change_pp": 0.20751953125,
+          "gains": [
+            17
+          ],
+          "high_pp": 0.3173828125,
+          "losses": [
+            0
+          ],
+          "low_pp": 0.10986328125,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-serial26": {
+          "by_trial_pp": [
+            0.09765625
+          ],
+          "change_pp": 0.09765625,
+          "gains": [
+            8
+          ],
+          "high_pp": 0.1708984375,
+          "losses": [
+            0
+          ],
+          "low_pp": 0.03662109375,
+          "positive": true,
+          "puzzles": 8192,
+          "trials": 1
+        },
+        "uncertainty-views": {
+          "by_trial_pp": [
+            -0.0244140625
+          ],
+          "change_pp": -0.0244140625,
+          "gains": [
+            6
+          ],
+          "high_pp": 0.06103515625,
+          "losses": [
+            8
+          ],
+          "low_pp": -0.10986328125,
+          "positive": false,
+          "puzzles": 8192,
+          "trials": 1
+        }
+      },
+      "diagnostics": {
+        "alternating": {
+          "correct_by_candidate": [
+            8107,
+            8138,
+            8131,
+            8149,
+            8143,
+            8153,
+            8147,
+            8155,
+            8153,
+            8158,
+            8159
+          ],
+          "different": 82,
+          "diverse_failures": 13,
+          "missed_correct": 0,
+          "mixed": 69
+        },
+        "archive": {
+          "correct_by_candidate": [
+            4911,
+            7570,
+            7931,
+            8027,
+            8077,
+            8107,
+            8123,
+            8131,
+            8138,
+            8143,
+            8145,
+            8147,
+            8150,
+            8153,
+            8154,
+            8159,
+            8160,
+            8162,
+            8162,
+            8164,
+            8164,
+            8166,
+            8166,
+            8168,
+            8168,
+            8168
+          ],
+          "different": 3281,
+          "diverse_failures": 24,
+          "missed_correct": 0,
+          "mixed": 3257
+        },
+        "hybrid": {
+          "correct_by_candidate": [
+            8138,
+            8149,
+            8151,
+            8144,
+            8159,
+            8158
+          ],
+          "different": 82,
+          "diverse_failures": 4,
+          "missed_correct": 2,
+          "mixed": 78
+        },
+        "random0": {
+          "correct_by_candidate": [
+            8107,
+            8134,
+            8131,
+            8143,
+            8153,
+            8153,
+            8153,
+            8160,
+            8158
+          ],
+          "different": 82,
+          "diverse_failures": 18,
+          "missed_correct": 0,
+          "mixed": 64
+        },
+        "random1": {
+          "correct_by_candidate": [
+            8107,
+            8137,
+            8132,
+            8143,
+            8151,
+            8152,
+            8153,
+            8158,
+            8163
+          ],
+          "different": 82,
+          "diverse_failures": 15,
+          "missed_correct": 0,
+          "mixed": 67
+        },
+        "random2": {
+          "correct_by_candidate": [
+            8107,
+            8135,
+            8131,
+            8143,
+            8152,
+            8150,
+            8153,
+            8157,
+            8161
+          ],
+          "different": 82,
+          "diverse_failures": 18,
+          "missed_correct": 0,
+          "mixed": 64
+        },
+        "serial16": {
+          "correct_by_candidate": [
+            8159
+          ],
+          "different": 0,
+          "diverse_failures": 0,
+          "missed_correct": 0,
+          "mixed": 0
+        },
+        "serial26": {
+          "correct_by_candidate": [
+            8168
+          ],
+          "different": 0,
+          "diverse_failures": 0,
+          "missed_correct": 0,
+          "mixed": 0
+        },
+        "uncertainty": {
+          "correct_by_candidate": [
+            8107,
+            8138,
+            8134,
+            8143,
+            8153,
+            8155,
+            8153,
+            8158,
+            8161
+          ],
+          "different": 82,
+          "diverse_failures": 13,
+          "missed_correct": 0,
+          "mixed": 69
+        },
+        "views": {
+          "correct_by_candidate": [
+            4911,
+            7570,
+            7931,
+            8027,
+            8077,
+            8107,
+            8123,
+            8131,
+            8138,
+            8143,
+            8145,
+            8147,
+            8150,
+            4923,
+            7543,
+            7899,
+            8033,
+            8078,
+            8104,
+            8127,
+            8135,
+            8144,
+            8147,
+            8148,
+            8150,
+            8152
+          ],
+          "different": 4117,
+          "diverse_failures": 14,
+          "missed_correct": 0,
+          "mixed": 4103
+        }
+      },
+      "halt": {
+        "alternating": {
+          "pct": 99.8046875,
+          "solved": 8176
+        },
+        "archive": {
+          "pct": 99.70703125,
+          "solved": 8168
+        },
+        "hybrid": {
+          "pct": 99.90234375,
+          "solved": 8184
+        },
+        "random": {
+          "expected_solved": 8172.0,
+          "pct": 99.755859375
+        },
+        "random0": {
+          "pct": 99.74365234375,
+          "solved": 8171
+        },
+        "random1": {
+          "pct": 99.7802734375,
+          "solved": 8174
+        },
+        "random2": {
+          "pct": 99.74365234375,
+          "solved": 8171
+        },
+        "serial16": {
+          "pct": 99.59716796875,
+          "solved": 8159
+        },
+        "serial26": {
+          "pct": 99.70703125,
+          "solved": 8168
+        },
+        "uncertainty": {
+          "pct": 99.8046875,
+          "solved": 8176
+        },
+        "views": {
+          "pct": 99.8046875,
+          "solved": 8176
+        }
+      },
+      "n": 8192,
+      "new_over_serial": {
+        "both": 3,
+        "one_grid": 5,
+        "parent_available": 0,
+        "second_only": 3,
+        "top_only": 2,
+        "total": 8
+      }
+    }
+  },
+  "timing": {
+    "alternating": {
+      "boards_per_second": 116.72997391942461,
+      "candidates": 11,
+      "ms_per_board": 8.566779948826783,
+      "peak_extra_bytes": 193339392,
+      "serial_dependency": 16,
+      "updates": 26
+    },
+    "archive": {
+      "boards_per_second": 116.25061171047456,
+      "candidates": 26,
+      "ms_per_board": 8.602105273136354,
+      "peak_extra_bytes": 180310528,
+      "serial_dependency": 26,
+      "updates": 26
+    },
+    "hybrid": {
+      "boards_per_second": 116.65853257259622,
+      "candidates": 6,
+      "ms_per_board": 8.57202622000841,
+      "peak_extra_bytes": 192355328,
+      "serial_dependency": 11,
+      "updates": 26
+    },
+    "random0": {
+      "boards_per_second": 116.85294982157299,
+      "candidates": 9,
+      "ms_per_board": 8.557764280036887,
+      "peak_extra_bytes": 193170432,
+      "serial_dependency": 16,
+      "updates": 26
+    },
+    "serial16": {
+      "boards_per_second": 190.38726112086462,
+      "candidates": 1,
+      "ms_per_board": 5.252452260265272,
+      "peak_extra_bytes": 179923456,
+      "serial_dependency": 16,
+      "updates": 16
+    },
+    "serial26": {
+      "boards_per_second": 117.2050160670404,
+      "candidates": 1,
+      "ms_per_board": 8.532058042874269,
+      "peak_extra_bytes": 179923456,
+      "serial_dependency": 26,
+      "updates": 26
+    },
+    "uncertainty": {
+      "boards_per_second": 116.8685780678982,
+      "candidates": 9,
+      "ms_per_board": 8.556619893321718,
+      "peak_extra_bytes": 193170432,
+      "serial_dependency": 16,
+      "updates": 26
+    },
+    "views": {
+      "boards_per_second": 116.09599663641839,
+      "candidates": 26,
+      "ms_per_board": 8.613561440294385,
+      "peak_extra_bytes": 180361216,
+      "serial_dependency": 13,
+      "updates": 26
+    }
+  }
+}

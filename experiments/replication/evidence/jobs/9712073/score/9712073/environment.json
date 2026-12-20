@@ -1,0 +1,10 @@
+{
+  "cuda": "12.9",
+  "gpu": "NVIDIA GH200 120GB",
+  "job": "9712073",
+  "numpy": "1.26.4",
+  "precision": "bf16 autocast, high FP32 matmul",
+  "python": "3.12.3",
+  "seed": 92451,
+  "torch": "2.8.0a0+5228986c39.nv25.05"
+}

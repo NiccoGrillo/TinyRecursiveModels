@@ -1,0 +1,90 @@
+{
+  "config": {
+    "arms": [
+      "calibrated",
+      "counts",
+      "combined",
+      "histogram",
+      "patch",
+      "no_energy",
+      "no_counts",
+      "neither"
+    ],
+    "bank": "90af5c665c3519a435eed989103ce7ae3dbf57badfc1f6e326cee8e8c1a384c6",
+    "batch": 12,
+    "clocks": [
+      42,
+      84,
+      168
+    ],
+    "code": {
+      "PLAN.md": "ef8adcafc074b5cd01f67a6e65ab23d26ecc88dca22de55cf228dfe59b059b45",
+      "budget.py": "157b70f7a59a07c187effcb69a7c9d7cde629347418e41971b5018f24e4d9ca5",
+      "challenge.py": "9a6b0bc3c40834e6c39ff620050a5916310ccee60e4c502eefd6250dda9a0a11",
+      "challengers.py": "525e6d02e20e32039af45ef21351ad9c1b07bb56a2a3498ad9a5aa04d8ce2d42",
+      "history.py": "517b6287381c11c5becc0a9c2dd5ebf2d3a403c017f0c950ba0235e36b777d53",
+      "reader.py": "e5b5c48956f4dd7fe3f28959dc1ffb176f58edd80fed1204a2eeae91e0048d96"
+    },
+    "deployment": {
+      "batch": 16,
+      "clock": 42,
+      "lanes": 8,
+      "methods": [
+        "native",
+        "mode",
+        "private",
+        "calibrated",
+        "counts",
+        "combined",
+        "histogram",
+        "patch",
+        "no_energy",
+        "no_counts",
+        "neither"
+      ]
+    },
+    "ema": 0.99,
+    "peak": 0.001,
+    "reference": "ab0b384a95e8a643996174afc7d7a742b52874ca519e2c50b180fed39bf80c95",
+    "seeds": [
+      17,
+      53,
+      79,
+      107
+    ],
+    "steps": 9600,
+    "warm": 150
+  },
+  "fit_sha": "af51bc3a5180b76cea9e2d5418d58dcbcca3add3792156210c6950642a27cc6b",
+  "job": "9712073",
+  "rows": {
+    "9685004": {
+      "choices_sha": "0731b1d98ad47810a647a46979dd0d8bce9d31706b3a954c534a4a26cd9326fa",
+      "part": "first",
+      "seconds": 26.89423751702998,
+      "seed": 17,
+      "shard_sha": "c3f957e70873355e84964101cb94dba43181193c4ad8391083a0a790b0bba32c"
+    },
+    "9685343": {
+      "choices_sha": "9848e8f2224f36de64c57663a25898d365de0a95fa7e196fff475fe4d9441cd8",
+      "part": "first",
+      "seconds": 26.082700717961416,
+      "seed": 53,
+      "shard_sha": "129ba7eb339dfc07cb9f8c49ee49cb4de424e7869a236dd0095385ffb74525f6"
+    },
+    "9685349": {
+      "choices_sha": "262aa3a900ab1604278485f335363a599516a0931737e31b7ed98c55f5c4a065",
+      "part": "last",
+      "seconds": 26.058917312999256,
+      "seed": 17,
+      "shard_sha": "e4e401e5a8696554c99c5f2418b537cdca64925537a0d86b081ae4173970ada4"
+    },
+    "9685353": {
+      "choices_sha": "3fbbfd12f6b88e4e274465e6ca52fcd8e2e4bd2c6c3f2173a91cc6af9c99936d",
+      "part": "last",
+      "seconds": 26.12126271298621,
+      "seed": 53,
+      "shard_sha": "de787cfb1463b06ea36fb8b1ceb7088bdbb22dadfc9b73e8e16c286a42390958"
+    }
+  }
+}

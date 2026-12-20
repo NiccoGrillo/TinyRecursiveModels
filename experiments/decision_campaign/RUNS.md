@@ -4,6 +4,12 @@ See the [study design and reproduction instructions](README.md) for what each co
 
 All roots are under the existing private TRM project allocation. The prefix for each directory below is `ph-`, and the suffix is `-54b78e0`. Use `squeue --me --all -r` and the allocation ledgers to refresh the snapshot. No monitoring service is installed.
 
+## Follow-up at 23:47 UTC
+
+The [replications](../replication/README.md) include all new results. Job 9712073 completed its 32 fits and both frozen comparisons. Job 9707276 completed both solver runs. The policies from the two isolated processes were byte-identical. Jobs 9716625 and 9716921 passed the temporary input audits at 1.85 and 1.93 seconds per update. Job 9716956 completed the cross-family preflight, then measured [offline copying limits](../repair_opportunity/OUTCOMES.md). See the [budget audit](../replication/evidence/budget.json) for the 13 completed jobs and five active ones. At this snapshot 19.75 GPU-hours had elapsed and open reservations could consume at most another 20.03 combined.
+
+Active jobs 9703861, 9703863 and 9707339 have finished their first seed and are training the second. Job 9717038 is the first paired temporary input fit. Job 9717122 is half zero of the FPRM evaluation. All fresh evaluations use disjoint generated splits. Do not select any weights or thresholds from these outputs. The earlier point-in-time checklists below are historical.
+
 ## Follow-up at 22:43 UTC
 
 The [replications](../replication/README.md) extend the campaign. [Job 9705056](../live_budget/OUTCOMES.md) confirmed early selection on the released checkpoint. The deployed short reader beat full-depth energy ranking by 1.099 points. Continuing eight failed attempts through 168 steps recovered two of 222 failed sets. Eight fresh attempts recovered 54. Job 9712073 is fitting matched controls before an independent Sudoku test. The first paired and single-history fits at seed 17 finished their 8,000 updates with identical schedule digests. Both are now on seed 53. The [training report](../paired_generation/evidence/training.json) uses natural development cases separately from enriched training. There is no fresh generation result yet.

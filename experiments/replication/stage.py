@@ -25,11 +25,46 @@ def manifest(root):
 
 def stage(root, mode, external=None):
     root.mkdir(parents=True)
-    shutil.copyfile(EXP / "replication" / ("recovery.slurm" if mode == "measure" else f"{mode}.slurm"), root / "run.slurm")
+    job = {"measure": "recovery", "repair": "revision"}.get(mode, mode)
+    shutil.copyfile(EXP / "replication" / f"{job}.slurm", root / "run.slurm")
+    if mode in ("revision", "repair"):
+        copy(root, "replication", "revision.sh")
+        copy(root, "answer_revision", "revision.py revise.py rivals.py LOCK.md")
+        copy(root, "paired_generation", "pg.py pg_cache.py")
+        copy(root, "answer_archive", "reader.py budget.py")
+        copy(root, "reader_challenge", "challengers.py")
+        copy(root, "prefix_memory", "io_utils.py")
+        copy(root, "conditional_paths", "branches.py feedback.py proposal.py")
+        copy(root, "conditional_paths/evidence", "validation.json")
+        copy(root, "alternative_descent", "backbone.py")
+        if mode == "repair":
+            copy(root, "answer_revision", "revision_eval.py EVALUATION.md")
+            copy(root, "answer_revision/evidence", "fresh.json")
+            copy(root, "prefix_memory", "metrics.py")
+            for ext in ("sh", "slurm"):
+                shutil.copyfile(EXP / "replication" / f"repair.{ext}", root / f"evaluate.{ext}")
+        manifest(root)
+        return
+    if mode == "frontier":
+        copy(root, "replication", "frontier.sh")
+        copy(root, "allocation_frontier", "frontier.py paths.py PLAN.md")
+        copy(root, "allocation_frontier/evidence", "fresh.json")
+        copy(root, "marginal_value", "priority.py rollout.py")
+        copy(root, "marginal_value/evidence/jobs/9707276/17/9707276", "policy.json")
+        copy(root, "live_budget", "live.py adaptive.py")
+        copy(root, "answer_archive", "reader.py budget.py collect.py")
+        copy(root, "history_control", "history.py")
+        copy(root, "prefix_memory", "metrics.py io_utils.py")
+        copy(root, "conditional_paths", "branches.py feedback.py proposal.py")
+        copy(root, "conditional_paths/evidence", "validation.json")
+        copy(root, "alternative_descent", "backbone.py")
+        manifest(root)
+        return
     if mode == "family":
         if external is None:
             raise ValueError("use --external with the pinned EBR source tree")
         copy(root, "replication", "family.sh")
+        copy(root, "repair_opportunity", "opportunity.py")
         copy(root, "family_transfer", "PLAN.md transfer.py controls.py")
         copy(root, "reader_challenge", "challengers.py")
         copy(root, "answer_archive", "reader.py budget.py")
@@ -80,7 +115,7 @@ def stage(root, mode, external=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("replication", "recovery", "measure", "family"))
+    parser.add_argument("mode", choices=("replication", "recovery", "measure", "family", "frontier", "revision", "repair"))
     parser.add_argument("root", type=Path)
     parser.add_argument("--external", type=Path)
     args = parser.parse_args()

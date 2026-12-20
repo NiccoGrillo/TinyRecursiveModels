@@ -29,3 +29,16 @@ else
     set -- evaluate "$run" "$ROOT/data" "$FIT" "$ROOT/test/test.csv" "$ROOT/test/fresh.json" "$audit" "$3"
 fi
 srun apptainer exec --nv "${bind[@]}" --pwd "$DEST" "$PH_SIF" python -u transfer.py "$@"
+# Separate CPU-only analysis of a previously scored EBR archive after the
+# preflight process exits. No old predictions are used in the FPRM process.
+if [[ $1 == preflight ]]; then
+    test -s "$run/preflight.json"
+    unset APPTAINERENV_PYTHONPATH
+    mkdir "$run/opportunity"
+    srun apptainer exec --bind "$DEST:$DEST:ro" --bind "$ARCHIVE:$ARCHIVE:ro" \
+      --bind "$run/opportunity:$run/opportunity" --pwd "$DEST" "$PH_SIF" \
+      python -u opportunity.py "$ARCHIVE" "$run/opportunity"
+    test -s "$run/opportunity/summary.json"
+else
+    test -s "$run/score.json"
+fi

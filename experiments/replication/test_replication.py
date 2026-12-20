@@ -42,7 +42,8 @@ def test_common_block_comparison():
 
 
 @pytest.mark.parametrize("mode, tag", [("replication", "repeat1"), ("recovery", "recover1"),
-                                          ("measure", "measure1")])
+                                          ("measure", "measure1"), ("frontier", "front1"),
+                                          ("revision", "revise1")])
 def test_packages(tmp_path, mode, tag):
     dest = tmp_path / tag
     stage(dest, mode)

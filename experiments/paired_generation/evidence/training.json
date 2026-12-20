@@ -181,13 +181,100 @@
         "shadow_hits": 960,
         "new_from_failed_sources": 2
       }
+    },
+    {
+      "job": "9707339",
+      "seed": 17,
+      "arm": "none",
+      "schedule": "a8642348c2643094a347722d1ca7e681035177e1f86aef1769d6393f543e45ba",
+      "checkpoint": "7ea86bb5da5adc9463d950e8c96fa431599610d978219944ff216eb77c13bdd4",
+      "log": "f7c74891e7cda6c867fd5923ce8c94feb134321dd028a052570ce2f7bd1d6268",
+      "seconds": 9476.006,
+      "peak_bytes": 43306705920,
+      "per_stream_descents": 5376000,
+      "all_updates": {
+        "events": {
+          "layouts": 32000,
+          "source_available": 15733,
+          "base_available": 20316,
+          "available": 20496,
+          "base_selected": 20309,
+          "selected": 20490,
+          "rescued": 1055,
+          "harmed": 874,
+          "added": 1052,
+          "lost": 872,
+          "changed_challengers": 44829,
+          "challenger_wins": 4598,
+          "challenger_losses": 4072,
+          "challenger_hits": 55200,
+          "shadow_hits": 54674,
+          "new_from_failed_sources": 4763
+        },
+        "updates": 8000,
+        "actions": [
+          39583,
+          32971,
+          31220,
+          24226
+        ],
+        "entropy_nats": 1.2753467044532298,
+        "mean_credit_fraction": 0.0677578108610469,
+        "endpoint": 0.03832604967895895,
+        "rms": 0.6000015116482973
+      },
+      "final_quarter": {
+        "events": {
+          "layouts": 8000,
+          "source_available": 3930,
+          "base_available": 5092,
+          "available": 5154,
+          "base_selected": 5090,
+          "selected": 5153,
+          "rescued": 298,
+          "harmed": 235,
+          "added": 297,
+          "lost": 235,
+          "changed_challengers": 11497,
+          "challenger_wins": 1265,
+          "challenger_losses": 1061,
+          "challenger_hits": 13796,
+          "shadow_hits": 13592,
+          "new_from_failed_sources": 1224
+        },
+        "updates": 2000,
+        "actions": [
+          7329,
+          9897,
+          8420,
+          6354
+        ],
+        "entropy_nats": 1.3607459306716918,
+        "mean_credit_fraction": 0.07268749810755253,
+        "endpoint": 0.03769390545785427,
+        "rms": 0.6000015050172806
+      },
+      "dev": {
+        "layouts": 256,
+        "source_available": 249,
+        "base_available": 252,
+        "available": 251,
+        "base_selected": 252,
+        "selected": 251,
+        "rescued": 0,
+        "harmed": 1,
+        "added": 0,
+        "lost": 1,
+        "changed_challengers": 50,
+        "challenger_wins": 10,
+        "challenger_losses": 12,
+        "challenger_hits": 958,
+        "shadow_hits": 960,
+        "new_from_failed_sources": 2
+      }
     }
   ],
   "missing": [
-    [
-      17,
-      "none"
-    ],
     [
       53,
       "paired"

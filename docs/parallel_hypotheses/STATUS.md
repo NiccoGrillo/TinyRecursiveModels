@@ -1,5 +1,13 @@
 # Parallel hypotheses · 20 December 2026
 
+## 20 December 2026 · What can we reuse after a failed solve?
+
+The [Sudoku confirmation](../../experiments/branch_controls/OUTCOMES.md) established a small site-selection effect on a generated distribution with easier puzzles. The two-view hybrid won descriptively. The [reader controls](../../experiments/reader_challenge/OUTCOMES.md) show that spatial scoring matters and energy can be removed after retraining. One seed of the shallow patch rival beat the original reader. In the [allocator study](../../experiments/marginal_value/OUTCOMES.md), learned gain and error risk shared 94.4% of extension slots. Only five layouts distinguished their returned strict success.
+
+The [historical copying analysis](../../experiments/repair_opportunity/OUTCOMES.md) bounds pure recombination by 236 of 1,121 failed sets even with all four sources. Fresh starts rescued 334. Yet there were 120 failures of the eight-start policy that some pair could collectively solve. Test [temporary conditioning](../../experiments/recovery_generator/LOCK.md) and [additional revised grids](../../experiments/answer_revision/LOCK.md), each against its independently trained private alternative. The [width replication](../../experiments/allocation_frontier/PLAN.md) and [FPRM test](../../experiments/family_transfer/PLAN.md) address the strongest cost and transfer objections.
+
+The [budget](../../experiments/replication/evidence/budget.json) covers the decision and replication studies. At 23:47 UTC 13 jobs had completed and five were running. No failures. Both conditioning preflights verified all 81 combinations. The first 6,000-update paired fit is running. The other three training jobs are on seed 53 of the first design. The fifth job is the first half of the frozen FPRM transfer test. Run the full report only after the remaining halves or matched seeds arrive. No monitoring service is installed.
+
 ## 20 December 2026 · A second chance for failed guesses
 
 The [refreshed paper](../../experiments/submission/paper.pdf) and [notebook](notebook.pdf) separate early selection, late recovery and generation. The [released checkpoint](../../experiments/live_budget/OUTCOMES.md) confirms the short-reader result but shows little benefit from depth once all eight early guesses failed. Fresh starts won that comparison. On continued weights, extra time and fresh starts rescued different layouts. The checkpoint comparison is exploratory.

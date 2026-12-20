@@ -1,0 +1,29 @@
+# Which answers can a learned revision add?
+
+This is the scoring protocol for [the revision model](LOCK.md). Freeze the reader, two trained arms, deployment choices, timing rule and scoring code before computing any predictions on the new sample. The historical [opportunity calculation](../repair_opportunity/OUTCOMES.md) motivated this design. It does not enter the solver or reader.
+
+## Population and stochastic controls
+
+Use the [16,384 new Maze layouts](evidence/fresh.json) from generator seed 8057631. The audit excludes 250,904 earlier wall patterns. Keep their order, use batches of 16, and pair the two continued solver checkpoints, 17 and 53, on the same layouts. One evaluation job covers all layouts for one seed. Every policy within that job uses the same archived reader from the new challenge, trained without energy, at its matched seed. Report the two fit effects separately alongside their equal-weight mean. Resampling measures uncertainty about these layouts conditional on weights and draws.
+
+For batch j indexed from zero use draw = 121000000 + 1000000 times the solver seed + 100 times j. Use draw + 60 for the worker assignment. Generate one packed batch of eight starts at 42 steps and retain their original unrounded winners. The first four also yield probability histories at 18, 30 and 42 for revision. Nest width 9 through 12 around the same eight draws. Use offsets 1 through 4 for extra initializations and 16 through 19 for their noise. Report any packing drift found by parity checks. An equivalent noise distribution is insufficient for a paired counterfactual when individual draws differ.
+
+All eight ordinary candidates remain available. A revision arm adds four grids, one per worker. Compare the paired and private fits with the same four anchors and cycle. Replay the paired fit substituting its own record, moving the peer record spatially, or breaking its earlier correspondence while keeping the final answer. These distribution shifts are diagnostics. Also compare three one-site searches using only the anchor, the next donor or all three other first-wave answers. Allow 16 proposals per anchor and use the frozen reader to choose one revision for each. The same reader selects the returned complete answer among the twelve. Include search cost. No route checker, answer key or outcome flag participates in deployment. Save and hash every choice before scoring.
+
+## Primary test
+
+Compare paired minus private in returned strict accuracy, requiring a shortest route with preservation of other cells. Average the two solver differences within each layout. Resample 16,384 whole layouts jointly 20,000 times at seed 27611, and report a two-sided 95% percentile interval, gains and losses. Require a positive lower bound and both solver differences positive. Require a nondegenerate interval. The official shortest and exact reference metrics remain secondary. Reusing the same training targets for both solver fits means they are dependent repetitions.
+
+Conditional on primary success, compare paired versus the five fixed simultaneous widths 8 through 12. Give a two-sided 99% interval per width to control the family at 5% by Bonferroni. Each claimed win requires a positive lower limit and positive effects in both fits. A broadly useful gain at comparable time requires those wins against every measured width no slower than 1.05 times paired mean time on either solver, including the original eight as a mandatory comparator. Report every width even if this condition fails. A latency gap at a frontier not sampled here is unresolved. Nominal intervals for all other contrasts are descriptive. A simpler one-site rival recovering as many valid grids weakens any claim about learned coordination.
+
+## How to interpret a change
+
+* Record availability and returned success separately. Extra grids can never reduce the former and can certainly reduce the latter. Count successful originals displaced by failures and all recovered cases on the full sample.
+* On every panel with no strict success among eight, ask whether any revised grid is correct. Identify single and multiple changes relative to the anchor, whether the corresponding pair supplied every output symbol and whether any symbol is absent from all first-four answers at its position. This is an existence calculation on the actual revised grid. Other valid solutions may use different symbols.
+* Mixed training panels can include a verified target that is already an input proposal. Dependence on that shortcut cannot explain newly valid answers when all eight originals failed. A change from a displaced peer alone does not establish that the pairing was informative.
+
+## Timing
+
+Use only old development rows 768 through 1023 for timing and development parity checks. Draw = 111000000 + 1000000 times the solver seed + 100 times the development batch index. After warmup, rotate methods over 12 synchronized blocks of 16 resident inputs on one GH200. Time through returning the complete selected grid, including every extra read, approximate-score search and revision where applicable. For each width take the faster of two complete implementations by mean time, native independent packed draws or the nested draws above. Do not select the faster observation per batch. Report both timings, block variation, and peak memory. Also report the nearest feasible width no slower than the paired model for each fit, falling back to eight if none qualifies. The accuracy comparisons always use the paired draw schedule. Cost comparisons condition on these hardware measurements.
+
+Check native generation against the cache routine and standalone versus shared evaluation on development and the first test batch. Reject mismatched sources, weights, fitting schedules or archival choices. Retain private grids on Isambard. Release only deidentified statistics, decision indices, timing, outcome flags and provenance.

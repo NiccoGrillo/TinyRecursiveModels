@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 STUDIES = ("live_budget", "grid_reader", "marginal_value", "paired_generation",
-           "replication", "recovery_generator", "family_transfer")
+           "replication", "recovery_generator", "family_transfer", "allocation_frontier", "answer_revision")
 
 
 def audit(records):

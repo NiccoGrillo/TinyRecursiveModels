@@ -1,0 +1,13 @@
+{
+  "seed": 15200053,
+  "native": true,
+  "standalone": [
+    "short",
+    "full",
+    "gain",
+    "risk",
+    "reader",
+    "energy"
+  ],
+  "compact_drift": 0
+}
