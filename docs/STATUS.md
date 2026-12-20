@@ -1,5 +1,9 @@
 # Status
 
+## 20 December 2026 · Training on the consequences of changing one attempt
+
+[Shared forecast memory](../experiments/prefix_memory/README.md) lost 0.574 percentage points to matched private memory on 8,192 new Maze layouts with two paired seeds. It produced 367 extra successful attempts yet covered 145 fewer sets. [Four new fits](../experiments/conditional_paths/README.md) freeze the ordinary solver and train a controller to revise only half the paths. The matched control can observe its own earlier states. Paired training endings receive additional shortest-route feedback. The reserved 16,384 new test layouts stay separate. See [the launch record](parallel_hypotheses/STATUS.md) and pages 12–14 of the [notebook](parallel_hypotheses/notebook.pdf).
+
 ## 19 December 2026 · Learning from persistent attempts
 
 [Nested memory](../experiments/prefix_memory/README.md) keeps full-length EBR attempts and trains them together on a fresh extension of Maze-Hard. Paths predict their next observation and later groups can use their records. See [the decision experiment](../experiments/prefix_memory/LOCK.md) and pages 13–14 of the [notebook](parallel_hypotheses/notebook.pdf). Compare trained private memory and ordinary continuation on the same inputs. There is no held-out result. See the [launch ledger](parallel_hypotheses/STATUS.md) before resuming.

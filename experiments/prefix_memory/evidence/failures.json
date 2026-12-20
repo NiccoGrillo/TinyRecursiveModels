@@ -1,0 +1,475 @@
+{
+  "note": "Retrospective counts by fit. Indices start at zero. Reads at 42, 84, 168.",
+  "seeds": [
+    17,
+    53
+  ],
+  "both_roots_failed": [
+    363,
+    301
+  ],
+  "counts": {
+    "exchange": {
+      "earlier_only": [
+        98,
+        67
+      ],
+      "never_found_on_three_reads": [
+        184,
+        171
+      ],
+      "common_root_miss_available": [
+        115,
+        115
+      ],
+      "common_root_miss_selected": [
+        72,
+        45
+      ],
+      "only_one_available_win": [
+        36,
+        38
+      ],
+      "both_available_win": [
+        60,
+        59
+      ]
+    },
+    "private": {
+      "earlier_only": [
+        54,
+        45
+      ],
+      "never_found_on_three_reads": [
+        155,
+        121
+      ],
+      "common_root_miss_available": [
+        179,
+        168
+      ],
+      "common_root_miss_selected": [
+        90,
+        101
+      ],
+      "only_one_available_win": [
+        77,
+        87
+      ],
+      "both_available_win": [
+        44,
+        79
+      ]
+    },
+    "plain": {
+      "earlier_only": [
+        65,
+        39
+      ],
+      "never_found_on_three_reads": [
+        143,
+        141
+      ],
+      "common_root_miss_available": [
+        196,
+        178
+      ],
+      "common_root_miss_selected": [
+        131,
+        115
+      ]
+    }
+  },
+  "examples": {
+    "259": {
+      "exchange": [
+        {
+          "valid_at_each_read": [
+            0,
+            0,
+            0
+          ],
+          "final_valid_indices": [],
+          "distinct": 1,
+          "winner": 3,
+          "selected": false
+        },
+        {
+          "valid_at_each_read": [
+            0,
+            0,
+            0
+          ],
+          "final_valid_indices": [],
+          "distinct": 1,
+          "winner": 1,
+          "selected": false
+        }
+      ],
+      "private": [
+        {
+          "valid_at_each_read": [
+            5,
+            6,
+            6
+          ],
+          "final_valid_indices": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "distinct": 2,
+          "winner": 4,
+          "selected": true
+        },
+        {
+          "valid_at_each_read": [
+            3,
+            5,
+            7
+          ],
+          "final_valid_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "distinct": 2,
+          "winner": 2,
+          "selected": true
+        }
+      ],
+      "plain": [
+        {
+          "valid_at_each_read": [
+            4,
+            7,
+            6
+          ],
+          "final_valid_indices": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "distinct": 3,
+          "winner": 0,
+          "selected": true
+        },
+        {
+          "valid_at_each_read": [
+            0,
+            0,
+            0
+          ],
+          "final_valid_indices": [],
+          "distinct": 3,
+          "winner": 7,
+          "selected": false
+        }
+      ]
+    },
+    "142": {
+      "exchange": [
+        {
+          "valid_at_each_read": [
+            8,
+            2,
+            0
+          ],
+          "final_valid_indices": [],
+          "distinct": 8,
+          "winner": 3,
+          "selected": false
+        },
+        {
+          "valid_at_each_read": [
+            0,
+            0,
+            0
+          ],
+          "final_valid_indices": [],
+          "distinct": 8,
+          "winner": 2,
+          "selected": false
+        }
+      ],
+      "private": [
+        {
+          "valid_at_each_read": [
+            5,
+            2,
+            1
+          ],
+          "final_valid_indices": [
+            3
+          ],
+          "distinct": 8,
+          "winner": 3,
+          "selected": true
+        },
+        {
+          "valid_at_each_read": [
+            5,
+            5,
+            3
+          ],
+          "final_valid_indices": [
+            4,
+            6,
+            7
+          ],
+          "distinct": 5,
+          "winner": 6,
+          "selected": true
+        }
+      ],
+      "plain": [
+        {
+          "valid_at_each_read": [
+            3,
+            0,
+            1
+          ],
+          "final_valid_indices": [
+            3
+          ],
+          "distinct": 8,
+          "winner": 3,
+          "selected": true
+        },
+        {
+          "valid_at_each_read": [
+            6,
+            4,
+            2
+          ],
+          "final_valid_indices": [
+            4,
+            6
+          ],
+          "distinct": 7,
+          "winner": 4,
+          "selected": true
+        }
+      ]
+    },
+    "342": {
+      "exchange": [
+        {
+          "valid_at_each_read": [
+            4,
+            5,
+            7
+          ],
+          "final_valid_indices": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "distinct": 2,
+          "winner": 2,
+          "selected": false
+        },
+        {
+          "valid_at_each_read": [
+            3,
+            3,
+            5
+          ],
+          "final_valid_indices": [
+            1,
+            3,
+            5,
+            6,
+            7
+          ],
+          "distinct": 4,
+          "winner": 0,
+          "selected": false
+        }
+      ],
+      "private": [
+        {
+          "valid_at_each_read": [
+            5,
+            5,
+            6
+          ],
+          "final_valid_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "distinct": 3,
+          "winner": 0,
+          "selected": true
+        },
+        {
+          "valid_at_each_read": [
+            7,
+            8,
+            8
+          ],
+          "final_valid_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "distinct": 1,
+          "winner": 0,
+          "selected": true
+        }
+      ],
+      "plain": [
+        {
+          "valid_at_each_read": [
+            0,
+            4,
+            3
+          ],
+          "final_valid_indices": [
+            0,
+            2,
+            3
+          ],
+          "distinct": 4,
+          "winner": 3,
+          "selected": true
+        },
+        {
+          "valid_at_each_read": [
+            6,
+            8,
+            8
+          ],
+          "final_valid_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "distinct": 1,
+          "winner": 5,
+          "selected": true
+        }
+      ]
+    },
+    "6163": {
+      "exchange": [
+        {
+          "valid_at_each_read": [
+            1,
+            0,
+            1
+          ],
+          "final_valid_indices": [
+            7
+          ],
+          "distinct": 7,
+          "winner": 7,
+          "selected": true
+        },
+        {
+          "valid_at_each_read": [
+            5,
+            8,
+            8
+          ],
+          "final_valid_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "distinct": 1,
+          "winner": 0,
+          "selected": true
+        }
+      ],
+      "private": [
+        {
+          "valid_at_each_read": [
+            0,
+            0,
+            0
+          ],
+          "final_valid_indices": [],
+          "distinct": 8,
+          "winner": 7,
+          "selected": false
+        },
+        {
+          "valid_at_each_read": [
+            0,
+            0,
+            0
+          ],
+          "final_valid_indices": [],
+          "distinct": 7,
+          "winner": 5,
+          "selected": false
+        }
+      ],
+      "plain": [
+        {
+          "valid_at_each_read": [
+            0,
+            1,
+            0
+          ],
+          "final_valid_indices": [],
+          "distinct": 7,
+          "winner": 7,
+          "selected": false
+        },
+        {
+          "valid_at_each_read": [
+            4,
+            7,
+            6
+          ],
+          "final_valid_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "distinct": 3,
+          "winner": 2,
+          "selected": true
+        }
+      ]
+    }
+  }
+}

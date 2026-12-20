@@ -10,3 +10,9 @@
 9643689 train1 240 fit private 53 9643102
 9643692 train1 240 fit plain 17 9643102
 9648455 train1 240 fit plain 53 9643102
+9653860 eval1 240 evaluate 9643674 full
+9653867 eval1 240 evaluate 9643679 full
+9653881 eval1 240 evaluate 9643682 full
+9653888 eval1 240 evaluate 9643689 full
+9653909 eval1 240 evaluate 9643692 full
+9656676 eval1 240 evaluate 9648455 full

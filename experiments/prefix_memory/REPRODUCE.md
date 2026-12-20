@@ -55,3 +55,14 @@ bash src/queue.sh train1 240 fit plain 53 "$AUDIT"
 Inspect each jobs/ID/config.json, train.jsonl and done.json. Record counts and plan digests. The strata axes are log2(width), segment minus one and count type. Count types are layouts, correct roots, any exact, exact lanes, distinct grids, distinct grids where all missed, all missed, additional layouts solved by the second half and distinct exact grids. Training uses the reference, so these counts do not measure permissive path validity.
 
 After all training is complete, verify the fits and copy the fixed test.csv into data. For each training ID FIT, use `bash src/queue.sh eval1 240 evaluate "$FIT" full` as slots permit. Repeat with self and cross for the two exchange fits. Validate [SCORING.md](SCORING.md) and [LOCK.md](LOCK.md) before interpreting the endpoints. All paths and lists in this file are scoped to the new study. Prediction grids, checkpoints and the Slurm environment dump stay private.
+
+## Replay the public outcome records
+
+The six full evaluations are available. For each, the evidence folder contains environment.json, predict.json and outcomes.npz. The compressed files hold energies, score flags, winner and earliest identical-grid indices. The private grids remain on the cluster. The reporter verifies source, schedule and artifact hashes, array shapes, minimum energy decisions and any intervention prefixes. It lists missing interventions explicitly. The retrospective examples were chosen after looking at the results.
+
+```bash
+python -m experiments.prefix_memory.report --out "$PRIVATE/report.json"
+python -m experiments.prefix_memory.failures > "$PRIVATE/failures.json"
+cmp "$PRIVATE/report.json" experiments/prefix_memory/evidence/report.json
+cmp "$PRIVATE/failures.json" experiments/prefix_memory/evidence/failures.json
+```

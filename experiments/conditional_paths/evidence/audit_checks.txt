@@ -1,0 +1,21 @@
+job-9666831
+endpoint {'rank': 6, 'condition': 20.935318683783247, 'inverse_error': 1.4166633366397008e-08, 'parameters': 423304, 'grad': {'edit': 0.004299917258322239, 'proposal': 0.0006346371374092996, 'context': 0.04639241471886635, 'attention': 0.013146364130079746}}
+    assert torch.equal(forced.acted.grid(),trained.acted.grid())
+AssertionError
+job-9666871
+endpoint {'rank': 6, 'condition': 20.935318683783247, 'inverse_error': 1.4166633366397008e-08, 'parameters': 423304, 'grad': {'edit': 0.004299917258322239, 'proposal': 0.0006346371374092996, 'context': 0.04639241471886635, 'attention': 0.013146363198757172}}
+compare {'edit logits': [0, 0.0], 'replacement logits': [0, 0.0], 'decision': [0, 0.0], 'energy': [24, 2.0640869140625], 'grid': [4, 3.0], 'carry': [801897, 0.1875]}
+    assert torch.equal(forced.acted.grid(),trained.acted.grid())
+AssertionError
+job-9666873
+endpoint {'rank': 6, 'condition': 20.935318683783247, 'inverse_error': 1.4166633366397008e-08, 'parameters': 423304, 'grad': {'edit': 0.004582802765071392, 'proposal': 0.0006776411319151521, 'context': 0.03907839208841324, 'attention': 0.010194605216383934}}
+compare {'edit logits': [0, 0.0], 'replacement logits': [0, 0.0], 'decision': [0, 0.0], 'energy': [0, 0.0], 'grid': [0, 0.0], 'carry': [0, 0.0]}
+compare {'edit logits': [0, 0.0], 'replacement logits': [0, 0.0], 'decision': [0, 0.0], 'energy': [0, 0.0], 'grid': [0, 0.0], 'carry': [0, 0.0]}
+compare {'edit logits': [0, 0.0], 'replacement logits': [0, 0.0], 'decision': [0, 0.0], 'energy': [0, 0.0], 'grid': [0, 0.0], 'carry': [0, 0.0]}
+compare {'edit logits': [0, 0.0], 'replacement logits': [0, 0.0], 'decision': [0, 0.0], 'energy': [0, 0.0], 'grid': [0, 0.0], 'carry': [0, 0.0]}
+post_cast_and_recovery {'after_cast': 171526955, 'immediate_tokens': 30, 'released_coordinates': 169225164, 'released_tokens': 2577}
+endpoint {'rank': 6, 'condition': 20.972213992342475, 'inverse_error': 1.6663243312953213e-08, 'parameters': 423304, 'grad': {'edit': 2.5649072995292954e-05, 'proposal': 5.40915789315477e-06, 'context': 0.006638619117438793, 'attention': 0.0028074232395738363}}
+compare {'edit logits': [0, 0.0], 'replacement logits': [0, 0.0], 'decision': [0, 0.0], 'energy': [0, 0.0], 'grid': [0, 0.0], 'carry': [0, 0.0]}
+compare {'edit logits': [0, 0.0], 'replacement logits': [0, 0.0], 'decision': [0, 0.0], 'energy': [0, 0.0], 'grid': [0, 0.0], 'carry': [0, 0.0]}
+compare {'edit logits': [0, 0.0], 'replacement logits': [0, 0.0], 'decision': [0, 0.0], 'energy': [0, 0.0], 'grid': [0, 0.0], 'carry': [0, 0.0]}
+compare {'edit logits': [0, 0.0], 'replacement logits': [0, 0.0], 'decision': [0, 0.0], 'energy': [0, 0.0], 'grid': [0, 0.0], 'carry': [0, 0.0]}

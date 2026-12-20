@@ -1,0 +1,145 @@
+{
+  "code": {
+    "LOCK.md": "8b7c83e00cab65597cc13b15d519cc04cacd10d488b71fdc025814b8e63b891e",
+    "audit.py": "9f931051c4d8edc43393d085e17db060ee9240925d9ab721b14ff64630096c22",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+    "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+    "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+    "objective.py": "a949ab6ed3b02c4a10621e0dfb4c61377c3ca74e5b371b19d4bb29448ac8ea0b",
+    "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+    "run.slurm": "d32886b3a44329ebf33df424272e2893637f51673e71e600287803907dc8555a",
+    "schedule.py": "328ff10156b8974a6e9499df39253ff7cf4fbf20e88f9ad5b783716b581db926",
+    "train.py": "09cff8c20629f01557e231b57452eb3c38baac53662608770b96019c7153418f",
+    "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9"
+  },
+  "status": "pass",
+  "reports": {
+    "peer": {
+      "rank": 6,
+      "condition": 20.935318683783247,
+      "inverse_error": 1.4166633366397008e-08,
+      "parameters": 423304,
+      "grad": {
+        "edit": 0.004582802765071392,
+        "proposal": 0.0006776411319151521,
+        "context": 0.03907839208841324,
+        "attention": 0.010194605216383934
+      },
+      "parity": {
+        "native_identity": true,
+        "same_noise_replay": true,
+        "decisions": 24,
+        "chosen": 5,
+        "forced_different": 99
+      },
+      "carry_8": {
+        "native_identity": true,
+        "same_noise_replay": true,
+        "decisions": 24,
+        "chosen": 5,
+        "forced_different": 141
+      },
+      "carry_4": {
+        "native_identity": true,
+        "same_noise_replay": true,
+        "decisions": 24,
+        "chosen": 4,
+        "forced_different": 0
+      },
+      "carry_2": {
+        "native_identity": true,
+        "same_noise_replay": true,
+        "decisions": 24,
+        "chosen": 3,
+        "forced_different": 0
+      },
+      "peak_bytes": 17011054592,
+      "measurements": [
+        {
+          "width": 8,
+          "checks_s": 3.1261441389797255,
+          "grad": 0.44495731592178345
+        },
+        {
+          "width": 4,
+          "checks_s": 2.246258328901604,
+          "grad": 0.09373211860656738
+        },
+        {
+          "width": 2,
+          "checks_s": 2.248665781924501,
+          "grad": 0.8390132188796997
+        }
+      ],
+      "seconds_per_training_step": 0.6095190594981735,
+      "nominal_hours": 3.3862169972120753,
+      "panel": {
+        "after_cast": 171526955,
+        "immediate_tokens": 30,
+        "released_coordinates": 169225164,
+        "released_tokens": 2577
+      }
+    },
+    "temporal": {
+      "rank": 6,
+      "condition": 20.972213992342475,
+      "inverse_error": 1.6663243312953213e-08,
+      "parameters": 423304,
+      "grad": {
+        "edit": 2.5649072995292954e-05,
+        "proposal": 5.40915789315477e-06,
+        "context": 0.006638619117438793,
+        "attention": 0.0028074232395738363
+      },
+      "parity": {
+        "native_identity": true,
+        "same_noise_replay": true,
+        "decisions": 24,
+        "chosen": 7,
+        "forced_different": 0
+      },
+      "carry_8": {
+        "native_identity": true,
+        "same_noise_replay": true,
+        "decisions": 24,
+        "chosen": 5,
+        "forced_different": 143
+      },
+      "carry_4": {
+        "native_identity": true,
+        "same_noise_replay": true,
+        "decisions": 24,
+        "chosen": 5,
+        "forced_different": 276
+      },
+      "carry_2": {
+        "native_identity": true,
+        "same_noise_replay": true,
+        "decisions": 24,
+        "chosen": 10,
+        "forced_different": 244
+      },
+      "peak_bytes": 17011054592,
+      "measurements": [
+        {
+          "width": 8,
+          "checks_s": 2.202004945022054,
+          "grad": 2.339812994003296
+        },
+        {
+          "width": 4,
+          "checks_s": 2.211923039983958,
+          "grad": 2.6255784034729004
+        },
+        {
+          "width": 2,
+          "checks_s": 2.2104405850404873,
+          "grad": 22.060758590698242
+        }
+      ],
+      "seconds_per_training_step": 0.6016766428365372,
+      "nominal_hours": 3.34264801575854
+    }
+  }
+}
