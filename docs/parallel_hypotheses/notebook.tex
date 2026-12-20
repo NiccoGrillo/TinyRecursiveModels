@@ -406,10 +406,10 @@ Of 16,384 training sets, 2,150 mixed right and wrong answers. Each update draws 
 \pagefoot{\recordfile{answer_archive/reader.py}{Reader and losses}\quad\textbullet\quad\recordfile{answer_archive/OUTCOMES.md}{Evidence and speed}\quad\textbullet\quad\href{https://arxiv.org/html/2603.03417v1}{Related verification work}}
 \newpage
 \startpage{THE CONFIRMATION}{How far can a better reader take us?}
-The first two individual readers reached 507 and 501 of 507 possible solves on our development set. The weaker fit still had high loss. Before seeing the page 13 test scores, we decided to train each reader from scratch for 9,600 updates with four seeds. We added two rivals that see an attempt's own history, with or without the group's votes. All five have 44,260 parameters.
+One individual reader picked all 507 available development solutions. The other picked 501 and still had high loss. Before seeing the page 13 test scores, we chose a longer schedule. We trained five readers from scratch for 9,600 updates with four seeds each. Two new rivals see their own histories, with or without votes. Each reader has 44,260 parameters.
 
 \sub{The speed test}
-Can an individual reader stop at 42 and beat energy ranking through 168? On \textbf{16,384 different mazes}, we paired each reader with both frozen solvers. Each run uses one reader. At 42 it can see only the eight current guesses. The full archive adds the same attempts' answers at 84 and 168.
+Pair each reader with both frozen solvers on \textbf{16,384 different mazes}. Use one reader per run. At 42 it sees just the eight current guesses. The full archive adds the same attempts' answers at 84 and 168.
 \begin{center}\small
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
 Eight attempts & Steps each & Any valid & Selected & Exact\\\midrule
@@ -421,11 +421,13 @@ Individual reader & 168 & 98.49\% & \ok{98.47\%} & 94.30\%\\\bottomrule
 \end{center}
 The short reader beat archive energy in all eight pairings. The mean advantage was \ok{0.80 percentage points} $[0.66,0.94]$, resampling whole mazes. End to end on one GH200 at batch 16 it took \ok{43.8 ms} per maze against 174.3 ms. This buys a fourfold speedup on our generated mazes with extra training supervision.
 
-\sub{What did the longer run buy?}
-At full depth, linking all attempts gained 17 decisions and spoiled 16 against individual scoring over 131,072 repeated decisions. Votes alone reached 98.47\%. Even at 42 steps, the individual reader missed just 16 of 14,588 choices where it saw both right and wrong answers. We have no convincing advantage from linking peers.
+\sub{When does it pay to keep thinking?}
+Linking the attempts' histories at full depth gained 17 decisions and spoiled 16 against the individual reader. Even at 42 the individual reader missed just 16 of 14,588 decisions with both right and wrong answers. At full depth \textbf{99\% of its remaining errors} had no correct answer to choose.
 
-More solver steps still helped. Across two solvers, 787 of 32,768 sets lacked a correct route at 42. Another 209 first had one at 84, and 82 at 168. The other 496 never had one at a reading. Those cases account for \textbf{99\% of the full reader's remaining mistakes} across the four reader seeds.
+Of 32,768 sets across both solvers, 787 had no solution at 42. A further 209 first had one at 84 and 82 at 168. How many could we recover by spending extra steps only where they help?
 
-\note{Next experiment, proposed.}{Save four guesses. Give four fresh attempts information from two earlier attempts each. When all four originals fail, does a new attempt solve with both sources, yet fail with either alone at the same noise? Count the reverse cases too. Keep the reader fixed.}
-\pagefoot{\recordfile{history_control/PLAN.md}{Protocol}\quad\textbullet\quad\recordfile{history_control/OUTCOMES.md}{Full results and costs}\quad\textbullet\quad\recordfile{history_control/NEXT.md}{Next design}}
+\textbf{An exploratory replay.} In each batch of 16, let the five mazes with the lowest reader scores continue to 168. Stop the rest at 42. This gave \ok{98.34\% at 48.4\% of full solver work}. Picking the five by energy gave 98.30\% with the same reader. We cannot distinguish the two reliably. Live adaptive timing remains open.
+
+\note{Next tests.}{Time both policies against more independent starts. Where every guess fails, give a new attempt information from two earlier ones. Does it solve with both sources, yet fail with either alone at the same noise? Count the reverse cases too.}
+\pagefoot{\recordfile{history_control/OUTCOMES.md}{Full results}\quad\textbullet\quad\recordfile{history_control/ALLOCATION.md}{Replay}\quad\textbullet\quad\recordfile{history_control/NEXT.md}{Design}\quad\textbullet\quad\recordfile{history_control/PAPER.md}{Paper plan}}
 \end{document}

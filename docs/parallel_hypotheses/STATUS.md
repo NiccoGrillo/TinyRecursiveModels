@@ -1,5 +1,13 @@
 # Parallel hypotheses · 20 December 2026
 
+## 20 December 2026 · Testing where extra steps help
+
+A [retrospective replay](../../experiments/history_control/ALLOCATION.md) of 16,384 already examined generated mazes spent 651 mean descents versus 1,344 for the full-depth reader. Each batch continued only five of sixteen mazes from 42 to 168 steps. Ranking by the early reader score gave **98.335%** strict, versus **98.300%** for early energy with the same reader and 98.471% for continuing all. Reader minus energy routing was +0.035 points [−0.010, +0.082]. The bound for any selection among these same eight attempts read at 42 and 84 was 98.236%. No adaptive speedup has been measured. No new training or GPU allocation.
+
+The [paper plan](../../experiments/history_control/PAPER.md) prioritizes a live comparison with matched width and depth, transfer to other generators, and learned generation on all-wrong sets. Keep the official low-data experiment separate from additional generated supervision. The 365 CPU checks passed. Both reports from saved masks and raw-score regeneration matched. The 14-page reader and the guide were rebuilt.
+
+**Audit.** The four scoring jobs from the previous entry preserve raw unlabeled selections under ph-history-ca4b400/jobs. Only the two masks and aggregate analysis were added to Git. A critic independently reproduced all routed decisions from the four hash-verified files. Decisions share continuation slots, so the descriptive intervals resample all model fits together in 1,024 whole batches. The raw candidate scores came from a larger packed forward pass. Check independent prefix scores, identical routing and real latency at compact batch sizes before claiming practical savings. No live jobs. This diagnostic leaves the original endpoint and the proposed paired-source experiment unchanged.
+
 ## 20 December 2026 · A faster learned reader, with little room left for selection
 
 The [fresh predeclared comparison](../../experiments/history_control/OUTCOMES.md) passed for speed and accuracy. On 16,384 new generated mazes, the individual reader at 42 steps reached **97.586%** versus **96.786%** for energy on all readings through 168, +0.800 points [0.661,0.943]. All eight solver–reader pairings improved. One GH200, batch 16, 43.8 versus 174.3 ms per maze. Exact-reference accuracy improved by 0.481 points. At full depth the individual reader reached **98.471%**. The linked reader gained 17 and lost 16 against it. The separate mechanism rule failed. On the [earlier test](../../experiments/answer_archive/OUTCOMES.md), linking had appeared more useful in part because one individual fit underperformed.

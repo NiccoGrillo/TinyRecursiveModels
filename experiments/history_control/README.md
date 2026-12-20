@@ -1,6 +1,6 @@
 # Can we choose well after only 42 steps?
 
-[Outcomes](OUTCOMES.md) · [Proposed generation study](NEXT.md) · [Decision and protocol](PLAN.md) · [Reader inputs](history.py) · [Independent split](evidence/fresh.json) · [Original study](../answer_archive/README.md)
+[Outcomes](OUTCOMES.md) · [Retrospective allocation](ALLOCATION.md) · [Paper plan](PAPER.md) · [Proposed generation study](NEXT.md) · [Decision and protocol](PLAN.md) · [Reader inputs](history.py) · [Independent split](evidence/fresh.json) · [Original study](../answer_archive/README.md)
 
 ### Why the longer experiment
 
