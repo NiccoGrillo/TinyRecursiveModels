@@ -405,7 +405,7 @@ Suppose A is wrong at energy 3. Left alone, B fails at 4. With the edit, B succe
 
 In training we run both endings with identical noise. Because B's cannot affect one another, these eight endings plus four A's tell us what all 16 combinations would select at step 42. We reward selected success most, then finding a valid answer anywhere. This measures the immediate effect. The next 126 steps can change it. Only training gets the additional shortest-route feedback.
 
-\note{What we know.}{Each model trains twice for 20,000 updates on 65,536 new mazes. At 10,000, both declined every edit on a 256-maze development replay. At 15,000, three of the four accepted most last-segment edits. All four still returned 250 correct answers on the regular development check. The reserved 16,384 mazes will decide the comparison.}
+\note{Development only.}{Both models trained twice for 20,000 updates on 65,536 new mazes. At 10,000, all declined every edit on a development replay. At the end, acceptance in the last stretch ranged from 15\% to 87\%. Three returned 250 correct grids out of 256, one returned 251. We reserved 16,384 mazes to resolve the comparison.}
 \pagefoot{\recordfile{conditional_paths/README.md}{Proposal and credit}\quad\textbullet\quad\recordfile{conditional_paths/LOCK.md}{Decision criteria}\quad\textbullet\quad\href{https://arxiv.org/pdf/1705.08926\#page=4}{Related credit assignment, §4}}
 \newpage
 \startpage{KEEPING EARLIER ANSWERS}{What if an earlier answer was right?}
@@ -424,12 +424,12 @@ All three readings & \ok{98.27\%} & \ok{96.22\%} & $+46$\\\bottomrule
 There were 90 gains and 44 losses. Only 28 gains required keeping an answer that disappeared. In the other 62 cases a correct final answer lost on energy. We noticed this improvement after inspection. We froze a separate test on 16,384 new layouts.
 
 \sub{Could a learned reader close the remaining gap?}
-Even with all three readings there were 335 cases where a shortest solution was present and a wrong answer won. Of the 335 chosen routes, 253 were broken and 82 were legal but too long. We are training three readers on intact answers. They start by trusting the energy order. A training signal rewards choosing any correct grid.
+Even with all three readings there were 335 cases where a shortest solution was present and a wrong answer won. Of the 335 chosen routes, 253 were broken and 82 were legal but too long. We trained three readers on 16,384 new sets. Each starts from energy ordering and learns to choose any valid shortest answer.
 
 \textbf{Individual.} Read the input and one answer. Learn local patterns and a cost for each symbol. This alone might suffice. \textbf{Votes.} Also see what fraction of attempts support each symbol at a square at each time. \textbf{Linked.} Follow individual attempts through time before combining their evidence.
 
 When two attempts disagree at every reading, the same one might always support a symbol or they could take turns. Only the linked reader can tell. A critic warned that shuffling histories might contradict a candidate's own symbols. Our strictest check retains its whole history and shuffles only the other seven.
 
-\note{The standard.}{On the same 24 answers, the linked reader must beat individual scoring and votes. For a separate cost comparison, four attempts for 84 steps read twice and eight for 42 steps read once both give eight answers for 336 descents. Does keeping an earlier answer beat buying another start?}
-\pagefoot{\recordfile{answer_archive/LOCK.md}{Confirmation rule}\quad\textbullet\quad\recordfile{answer_archive/READERS.md}{Three readers}\quad\textbullet\quad\recordfile{answer_archive/DIAGNOSTICS.md}{Cost and history tests}}
+\note{Does linking help?}{On 512 development mazes, 507 had a solution in the set. The individual reader found 507 in one fit and 501 in the other. The linked reader found 506 and 505. To test whether it simply learns faster we will triple the training budget and add a rival that knows its own history and the group's votes.}
+\pagefoot{\recordfile{answer_archive/LOCK.md}{Confirmation rule}\quad\textbullet\quad\recordfile{answer_archive/READERS.md}{Three readers}\quad\textbullet\quad\recordfile{history_control/PLAN.md}{Longer comparison}}
 \end{document}

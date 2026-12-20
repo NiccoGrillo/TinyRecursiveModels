@@ -53,3 +53,9 @@ This design spends solver work up front to generate the training examples. Repor
 ```bash
 python -m experiments.answer_archive.confirmation --out "$PRIVATE/confirmation.json"
 ```
+
+### Development after 3,200 steps
+
+[Verified training](evidence/training.json) · [Reader test and controls](DIAGNOSTICS.md) · [Independent longer comparison](../history_control/README.md)
+
+There were 2,150 mixed training panels among 16,384 and 64 among 512 development cases. Of 507 recoverable development answers, energy selected 501. Individual selected 507 and 501, votes 507 and 502, linked histories 506 and 505. All six models have 44,260 parameters. The independent model's second fit still had 0.916 training loss in its last 100 batches compared with 0.271 in the first. These data motivated the matched longer test before seeing the reserved results. No checkpoint was substituted.

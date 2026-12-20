@@ -1,0 +1,69 @@
+{
+  "arm": "peer",
+  "seed": 17,
+  "steps": 20000,
+  "schedule_sha": "d8fdfca22525f068194df973f1839bcab943ee0149b63f17143c2e385c59987b",
+  "draws": 79320,
+  "seconds": 12312.970042402041,
+  "ema_sha": "dcb78dd3713f7f2c4edaf73faab56d0164288ecd485ccc99aa53847a33dd2de8",
+  "descents": 40320000,
+  "shadow_descents": 5760000,
+  "scores": 1440000,
+  "development": [
+    [
+      250,
+      {
+        "native": 0.9765625,
+        "challenger": 0.984375,
+        "any": 0.98828125,
+        "selected": 0.9765625,
+        "reference": 0.9296875,
+        "take": 0.0
+      }
+    ],
+    [
+      5000,
+      {
+        "native": 0.9765625,
+        "challenger": 0.984375,
+        "any": 0.98828125,
+        "selected": 0.9765625,
+        "reference": 0.9296875,
+        "take": 0.0
+      }
+    ],
+    [
+      10000,
+      {
+        "native": 0.9765625,
+        "challenger": 0.984375,
+        "any": 0.98828125,
+        "selected": 0.9765625,
+        "reference": 0.9296875,
+        "take": 0.0
+      }
+    ],
+    [
+      15000,
+      {
+        "native": 0.9765625,
+        "challenger": 0.984375,
+        "any": 0.98828125,
+        "selected": 0.9765625,
+        "reference": 0.9296875,
+        "take": 0.0
+      }
+    ],
+    [
+      20000,
+      {
+        "native": 0.9765625,
+        "challenger": 0.984375,
+        "any": 0.98828125,
+        "selected": 0.9765625,
+        "reference": 0.9296875,
+        "take": 0.1474609375
+      }
+    ]
+  ]
+}

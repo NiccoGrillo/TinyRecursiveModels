@@ -1,0 +1,186 @@
+{
+  "code": {
+    "LOCK.md": "97d6c0214874c2b0e51b4ec47549df5ec15ca7f8624e198a9f2553eaf7ba2686",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+    "collect.py": "1aa66cdac39e9345bdd16dc05bf3953ab37538e2682f2db381a773b1caea71db",
+    "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+    "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+    "metrics.py": "faa87422533d902ab38ec75cf6509f9d61e209e40a5a03d60e594fb553b3192d",
+    "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+    "run.slurm": "985501754ba63fc14da55fd858a348af96820fec3702929718d529d25e7f6057",
+    "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9"
+  },
+  "scorer": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+  "rows": [
+    {
+      "seed": 17,
+      "split": "dev",
+      "first": 256,
+      "n": 256,
+      "root": 8330000,
+      "sha": "4410c150aa43a360bc727c62a8ffbf1ec164b7f9acfae694b8e5058f824fde4d",
+      "data": "a97c3fb3dec4a609fc3b622c81b85a2ff4d48df333c4f8b1d0f8a93b21188a4b",
+      "seconds": 45.34078460698947,
+      "positives": 5780,
+      "any": 252,
+      "mixed": 32,
+      "layouts_per_call": 16,
+      "terminal": 248,
+      "archive": 248,
+      "clock": [
+        {
+          "terminal": 2.7883618160849437,
+          "archive": 2.803985012928024
+        },
+        {
+          "archive": 2.8140167449600995,
+          "terminal": 2.795017925905995
+        },
+        {
+          "terminal": 2.8020990160293877,
+          "archive": 2.811522795003839
+        },
+        {
+          "archive": 2.8201084539759904,
+          "terminal": 2.8058323569130152
+        },
+        {
+          "terminal": 2.808842099038884,
+          "archive": 2.82030128093902
+        },
+        {
+          "archive": 2.8244980970630422,
+          "terminal": 2.810354570974596
+        },
+        {
+          "terminal": 2.8101032179547474,
+          "archive": 2.8250739539507776
+        },
+        {
+          "archive": 2.8278773019555956,
+          "terminal": 2.819789990084246
+        },
+        {
+          "terminal": 2.8162366159958765,
+          "archive": 2.828673594049178
+        },
+        {
+          "archive": 2.8388108909130096,
+          "terminal": 2.818768323981203
+        },
+        {
+          "terminal": 2.8145897790091112,
+          "archive": 2.829098319984041
+        },
+        {
+          "archive": 2.8334202200639993,
+          "terminal": 2.816830583033152
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "split": "train",
+      "first": 0,
+      "n": 8192,
+      "root": 8270000,
+      "sha": "e601546fb950ae717c48ab311ba45f378b7dca49b417ef5962778b6b62606c1a",
+      "data": "4e92f2132c189fc8f2bd6c5fbdf0d3e9dad65e41477b8b7ae2e1ae32900a0c61",
+      "seconds": 1456.2328771119937,
+      "positives": 184583,
+      "any": 8088,
+      "mixed": 1127,
+      "layouts_per_call": 16,
+      "terminal": 7925,
+      "archive": 7930
+    },
+    {
+      "seed": 53,
+      "split": "dev",
+      "first": 512,
+      "n": 256,
+      "root": 8690000,
+      "sha": "5ef135b516d659a7b1a426a71f057c5c6dbbd7ef20a6ee65e8adfaddac1624e1",
+      "data": "a97c3fb3dec4a609fc3b622c81b85a2ff4d48df333c4f8b1d0f8a93b21188a4b",
+      "seconds": 45.55055608705152,
+      "positives": 5834,
+      "any": 255,
+      "mixed": 32,
+      "layouts_per_call": 16,
+      "terminal": 254,
+      "archive": 253,
+      "clock": [
+        {
+          "terminal": 2.827368590980768,
+          "archive": 2.834103418979794
+        },
+        {
+          "archive": 2.8419464740436524,
+          "terminal": 2.8278459219727665
+        },
+        {
+          "terminal": 2.832595460000448,
+          "archive": 2.8417123049730435
+        },
+        {
+          "archive": 2.841405496932566,
+          "terminal": 2.8384451270103455
+        },
+        {
+          "terminal": 2.8309600150678307,
+          "archive": 2.8445977949304506
+        },
+        {
+          "archive": 2.8492789190495387,
+          "terminal": 2.8337403889745474
+        },
+        {
+          "terminal": 2.831714106956497,
+          "archive": 2.8479320739861578
+        },
+        {
+          "archive": 2.8509034840390086,
+          "terminal": 2.836808723048307
+        },
+        {
+          "terminal": 2.838730207993649,
+          "archive": 2.8492587270447984
+        },
+        {
+          "archive": 2.844381512957625,
+          "terminal": 2.8328922200016677
+        },
+        {
+          "terminal": 2.8359738329891115,
+          "archive": 2.8471055689733475
+        },
+        {
+          "archive": 2.846277919015847,
+          "terminal": 2.8374489300185814
+        }
+      ]
+    },
+    {
+      "seed": 53,
+      "split": "train",
+      "first": 8192,
+      "n": 8192,
+      "root": 8630000,
+      "sha": "4bf93f934316808d5554fe5e03bbbf6ce8915140c4ae51a9e3be26a34d3b4d26",
+      "data": "4e92f2132c189fc8f2bd6c5fbdf0d3e9dad65e41477b8b7ae2e1ae32900a0c61",
+      "seconds": 1455.6521227260819,
+      "positives": 184372,
+      "any": 8051,
+      "mixed": 1023,
+      "layouts_per_call": 16,
+      "terminal": 7878,
+      "archive": 7897
+    }
+  ],
+  "times": [
+    42,
+    84,
+    168
+  ]
+}

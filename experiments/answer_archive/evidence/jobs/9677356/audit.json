@@ -1,0 +1,32 @@
+{
+  "private": {
+    "parameters": 44260,
+    "grad": {
+      "record": 0.0008368570706807077,
+      "local": 0.026983773335814476,
+      "count": 0.999640941619873
+    },
+    "delta": 0.0,
+    "identity": true
+  },
+  "votes": {
+    "parameters": 44260,
+    "grad": {
+      "record": 0.00113467697519809,
+      "local": 0.02517455257475376,
+      "count": 0.9997016787528992
+    },
+    "delta": 0.0,
+    "identity": true
+  },
+  "joint": {
+    "parameters": 44260,
+    "grad": {
+      "record": 0.0011001589009538293,
+      "local": 0.02458532527089119,
+      "count": 0.999589741230011
+    },
+    "delta": 0.0003662109375,
+    "identity": true
+  }
+}

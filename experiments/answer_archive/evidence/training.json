@@ -1,0 +1,155 @@
+{
+  "collection": {
+    "job": "9673365",
+    "sha": "90af5c665c3519a435eed989103ce7ae3dbf57badfc1f6e326cee8e8c1a384c6",
+    "stats": {
+      "17": {
+        "archive_ms": 176.44472221763863,
+        "dev": {
+          "any": 252,
+          "archive": 248,
+          "mixed": 32,
+          "n": 256,
+          "seconds": 45.34078460698947,
+          "terminal": 248
+        },
+        "terminal_ms": 175.55638695315187,
+        "train": {
+          "any": 8088,
+          "archive": 7930,
+          "mixed": 1127,
+          "n": 8192,
+          "seconds": 1456.2328771119937,
+          "terminal": 7925
+        }
+      },
+      "53": {
+        "archive_ms": 177.8067900777387,
+        "dev": {
+          "any": 255,
+          "archive": 253,
+          "mixed": 32,
+          "n": 256,
+          "seconds": 45.55055608705152,
+          "terminal": 254
+        },
+        "terminal_ms": 177.10689335945062,
+        "train": {
+          "any": 8051,
+          "archive": 7897,
+          "mixed": 1023,
+          "n": 8192,
+          "seconds": 1455.6521227260819,
+          "terminal": 7878
+        }
+      }
+    }
+  },
+  "collection_seconds": 3210,
+  "gpu_seconds": 3474,
+  "parameters": 44260,
+  "readers": {
+    "17": {
+      "hash": "680c9db6dc948cc141810532be04c87f1de00866e5d14d172a3ef616bd797d7d",
+      "job": "9677356",
+      "models": {
+        "joint": {
+          "dev": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 0,
+            "mean_batch_loss": 0.2165321409702301,
+            "n": 512,
+            "selected": 506
+          },
+          "ema": "5d0280a818c4245cbe4a6a450a86ca217ea22abcf048bb385c907fddd07ddf3c",
+          "loss": 0.2453799694776535,
+          "peak": 860637696,
+          "seconds": 36.657899159006774
+        },
+        "private": {
+          "dev": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.2553623914718628,
+            "n": 512,
+            "selected": 507
+          },
+          "ema": "72032c1dd21870c518990e00e27506a72e553db657d6ec77150a1f896a953012",
+          "loss": 0.27083820104599,
+          "peak": 875241984,
+          "seconds": 35.74887920799665
+        },
+        "votes": {
+          "dev": {
+            "available": 507,
+            "energy": 501,
+            "gains": 6,
+            "losses": 0,
+            "mean_batch_loss": 0.18735258281230927,
+            "n": 512,
+            "selected": 507
+          },
+          "ema": "60912b33395c789dc3c47dfd806394fbf4fbff15680814713b1e04b3ca63cfed",
+          "loss": 0.23511719703674316,
+          "peak": 877062144,
+          "seconds": 36.45691679394804
+        }
+      }
+    },
+    "53": {
+      "hash": "ad5ada58289ae3cde23eb9fd7399e0ea403be8d7068e2a3f66b51bcf01a3aca2",
+      "job": "9677357",
+      "models": {
+        "joint": {
+          "dev": {
+            "available": 507,
+            "energy": 501,
+            "gains": 5,
+            "losses": 1,
+            "mean_batch_loss": 0.19872014224529266,
+            "n": 512,
+            "selected": 505
+          },
+          "ema": "a399e12a5a8e46944b3c60016516c95b5bc04661763d19db9314444f22eef2da",
+          "loss": 0.23985226452350616,
+          "peak": 860637696,
+          "seconds": 36.319824828067794
+        },
+        "private": {
+          "dev": {
+            "available": 507,
+            "energy": 501,
+            "gains": 1,
+            "losses": 1,
+            "mean_batch_loss": 0.6757577657699585,
+            "n": 512,
+            "selected": 501
+          },
+          "ema": "f85d1620b15cd65a5c9fbed7f004306e5d6b69a9563915ad4f1715764aa779f8",
+          "loss": 0.9158994555473328,
+          "peak": 875241984,
+          "seconds": 35.704659309005365
+        },
+        "votes": {
+          "dev": {
+            "available": 507,
+            "energy": 501,
+            "gains": 3,
+            "losses": 2,
+            "mean_batch_loss": 0.34472954273223877,
+            "n": 512,
+            "selected": 502
+          },
+          "ema": "94175b4418887f85557f722602eb35bcf2d1566327a4ae5eaa4573da9d86c6de",
+          "loss": 0.3744578957557678,
+          "peak": 877062144,
+          "seconds": 36.27261795604136
+        }
+      }
+    }
+  }
+}

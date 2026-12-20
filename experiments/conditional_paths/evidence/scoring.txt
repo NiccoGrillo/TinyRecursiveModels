@@ -1,1 +1,6 @@
 9672936 paired1 40 smoke both
+9677537 paired1 330 first 17
+9677538 paired1 330 first 53
+9677546 paired1 330 last 17
+9677554 paired1 330 last 53
+9677561 paired1 330 wide both

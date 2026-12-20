@@ -1,0 +1,246 @@
+{
+  "config": {
+    "seed": 53,
+    "bank": "9673365",
+    "archive_sha": "90af5c665c3519a435eed989103ce7ae3dbf57badfc1f6e326cee8e8c1a384c6",
+    "steps": 3200,
+    "lr": 0.001,
+    "warm": 150,
+    "ema": 0.99,
+    "arms": [
+      "private",
+      "votes",
+      "joint"
+    ],
+    "code": {
+      "LOCK.md": "97d6c0214874c2b0e51b4ec47549df5ec15ca7f8624e198a9f2553eaf7ba2686",
+      "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+      "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+      "collect.py": "1aa66cdac39e9345bdd16dc05bf3953ab37538e2682f2db381a773b1caea71db",
+      "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+      "fit.py": "dea41181f1c2024eadddc82c6a56f39807fd10fa3f37935a9c275844038ddb02",
+      "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+      "metrics.py": "faa87422533d902ab38ec75cf6509f9d61e209e40a5a03d60e594fb553b3192d",
+      "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+      "reader.py": "e5b5c48956f4dd7fe3f28959dc1ffb176f58edd80fed1204a2eeae91e0048d96",
+      "run.slurm": "985501754ba63fc14da55fd858a348af96820fec3702929718d529d25e7f6057",
+      "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9",
+      "READERS.md": "d01ceafcbfd22d4228e8f5be6f7483202c94d07a52cb3559a6f64cd7793b0534"
+    }
+  },
+  "fits": [
+    {
+      "arm": "private",
+      "seed": 53,
+      "steps": 3200,
+      "checks": [
+        [
+          200,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 500,
+            "gains": 0,
+            "losses": 1,
+            "mean_batch_loss": 1.257700800895691
+          }
+        ],
+        [
+          800,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 500,
+            "gains": 0,
+            "losses": 1,
+            "mean_batch_loss": 0.8174595832824707
+          }
+        ],
+        [
+          1600,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 500,
+            "gains": 0,
+            "losses": 1,
+            "mean_batch_loss": 0.7897897958755493
+          }
+        ],
+        [
+          2400,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 500,
+            "gains": 0,
+            "losses": 1,
+            "mean_batch_loss": 0.7084804773330688
+          }
+        ],
+        [
+          3200,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 501,
+            "gains": 1,
+            "losses": 1,
+            "mean_batch_loss": 0.6757577657699585
+          }
+        ]
+      ],
+      "schedule": "590502bfa05c43d1180eec44c30c53d0b59a465385a05858f2ac94986e15c4ec",
+      "ema_sha": "f85d1620b15cd65a5c9fbed7f004306e5d6b69a9563915ad4f1715764aa779f8",
+      "peak_bytes": 875241984,
+      "seconds": 35.704659309005365
+    },
+    {
+      "arm": "votes",
+      "seed": 53,
+      "steps": 3200,
+      "checks": [
+        [
+          200,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 500,
+            "gains": 0,
+            "losses": 1,
+            "mean_batch_loss": 1.254860281944275
+          }
+        ],
+        [
+          800,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 500,
+            "gains": 0,
+            "losses": 1,
+            "mean_batch_loss": 0.8157573938369751
+          }
+        ],
+        [
+          1600,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 500,
+            "gains": 0,
+            "losses": 1,
+            "mean_batch_loss": 0.794413685798645
+          }
+        ],
+        [
+          2400,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 500,
+            "gains": 2,
+            "losses": 3,
+            "mean_batch_loss": 0.5678989291191101
+          }
+        ],
+        [
+          3200,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 502,
+            "gains": 3,
+            "losses": 2,
+            "mean_batch_loss": 0.34472954273223877
+          }
+        ]
+      ],
+      "schedule": "590502bfa05c43d1180eec44c30c53d0b59a465385a05858f2ac94986e15c4ec",
+      "ema_sha": "94175b4418887f85557f722602eb35bcf2d1566327a4ae5eaa4573da9d86c6de",
+      "peak_bytes": 877062144,
+      "seconds": 36.27261795604136
+    },
+    {
+      "arm": "joint",
+      "seed": 53,
+      "steps": 3200,
+      "checks": [
+        [
+          200,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 500,
+            "gains": 0,
+            "losses": 1,
+            "mean_batch_loss": 1.2538173198699951
+          }
+        ],
+        [
+          800,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 500,
+            "gains": 0,
+            "losses": 1,
+            "mean_batch_loss": 0.8064340353012085
+          }
+        ],
+        [
+          1600,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 504,
+            "gains": 5,
+            "losses": 2,
+            "mean_batch_loss": 0.32750996947288513
+          }
+        ],
+        [
+          2400,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 504,
+            "gains": 5,
+            "losses": 2,
+            "mean_batch_loss": 0.21612611413002014
+          }
+        ],
+        [
+          3200,
+          {
+            "n": 512,
+            "energy": 501,
+            "available": 507,
+            "selected": 505,
+            "gains": 5,
+            "losses": 1,
+            "mean_batch_loss": 0.19872014224529266
+          }
+        ]
+      ],
+      "schedule": "590502bfa05c43d1180eec44c30c53d0b59a465385a05858f2ac94986e15c4ec",
+      "ema_sha": "a399e12a5a8e46944b3c60016516c95b5bc04661763d19db9314444f22eef2da",
+      "peak_bytes": 860637696,
+      "seconds": 36.319824828067794
+    }
+  ]
+}

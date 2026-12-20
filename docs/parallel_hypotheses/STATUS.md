@@ -1,5 +1,13 @@
 # Parallel hypotheses · 20 December 2026
 
+## 20 December 2026 · Short versus full depth
+
+All four [controller fits](../../experiments/conditional_paths/evidence/training.json) finished all 20,000 updates with paired schedules and verified hashes. Development choices ranged from 250 to 251/256. Training and audits used 48,874 GPU-seconds. Collecting 16,384 training sets and training [six readers](../../experiments/answer_archive/evidence/training.json) took 3,474 GPU-seconds. The development replay used 316 more. Five 330-minute one-GPU evaluations are active. No cumulative cap. Maintain the five-job limit, using one GH200 and less than ten hours for every job.
+
+**Before test outcomes.** Development losses for the 3,200-step individual reader differed substantially between seeds. Lock a [fresh comparison](../../experiments/history_control/PLAN.md) at 9,600 steps per fit. Compare a 42-step individual reader with 168-step archive energy. Compare joint against own history plus votes at full depth. Use four reader seeds crossed with both frozen solvers, on 16,384 new independently audited mazes. No changes to the first held-out comparisons. All 359 CPU checks passed.
+
+**Handoff.** The current held-out jobs are in ph-consequences-841acb9 under src/jobs.txt. Run judgeeval2 once all five finish, with 9677356 9677357 9677537 9677546 9677538 9677554 9677561 after the package name. Verify the reader and solver checkpoint manifests. Use [the reader instructions](../../experiments/answer_archive/DIAGNOSTICS.md). The longer comparison uses history1, staged in ph-archive-841acb9 for training and ph-history-ca4b400 for scoring. Its test digest begins f0d362f4438d9428. See [the reproduction notes](../../experiments/history_control/README.md).
+
 ## 20 December 2026 · Whose history matters?
 
 The critic pointed out that shuffling trajectories can contradict a recipient's own current symbol. Add probes preserving either that symbol or the entire recipient history. The architect proposed four 84-step attempts with two reads against eight 42-step attempts with one. Both rank eight candidates after 336 descents. Measure compact latency separately. See the [pre-test controls](../../experiments/answer_archive/DIAGNOSTICS.md). All 349 CPU checks passed, including suppression of later identical grids at an early stop. No held-out scores yet. The reader test uses package judgeeval2, archive weights from both complete fits, the four primary partitions and the width pack. The independent reader gets the old clock identities but no missing or future grids. The original linked-minus-individual comparison is unchanged.
