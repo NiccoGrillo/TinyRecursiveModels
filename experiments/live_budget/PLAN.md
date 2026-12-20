@@ -1,0 +1,39 @@
+# Spending extra work on five of sixteen mazes
+
+## Decision before opening outcomes
+
+The [retrospective allocation study](../history_control/ALLOCATION.md) suggested that five continuations per batch could preserve much of the benefit of longer search. It reused full-size trajectories. Here every adaptive decision precedes the additional computation, and only the five chosen rows continue. This is an evaluation of frozen models. Keep all seven policies, all reader fits and all 8,192 new generated layouts from the [fresh split](evidence/fresh.json). The generated training layouts and additional correctness supervision remain part of the system. Neither the low-data public benchmark nor Sudoku is in this test.
+
+Use both ordinary continued EBR checkpoints, solver seeds 17 and 53, and all four 9,600-step private reader EMAs from job 9682669, seeds 17, 53, 79 and 107. Each solver and reader combination is a separate deployment. No ensembling or model selection. A separate transfer run uses the unmodified released EBR weights with these same four frozen readers on the same layouts. Keep that run outside the main estimate. It tests a different generator checkpoint within the same solver family.
+
+## Inference
+
+Each policy ranks only intact candidates at the listed clocks. The individual reader scores a candidate from the input, that candidate, its time, counts and energy. Retain the earliest minimum-energy occurrence of each distinct grid among the visible candidates. Return the representative of maximum learned score, breaking ties by first occurrence. Clocks precede interleaved path order. Both routing policies use this identical learned selector when stopping and when continuing.
+
+| Policy | Starts | Read clocks | Mean descents | Mean nominations |
+|---|---:|---|---:|---:|
+| short | 8 | 42 | 336 | 8 |
+| depth | 8 | 42, 84 | 672 | 16 |
+| full | 8 | 42, 84, 168 | 1,344 | 24 |
+| wide | 16 | 42 | 672 | 16 |
+| reader | 8 | 42, then 84 and 168 for five | 651 | 13 |
+| energy | 8 | 42, then 84 and 168 for five | 651 | 13 |
+| narrow | 4 | 42, 84 | 336 | 8 |
+
+In each consecutive batch of sixteen, rank layouts by the score of the short reader's chosen answer, lowest first. The energy control instead ranks by minimum energy across the eight early candidates, highest first. Ties favor earlier batch positions. Continue the first five ranked layouts in original row order. This heuristic uses scores across different puzzles even though training emphasized within-puzzle ordering. There are no labels, later candidates or later duplicate masks at this decision. The eleven other layouts retain their early answers. Each selected layout spends 1,344 descents and each halted layout 336. The count of 13 nominations averages distinct clock and lane positions before duplicate removal. The adaptive implementation actually evaluates 8 + 24 × 5/16 = 15.5 individual scores per maze, including rescoring the early bank when continuing.
+
+Use exactly the prior 30 plus 12 packing for each 42-step segment. The test stream starts at 12000017, 12000053 or 12000079 for solver 17, solver 53 or the release respectively. Increment by 100 for each global batch and add the segment number for each noise stream, with initialization numbered zero. The first eight lanes share the entire initial draw and innovation sequence, including the later steps of compact execution. Draw the canonical random tensors and gather only the chosen rows before applying the solver. The solver runs with 40 active states in each continuation, split into two halves for the final 12 updates of each segment. The four-lane control takes the first two pairs. The wider control appends four independent pairs with seed offset 10. Timing charges all random draws and gathers. Changing numerical kernel shapes can change actual candidates.
+
+For held-out accuracy, reuse the identical first 42 steps of the eight-lane runs. The depth control ends with the original 84-step reading, scored in isolation. Run a real compact continuation for each of the four reader decisions and one shared energy-routed continuation, with separate final readers. Evaluate both alternative widths directly. Record changes in early scores, winners and routing masks against the old full-size scoring proxy, applying the early mask alone. Also record compact versus full differences in late energies, grids, choice indices and returned grids at the same routed positions. The compact answers determine the results even if they differ. Check the original solver replay, full-reader parity and standalone answers on development before measuring. Save decisions and grids and hash both files before loading test answers. Score strict shortest solutions preserving the input, supplied shortest-path flags and reference matches independently.
+
+## Timing and analysis
+
+Time 28 warmed development batches per generator with 16 inputs already on one GH200. Rotate the first method through the seven policies and the reader through all four seeds. All policies start from the original inputs at matched draws in each block. Measure synchronized end-to-end time through final grid assembly, including embeddings, random draws, decodes, reads, compacting and restoring row order. Report batch latency, throughput and peak incremental memory. No refill, external queue or single-request timing is assumed. The eleven halted answers return with the batch. The adaptive critical path is still 168 serial descents.
+
+The primary comparison is reader routing against full depth with the same individual reader. Follow the [earlier research target](../history_control/PAPER.md). Require at most half the mean solver work, at least 1.5 times the throughput on both ordinary solvers and a lower paired 95% limit above −0.10 percentage points on strict success. A zero-event interval without estimable bounds cannot pass. Compare the ratio of mean full to mean adaptive batch time for each solver. This test can miss the target even when adaptive routing makes a useful tradeoff. Report the observed difference and its uncertainty regardless of the decision.
+
+Average paired strict success differences over the eight deployments and sixteen layouts in each original batch. Resample 512 complete batch blocks 20,000 times with seed 27611, preserving every solver and reader pairing. Report gains and harms with denominators and variation by solver and reader. These intervals condition on the frozen fits. The energy and reader routing contrast isolates the priority rule. Depth and width probe whether a fixed allocation achieves as much at similar descent work. Require a positive lower bound and positive solver and reader marginal differences against energy before attributing an accuracy improvement to the reader priority. Treat other contrasts as secondary with descriptive intervals. Do not equate step savings with latency savings or superiority over full depth with superiority over the fastest fixed policy.
+
+## Artifacts
+
+Run one solver per job using `python -u live.py DATA RUN 9682669 SOLVER` with SOLVER chosen from `17`, `53` and `released`. Preserve the source and artifact hashes in `score.json`. Store the decisions in `selections.npz` and grids privately in `private.npz`. The shareable `groups.npz` adds per-candidate flags and selected and available outcomes. Method order is the order in the table. The choice tensor has layout, method and reader axes. Choice indices are local to each method. The storage map in [adaptive.py](adaptive.py) encodes full 24, wide 16, narrow 8, four reader continuations of 16 later nominees and one energy continuation of 16. For halted layouts unused slots repeat the first early grid only as storage padding. Exclude padding when counting actual reads or diversity. Route and compaction fields use the order reader, energy.

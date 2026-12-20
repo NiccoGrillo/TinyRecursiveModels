@@ -1,0 +1,67 @@
+{
+  "test": {
+    "seed": 8051631,
+    "excludes": 185368,
+    "sha256": "823b99612fed3e8c0a3b12e694b619e519c085e91938183d2f68f87b548e69d7",
+    "rows": 8192,
+    "vertices": {
+      "mean": 114.97253,
+      "sd": 5.19341,
+      "min": 110,
+      "median": 113.0,
+      "max": 150
+    },
+    "walls": {
+      "mean": 335.60815,
+      "sd": 22.75001,
+      "min": 260,
+      "median": 335.0,
+      "max": 426
+    },
+    "manhattan": {
+      "mean": 19.4342,
+      "sd": 9.57257,
+      "min": 2,
+      "median": 18.0,
+      "max": 56
+    },
+    "turns": {
+      "mean": 48.81519,
+      "sd": 5.53295,
+      "min": 30,
+      "median": 49.0,
+      "max": 70
+    },
+    "log2_shortest_paths": {
+      "mean": 22.19352,
+      "sd": 5.31986,
+      "min": 6.491853096329675,
+      "median": 21.900346469908975,
+      "max": 41.45695532096117
+    },
+    "wall_fraction": 0.372898,
+    "unique_shortest": 0,
+    "multiple_shortest": 8192,
+    "all_tied": true,
+    "min_shortest_paths": 90,
+    "max_shortest_paths": 3018471505920
+  },
+  "previous": {
+    "branch/train.csv": [
+      65536,
+      "4e92f2132c189fc8f2bd6c5fbdf0d3e9dad65e41477b8b7ae2e1ae32900a0c61"
+    ],
+    "branch/dev.csv": [
+      1024,
+      "a97c3fb3dec4a609fc3b622c81b85a2ff4d48df333c4f8b1d0f8a93b21188a4b"
+    ],
+    "branch/test.csv": [
+      16384,
+      "0edd62ba1bb0b5344029f5d918907eefc5d6a54622e0ade9c34db344ff80001a"
+    ],
+    "long-reader/test.csv": [
+      16384,
+      "f0d362f4438d94284859b25d570c2c0efabed45b14adb340099eb0763eee8a35"
+    ]
+  }
+}

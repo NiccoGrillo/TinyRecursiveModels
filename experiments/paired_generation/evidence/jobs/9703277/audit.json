@@ -1,0 +1,250 @@
+{
+  "identity": {
+    "code": {
+      "LOCK.md": "a637677f7437f6b5fbc88ff7e2b9af2b6bd311a2789a918242028c8ef59ef03f",
+      "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+      "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+      "budget.py": "157b70f7a59a07c187effcb69a7c9d7cde629347418e41971b5018f24e4d9ca5",
+      "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+      "history.py": "517b6287381c11c5becc0a9c2dd5ebf2d3a403c017f0c950ba0235e36b777d53",
+      "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+      "metrics.py": "faa87422533d902ab38ec75cf6509f9d61e209e40a5a03d60e594fb553b3192d",
+      "pg.py": "5626c9010738c10b16f44cda97f9d32247c321385e577407f8e04ad81cb9fc60",
+      "pg_cache.py": "ea6ef8faf52c38f81c9f6c75863ad7daf1eaf999f3978b2ed15454073efa74c0",
+      "pg_model.py": "5563922a65e63be827c4601aa55cad2863678505a0378c79f167b30f967eba7a",
+      "pg_rollout.py": "d5fd8999383d9099f0ce788f66ca2644e3202b7eabe5079921820053bac1dc0e",
+      "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+      "reader.py": "e5b5c48956f4dd7fe3f28959dc1ffb176f58edd80fed1204a2eeae91e0048d96",
+      "run.slurm": "82a59fc56a179905024100c8d93b012846d54dac4f9a8a6d742e02bab100dde2",
+      "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9"
+    },
+    "bank": "9702899",
+    "ready": "55bac8c0184c63e6f352bb6749c6f87e93a8b8cb40aac8faf40f480015e21bd6",
+    "source": {
+      "seed": 53,
+      "solver": [
+        "9648455",
+        "f241d33f07ce3deb8256c4548a0ab273223844fbabcbe6c438c2de189225d577"
+      ],
+      "scorer": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+      "data": {
+        "train": "4e92f2132c189fc8f2bd6c5fbdf0d3e9dad65e41477b8b7ae2e1ae32900a0c61",
+        "dev": "a97c3fb3dec4a609fc3b622c81b85a2ff4d48df333c4f8b1d0f8a93b21188a4b"
+      },
+      "ranges": {
+        "train": [
+          16384,
+          65536
+        ],
+        "dev": [
+          768,
+          1024
+        ]
+      },
+      "clocks": [
+        18,
+        30,
+        42
+      ],
+      "batch": 16,
+      "sources": 4,
+      "shard": 1024,
+      "files": {
+        "pg.py": "5626c9010738c10b16f44cda97f9d32247c321385e577407f8e04ad81cb9fc60",
+        "pg_cache.py": "ea6ef8faf52c38f81c9f6c75863ad7daf1eaf999f3978b2ed15454073efa74c0",
+        "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+        "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+        "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+        "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+        "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+        "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9"
+      }
+    },
+    "reader": "5ced62c4f9d45b882076a55a6993b0114ad8d1838a97d9f27baabf201ad9774d"
+  },
+  "status": "pass",
+  "grad": {
+    "initial_state": 0.024572176858782768,
+    "fields": 0.2902516722679138,
+    "sources": 0.10991858690977097,
+    "attention": 0.08630957454442978,
+    "write": 0.14808212220668793
+  },
+  "parity": {
+    "left": {
+      "start_changed": 0.24758844077587128,
+      "rms": 0.6000002026557922,
+      "changed_tokens": 23
+    },
+    "right": {
+      "start_changed": 0.2447013407945633,
+      "rms": 0.5999987125396729,
+      "changed_tokens": 25
+    },
+    "none": {
+      "start_changed": 0.9913097023963928,
+      "rms": 0.6000030636787415,
+      "changed_tokens": 22
+    },
+    "reverse": {
+      "start_changed": 0.0,
+      "rms": 0.5999995470046997,
+      "changed_tokens": 0
+    },
+    "displace": {
+      "start_changed": 0.9506665468215942,
+      "rms": 0.6000012159347534,
+      "changed_tokens": 33
+    }
+  },
+  "checks": [
+    {
+      "arm": "paired",
+      "grad": 0.6900513768196106,
+      "loss": 0.0925421491265297,
+      "events": {
+        "layouts": 4,
+        "source_available": 0,
+        "base_available": 1,
+        "available": 2,
+        "base_selected": 1,
+        "selected": 2,
+        "rescued": 1,
+        "harmed": 0,
+        "added": 1,
+        "lost": 0,
+        "changed_challengers": 8,
+        "challenger_wins": 1,
+        "challenger_losses": 1,
+        "challenger_hits": 2,
+        "shadow_hits": 2,
+        "new_from_failed_sources": 2
+      },
+      "seconds": 1.5510373630095273
+    },
+    {
+      "arm": "single",
+      "grad": 0.3623918294906616,
+      "loss": 0.08454849570989609,
+      "events": {
+        "layouts": 4,
+        "source_available": 0,
+        "base_available": 1,
+        "available": 1,
+        "base_selected": 1,
+        "selected": 1,
+        "rescued": 0,
+        "harmed": 0,
+        "added": 0,
+        "lost": 0,
+        "changed_challengers": 6,
+        "challenger_wins": 0,
+        "challenger_losses": 0,
+        "challenger_hits": 1,
+        "shadow_hits": 1,
+        "new_from_failed_sources": 1
+      },
+      "seconds": 1.1554121819790453
+    },
+    {
+      "arm": "none",
+      "grad": 0.4510945975780487,
+      "loss": 0.10344884544610977,
+      "events": {
+        "layouts": 4,
+        "source_available": 0,
+        "base_available": 0,
+        "available": 1,
+        "base_selected": 0,
+        "selected": 1,
+        "rescued": 1,
+        "harmed": 0,
+        "added": 1,
+        "lost": 0,
+        "changed_challengers": 8,
+        "challenger_wins": 1,
+        "challenger_losses": 0,
+        "challenger_hits": 1,
+        "shadow_hits": 0,
+        "new_from_failed_sources": 1
+      },
+      "seconds": 1.1619202840374783
+    },
+    {
+      "arm": "paired",
+      "grad": 0.3243817389011383,
+      "loss": 0.0767783522605896,
+      "events": {
+        "layouts": 4,
+        "source_available": 0,
+        "base_available": 2,
+        "available": 2,
+        "base_selected": 2,
+        "selected": 2,
+        "rescued": 0,
+        "harmed": 0,
+        "added": 0,
+        "lost": 0,
+        "changed_challengers": 8,
+        "challenger_wins": 1,
+        "challenger_losses": 0,
+        "challenger_hits": 3,
+        "shadow_hits": 2,
+        "new_from_failed_sources": 2
+      },
+      "seconds": 1.2779125969391316
+    },
+    {
+      "arm": "single",
+      "grad": 0.28597110509872437,
+      "loss": 0.08753383159637451,
+      "events": {
+        "layouts": 4,
+        "source_available": 0,
+        "base_available": 1,
+        "available": 1,
+        "base_selected": 1,
+        "selected": 1,
+        "rescued": 0,
+        "harmed": 0,
+        "added": 0,
+        "lost": 0,
+        "changed_challengers": 7,
+        "challenger_wins": 0,
+        "challenger_losses": 1,
+        "challenger_hits": 2,
+        "shadow_hits": 3,
+        "new_from_failed_sources": 1
+      },
+      "seconds": 1.160614146036096
+    },
+    {
+      "arm": "none",
+      "grad": 0.28479158878326416,
+      "loss": 0.08097527176141739,
+      "events": {
+        "layouts": 4,
+        "source_available": 0,
+        "base_available": 1,
+        "available": 1,
+        "base_selected": 1,
+        "selected": 1,
+        "rescued": 0,
+        "harmed": 0,
+        "added": 0,
+        "lost": 0,
+        "changed_challengers": 7,
+        "challenger_wins": 0,
+        "challenger_losses": 0,
+        "challenger_hits": 2,
+        "shadow_hits": 2,
+        "new_from_failed_sources": 1
+      },
+      "seconds": 1.15134986594785
+    }
+  ],
+  "parameters": 247371,
+  "seconds": 1.1966255363076925,
+  "estimated_hours": 2.659167858461539,
+  "peak_bytes": 36808389120
+}

@@ -1,5 +1,11 @@
 # Parallel hypotheses · 20 December 2026
 
+## 20 December 2026 · Learning from earlier attempts
+
+The individual reader already selected almost every valid answer that existed at full depth. Page 14 of the [notebook](notebook.pdf) now asks whether the model can also change the candidates. The [paired generator](../../experiments/paired_generation/LOCK.md) uses two time histories and 42 differentiable steps. Two GH200 audits verified source replay, intervention size, exchange symmetry and nonzero endpoint gradients. Matched independent fits see two histories, a repeated single history or neither. Both increased availability and selected success matter. A factorial interaction alone is insufficient.
+
+The [live test](../../experiments/live_budget/PLAN.md) times five continuations per batch of sixteen, including the cost of choosing and gathering. The [learned allocator](../../experiments/marginal_value/VALUE.md) predicts rescue minus harm. Separate [Sudoku](../../experiments/grid_reader/PLAN.md) readers compare whole-board features against calibration at equal supervision. Follow the [Isambard record](../../experiments/decision_campaign/RUNS.md) for precise status and launch commands. The [draft](../../experiments/submission/paper.pdf) reports prior findings separately from prospective work. The strongest objections are [recorded separately](../../experiments/submission/OBJECTIONS.md).
+
 ## 20 December 2026 · Testing where extra steps help
 
 A [retrospective replay](../../experiments/history_control/ALLOCATION.md) of 16,384 already examined generated mazes spent 651 mean descents versus 1,344 for the full-depth reader. Each batch continued only five of sixteen mazes from 42 to 168 steps. Ranking by the early reader score gave **98.335%** strict, versus **98.300%** for early energy with the same reader and 98.471% for continuing all. Reader minus energy routing was +0.035 points [−0.010, +0.082]. The bound for any selection among these same eight attempts read at 42 and 84 was 98.236%. No adaptive speedup has been measured. No new training or GPU allocation.

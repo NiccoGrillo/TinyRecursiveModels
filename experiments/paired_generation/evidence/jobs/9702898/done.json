@@ -1,0 +1,486 @@
+{
+  "config": {
+    "seed": 17,
+    "solver": [
+      "9643692",
+      "d9ed5b1bd6d9008b6b66fff7660fd11a3716da3739f0b92f071d0b68de16ff09"
+    ],
+    "scorer": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+    "data": {
+      "train": "4e92f2132c189fc8f2bd6c5fbdf0d3e9dad65e41477b8b7ae2e1ae32900a0c61",
+      "dev": "a97c3fb3dec4a609fc3b622c81b85a2ff4d48df333c4f8b1d0f8a93b21188a4b"
+    },
+    "ranges": {
+      "train": [
+        16384,
+        65536
+      ],
+      "dev": [
+        768,
+        1024
+      ]
+    },
+    "clocks": [
+      18,
+      30,
+      42
+    ],
+    "batch": 16,
+    "sources": 4,
+    "shard": 1024,
+    "files": {
+      "pg.py": "5626c9010738c10b16f44cda97f9d32247c321385e577407f8e04ad81cb9fc60",
+      "pg_cache.py": "ea6ef8faf52c38f81c9f6c75863ad7daf1eaf999f3978b2ed15454073efa74c0",
+      "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+      "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+      "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+      "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+      "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+      "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9"
+    }
+  },
+  "files": [
+    {
+      "split": "train",
+      "start": 16384,
+      "stop": 17408,
+      "file": "train_16384.pt",
+      "sha": "a62b5e84a32f4806e157f93ff9d2b0a5761941c027a2761eaf93bd3e11fc8779",
+      "none": 29,
+      "mixed": 74
+    },
+    {
+      "split": "train",
+      "start": 17408,
+      "stop": 18432,
+      "file": "train_17408.pt",
+      "sha": "bec8b8c18c7412d09ae922ca7af12d1c9df18fbe55b9c7692f4bdf09fe901f36",
+      "none": 32,
+      "mixed": 88
+    },
+    {
+      "split": "train",
+      "start": 18432,
+      "stop": 19456,
+      "file": "train_18432.pt",
+      "sha": "8a03520ffabac5a9b8a647abeebf1def8fd33517f9fc267118443f52daa7aa7c",
+      "none": 44,
+      "mixed": 89
+    },
+    {
+      "split": "train",
+      "start": 19456,
+      "stop": 20480,
+      "file": "train_19456.pt",
+      "sha": "18cecc0feed8ffff13c28a60501137160bd25db66f9d5e0377897c7b331bfe4a",
+      "none": 33,
+      "mixed": 76
+    },
+    {
+      "split": "train",
+      "start": 20480,
+      "stop": 21504,
+      "file": "train_20480.pt",
+      "sha": "d97cedc96bbf01d681a611ea99e80d7b5d7898dc6834e654706c71b234308448",
+      "none": 42,
+      "mixed": 89
+    },
+    {
+      "split": "train",
+      "start": 21504,
+      "stop": 22528,
+      "file": "train_21504.pt",
+      "sha": "1ad4b4d172f4c3c4afbbd7f1bcca888fb68ac122ded53b3f7dd20acbc5f40af3",
+      "none": 31,
+      "mixed": 78
+    },
+    {
+      "split": "train",
+      "start": 22528,
+      "stop": 23552,
+      "file": "train_22528.pt",
+      "sha": "4ff0739b9f6b6d8fdc743708b113ca323a1f3ce50e61ee8462229712387b9d16",
+      "none": 30,
+      "mixed": 78
+    },
+    {
+      "split": "train",
+      "start": 23552,
+      "stop": 24576,
+      "file": "train_23552.pt",
+      "sha": "d725bb3dcc5d829784eda5e6c412ca0b517a42538098140f42dd90c6080aa18c",
+      "none": 42,
+      "mixed": 87
+    },
+    {
+      "split": "train",
+      "start": 24576,
+      "stop": 25600,
+      "file": "train_24576.pt",
+      "sha": "79f829303be052334c6da8e180b2f45ba6a0ecbbb3a00fa8bf661af0817d5158",
+      "none": 28,
+      "mixed": 98
+    },
+    {
+      "split": "train",
+      "start": 25600,
+      "stop": 26624,
+      "file": "train_25600.pt",
+      "sha": "06c47b6907b0c0d06b679ed5b95ec0e50b6881d9a38f22760461c097a8665415",
+      "none": 45,
+      "mixed": 66
+    },
+    {
+      "split": "train",
+      "start": 26624,
+      "stop": 27648,
+      "file": "train_26624.pt",
+      "sha": "a10a40bb0965fc577e69a6c2928ce6bad809c0d18296e706dde775d1cbdbe5a7",
+      "none": 30,
+      "mixed": 96
+    },
+    {
+      "split": "train",
+      "start": 27648,
+      "stop": 28672,
+      "file": "train_27648.pt",
+      "sha": "88de63dee7cd38d4a2b335eb5793ce78a137ed42d9ed197511e9dfe2fcebab91",
+      "none": 36,
+      "mixed": 74
+    },
+    {
+      "split": "train",
+      "start": 28672,
+      "stop": 29696,
+      "file": "train_28672.pt",
+      "sha": "505cbee59a0b2e6fc7ef3a9bc81343ec95d42f3c89b42062a2a3655bd90b7527",
+      "none": 53,
+      "mixed": 91
+    },
+    {
+      "split": "train",
+      "start": 29696,
+      "stop": 30720,
+      "file": "train_29696.pt",
+      "sha": "86d8495c909186cdf3f6900aecd7ef5708cd5cac450d445ae29cb8cd2aecd5c0",
+      "none": 45,
+      "mixed": 88
+    },
+    {
+      "split": "train",
+      "start": 30720,
+      "stop": 31744,
+      "file": "train_30720.pt",
+      "sha": "7a949aea5308d6a612d64a76e87c27ee80dcf3d4024be806d54f1776e7cd57fc",
+      "none": 40,
+      "mixed": 78
+    },
+    {
+      "split": "train",
+      "start": 31744,
+      "stop": 32768,
+      "file": "train_31744.pt",
+      "sha": "0ddbb632ebc1793b0a318750e846e87c5e9876b799507b630086e2f306af8062",
+      "none": 25,
+      "mixed": 106
+    },
+    {
+      "split": "train",
+      "start": 32768,
+      "stop": 33792,
+      "file": "train_32768.pt",
+      "sha": "2ca22be8852a9ae5c43f27f0baa934c2e425b7c3f41f13855938a69be9358c89",
+      "none": 44,
+      "mixed": 83
+    },
+    {
+      "split": "train",
+      "start": 33792,
+      "stop": 34816,
+      "file": "train_33792.pt",
+      "sha": "6ab64b7811d9b2a3cb71c253624386f8011281dd61841cb81ae36a95e504a1d7",
+      "none": 36,
+      "mixed": 76
+    },
+    {
+      "split": "train",
+      "start": 34816,
+      "stop": 35840,
+      "file": "train_34816.pt",
+      "sha": "3e8993554e121562876ae710943949b2808c4dd72dc8937aece0513bb1bf3394",
+      "none": 36,
+      "mixed": 82
+    },
+    {
+      "split": "train",
+      "start": 35840,
+      "stop": 36864,
+      "file": "train_35840.pt",
+      "sha": "fa7252e26916656323c67a60b71b811b9126ecf981527b6c1b525e8411cbb0f0",
+      "none": 37,
+      "mixed": 63
+    },
+    {
+      "split": "train",
+      "start": 36864,
+      "stop": 37888,
+      "file": "train_36864.pt",
+      "sha": "c3254bfc77d4e3b9106d698a47e1ab35081e7719a2f1fc63379f535a45f5598e",
+      "none": 45,
+      "mixed": 87
+    },
+    {
+      "split": "train",
+      "start": 37888,
+      "stop": 38912,
+      "file": "train_37888.pt",
+      "sha": "21aacfc138db58adcecfd987ea1f6fedc5aaca77084f43d86f023900958746f8",
+      "none": 34,
+      "mixed": 80
+    },
+    {
+      "split": "train",
+      "start": 38912,
+      "stop": 39936,
+      "file": "train_38912.pt",
+      "sha": "ef3b72bcb594ce7ee186a8ae23551d60ba644183edf75729ef6f7ff0bc737f99",
+      "none": 44,
+      "mixed": 79
+    },
+    {
+      "split": "train",
+      "start": 39936,
+      "stop": 40960,
+      "file": "train_39936.pt",
+      "sha": "78485d0d898386bcd4f0f76ec387427405caec8ae5dc626b605dee61a1e93082",
+      "none": 39,
+      "mixed": 95
+    },
+    {
+      "split": "train",
+      "start": 40960,
+      "stop": 41984,
+      "file": "train_40960.pt",
+      "sha": "924a7dbd7e4d2a440b7afff41d65c3c6c208bdf20b10a385d9a2702930fcfbaf",
+      "none": 45,
+      "mixed": 89
+    },
+    {
+      "split": "train",
+      "start": 41984,
+      "stop": 43008,
+      "file": "train_41984.pt",
+      "sha": "06b0e4d777123db1abb9fd2486c3379ae6590c2712d62ace3ec681313c338718",
+      "none": 44,
+      "mixed": 95
+    },
+    {
+      "split": "train",
+      "start": 43008,
+      "stop": 44032,
+      "file": "train_43008.pt",
+      "sha": "c96796b83cdd6658c2dae27fe508780cbf7faa5533079de7091f8a2bef67a212",
+      "none": 42,
+      "mixed": 77
+    },
+    {
+      "split": "train",
+      "start": 44032,
+      "stop": 45056,
+      "file": "train_44032.pt",
+      "sha": "db3927d4ad0f1844074399cc8477d8c0a834c2ee3df154d73de13cb1d2d95f91",
+      "none": 30,
+      "mixed": 96
+    },
+    {
+      "split": "train",
+      "start": 45056,
+      "stop": 46080,
+      "file": "train_45056.pt",
+      "sha": "cdddeea74db9f8686c90e97627cefc7e18f56f5db421a4a7ac13cca76ab618e2",
+      "none": 41,
+      "mixed": 77
+    },
+    {
+      "split": "train",
+      "start": 46080,
+      "stop": 47104,
+      "file": "train_46080.pt",
+      "sha": "2ebc55523bbabd41733758ecf67e6521e52c5d1a04551b8e3452804261eb41d3",
+      "none": 31,
+      "mixed": 92
+    },
+    {
+      "split": "train",
+      "start": 47104,
+      "stop": 48128,
+      "file": "train_47104.pt",
+      "sha": "da0bef5d13598a3224e4c60ca56318b441c2d57dfce258e327c6b1788851c87c",
+      "none": 32,
+      "mixed": 88
+    },
+    {
+      "split": "train",
+      "start": 48128,
+      "stop": 49152,
+      "file": "train_48128.pt",
+      "sha": "ec8294fe2518255a0e873276c4392a92aeaa036796769c9dda1b722a69b5a3fa",
+      "none": 36,
+      "mixed": 72
+    },
+    {
+      "split": "train",
+      "start": 49152,
+      "stop": 50176,
+      "file": "train_49152.pt",
+      "sha": "dce9d6f1ee08945cf6f21a97b6f934887d8594907c3405c25784db59442c3d13",
+      "none": 34,
+      "mixed": 76
+    },
+    {
+      "split": "train",
+      "start": 50176,
+      "stop": 51200,
+      "file": "train_50176.pt",
+      "sha": "46ae40346f1121af7811041288c5d1619c03677d117bf3d37c0059245eca65cc",
+      "none": 37,
+      "mixed": 63
+    },
+    {
+      "split": "train",
+      "start": 51200,
+      "stop": 52224,
+      "file": "train_51200.pt",
+      "sha": "42024f3c9d7bc7906b8801cb72216f58ddd0fd76a61a331dcaf25b885670270d",
+      "none": 45,
+      "mixed": 80
+    },
+    {
+      "split": "train",
+      "start": 52224,
+      "stop": 53248,
+      "file": "train_52224.pt",
+      "sha": "5dc60c8e315569aa1eddfc5bcfc6676a9ad17fccc9208d1404a185a6c9eabc64",
+      "none": 32,
+      "mixed": 75
+    },
+    {
+      "split": "train",
+      "start": 53248,
+      "stop": 54272,
+      "file": "train_53248.pt",
+      "sha": "6c3016f5d03eb41faa726ee2950d6a9b9c70eedde59c1e75f970ecacee19c664",
+      "none": 25,
+      "mixed": 85
+    },
+    {
+      "split": "train",
+      "start": 54272,
+      "stop": 55296,
+      "file": "train_54272.pt",
+      "sha": "672ac39edb1bb37f468ee6cd2c6a86ba70163e3db19c3594f095fa05f0aba6bd",
+      "none": 32,
+      "mixed": 101
+    },
+    {
+      "split": "train",
+      "start": 55296,
+      "stop": 56320,
+      "file": "train_55296.pt",
+      "sha": "dd3440f7fbd1154dde4c6d008938e4866dd79873361842d55199a0dbac2e7d0f",
+      "none": 53,
+      "mixed": 81
+    },
+    {
+      "split": "train",
+      "start": 56320,
+      "stop": 57344,
+      "file": "train_56320.pt",
+      "sha": "1ad8eec7e6f2ccd9571d03485d357e3ec7b495d5d81027a00366c1080dd34cd8",
+      "none": 38,
+      "mixed": 96
+    },
+    {
+      "split": "train",
+      "start": 57344,
+      "stop": 58368,
+      "file": "train_57344.pt",
+      "sha": "451428029f7b9636967f01115c1108a51663d73985b5fb78d572f6b52f60df2c",
+      "none": 36,
+      "mixed": 77
+    },
+    {
+      "split": "train",
+      "start": 58368,
+      "stop": 59392,
+      "file": "train_58368.pt",
+      "sha": "bb0c481338abaf2e2bb12b5e2323b2178bda2d0f74b1dbf399d18fde110b93ee",
+      "none": 35,
+      "mixed": 83
+    },
+    {
+      "split": "train",
+      "start": 59392,
+      "stop": 60416,
+      "file": "train_59392.pt",
+      "sha": "9e56e8ee54fbf1a401885c4de6daff2cafb51195884d5e5bada630ad7fb1ecfd",
+      "none": 26,
+      "mixed": 83
+    },
+    {
+      "split": "train",
+      "start": 60416,
+      "stop": 61440,
+      "file": "train_60416.pt",
+      "sha": "446d3824b81a4d4dd3e0f9deeef7bf13198f7f7826554f7826fbf521384563ef",
+      "none": 37,
+      "mixed": 79
+    },
+    {
+      "split": "train",
+      "start": 61440,
+      "stop": 62464,
+      "file": "train_61440.pt",
+      "sha": "b5bb1e438de973c15ece9329725d577d16faa54e59575fb3cfb32e6a8d773b30",
+      "none": 45,
+      "mixed": 85
+    },
+    {
+      "split": "train",
+      "start": 62464,
+      "stop": 63488,
+      "file": "train_62464.pt",
+      "sha": "eea33d3101846c54fcf09adaeb621c4d0cd089ae61080d3bbfa2e65a332d52b8",
+      "none": 43,
+      "mixed": 90
+    },
+    {
+      "split": "train",
+      "start": 63488,
+      "stop": 64512,
+      "file": "train_63488.pt",
+      "sha": "31bf32d2f1d5ea74df82fa86a4e6172577227163c9efd8297cbdc5b301206fb2",
+      "none": 43,
+      "mixed": 96
+    },
+    {
+      "split": "train",
+      "start": 64512,
+      "stop": 65536,
+      "file": "train_64512.pt",
+      "sha": "08ef884f2ae6e55199fe4f90b469b29a6de4f50d14e8d9a21a2ed54d73aea484",
+      "none": 40,
+      "mixed": 89
+    },
+    {
+      "split": "dev",
+      "start": 768,
+      "stop": 1024,
+      "file": "dev_768.pt",
+      "sha": "1c28eb9f03371f5726ed99e37fef37f4ecc4c06f271e9fb4a2c53d2716b2e02b",
+      "none": 7,
+      "mixed": 16
+    }
+  ],
+  "seconds": 1126.413
+}

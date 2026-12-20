@@ -1,0 +1,30 @@
+{
+  "source_commit": "58942f96baeb572ca3127e2a9e9c70f330783d6b",
+  "prefix": "a3e5128979d2d3e2334da9433f655c1ce36b79b5354d92a8fbd39ee4df255400",
+  "extra": "95b09f84d15c03a69066bee7d549c68811acadcd92ecef303a4668183e57589b",
+  "cut": 1252311,
+  "excluded_ids": 974848,
+  "enumerator": "0f3795059540032af2798dd020eeb0e7883f5ee0b0874b2cebb8d7f31023ba37",
+  "salt": "private-grid/v1/",
+  "previous": "1ff9128a32038de8a1df645638a5e8b061163010466c9634a3b4bf54152b5063",
+  "n": 32768,
+  "generator": "7a20a96bc4c3a4de2e39a0dee8e9605808c2e329de102bb5d8197f58044a123e",
+  "ids": "640e8b5e3d5404291817f4403c15f48a6ec2e2b4988cc4e784c9f06b6493a111",
+  "order": "2a7ff9183f53ef7696d9c380dd89a116bfd3c2b05fa81bfbeb13754d73ef8d32",
+  "sizes": {
+    "fresh": 32768
+  },
+  "files": {
+    "fresh": "78a638f12e8d4e82b98b8659d5d4689cc0af86fdb7934bf295dea2fe4e06a592"
+  },
+  "families": {
+    "01_file1": 10618,
+    "puzzles4_forum_hardest_1905": 14145,
+    "puzzles1_unbiased": 6700,
+    "puzzles2_17_clue": 335,
+    "puzzles0_kaggle": 647,
+    "puzzles5_forum_hardest_1905_11+": 310,
+    "puzzles6_forum_hardest_1106": 3,
+    "puzzles3_magictour_top1465": 10
+  }
+}

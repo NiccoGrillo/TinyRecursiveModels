@@ -1,5 +1,9 @@
 # Status
 
+## 20 December 2026 · Learning from earlier attempts
+
+The [14-page notebook](parallel_hypotheses/notebook.pdf) now follows a new attempt conditioned on two earlier histories. We are testing generation, allocation and transfer in parallel on Isambard. See the [experiment record](../experiments/decision_campaign/RUNS.md), [design](../experiments/decision_campaign/README.md) and [working paper](../experiments/submission/paper.pdf).
+
 ## 20 December 2026 · Testing where extra steps help
 
 A [retrospective replay](../experiments/history_control/ALLOCATION.md) of 16,384 already examined generated mazes spent 651 mean descents versus 1,344 for the full-depth reader. Each batch continued only five of sixteen mazes from 42 to 168 steps. Ranking by the early reader score gave **98.335%** strict, versus **98.300%** for early energy with the same reader and 98.471% for continuing all. Reader minus energy routing was +0.035 points [−0.010, +0.082]. The bound for any selection among these same eight attempts read at 42 and 84 was 98.236%. No adaptive speedup has been measured. No new training or GPU allocation.

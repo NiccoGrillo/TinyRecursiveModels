@@ -1,0 +1,54 @@
+{
+  "config": {
+    "seed": 17,
+    "solver": [
+      "9643692",
+      "d9ed5b1bd6d9008b6b66fff7660fd11a3716da3739f0b92f071d0b68de16ff09"
+    ],
+    "scorer": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+    "data": {
+      "train": "4e92f2132c189fc8f2bd6c5fbdf0d3e9dad65e41477b8b7ae2e1ae32900a0c61",
+      "dev": "a97c3fb3dec4a609fc3b622c81b85a2ff4d48df333c4f8b1d0f8a93b21188a4b"
+    },
+    "ranges": {
+      "train": [
+        16384,
+        65536
+      ],
+      "dev": [
+        768,
+        1024
+      ]
+    },
+    "clocks": [
+      18,
+      30,
+      42
+    ],
+    "batch": 16,
+    "sources": 4,
+    "shard": 1024,
+    "files": {
+      "pg.py": "5626c9010738c10b16f44cda97f9d32247c321385e577407f8e04ad81cb9fc60",
+      "pg_cache.py": "ea6ef8faf52c38f81c9f6c75863ad7daf1eaf999f3978b2ed15454073efa74c0",
+      "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+      "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+      "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+      "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+      "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+      "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9"
+    }
+  },
+  "files": [
+    {
+      "split": "train",
+      "start": 16384,
+      "stop": 17408,
+      "file": "train_16384.pt",
+      "sha": "a62b5e84a32f4806e157f93ff9d2b0a5761941c027a2761eaf93bd3e11fc8779",
+      "none": 29,
+      "mixed": 74
+    }
+  ],
+  "seconds": 26.681
+}
