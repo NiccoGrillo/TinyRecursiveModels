@@ -1,0 +1,272 @@
+{
+  "job": "9703656",
+  "test": 32768,
+  "cohort": "f5b761971e833f72a92129efc904c3b0b543e49bc80a1175a8de31764ab7169d",
+  "diagnostic": {
+    "rescued_by_first_digit_only": 348,
+    "rescued_by_second_digit_only": 363,
+    "rescued_by_both": 87,
+    "rescued_with_unique_answer_index": 641,
+    "first_two_only": 708,
+    "last_only": 611,
+    "both": 28207,
+    "neither": 3242,
+    "diverse_failures": 3234,
+    "selected_index_diff_mean": {
+      "grid17": 1711,
+      "grid53": 1817,
+      "scalar17": 1822,
+      "scalar53": 1691,
+      "minimum": 24220,
+      "halt": 25945
+    },
+    "by_time": [
+      27727,
+      28399,
+      28818
+    ],
+    "individual": [
+      26211,
+      27067,
+      27097,
+      27561,
+      28027,
+      28038,
+      28233,
+      28548,
+      28550
+    ]
+  },
+  "accuracy_pct": {
+    "grid": 90.106201171875,
+    "scalar": 90.106201171875,
+    "mean": 90.106201171875,
+    "minimum": 90.106201171875,
+    "halt": 90.106201171875,
+    "vote": 90.1031494140625,
+    "last": 86.1602783203125,
+    "serial16": 86.810302734375,
+    "serial26": 88.8885498046875,
+    "parents": 86.1602783203125,
+    "available": 90.106201171875
+  },
+  "primary_pass": false,
+  "grid_minus": {
+    "scalar": {
+      "puzzles": 32768,
+      "fits": 2,
+      "change_pp": 0.0,
+      "by_fit_pp": [
+        0.0,
+        0.0
+      ],
+      "low_pp": null,
+      "high_pp": null,
+      "gains": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    "mean": {
+      "puzzles": 32768,
+      "fits": 2,
+      "change_pp": 0.0,
+      "by_fit_pp": [
+        0.0,
+        0.0
+      ],
+      "low_pp": null,
+      "high_pp": null,
+      "gains": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    "minimum": {
+      "puzzles": 32768,
+      "fits": 2,
+      "change_pp": 0.0,
+      "by_fit_pp": [
+        0.0,
+        0.0
+      ],
+      "low_pp": null,
+      "high_pp": null,
+      "gains": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    "halt": {
+      "puzzles": 32768,
+      "fits": 2,
+      "change_pp": 0.0,
+      "by_fit_pp": [
+        0.0,
+        0.0
+      ],
+      "low_pp": null,
+      "high_pp": null,
+      "gains": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    "vote": {
+      "puzzles": 32768,
+      "fits": 2,
+      "change_pp": 0.0030517578125,
+      "by_fit_pp": [
+        0.0030517578125,
+        0.0030517578125
+      ],
+      "low_pp": 0.0,
+      "high_pp": 0.0091552734375,
+      "gains": [
+        1,
+        1
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    "last": {
+      "puzzles": 32768,
+      "fits": 2,
+      "change_pp": 3.9459228515625,
+      "by_fit_pp": [
+        3.9459228515625,
+        3.9459228515625
+      ],
+      "low_pp": 3.7353515625,
+      "high_pp": 4.1595458984375,
+      "gains": [
+        1293,
+        1293
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    "serial16": {
+      "puzzles": 32768,
+      "fits": 2,
+      "change_pp": 3.2958984375,
+      "by_fit_pp": [
+        3.2958984375,
+        3.2958984375
+      ],
+      "low_pp": 3.094482421875,
+      "high_pp": 3.5003662109375,
+      "gains": [
+        1131,
+        1131
+      ],
+      "losses": [
+        51,
+        51
+      ]
+    },
+    "serial26": {
+      "puzzles": 32768,
+      "fits": 2,
+      "change_pp": 1.2176513671875,
+      "by_fit_pp": [
+        1.2176513671875,
+        1.2176513671875
+      ],
+      "low_pp": 1.007080078125,
+      "high_pp": 1.4251708984375,
+      "gains": [
+        798,
+        798
+      ],
+      "losses": [
+        399,
+        399
+      ]
+    },
+    "parents": {
+      "puzzles": 32768,
+      "fits": 2,
+      "change_pp": 3.9459228515625,
+      "by_fit_pp": [
+        3.9459228515625,
+        3.9459228515625
+      ],
+      "low_pp": 3.7353515625,
+      "high_pp": 4.1595458984375,
+      "gains": [
+        1293,
+        1293
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    "available": {
+      "puzzles": 32768,
+      "fits": 2,
+      "change_pp": 0.0,
+      "by_fit_pp": [
+        0.0,
+        0.0
+      ],
+      "low_pp": null,
+      "high_pp": null,
+      "gains": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    }
+  },
+  "count": {
+    "mean": 29526,
+    "minimum": 29526,
+    "halt": 29526,
+    "vote": 29525,
+    "last": 28233,
+    "grid17": 29526,
+    "scalar17": 29526,
+    "grid53": 29526,
+    "scalar53": 29526,
+    "serial16": 28446,
+    "serial26": 29127,
+    "available": 29526,
+    "parents": 28233,
+    "mixed": 3315,
+    "different": 6549
+  },
+  "training_mixed": 3859,
+  "serial_depth": 16,
+  "work": 26,
+  "batch": 64,
+  "ms_per_board": {
+    "branch": 8.5523348748211,
+    "16": 5.251960121010295,
+    "26": 8.527412566460649
+  }
+}

@@ -75,10 +75,10 @@ In our first search method, after six steps we find the blank where the two most
 \draw[a] (p)--node[above,font=\sffamily\footnotesize,fill=white]{four ordinary steps}(po);
 \end{tikzpicture}
 \end{center}
-If we reach step 10, the original has spent ten steps and the copies four more. From step 6 we keep the grid with the highest mean confidence on the original blanks. A copy can compete only after its guess has been removed. The original keeps running independently. The solution stays hidden.
+If we reach step 10, the original has spent ten steps and the copies four more. We keep the grid with the highest mean confidence on the original blanks. A copy competes only after we remove its clue.
 
 \sub{Does the extra search earn its cost?}
-In an earlier test, each group of 64 puzzles shared 1,024 steps. Finishing an easy puzzle early freed steps for a harder one.
+In an earlier test, each group of 64 puzzles shared 1,024 steps. Easy puzzles could free steps for harder ones. The two search methods were too close to separate.
 \begin{center}\small
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
 How the solver spent its steps & Solved out of 4,096 & Accuracy\\\midrule
@@ -87,8 +87,8 @@ Try two guesses every four steps & 3,883 & 94.80\%\\
 Try one guess every two steps, alternating ranks & 3,890 & 94.97\%\\\bottomrule
 \end{tabular*}
 \end{center}
-\note{A real gain, with a limit.}{The paired strategy solved 123 more puzzles than continuing the original. The seven-puzzle difference between paired and single trials was too small to distinguish the two reliably. Both methods always tried the solver's leading digits. Could a trained network suggest something better?}
-\pagefoot{\evidence{clocked_trials}{Work limits, timing and comparison with restarts}}
+\note{A fixed budget on 32,768 new puzzles.}{Make two copies at steps 6, 10 and 14. Stop the original at 14. These $14+3\times4=26$ steps solved \ok{90.11\%} versus 88.89\% for 26 serial steps. We gained 798 puzzles and lost 399. Mean confidence found every available solution, tying two trained readers. Could we learn to propose better clues?}
+\pagefoot{\evidence{clocked_trials}{Shared budget}\quad\textbullet\quad\recordfile{grid_reader/OUTCOMES.md}{Fixed budget and controls}}
 \newpage
 \startpage{THE STARTING POINT}{How did we get to five temporary clues?}
 We trained a network with 19,394 parameters to predict digits from the original clues and three snapshots of TRM. It reads steps 2, 4 and 6 for the first trial, then 6, 8 and 10 for the second. Its own complete grids were usually wrong on hard puzzles. It updates two internal memories eight times and suggests a few digits for TRM to try.

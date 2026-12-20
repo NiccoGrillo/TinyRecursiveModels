@@ -1,0 +1,32 @@
+{
+  "job": "9703656",
+  "test": "78a638f12e8d4e82b98b8659d5d4689cc0af86fdb7934bf295dea2fe4e06a592",
+  "choices": "d822a37087e2339ea8c3f7842ddbb850fd4f88e824367ad4e33d7579ff01b3ef",
+  "raw_grids": 294912,
+  "counts": {
+    "grid17": 29526,
+    "grid53": 29526,
+    "halt": 29526,
+    "last": 28233,
+    "mean": 29526,
+    "minimum": 29526,
+    "scalar17": 29526,
+    "scalar53": 29526,
+    "serial16": 28446,
+    "serial26": 29127,
+    "vote": 29525
+  },
+  "mixed": 3315,
+  "missing": 3242,
+  "wrong_answers_different_from_mean": {
+    "grid17": 1298,
+    "grid53": 1404,
+    "halt": 1262,
+    "last": 2924,
+    "mean": 0,
+    "minimum": 2120,
+    "scalar17": 1409,
+    "scalar53": 1278,
+    "vote": 7
+  }
+}

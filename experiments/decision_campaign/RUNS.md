@@ -20,6 +20,8 @@ The two preflights took 1.17 and 1.20 seconds per training update on the final t
 
 **Sudoku root** `ph-grid-54b78e0`. Job 9703656 runs two neural board readers and two scalar controls using the same fixed Sudoku TRM and panel draws. Follow the [decision rule](../grid_reader/PLAN.md). Compare both the same candidates and equal total work. The trained reader sees 32,768 training-file puzzles, then uses a distinct 4,096 for diagnostics. A further 32,768 form the [certified test](../grid_reader/cohort.json). Do not interpret this as an official leaderboard result.
 
+The [Sudoku study](../grid_reader/OUTCOMES.md) finished in 916 seconds. The nine-choice branching policy solved 90.11% at 26 updates against serial TRM's 88.89%. Mean confidence equaled both trained selectors, each recovering all 29,526 available solutions on the same 32,768 puzzles. The paired improvement over serial is 1.218 points [1.007, 1.425]. It is a fixed-work result on an internal training-file split. The primary reader comparison tied.
+
 ## Snapshot at 19:47 UTC
 
 The two training caches finished after 1,146 and 1,140 seconds. All four initial starts failed on 1,802 and 1,615 of the 49,152 training layouts, respectively. Each update samples two of those failures, one mixed set and one unrestricted layout with replacement. The oversampling makes training accuracy unsuitable for estimating deployment success.

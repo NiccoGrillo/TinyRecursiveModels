@@ -43,6 +43,12 @@ def report(job):
             data["steps"] == 4800 and data["seeds"] == list(SEEDS) and
             data["config"]["halt_max_steps"] == 16 and
             membership()+"  fresh.npz" in data["inputs"], "result provenance")
+    frozen = read(job/"frozen.json")
+    require(all(data.get(k) == v for k, v in frozen.items()) and
+            "locked" not in frozen and "counts" not in frozen and len(frozen["fits"]) == 4,
+            "fit receipt")
+    require(sha(job/"code.txt") == sha(HERE.parent/"decision_campaign/packages/grid1.sha256"),
+            "unexpected package")
     for name in ("run.py", "panel.py", "PLAN.md", "cohort.json"):
         require(sha(HERE/name)+"  experiments/grid_reader/"+name in (job/"code.txt").read_text(),
                 "changed source "+name)
@@ -70,7 +76,25 @@ def report(job):
     contrast = {name: paired(both("grid"), both(name)) for name in methods}
     win = contrast["scalar"]
     passed = win["low_pp"] is not None and win["low_pp"] > 0 and min(win["by_fit_pp"]) > 0
-    return dict(job=job.name, test=N, cohort=sha(HERE/"cohort.json"),
+    # Post hoc availability diagnostics. Removing a column changes the work.
+    early = hit[:, :6].any(1)
+    late = hit[:, 6:].any(1)
+    rescued = hit.any(1) & ~flags["serial26"]
+    rank1, rank2 = hit[:, 1::3].any(1), hit[:, 2::3].any(1)
+    require(not (hit[:, ::3].any(1) & ~flags["serial26"]).any(), "serial comparison")
+    extra = dict(
+        rescued_by_first_digit_only=int((rescued & rank1 & ~rank2).sum()),
+        rescued_by_second_digit_only=int((rescued & rank2 & ~rank1).sum()),
+        rescued_by_both=int((rescued & rank2 & rank1).sum()),
+        rescued_with_unique_answer_index=int((rescued & (hit.sum(-1) == 1)).sum()),
+        first_two_only=int((early & ~late).sum()), last_only=int((late & ~early).sum()),
+        both=int((late & early).sum()), neither=int((~late & ~early).sum()),
+        diverse_failures=int((~hit.any(1) & flags["different"]).sum()),
+        selected_index_diff_mean={k: int((flags["index_"+k] != flags["index_mean"]).sum())
+                                  for k in ("grid17", "grid53", "scalar17", "scalar53", "minimum", "halt")},
+        by_time=[int(hit[:, i:i+3].any(1).sum()) for i in (0, 3, 6)],
+        individual=hit.sum(0).tolist())
+    return dict(job=job.name, test=N, cohort=sha(HERE/"cohort.json"), diagnostic=extra,
                 accuracy_pct={m: 100*both(m).mean() for m in ["grid", *methods]},
                 primary_pass=bool(passed), grid_minus=contrast,
                 count=data["counts"], training_mixed=data["train_mixed"],
