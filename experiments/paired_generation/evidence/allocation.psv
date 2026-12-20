@@ -3,5 +3,6 @@ JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
 9702899|ph-cache-53|COMPLETED|0:0|1140|150|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T19:26:53|2026-12-20T19:45:53
 9703127|ph-audit-17-9702898|COMPLETED|0:0|37|30|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T19:35:43|2026-12-20T19:36:20
 9703277|ph-audit-53-9702899|COMPLETED|0:0|45|30|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T19:43:06|2026-12-20T19:43:51
-9703861|ph-pg-paired|PENDING|0:0|0|480||Unknown|Unknown
-9703863|ph-pg-single|PENDING|0:0|0|480||Unknown|Unknown
+9703861|ph-pg-paired|RUNNING|0:0|4406|480|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T19:55:30|Unknown
+9703863|ph-pg-single|RUNNING|0:0|4406|480|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T19:55:30|Unknown
+9707339|ph-pg-none|RUNNING|0:0|284|480|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T21:04:12|Unknown

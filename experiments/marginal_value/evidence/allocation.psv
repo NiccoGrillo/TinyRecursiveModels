@@ -1,0 +1,2 @@
+JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
+9707276|ph-value-both|RUNNING|0:0|332|480|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T21:03:23|Unknown

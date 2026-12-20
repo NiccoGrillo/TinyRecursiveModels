@@ -8,7 +8,7 @@ import shutil
 HERE = Path(__file__).resolve().parent
 PACKAGES = HERE/"packages"
 SHARED = {
-    "decision_campaign": "decision.slurm queue.sh evaluate.sh evaluate.slurm sequence.sh sequence.slurm",
+    "decision_campaign": "decision.slurm queue.sh evaluate.sh evaluate.slurm sequence.sh sequence.slurm dualvalue.sh dualvalue.slurm",
     "alternative_descent": "backbone.py",
     "conditional_paths": "branches.py feedback.py proposal.py",
     "history_control": "history.py",

@@ -2,7 +2,7 @@
 
 ## 20 December 2026 · Learning from earlier attempts
 
-The [14-page notebook](parallel_hypotheses/notebook.pdf) now follows a new attempt conditioned on two earlier histories. We are testing generation, allocation and transfer in parallel on Isambard. See the [experiment record](../experiments/decision_campaign/RUNS.md), [design](../experiments/decision_campaign/README.md) and [working paper](../experiments/submission/paper.pdf). The [Sudoku test](../experiments/grid_reader/OUTCOMES.md) at 26 updates gave 90.11% for branching and 88.89% for continuing serially. Mean confidence equaled the learned readers.
+The [14-page notebook](parallel_hypotheses/notebook.pdf) now follows a new attempt conditioned on two earlier histories. We are testing generation, allocation and transfer in parallel on Isambard. See the [experiment record](../experiments/decision_campaign/RUNS.md), [design](../experiments/decision_campaign/README.md) and [working paper](../experiments/submission/paper.pdf). The [live Maze result](../experiments/live_budget/OUTCOMES.md) met the speed target and missed the accuracy target. Sixteen short starts remain competitive. The [Sudoku test](../experiments/grid_reader/OUTCOMES.md) at 26 updates gave 90.11% for branching and 88.89% for continuing serially. Mean confidence equaled the learned readers.
 
 ## 20 December 2026 · Testing where extra steps help
 

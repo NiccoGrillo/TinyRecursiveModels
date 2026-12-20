@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{Where we stand.}{Temporary guesses helped on Sudoku. On new mazes, a learned reader chose a shortest route 97.59\% of the time in a quarter of the steps, beating energy ranking at 96.79\%. It still needs a good route to choose. Can two wrong attempts help a new one succeed? Pages 10--14 explain the test.}
+\note{Where we stand.}{On Sudoku, temporary guesses beat extra serial steps. Confidence found every available solution. On generated mazes, a trained reader beat energy ranking by 1.76 points on the same full set of guesses. Sixteen short attempts proved a fast rival to selective extra steps. Can two wrong attempts help a fresh one succeed? Pages 10--14 explain the test.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -371,11 +371,11 @@ Of 16,384 training sets, 2,150 mixed right and wrong answers. Each update draws 
 \note{After 3,200 updates.}{On page 11's test, the linked reader raised 96.78\% to \ok{98.34\%}. It rescued 533 decisions and spoiled 23. Of 571 mistakes with a correct alternative, 61 remained. But scrambling only the other attempts' histories changed \emph{zero} choices. Could an individual reader catch up with more training?}
 \pagefoot{\recordfile{answer_archive/reader.py}{Reader and losses}\quad\textbullet\quad\recordfile{answer_archive/OUTCOMES.md}{Evidence and speed}\quad\textbullet\quad\href{https://arxiv.org/html/2603.03417v1}{Related verification work}}
 \newpage
-\startpage{THE CONFIRMATION}{How far can a better reader take us?}
-One individual reader picked all 507 available development solutions. The other picked 501 and still had high loss. Before seeing the page 12 test scores, we chose a longer schedule. We trained five readers from scratch for 9,600 updates with four seeds each. Two new rivals see their own histories, with or without votes. Each reader has 44,260 parameters.
+\startpage{TWO CONFIRMATIONS}{How far can a better reader take us?}
+Before seeing the page 12 scores we chose a longer schedule. We trained five readers for 9,600 updates with four seeds each. Two extra rivals saw their own histories, with or without votes. Each reader has 44,260 parameters.
 
-\sub{The speed test}
-Pair each reader with both frozen solvers on \textbf{16,384 different mazes}. Use one reader per run. At 42 it sees just the eight current guesses. The full archive adds the same attempts' answers at 84 and 168.
+\sub{One reader per run on 16,384 new mazes}
+Pair each reader with both frozen solvers. At step 42 it sees the eight current guesses. The full archive adds each attempt's answers at 84 and 168.
 \begin{center}\small
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
 Eight attempts & Steps each & Any valid & Selected & Exact\\\midrule
@@ -385,17 +385,25 @@ Archive energy & 168 & 98.49\% & 96.79\% & 93.29\%\\
 Individual reader & 168 & 98.49\% & \ok{98.47\%} & 94.30\%\\\bottomrule
 \end{tabular*}
 \end{center}
-The short reader beat archive energy in all eight pairings. The mean advantage was \ok{0.80 percentage points} $[0.66,0.94]$, resampling whole mazes. End to end on one GH200 at batch 16 it took \ok{43.8 ms} per maze against 174.3 ms. This buys a fourfold speedup on our generated mazes with extra training supervision.
+The short reader beat archive energy in all eight pairings by an average of \ok{0.80 percentage points} $[0.66,0.94]$, in 43.8 versus 174.3 ms per maze. At full depth, linking histories helped 17 decisions and spoiled 16. In \textbf{99\% of the individual reader's remaining errors}, no correct answer existed.
 
-\sub{When does it pay to keep thinking?}
-Linking the attempts' histories at full depth gained 17 decisions and spoiled 16 against the individual reader. Even at 42 the individual reader missed just 16 of 14,588 decisions with both right and wrong answers. At full depth \textbf{99\% of its remaining errors} had no correct answer to choose.
-
-Of 32,768 sets across both solvers, 787 had no solution at 42. A further 209 first had one at 84 and 82 at 168. How many could we recover by spending extra steps only where they help?
-
-\textbf{An exploratory replay.} In each batch of 16, let the five mazes with the lowest reader scores continue to 168. Stop the rest at 42. This gave \ok{98.34\% at 48.4\% of full solver work}. Picking the five by energy gave 98.30\% with the same reader. We cannot distinguish the two reliably.
-
-\note{Will it pay in practice?}{We now run only those five continuations, including the cost of moving them into a smaller batch. A second policy learns the chance of a rescue minus the chance of a loss. A maze likely to be wrong is not always one we can fix.}
-\pagefoot{\recordfile{history_control/OUTCOMES.md}{Full results}\quad\textbullet\quad\recordfile{history_control/ALLOCATION.md}{Replay}\quad\textbullet\quad\recordfile{live_budget/PLAN.md}{Timing}\quad\textbullet\quad\recordfile{marginal_value/VALUE.md}{Learning to allocate}}
+\sub{Which mazes get more time?}
+On a further \textbf{8,192 new mazes}, stop eleven of each batch of sixteen at step 42. Continue the five lowest-scoring ones to 168. Actually run those five together. All policies use the same trained reader. Times include selection and moving the five states into a smaller batch on one GH200.
+\vspace{-2pt}
+\begin{center}\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Policy & Mean steps & Selected & ms per maze\\\midrule
+8 starts, 42 steps & 336 & 97.65\% & 44.3\\
+8 starts, 84 steps & 672 & 98.25\% & 89.3\\
+16 starts, 42 steps & 672 & \ok{98.34\%} & \ok{88.2}\\
+Extend five by energy & 651 & 98.36\% & 101.5\\
+Extend five by reader & 651 & 98.40\% & 102.0\\
+8 starts, 168 steps & 1,344 & 98.52\% & 178.0\\\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-3pt}
+\note{The fast rival.}{Extending five ran $1.73$--$1.76$ times faster than full depth, but lost 0.116 points $[0.064,0.172]$. We wanted to rule out losses above 0.10. Sixteen short attempts ran faster still. The reader's lead over them was uncertain, $+0.064$ points $[-0.070,0.198]$. Can we predict which mazes will actually improve?}
+\pagefoot{\recordfile{history_control/OUTCOMES.md}{Selection}\quad\textbullet\quad\recordfile{live_budget/OUTCOMES.md}{Live results}\quad\textbullet\quad\recordfile{marginal_value/VALUE.md}{Learning to allocate}}
 \newpage
 \startpage{THE NEW ARCHITECTURE}{Can two mistakes help a fresh attempt?}
 Imagine a maze where A starts well but loses the route near the exit. B makes an early mistake and recovers near the exit. Neither is selectable as a correct answer. We want C to learn what to take from each before it starts solving. We never tell it where the mistakes are.

@@ -39,17 +39,21 @@ def jobs(folder):
     for line in (folder/"jobs.txt").read_text().splitlines():
         job, _, limit, stage, key = line.split()
         require(stage == "value" and job.isdecimal() and job in records, "request mismatch")
-        row, seed = records.pop(job), int(key)
-        require(seed in ROOTS and int(row["TimelimitRaw"]) == int(limit) <= 540, "job limit")
+        row = records.pop(job)
+        seeds = tuple(ROOTS) if key == "both" else (int(key),)
+        require(all(seed in ROOTS for seed in seeds) and
+                int(row["TimelimitRaw"]) == int(limit) <= 540, "job limit")
         elapsed = int(row["ElapsedRaw"])
         require(0 <= elapsed <= int(limit)*60 + 60, "elapsed time exceeds reservation")
         total += elapsed
         if row["State"].split()[0] in ("FAILED", "CANCELLED", "TIMEOUT", "NODE_FAIL", "OUT_OF_MEMORY"):
             failed.append(dict(job=job, seconds=elapsed, state=row["State"]))
             continue
-        require(seed not in selected and row["State"] == "COMPLETED" and row["ExitCode"] == "0:0"
+        require(all(seed not in selected for seed in seeds) and
+                row["State"] == "COMPLETED" and row["ExitCode"] == "0:0"
                 and elapsed > 0 and "gres/gpu=1" in row["AllocTRES"].split(","), "invalid execution")
-        selected[seed] = (job, elapsed)
+        for seed in seeds:
+            selected[seed] = (job, elapsed)
     require(not records and set(selected) == set(ROOTS), "missing or unaccounted solver")
     return selected, total, failed
 
@@ -106,6 +110,8 @@ def validate(a, policies, n=N):
 
 def load(folder, seed, job, seconds, expected):
     folder = folder/"jobs"/job
+    if (folder/str(seed)/job).is_dir():
+        folder = folder/str(seed)/job
     env = read(folder/"environment.json")
     require(env["seed"] == 451687 and "GH200" in env["gpu"], "device or startup seed")
     obj = read(folder/"score.json")
@@ -237,7 +243,7 @@ def report(folder):
     gates = {k: passes(metrics["strict"]["contrasts"]["gain-"+k]) for k in ROUTES[1:]}
     job_records = {}
     for seed, a, obj, policy in zip(ROOTS, data, info, models, strict=True):
-        job_records[seed] = dict(job=obj["job"], seconds=selected[seed][1],
+        job_records[seed] = dict(job=obj["job"], reservation_elapsed_seconds=selected[seed][1],
                                  train_seconds=obj["train_seconds"], scoring_seconds=obj["seconds"],
                                  timing=timing(obj["timing"]), calibration=calibration(a, policy),
                                  policy_sha=obj["policy_sha"], distinct_calls=int(a["distinct_calls"][::BATCH].sum()))

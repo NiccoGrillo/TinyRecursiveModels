@@ -1,0 +1,38 @@
+[
+  {
+    "n": 512,
+    "wrong": 9,
+    "gains": 4,
+    "harms": 0,
+    "mean_gain": 0.0078125,
+    "predicted_gain": 0.007954864419060684,
+    "mean_error_prob": 0.0201444097938972
+  },
+  {
+    "n": 512,
+    "wrong": 9,
+    "gains": 4,
+    "harms": 0,
+    "mean_gain": 0.0078125,
+    "predicted_gain": 0.007717029863175832,
+    "mean_error_prob": 0.020128356432294103
+  },
+  {
+    "n": 512,
+    "wrong": 9,
+    "gains": 4,
+    "harms": 0,
+    "mean_gain": 0.0078125,
+    "predicted_gain": 0.008152288469389335,
+    "mean_error_prob": 0.02051156260131498
+  },
+  {
+    "n": 512,
+    "wrong": 10,
+    "gains": 5,
+    "harms": 0,
+    "mean_gain": 0.009765625,
+    "predicted_gain": 0.007925843745123218,
+    "mean_error_prob": 0.020345335681144446
+  }
+]

@@ -4,6 +4,8 @@
 
 **Sudoku at equal work.** On 32,768 internal puzzles, two temporary guesses at each of three times reached 90.11% versus 88.89% for 26 serial updates. Simple confidence and the learned readers found all available solutions. [Results and controls](../../experiments/grid_reader/OUTCOMES.md).
 
+**Live timing.** On 8,192 new generated mazes, continuing five of sixteen ran 1.73–1.76× faster than full depth but missed our accuracy target. Sixteen short starts took 88.2 ms versus 102.0 ms for selective continuation. [Live results and uncertainty](../../experiments/live_budget/OUTCOMES.md).
+
 **Maze selection.** On 16,384 new generated mazes, the individual reader reached 97.59% in 43.8 ms per maze. Energy ranking with four times as many solver steps reached 96.79% in 174.3 ms. At full depth the reader reached 98.47%. Almost every remaining failure lacked a correct proposal. Linking attempts provided no consistent extra help.
 
 [Current experiments](../../experiments/decision_campaign/README.md) · [Paper draft](../../experiments/submission/paper.pdf) · [Critic’s objections](../../experiments/submission/OBJECTIONS.md) · [Live routing](../../experiments/live_budget/PLAN.md) · [Learning to allocate](../../experiments/marginal_value/VALUE.md) · [Paired generation](../../experiments/paired_generation/LOCK.md) · [Sudoku transfer](../../experiments/grid_reader/PLAN.md)

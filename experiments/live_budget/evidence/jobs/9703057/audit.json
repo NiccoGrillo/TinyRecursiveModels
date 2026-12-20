@@ -1,0 +1,19 @@
+{
+  "seed": 12100053,
+  "native": true,
+  "standalone": [
+    "short",
+    "depth",
+    "full",
+    "wide",
+    "reader",
+    "energy",
+    "narrow"
+  ],
+  "full_choices": 4,
+  "early_max_delta": 0.0,
+  "early_changed": 0,
+  "early_routes_changed": 0,
+  "compact_grid_changes": 0,
+  "compact_choice_changes": 0
+}

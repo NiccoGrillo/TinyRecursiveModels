@@ -78,6 +78,12 @@ bash src/value1/queue_value.sh value1 300 17
 bash src/value1/queue_value.sh value1 300 53
 ~~~
 
+For a single allocation with both deployments in sequence, use the additional
+[wrapper](../decision_campaign/dualvalue.slurm) with the exact same value1
+package. The ledger contains one entry with seed field `both`. Each fresh
+process writes under `jobs/JOBID/SEED/JOBID`. Copy the same small files in
+that structure when reproducing. The report charges the allocation once.
+
 ## Independent audit
 
 Use an evidence folder holding the complete src/value_requests.txt ledger as

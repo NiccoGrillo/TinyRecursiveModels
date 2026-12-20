@@ -13,6 +13,17 @@ from .rollout import collect
 from .test_priority import params
 
 
+def test_two_fits_share_one_allocation(tmp_path):
+    from .report import jobs
+    (tmp_path/"jobs.txt").write_text("731 value1 480 value both\n")
+    (tmp_path/"allocation.psv").write_text(
+        "JobIDRaw|TimelimitRaw|ElapsedRaw|State|ExitCode|AllocTRES\n"
+        "731|480|7200|COMPLETED|0:0|cpu=72,gres/gpu=1\n")
+    selected, seconds, failures = jobs(tmp_path)
+    assert selected == {17: ("731", 7200), 53: ("731", 7200)}
+    assert seconds == 7200 and not failures
+
+
 @pytest.fixture
 def record():
     ops, x, readers = toy()

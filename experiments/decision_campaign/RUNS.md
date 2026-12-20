@@ -22,10 +22,26 @@ The two preflights took 1.17 and 1.20 seconds per training update on the final t
 
 The [Sudoku study](../grid_reader/OUTCOMES.md) finished in 916 seconds. The nine-choice branching policy solved 90.11% at 26 updates against serial TRM's 88.89%. Mean confidence equaled both trained selectors, each recovering all 29,526 available solutions on the same 32,768 puzzles. The paired improvement over serial is 1.218 points [1.007, 1.425]. It is a fixed-work result on an internal training-file split. The primary reader comparison tied.
 
-## Snapshot at 19:47 UTC
+## Snapshot at 21:09 UTC on 20 December
 
-The two training caches finished after 1,146 and 1,140 seconds. All four initial starts failed on 1,802 and 1,615 of the 49,152 training layouts, respectively. Each update samples two of those failures, one mixed set and one unrestricted layout with replacement. The oversampling makes training accuracy unsuitable for estimating deployment success.
+Seven jobs completed. Five are running. No jobs are waiting. The completed training caches each cover 49,152 layouts and 256 development layouts. The two solvers missed all four initial attempts on 1,802 and 1,615 training layouts. These groups are sampled repeatedly in training, so an accuracy gain there would not estimate population performance.
 
-Job 9703861 trains the paired model and 9703863 trains the matched single-source model. Both were queued as of this snapshot. Job 9703656 was queued for Sudoku. Both continued-solver live evaluations passed their standalone parity checks and were recording outcomes. Next issue the released solver transfer run, the no-source training control and both allocator jobs as slots become available.
+The [two-solver live Maze test](../live_budget/OUTCOMES.md) gave 98.404% strict success for selective continuation versus 98.520% for full depth. Throughput rose 1.73–1.76×. The −0.116 percentage point difference [−0.172, −0.064] missed the planned accuracy threshold. Sixteen short starts took 88.2 ms against 102.0 ms and reached 98.340%. The accuracy gap is inconclusive. The clearest gain came from better selection on the same full archive, +1.761 points over energy.
 
-The [training ledger](../paired_generation/evidence/allocation.psv), [live ledger](../live_budget/evidence/allocation.psv) and [Sudoku ledger](../grid_reader/evidence/allocation.psv) add to 1.15 GPU-hours elapsed including running jobs. Remaining active and pending job ceilings totaled 28.51 GPU-hours. No further work had been submitted at this snapshot.
+| Job | Purpose | Verified progress | Approximate completion, UTC |
+|---|---|---|---|
+| 9705056 | Frozen readers on original released EBR | [Live](../live_budget/evidence/jobs.txt), past 2,560 of 8,192 layouts | 22:05 on 20 Dec |
+| 9707276 | Learned continuation value and matched controls | [First policy](../marginal_value/evidence/jobs/9707276/17/9707276/policy.json) frozen, [preflight](../marginal_value/evidence/jobs/9707276/17/9707276/audit.json) passed and test collection started | Roughly 23:00–01:00 across 20–21 Dec |
+| 9703861 | Two source histories | [3,600 updates](../paired_generation/evidence/jobs/9703861/17/9703861/progress.jsonl), first fit | 01:15 on 21 Dec |
+| 9703863 | Matched repeated single history | [3,600 updates](../paired_generation/evidence/jobs/9703863/17/9703863/progress.jsonl), first fit | 01:15 on 21 Dec |
+| 9707339 | Same generator without histories | [200 updates](../paired_generation/evidence/jobs/9707339/17/9707339/progress.jsonl), first fit | 02:30 on 21 Dec |
+
+The timing estimates project the observed update rates and include both seeds in each training allocation. The allocator estimate is less certain, since its workload varies with how many distinct sets of five the policies select. These are forecasts. Each progress file is a snapshot of the remote train.jsonl. At step 2,000 the paired generator solved 251 of 256 development layouts and the single-source model 252. Only seven examples lacked a valid original answer among the first four starts. The main generation result remains open.
+
+The [training ledger](../paired_generation/evidence/allocation.psv), [live ledger](../live_budget/evidence/allocation.psv), [allocator ledger](../marginal_value/evidence/allocation.psv) and [Sudoku ledger](../grid_reader/evidence/allocation.psv) total **7.06 GPU-hours elapsed**, including active jobs. The active jobs have at most 34.32 GPU-hours left inside their existing limits. These ceilings are not expected consumption. The largest job reservation is eight hours. No cumulative quota was specified.
+
+### Resume here
+
+1. Check the five IDs with Slurm. Read the actual latest lines of each fit under its numeric subdirectory. Save fresh accounting for every study including unsuccessful runs. The two-seed allocator runs under `jobs/9707276/17/9707276` then `jobs/9707276/53/9707276` in the value root. Its launcher is [dualvalue.slurm](dualvalue.slurm). Both evaluations must finish before reporting.
+2. Collect the [live outcomes](../live_budget/OUTCOMES.md) from 9705056 and run the complete report. Verify byte-equivalent main results to [continued.json](../live_budget/evidence/continued.json) after parsing. Follow the [independent allocator audit](../marginal_value/README.md) to compare gain against risk.
+3. Require all six 8,000-step checkpoints. From the independent test root, export `TRAIN_ROOT` pointing to the training root and set `PH_SIF` to the project image. Use `bash src/eval1/evaluate.sh eval1 SEED PART 9703861 9703863 9707339` for each seed (17, 53) and part (first, last). These four tests have **not** been submitted. The script copies frozen final artifacts only after training completes. Continue to count all active and queued jobs before each submission. Follow [the lock](../paired_generation/LOCK.md) and report the full-distribution and conditional contrasts separately.

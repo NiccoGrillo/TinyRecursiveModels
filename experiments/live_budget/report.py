@@ -192,6 +192,10 @@ def contrast(x, y):
     def blocks(a):
         return a.transpose(0, 2, 1).reshape(len(a)*4, -1, BATCH).mean(2)
     result = paired(blocks(x), blocks(y))
+    # Python floats keep subsequent threshold comparisons JSON-serializable.
+    for key in ("change_pp", "low_pp", "high_pp"):
+        if result[key] is not None:
+            result[key] = float(result[key])
     d = x.astype(float)-y
     # The helper's sign counts refer to batch means. Report the individual switches.
     return dict(change_pp=result["change_pp"], low_pp=result["low_pp"], high_pp=result["high_pp"],
