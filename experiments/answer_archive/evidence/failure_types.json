@@ -1,0 +1,1974 @@
+{
+  "by_partition": {
+    "17_first": {
+      "archive": {
+        "missed_available": {
+          "broken": 105,
+          "cases": 128,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 16,
+              "joint": 13,
+              "private": 13,
+              "votes": 13
+            },
+            "layout": 17
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 15,
+              "joint": 10,
+              "private": 10,
+              "votes": 10
+            },
+            "layout": 1012
+          },
+          "longer": 23
+        },
+        "unavailable": {
+          "broken": 49,
+          "cases": 107,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 23,
+              "private": 23,
+              "votes": 23
+            },
+            "layout": 182
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 23,
+              "joint": 23,
+              "private": 23,
+              "votes": 23
+            },
+            "layout": 131
+          },
+          "longer": 58
+        }
+      },
+      "joint": {
+        "lost_from_archive": {
+          "broken": 5,
+          "cases": 6,
+          "first_broken": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 2,
+              "joint": 11,
+              "private": 11,
+              "votes": 2
+            },
+            "layout": 3790
+          },
+          "first_longer": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 13,
+              "joint": 8,
+              "private": 13,
+              "votes": 13
+            },
+            "layout": 6360
+          },
+          "longer": 1
+        },
+        "missed_available": {
+          "broken": 6,
+          "cases": 8,
+          "first_broken": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 2,
+              "joint": 11,
+              "private": 11,
+              "votes": 2
+            },
+            "layout": 3790
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 23,
+              "joint": 23,
+              "private": 23,
+              "votes": 23
+            },
+            "layout": 5105
+          },
+          "longer": 2
+        },
+        "rescued_from_archive": {
+          "broken": 104,
+          "cases": 126,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 16,
+              "joint": 13,
+              "private": 13,
+              "votes": 13
+            },
+            "layout": 17
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 15,
+              "joint": 10,
+              "private": 10,
+              "votes": 10
+            },
+            "layout": 1012
+          },
+          "longer": 22
+        },
+        "unavailable": {
+          "broken": 44,
+          "cases": 107,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 23,
+              "private": 23,
+              "votes": 23
+            },
+            "layout": 182
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 23,
+              "joint": 23,
+              "private": 23,
+              "votes": 23
+            },
+            "layout": 131
+          },
+          "longer": 63
+        }
+      },
+      "private": {
+        "lost_from_archive": {
+          "broken": 5,
+          "cases": 5,
+          "first_broken": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 2,
+              "joint": 11,
+              "private": 11,
+              "votes": 2
+            },
+            "layout": 3790
+          },
+          "first_longer": null,
+          "longer": 0
+        },
+        "missed_available": {
+          "broken": 8,
+          "cases": 10,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 9,
+              "joint": 11,
+              "private": 10,
+              "votes": 11
+            },
+            "layout": 1074
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 11,
+              "private": 18,
+              "votes": 11
+            },
+            "layout": 3519
+          },
+          "longer": 2
+        },
+        "rescued_from_archive": {
+          "broken": 102,
+          "cases": 123,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 16,
+              "joint": 13,
+              "private": 13,
+              "votes": 13
+            },
+            "layout": 17
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 15,
+              "joint": 10,
+              "private": 10,
+              "votes": 10
+            },
+            "layout": 1012
+          },
+          "longer": 21
+        },
+        "unavailable": {
+          "broken": 44,
+          "cases": 107,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 23,
+              "private": 23,
+              "votes": 23
+            },
+            "layout": 182
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 23,
+              "joint": 23,
+              "private": 23,
+              "votes": 23
+            },
+            "layout": 131
+          },
+          "longer": 63
+        }
+      },
+      "votes": {
+        "lost_from_archive": {
+          "broken": 0,
+          "cases": 0,
+          "first_broken": null,
+          "first_longer": null,
+          "longer": 0
+        },
+        "missed_available": {
+          "broken": 0,
+          "cases": 2,
+          "first_broken": null,
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": false
+            },
+            "indices": {
+              "archive": 22,
+              "joint": 21,
+              "private": 21,
+              "votes": 22
+            },
+            "layout": 3294
+          },
+          "longer": 2
+        },
+        "rescued_from_archive": {
+          "broken": 105,
+          "cases": 126,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 16,
+              "joint": 13,
+              "private": 13,
+              "votes": 13
+            },
+            "layout": 17
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 15,
+              "joint": 10,
+              "private": 10,
+              "votes": 10
+            },
+            "layout": 1012
+          },
+          "longer": 21
+        },
+        "unavailable": {
+          "broken": 44,
+          "cases": 107,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 23,
+              "private": 23,
+              "votes": 23
+            },
+            "layout": 182
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 23,
+              "joint": 23,
+              "private": 23,
+              "votes": 23
+            },
+            "layout": 131
+          },
+          "longer": 63
+        }
+      }
+    },
+    "17_last": {
+      "archive": {
+        "missed_available": {
+          "broken": 116,
+          "cases": 147,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 7,
+              "joint": 22,
+              "private": 22,
+              "votes": 22
+            },
+            "layout": 8219
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 0,
+              "private": 18,
+              "votes": 0
+            },
+            "layout": 8383
+          },
+          "longer": 31
+        },
+        "unavailable": {
+          "broken": 52,
+          "cases": 134,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 12,
+              "joint": 15,
+              "private": 16,
+              "votes": 12
+            },
+            "layout": 8431
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 21,
+              "joint": 21,
+              "private": 21,
+              "votes": 21
+            },
+            "layout": 8203
+          },
+          "longer": 82
+        }
+      },
+      "joint": {
+        "lost_from_archive": {
+          "broken": 2,
+          "cases": 4,
+          "first_broken": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 8,
+              "joint": 23,
+              "private": 23,
+              "votes": 8
+            },
+            "layout": 11494
+          },
+          "first_longer": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 22,
+              "joint": 3,
+              "private": 22,
+              "votes": 22
+            },
+            "layout": 9751
+          },
+          "longer": 2
+        },
+        "missed_available": {
+          "broken": 6,
+          "cases": 11,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 13,
+              "joint": 13,
+              "private": 13,
+              "votes": 13
+            },
+            "layout": 9111
+          },
+          "first_longer": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 22,
+              "joint": 3,
+              "private": 22,
+              "votes": 22
+            },
+            "layout": 9751
+          },
+          "longer": 5
+        },
+        "rescued_from_archive": {
+          "broken": 111,
+          "cases": 140,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 7,
+              "joint": 22,
+              "private": 22,
+              "votes": 22
+            },
+            "layout": 8219
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 0,
+              "private": 18,
+              "votes": 0
+            },
+            "layout": 8383
+          },
+          "longer": 29
+        },
+        "unavailable": {
+          "broken": 42,
+          "cases": 134,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 12,
+              "joint": 15,
+              "private": 16,
+              "votes": 12
+            },
+            "layout": 8431
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 21,
+              "joint": 21,
+              "private": 21,
+              "votes": 21
+            },
+            "layout": 8203
+          },
+          "longer": 92
+        }
+      },
+      "private": {
+        "lost_from_archive": {
+          "broken": 2,
+          "cases": 2,
+          "first_broken": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 8,
+              "joint": 23,
+              "private": 23,
+              "votes": 8
+            },
+            "layout": 11494
+          },
+          "first_longer": null,
+          "longer": 0
+        },
+        "missed_available": {
+          "broken": 6,
+          "cases": 12,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 13,
+              "joint": 13,
+              "private": 13,
+              "votes": 13
+            },
+            "layout": 9111
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 0,
+              "private": 18,
+              "votes": 0
+            },
+            "layout": 8383
+          },
+          "longer": 6
+        },
+        "rescued_from_archive": {
+          "broken": 112,
+          "cases": 137,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 7,
+              "joint": 22,
+              "private": 22,
+              "votes": 22
+            },
+            "layout": 8219
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 17,
+              "joint": 18,
+              "private": 18,
+              "votes": 18
+            },
+            "layout": 8397
+          },
+          "longer": 25
+        },
+        "unavailable": {
+          "broken": 42,
+          "cases": 134,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 12,
+              "joint": 15,
+              "private": 16,
+              "votes": 12
+            },
+            "layout": 8431
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 21,
+              "joint": 21,
+              "private": 21,
+              "votes": 21
+            },
+            "layout": 8203
+          },
+          "longer": 92
+        }
+      },
+      "votes": {
+        "lost_from_archive": {
+          "broken": 0,
+          "cases": 0,
+          "first_broken": null,
+          "first_longer": null,
+          "longer": 0
+        },
+        "missed_available": {
+          "broken": 4,
+          "cases": 5,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 13,
+              "joint": 13,
+              "private": 13,
+              "votes": 13
+            },
+            "layout": 9111
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 19,
+              "private": 19,
+              "votes": 19
+            },
+            "layout": 12182
+          },
+          "longer": 1
+        },
+        "rescued_from_archive": {
+          "broken": 112,
+          "cases": 142,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 7,
+              "joint": 22,
+              "private": 22,
+              "votes": 22
+            },
+            "layout": 8219
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 0,
+              "private": 18,
+              "votes": 0
+            },
+            "layout": 8383
+          },
+          "longer": 30
+        },
+        "unavailable": {
+          "broken": 41,
+          "cases": 134,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 12,
+              "joint": 15,
+              "private": 16,
+              "votes": 12
+            },
+            "layout": 8431
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 21,
+              "joint": 21,
+              "private": 21,
+              "votes": 21
+            },
+            "layout": 8203
+          },
+          "longer": 93
+        }
+      }
+    },
+    "53_first": {
+      "archive": {
+        "missed_available": {
+          "broken": 122,
+          "cases": 158,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 1,
+              "private": 19,
+              "votes": 1
+            },
+            "layout": 17
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 8,
+              "private": 19,
+              "votes": 8
+            },
+            "layout": 111
+          },
+          "longer": 36
+        },
+        "unavailable": {
+          "broken": 44,
+          "cases": 111,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 6,
+              "joint": 23,
+              "private": 11,
+              "votes": 7
+            },
+            "layout": 196
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 19,
+              "private": 19,
+              "votes": 19
+            },
+            "layout": 131
+          },
+          "longer": 67
+        }
+      },
+      "joint": {
+        "lost_from_archive": {
+          "broken": 0,
+          "cases": 4,
+          "first_broken": null,
+          "first_longer": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": true,
+              "votes": false
+            },
+            "indices": {
+              "archive": 16,
+              "joint": 20,
+              "private": 16,
+              "votes": 20
+            },
+            "layout": 124
+          },
+          "longer": 4
+        },
+        "missed_available": {
+          "broken": 2,
+          "cases": 20,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 6,
+              "joint": 6,
+              "private": 17,
+              "votes": 7
+            },
+            "layout": 5096
+          },
+          "first_longer": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": true,
+              "votes": false
+            },
+            "indices": {
+              "archive": 16,
+              "joint": 20,
+              "private": 16,
+              "votes": 20
+            },
+            "layout": 124
+          },
+          "longer": 18
+        },
+        "rescued_from_archive": {
+          "broken": 120,
+          "cases": 142,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 1,
+              "private": 19,
+              "votes": 1
+            },
+            "layout": 17
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 8,
+              "private": 19,
+              "votes": 8
+            },
+            "layout": 111
+          },
+          "longer": 22
+        },
+        "unavailable": {
+          "broken": 42,
+          "cases": 111,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 6,
+              "joint": 23,
+              "private": 11,
+              "votes": 7
+            },
+            "layout": 196
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 19,
+              "private": 19,
+              "votes": 19
+            },
+            "layout": 131
+          },
+          "longer": 69
+        }
+      },
+      "private": {
+        "lost_from_archive": {
+          "broken": 15,
+          "cases": 22,
+          "first_broken": {
+            "correct": {
+              "archive": true,
+              "joint": true,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 3,
+              "joint": 3,
+              "private": 19,
+              "votes": 6
+            },
+            "layout": 1091
+          },
+          "first_longer": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 10,
+              "joint": 21,
+              "private": 21,
+              "votes": 21
+            },
+            "layout": 377
+          },
+          "longer": 7
+        },
+        "missed_available": {
+          "broken": 118,
+          "cases": 160,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 1,
+              "private": 19,
+              "votes": 1
+            },
+            "layout": 17
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 8,
+              "private": 19,
+              "votes": 8
+            },
+            "layout": 111
+          },
+          "longer": 42
+        },
+        "rescued_from_archive": {
+          "broken": 19,
+          "cases": 20,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 13,
+              "joint": 8,
+              "private": 8,
+              "votes": 8
+            },
+            "layout": 312
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 3,
+              "joint": 17,
+              "private": 17,
+              "votes": 17
+            },
+            "layout": 3469
+          },
+          "longer": 1
+        },
+        "unavailable": {
+          "broken": 44,
+          "cases": 111,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 6,
+              "joint": 23,
+              "private": 11,
+              "votes": 7
+            },
+            "layout": 196
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 19,
+              "private": 19,
+              "votes": 19
+            },
+            "layout": 131
+          },
+          "longer": 67
+        }
+      },
+      "votes": {
+        "lost_from_archive": {
+          "broken": 3,
+          "cases": 19,
+          "first_broken": {
+            "correct": {
+              "archive": true,
+              "joint": true,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 3,
+              "joint": 3,
+              "private": 19,
+              "votes": 6
+            },
+            "layout": 1091
+          },
+          "first_longer": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": true,
+              "votes": false
+            },
+            "indices": {
+              "archive": 16,
+              "joint": 20,
+              "private": 16,
+              "votes": 20
+            },
+            "layout": 124
+          },
+          "longer": 16
+        },
+        "missed_available": {
+          "broken": 19,
+          "cases": 60,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 21,
+              "joint": 23,
+              "private": 22,
+              "votes": 4
+            },
+            "layout": 942
+          },
+          "first_longer": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": true,
+              "votes": false
+            },
+            "indices": {
+              "archive": 16,
+              "joint": 20,
+              "private": 16,
+              "votes": 20
+            },
+            "layout": 124
+          },
+          "longer": 41
+        },
+        "rescued_from_archive": {
+          "broken": 106,
+          "cases": 117,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 1,
+              "private": 19,
+              "votes": 1
+            },
+            "layout": 17
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 8,
+              "private": 19,
+              "votes": 8
+            },
+            "layout": 111
+          },
+          "longer": 11
+        },
+        "unavailable": {
+          "broken": 43,
+          "cases": 111,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 6,
+              "joint": 23,
+              "private": 11,
+              "votes": 7
+            },
+            "layout": 196
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 19,
+              "private": 19,
+              "votes": 19
+            },
+            "layout": 131
+          },
+          "longer": 68
+        }
+      }
+    },
+    "53_last": {
+      "archive": {
+        "missed_available": {
+          "broken": 106,
+          "cases": 138,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 4,
+              "joint": 12,
+              "private": 12,
+              "votes": 12
+            },
+            "layout": 8243
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 20,
+              "private": 19,
+              "votes": 19
+            },
+            "layout": 8397
+          },
+          "longer": 32
+        },
+        "unavailable": {
+          "broken": 52,
+          "cases": 132,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 8,
+              "joint": 13,
+              "private": 8,
+              "votes": 18
+            },
+            "layout": 8219
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 23,
+              "joint": 23,
+              "private": 23,
+              "votes": 23
+            },
+            "layout": 8522
+          },
+          "longer": 80
+        }
+      },
+      "joint": {
+        "lost_from_archive": {
+          "broken": 1,
+          "cases": 9,
+          "first_broken": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 9,
+              "joint": 16,
+              "private": 9,
+              "votes": 9
+            },
+            "layout": 15926
+          },
+          "first_longer": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": true,
+              "votes": false
+            },
+            "indices": {
+              "archive": 11,
+              "joint": 20,
+              "private": 11,
+              "votes": 20
+            },
+            "layout": 8872
+          },
+          "longer": 8
+        },
+        "missed_available": {
+          "broken": 3,
+          "cases": 22,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 5,
+              "private": 18,
+              "votes": 5
+            },
+            "layout": 9395
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 19,
+              "private": 19,
+              "votes": 19
+            },
+            "layout": 8659
+          },
+          "longer": 19
+        },
+        "rescued_from_archive": {
+          "broken": 103,
+          "cases": 125,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 4,
+              "joint": 12,
+              "private": 12,
+              "votes": 12
+            },
+            "layout": 8243
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 20,
+              "private": 19,
+              "votes": 19
+            },
+            "layout": 8397
+          },
+          "longer": 22
+        },
+        "unavailable": {
+          "broken": 45,
+          "cases": 132,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 8,
+              "joint": 13,
+              "private": 8,
+              "votes": 18
+            },
+            "layout": 8219
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 10,
+              "joint": 7,
+              "private": 8,
+              "votes": 7
+            },
+            "layout": 8483
+          },
+          "longer": 87
+        }
+      },
+      "private": {
+        "lost_from_archive": {
+          "broken": 12,
+          "cases": 17,
+          "first_broken": {
+            "correct": {
+              "archive": true,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 7,
+              "joint": 7,
+              "private": 17,
+              "votes": 7
+            },
+            "layout": 8980
+          },
+          "first_longer": {
+            "correct": {
+              "archive": true,
+              "joint": true,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 14,
+              "joint": 14,
+              "private": 19,
+              "votes": 19
+            },
+            "layout": 9177
+          },
+          "longer": 5
+        },
+        "missed_available": {
+          "broken": 100,
+          "cases": 135,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 17,
+              "joint": 21,
+              "private": 17,
+              "votes": 21
+            },
+            "layout": 8351
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 20,
+              "private": 19,
+              "votes": 19
+            },
+            "layout": 8397
+          },
+          "longer": 35
+        },
+        "rescued_from_archive": {
+          "broken": 18,
+          "cases": 20,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 4,
+              "joint": 12,
+              "private": 12,
+              "votes": 12
+            },
+            "layout": 8243
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": false
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 23,
+              "private": 23,
+              "votes": 18
+            },
+            "layout": 14032
+          },
+          "longer": 2
+        },
+        "unavailable": {
+          "broken": 52,
+          "cases": 132,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 8,
+              "joint": 13,
+              "private": 8,
+              "votes": 18
+            },
+            "layout": 8219
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 23,
+              "joint": 23,
+              "private": 23,
+              "votes": 23
+            },
+            "layout": 8522
+          },
+          "longer": 80
+        }
+      },
+      "votes": {
+        "lost_from_archive": {
+          "broken": 2,
+          "cases": 20,
+          "first_broken": {
+            "correct": {
+              "archive": true,
+              "joint": true,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 12,
+              "joint": 12,
+              "private": 20,
+              "votes": 13
+            },
+            "layout": 10019
+          },
+          "first_longer": {
+            "correct": {
+              "archive": true,
+              "joint": false,
+              "private": true,
+              "votes": false
+            },
+            "indices": {
+              "archive": 11,
+              "joint": 20,
+              "private": 11,
+              "votes": 20
+            },
+            "layout": 8872
+          },
+          "longer": 18
+        },
+        "missed_available": {
+          "broken": 16,
+          "cases": 61,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 18,
+              "joint": 5,
+              "private": 18,
+              "votes": 5
+            },
+            "layout": 9395
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 19,
+              "joint": 20,
+              "private": 19,
+              "votes": 19
+            },
+            "layout": 8397
+          },
+          "longer": 45
+        },
+        "rescued_from_archive": {
+          "broken": 91,
+          "cases": 97,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": true,
+              "votes": true
+            },
+            "indices": {
+              "archive": 4,
+              "joint": 12,
+              "private": 12,
+              "votes": 12
+            },
+            "layout": 8243
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": true,
+              "private": false,
+              "votes": true
+            },
+            "indices": {
+              "archive": 8,
+              "joint": 21,
+              "private": 8,
+              "votes": 21
+            },
+            "layout": 9690
+          },
+          "longer": 6
+        },
+        "unavailable": {
+          "broken": 46,
+          "cases": 132,
+          "first_broken": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 8,
+              "joint": 13,
+              "private": 8,
+              "votes": 18
+            },
+            "layout": 8219
+          },
+          "first_longer": {
+            "correct": {
+              "archive": false,
+              "joint": false,
+              "private": false,
+              "votes": false
+            },
+            "indices": {
+              "archive": 10,
+              "joint": 7,
+              "private": 8,
+              "votes": 7
+            },
+            "layout": 8483
+          },
+          "longer": 86
+        }
+      }
+    }
+  },
+  "job": "9685661",
+  "note": "Offline only. For gains inspect the failed energy choice. For harms inspect the learned choice.",
+  "totals": {
+    "archive": {
+      "missed_available": {
+        "broken": 449,
+        "cases": 571,
+        "longer": 122
+      },
+      "unavailable": {
+        "broken": 197,
+        "cases": 484,
+        "longer": 287
+      }
+    },
+    "joint": {
+      "lost_from_archive": {
+        "broken": 8,
+        "cases": 23,
+        "longer": 15
+      },
+      "missed_available": {
+        "broken": 17,
+        "cases": 61,
+        "longer": 44
+      },
+      "rescued_from_archive": {
+        "broken": 438,
+        "cases": 533,
+        "longer": 95
+      },
+      "unavailable": {
+        "broken": 173,
+        "cases": 484,
+        "longer": 311
+      }
+    },
+    "private": {
+      "lost_from_archive": {
+        "broken": 34,
+        "cases": 46,
+        "longer": 12
+      },
+      "missed_available": {
+        "broken": 232,
+        "cases": 317,
+        "longer": 85
+      },
+      "rescued_from_archive": {
+        "broken": 251,
+        "cases": 300,
+        "longer": 49
+      },
+      "unavailable": {
+        "broken": 182,
+        "cases": 484,
+        "longer": 302
+      }
+    },
+    "votes": {
+      "lost_from_archive": {
+        "broken": 5,
+        "cases": 39,
+        "longer": 34
+      },
+      "missed_available": {
+        "broken": 39,
+        "cases": 128,
+        "longer": 89
+      },
+      "rescued_from_archive": {
+        "broken": 414,
+        "cases": 482,
+        "longer": 68
+      },
+      "unavailable": {
+        "broken": 174,
+        "cases": 484,
+        "longer": 310
+      }
+    }
+  }
+}

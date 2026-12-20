@@ -1,6 +1,6 @@
 # Can we choose well after only 42 steps?
 
-[Decision and protocol](PLAN.md) · [Reader inputs](history.py) · [Independent split](evidence/fresh.json) · [Original study](../answer_archive/README.md)
+[Outcomes](OUTCOMES.md) · [Proposed generation study](NEXT.md) · [Decision and protocol](PLAN.md) · [Reader inputs](history.py) · [Independent split](evidence/fresh.json) · [Original study](../answer_archive/README.md)
 
 ### Why the longer experiment
 
@@ -51,4 +51,11 @@ Record the two src/history.txt ledgers as evidence/jobs.txt and scoring.txt. Sto
 ```bash
 python -m experiments.history_control.report --training --out "$PRIVATE/training.json"
 python -m experiments.history_control.report --out "$PRIVATE/report.json"
+cmp "$PRIVATE/report.json" experiments/history_control/evidence/report.json
+python -m experiments.history_control.headroom --out "$PRIVATE/headroom.json"
+cmp "$PRIVATE/headroom.json" experiments/history_control/evidence/headroom.json
+python -m experiments.history_control.plot "$PRIVATE/report.json" "$PRIVATE/errors.svg"
+cmp "$PRIVATE/errors.svg" experiments/history_control/evidence/errors.svg
 ```
+
+The [coverage and missed-answer analysis](headroom.py) is descriptive and separate from the locked primary test. The complete report must first match the recorded file. The coverage calculation counts each solver-layout combination once. In the 336-descent comparison we keep the first four attempts at 42. For each number of continuations from zero through four, average over every subset of continuations from those four and every equal-budget subset of fresh starts from the other four. The reported upper bound uses the union of the two endings. It does not represent a deployable policy.

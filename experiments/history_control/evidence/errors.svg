@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="546" viewBox="0 0 1060 546" role="img">
+<title>Why does the solver still get mazes wrong?</title>
+<desc>Errors per 1,000 decisions on generated mazes, grouped by the absence of a shortest route or failure to pick an available one. Same eight attempts for every policy.</desc>
+<rect width="1060" height="546" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="35.00" y="40" text-anchor="start" fill="#13344a" font-size="28" font-weight="700">Why does the solver still get mazes wrong?</text>
+<text x="35.00" y="69" text-anchor="start" fill="#496574" font-size="17" font-weight="400">Errors per 1,000 decisions on 16,384 unseen mazes. Each policy uses the same eight attempts.</text>
+<rect x="35.00" y="94" width="17.000" height="17" fill="#106f68"/>
+<text x="60.00" y="109" text-anchor="start" fill="#106f68" font-size="16" font-weight="600">No shortest route among the guesses</text>
+<rect x="419.00" y="94" width="17.000" height="17" fill="#ad4e27"/>
+<text x="444.00" y="109" text-anchor="start" fill="#ad4e27" font-size="16" font-weight="600">A shortest route was available but passed over</text>
+<rect x="243.00" y="147" width="1.000" height="282" fill="#d5e0e5"/>
+<text x="243.00" y="141" text-anchor="middle" fill="#496574" font-size="14" font-weight="400">0</text>
+<rect x="385.00" y="147" width="1.000" height="282" fill="#d5e0e5"/>
+<text x="385.00" y="141" text-anchor="middle" fill="#496574" font-size="14" font-weight="400">10</text>
+<rect x="527.00" y="147" width="1.000" height="282" fill="#d5e0e5"/>
+<text x="527.00" y="141" text-anchor="middle" fill="#496574" font-size="14" font-weight="400">20</text>
+<rect x="669.00" y="147" width="1.000" height="282" fill="#d5e0e5"/>
+<text x="669.00" y="141" text-anchor="middle" fill="#496574" font-size="14" font-weight="400">30</text>
+<rect x="811.00" y="147" width="1.000" height="282" fill="#d5e0e5"/>
+<text x="811.00" y="141" text-anchor="middle" fill="#496574" font-size="14" font-weight="400">40</text>
+<text x="904.00" y="141" text-anchor="end" fill="#496574" font-size="15" font-weight="600">Errors</text>
+<text x="1022.00" y="141" text-anchor="end" fill="#496574" font-size="15" font-weight="600">Solved</text>
+<text x="35.00" y="172" text-anchor="start" fill="#13344a" font-size="17" font-weight="700">42 steps · 8 answers</text>
+<text x="35.00" y="211" text-anchor="start" fill="#13344a" font-size="17" font-weight="400">Energy</text>
+<rect x="243.00" y="188" width="341.046" height="32" fill="#106f68"/>
+<rect x="584.05" y="188" width="205.841" height="32" fill="#ad4e27"/>
+<text x="413.52" y="210" text-anchor="middle" fill="white" font-size="16" font-weight="600">24.0</text>
+<text x="686.97" y="210" text-anchor="middle" fill="white" font-size="16" font-weight="600">14.5</text>
+<text x="904.00" y="211" text-anchor="end" fill="#13344a" font-size="17" font-weight="600">38.5</text>
+<text x="1022.00" y="211" text-anchor="end" fill="#13344a" font-size="18" font-weight="600">96.15%</text>
+<text x="35.00" y="262" text-anchor="start" fill="#13344a" font-size="17" font-weight="400">Individual reader</text>
+<rect x="243.00" y="239" width="341.046" height="32" fill="#106f68"/>
+<rect x="584.05" y="239" width="1.733" height="32" fill="#ad4e27"/>
+<text x="413.52" y="261" text-anchor="middle" fill="white" font-size="16" font-weight="600">24.0</text>
+<text x="592.78" y="261" text-anchor="start" fill="#ad4e27" font-size="16" font-weight="600">0.1</text>
+<text x="904.00" y="262" text-anchor="end" fill="#13344a" font-size="17" font-weight="600">24.1</text>
+<text x="1022.00" y="262" text-anchor="end" fill="#13344a" font-size="18" font-weight="600">97.59%</text>
+<text x="35.00" y="324" text-anchor="start" fill="#13344a" font-size="17" font-weight="700">168 steps · 24 answers</text>
+<text x="35.00" y="363" text-anchor="start" fill="#13344a" font-size="17" font-weight="400">Energy</text>
+<rect x="243.00" y="340" width="214.941" height="32" fill="#106f68"/>
+<rect x="457.94" y="340" width="241.376" height="32" fill="#ad4e27"/>
+<text x="350.47" y="362" text-anchor="middle" fill="white" font-size="16" font-weight="600">15.1</text>
+<text x="578.63" y="362" text-anchor="middle" fill="white" font-size="16" font-weight="600">17.0</text>
+<text x="904.00" y="363" text-anchor="end" fill="#13344a" font-size="17" font-weight="600">32.1</text>
+<text x="1022.00" y="363" text-anchor="end" fill="#13344a" font-size="18" font-weight="600">96.79%</text>
+<text x="35.00" y="414" text-anchor="start" fill="#13344a" font-size="17" font-weight="400">Individual reader</text>
+<rect x="243.00" y="391" width="214.941" height="32" fill="#106f68"/>
+<rect x="457.94" y="391" width="2.167" height="32" fill="#ad4e27"/>
+<text x="350.47" y="413" text-anchor="middle" fill="white" font-size="16" font-weight="600">15.1</text>
+<text x="467.11" y="413" text-anchor="start" fill="#ad4e27" font-size="16" font-weight="600">0.2</text>
+<text x="904.00" y="414" text-anchor="end" fill="#13344a" font-size="17" font-weight="600">15.3</text>
+<text x="1022.00" y="414" text-anchor="end" fill="#13344a" font-size="18" font-weight="600">98.47%</text>
+<rect x="35.00" y="451" width="990.000" height="1" fill="#d5e0e5"/>
+<text x="35.00" y="481" text-anchor="start" fill="#13344a" font-size="17" font-weight="600">Time per maze was 43.8 ms for the 42-step reader and 174.3 ms for 168-step energy selection.</text>
+<text x="35.00" y="511" text-anchor="start" fill="#496574" font-size="16" font-weight="400">One GH200, batch 16. Mean over fixed fits, with one reader per deployment. Values rounded separately.</text>
+</g></svg>

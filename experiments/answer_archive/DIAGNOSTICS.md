@@ -39,6 +39,8 @@ export PYTHONPATH=.:scripts OMP_NUM_THREADS=2
 python -m experiments.answer_archive.report --training --out "$PRIVATE/training.json"
 python -m experiments.answer_archive.report --out "$PRIVATE/readers.json"
 python -m experiments.answer_archive.budget_report --out "$PRIVATE/budgets.json"
+python -m experiments.answer_archive.plot "$PRIVATE/budgets.json" "$PRIVATE/performance.svg"
+cmp "$PRIVATE/performance.svg" experiments/answer_archive/evidence/performance.svg
 (cd "$PRIVATE_JOBS" && tar -cf - "$FIRST17/private_17.npz" "$LAST17/private_17.npz" \
       "$FIRST53/private_53.npz" "$LAST53/private_53.npz") | \
     python -m experiments.answer_archive.failure_types "$PRIVATE/test.csv" --out "$PRIVATE/failure_types.json"

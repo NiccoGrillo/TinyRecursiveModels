@@ -1,0 +1,313 @@
+{
+  "description": "Exploratory. Availability is an upper bound. Policies cannot see outcomes.",
+  "solver_seeds": [
+    17,
+    53
+  ],
+  "reader_seeds": [
+    17,
+    53,
+    79,
+    107
+  ],
+  "coverage": {
+    "solver_layouts": 32768,
+    "first_success": {
+      "at42": {
+        "total": 31981,
+        "by_solver": [
+          15981,
+          16000
+        ],
+        "pct": 97.5982666015625
+      },
+      "at84": {
+        "total": 209,
+        "by_solver": [
+          103,
+          106
+        ],
+        "pct": 0.6378173828125
+      },
+      "at168": {
+        "total": 82,
+        "by_solver": [
+          46,
+          36
+        ],
+        "pct": 0.250244140625
+      },
+      "absent": {
+        "total": 496,
+        "by_solver": [
+          254,
+          242
+        ],
+        "pct": 1.513671875
+      }
+    },
+    "equal_budget": {
+      "initial_four": {
+        "total": 31647,
+        "by_solver": [
+          15800,
+          15847
+        ],
+        "pct": 96.5789794921875
+      },
+      "by_continuation_count": {
+        "0": {
+          "subsets": 1,
+          "hits": 31981,
+          "by_solver_pct": [
+            97.540283203125,
+            97.65625
+          ],
+          "pct": 97.5982666015625
+        },
+        "1": {
+          "subsets": 16,
+          "hits": 511663,
+          "by_solver_pct": [
+            97.53150939941406,
+            97.65243530273438
+          ],
+          "pct": 97.59197235107422
+        },
+        "2": {
+          "subsets": 36,
+          "hits": 1150922,
+          "by_solver_pct": [
+            97.50807020399306,
+            97.62166341145833
+          ],
+          "pct": 97.56486680772569
+        },
+        "3": {
+          "subsets": 16,
+          "hits": 511277,
+          "by_solver_pct": [
+            97.46818542480469,
+            97.56851196289062
+          ],
+          "pct": 97.51834869384766
+        },
+        "4": {
+          "subsets": 1,
+          "hits": 31932,
+          "by_solver_pct": [
+            97.39990234375,
+            97.49755859375
+          ],
+          "pct": 97.44873046875
+        }
+      },
+      "continuation_only": {
+        "total": 116,
+        "by_solver": [
+          64,
+          52
+        ],
+        "pct": 0.35400390625
+      },
+      "fresh_only": {
+        "total": 165,
+        "by_solver": [
+          87,
+          78
+        ],
+        "pct": 0.5035400390625
+      },
+      "both": {
+        "total": 169,
+        "by_solver": [
+          94,
+          75
+        ],
+        "pct": 0.5157470703125
+      },
+      "neither": {
+        "total": 671,
+        "by_solver": [
+          339,
+          332
+        ],
+        "pct": 2.0477294921875
+      },
+      "hindsight": {
+        "total": 32097,
+        "by_solver": [
+          16045,
+          16052
+        ],
+        "pct": 97.9522705078125
+      }
+    }
+  },
+  "selection": {
+    "decisions": 131072,
+    "short_errors": {
+      "total": 3164,
+      "by_solver_reader": [
+        [
+          403,
+          406,
+          404,
+          410
+        ],
+        [
+          384,
+          385,
+          384,
+          388
+        ]
+      ]
+    },
+    "full_errors": {
+      "total": 2004,
+      "by_solver_reader": [
+        [
+          254,
+          258,
+          254,
+          263
+        ],
+        [
+          243,
+          244,
+          242,
+          246
+        ]
+      ]
+    },
+    "mixed_early": {
+      "total": 14588,
+      "by_solver_reader": [
+        [
+          1929,
+          1929,
+          1929,
+          1929
+        ],
+        [
+          1718,
+          1718,
+          1718,
+          1718
+        ]
+      ]
+    },
+    "mixed_full": {
+      "total": 16880,
+      "by_solver_reader": [
+        [
+          2243,
+          2243,
+          2243,
+          2243
+        ],
+        [
+          1977,
+          1977,
+          1977,
+          1977
+        ]
+      ]
+    },
+    "missed_early": {
+      "total": 16,
+      "by_solver_reader": [
+        [
+          0,
+          3,
+          1,
+          7
+        ],
+        [
+          0,
+          1,
+          0,
+          4
+        ]
+      ]
+    },
+    "missed_full": {
+      "total": 20,
+      "by_solver_reader": [
+        [
+          0,
+          4,
+          0,
+          9
+        ],
+        [
+          1,
+          2,
+          0,
+          4
+        ]
+      ]
+    },
+    "new_solution_needed": {
+      "total": 1160,
+      "by_solver_reader": [
+        [
+          149,
+          149,
+          149,
+          148
+        ],
+        [
+          142,
+          141,
+          142,
+          140
+        ]
+      ]
+    },
+    "early_alternative": {
+      "total": 9,
+      "by_solver_reader": [
+        [
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    "lost": {
+      "total": 9,
+      "by_solver_reader": [
+        [
+          0,
+          1,
+          0,
+          5
+        ],
+        [
+          1,
+          0,
+          0,
+          2
+        ]
+      ]
+    }
+  },
+  "reference": {
+    "both_strict": {
+      "linked_only": 770,
+      "individual_only": 341
+    },
+    "one_strict": {
+      "linked_only": 14,
+      "individual_only": 16
+    }
+  }
+}

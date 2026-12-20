@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="856" viewBox="0 0 1120 856" role="img">
+<title>How much does an earlier answer buy?</title>
+<desc>Strict shortest route success versus descents and measured milliseconds for the ordinary energy archive and independent learned reader.</desc>
+<rect width="1120" height="856" fill="#ffffff"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="42.0" y="40.0" font-size="28" fill="#13344a" text-anchor="start" font-weight="700">How much does an earlier answer buy?</text>
+<text x="42.0" y="68.0" font-size="16" fill="#496574" text-anchor="start" font-weight="400">Strict success on 16,384 mazes, averaged across two solver fits. Each line connects two, four and eight starts.</text>
+<path d="M51.0,101.0 L91.0,101.0" stroke="#98480d" stroke-width="3" fill="none"/>
+<circle cx="71.0" cy="101.0" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<text x="103.0" y="106.0" font-size="16" fill="#98480d" text-anchor="start" font-weight="600">42 steps per start</text>
+<path d="M295.0,101.0 L335.0,101.0" stroke="#03766b" stroke-width="3" fill="none"/>
+<rect x="309.8" y="95.8" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<text x="347.0" y="106.0" font-size="16" fill="#03766b" text-anchor="start" font-weight="600">84 steps per start</text>
+<path d="M539.0,101.0 L579.0,101.0" stroke="#305ab1" stroke-width="3" fill="none"/>
+<path d="M559.0,94.0 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<text x="591.0" y="106.0" font-size="16" fill="#305ab1" text-anchor="start" font-weight="600">168 steps per start</text>
+<text x="42.0" y="144.0" font-size="19" fill="#13344a" text-anchor="start" font-weight="700">Lowest energy among available answers</text>
+<path d="M88.0,372.0 L533.0,372.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="76.0" y="377.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">94%</text>
+<path d="M88.0,322.0 L533.0,322.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="76.0" y="327.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">95%</text>
+<path d="M88.0,272.0 L533.0,272.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="76.0" y="277.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">96%</text>
+<path d="M88.0,222.0 L533.0,222.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="76.0" y="227.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">97%</text>
+<path d="M88.0,172.0 L533.0,172.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="76.0" y="177.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">98%</text>
+<path d="M104.8,372.0 L104.8,377.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="104.8" y="395.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">84</text>
+<path d="M207.5,372.0 L207.5,377.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="207.5" y="395.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">168</text>
+<path d="M310.3,372.0 L310.3,377.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="310.3" y="395.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">336</text>
+<path d="M413.0,372.0 L413.0,377.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="413.0" y="395.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">672</text>
+<path d="M515.7,372.0 L515.7,377.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="515.7" y="395.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">1344</text>
+<text x="310.5" y="420.0" font-size="16" fill="#13344a" text-anchor="middle" font-weight="600">Total solver descents</text>
+<path d="M104.8,335.8 L207.5,292.8" stroke="#98480d" stroke-width="2.5" fill="none"/>
+<path d="M207.5,292.8 L310.3,266.7" stroke="#98480d" stroke-width="2.5" fill="none"/>
+<circle cx="104.8" cy="335.8" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<circle cx="207.5" cy="292.8" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<circle cx="310.3" cy="266.7" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<path d="M207.5,287.8 L310.3,262.1" stroke="#03766b" stroke-width="2.5" fill="none"/>
+<path d="M310.3,262.1 L413.0,243.1" stroke="#03766b" stroke-width="2.5" fill="none"/>
+<rect x="202.3" y="282.6" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<rect x="305.1" y="256.9" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<rect x="407.8" y="237.9" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<path d="M310.3,272.3 L413.0,248.4" stroke="#305ab1" stroke-width="2.5" fill="none"/>
+<path d="M413.0,248.4 L515.7,233.0" stroke="#305ab1" stroke-width="2.5" fill="none"/>
+<path d="M310.3,265.3 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<path d="M413.0,241.4 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<path d="M515.7,226.0 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<path d="M626.0,372.0 L1071.0,372.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="614.0" y="377.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">94%</text>
+<path d="M626.0,322.0 L1071.0,322.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="614.0" y="327.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">95%</text>
+<path d="M626.0,272.0 L1071.0,272.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="614.0" y="277.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">96%</text>
+<path d="M626.0,222.0 L1071.0,222.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="614.0" y="227.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">97%</text>
+<path d="M626.0,172.0 L1071.0,172.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="614.0" y="177.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">98%</text>
+<path d="M659.2,372.0 L659.2,377.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="659.2" y="395.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">20</text>
+<path d="M824.1,372.0 L824.1,377.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="824.1" y="395.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">50</text>
+<path d="M948.9,372.0 L948.9,377.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="948.9" y="395.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">100</text>
+<text x="848.5" y="420.0" font-size="16" fill="#13344a" text-anchor="middle" font-weight="600">Milliseconds per maze</text>
+<path d="M649.0,335.8 L680.2,292.8" stroke="#98480d" stroke-width="2.5" fill="none"/>
+<path d="M680.2,292.8 L801.0,266.7" stroke="#98480d" stroke-width="2.5" fill="none"/>
+<circle cx="649.0" cy="335.8" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<circle cx="680.2" cy="292.8" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<circle cx="801.0" cy="266.7" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<path d="M774.0,287.8 L805.0,262.1" stroke="#03766b" stroke-width="2.5" fill="none"/>
+<path d="M805.0,262.1 L925.9,243.1" stroke="#03766b" stroke-width="2.5" fill="none"/>
+<rect x="768.8" y="282.6" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<rect x="799.8" y="256.9" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<rect x="920.7" y="237.9" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<path d="M898.4,272.3 L929.2,248.4" stroke="#305ab1" stroke-width="2.5" fill="none"/>
+<path d="M929.2,248.4 L1050.3,233.0" stroke="#305ab1" stroke-width="2.5" fill="none"/>
+<path d="M898.4,265.3 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<path d="M929.2,241.4 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<path d="M1050.3,226.0 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<text x="42.0" y="466.0" font-size="19" fill="#13344a" text-anchor="start" font-weight="700">Individual learned reader on those same answers</text>
+<path d="M88.0,694.0 L533.0,694.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="76.0" y="699.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">94%</text>
+<path d="M88.0,644.0 L533.0,644.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="76.0" y="649.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">95%</text>
+<path d="M88.0,594.0 L533.0,594.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="76.0" y="599.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">96%</text>
+<path d="M88.0,544.0 L533.0,544.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="76.0" y="549.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">97%</text>
+<path d="M88.0,494.0 L533.0,494.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="76.0" y="499.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">98%</text>
+<path d="M104.8,694.0 L104.8,699.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="104.8" y="717.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">84</text>
+<path d="M207.5,694.0 L207.5,699.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="207.5" y="717.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">168</text>
+<path d="M310.3,694.0 L310.3,699.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="310.3" y="717.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">336</text>
+<path d="M413.0,694.0 L413.0,699.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="413.0" y="717.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">672</text>
+<path d="M515.7,694.0 L515.7,699.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="515.7" y="717.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">1344</text>
+<text x="310.5" y="742.0" font-size="16" fill="#13344a" text-anchor="middle" font-weight="600">Total solver descents</text>
+<path d="M104.8,640.7 L207.5,588.2" stroke="#98480d" stroke-width="2.5" fill="none"/>
+<path d="M207.5,588.2 L310.3,551.0" stroke="#98480d" stroke-width="2.5" fill="none"/>
+<circle cx="104.8" cy="640.7" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<circle cx="207.5" cy="588.2" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<circle cx="310.3" cy="551.0" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<path d="M207.5,583.7 L310.3,551.6" stroke="#03766b" stroke-width="2.5" fill="none"/>
+<path d="M310.3,551.6 L413.0,526.8" stroke="#03766b" stroke-width="2.5" fill="none"/>
+<rect x="202.3" y="578.5" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<rect x="305.1" y="546.4" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<rect x="407.8" y="521.6" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<path d="M310.3,566.4 L413.0,537.4" stroke="#305ab1" stroke-width="2.5" fill="none"/>
+<path d="M413.0,537.4 L515.7,516.2" stroke="#305ab1" stroke-width="2.5" fill="none"/>
+<path d="M310.3,559.4 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<path d="M413.0,530.4 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<path d="M515.7,509.2 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<path d="M626.0,694.0 L1071.0,694.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="614.0" y="699.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">94%</text>
+<path d="M626.0,644.0 L1071.0,644.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="614.0" y="649.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">95%</text>
+<path d="M626.0,594.0 L1071.0,594.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="614.0" y="599.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">96%</text>
+<path d="M626.0,544.0 L1071.0,544.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="614.0" y="549.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">97%</text>
+<path d="M626.0,494.0 L1071.0,494.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="614.0" y="499.0" font-size="14" fill="#496574" text-anchor="end" font-weight="400">98%</text>
+<path d="M659.2,694.0 L659.2,699.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="659.2" y="717.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">20</text>
+<path d="M824.1,694.0 L824.1,699.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="824.1" y="717.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">50</text>
+<path d="M948.9,694.0 L948.9,699.0" stroke="#13344a" stroke-width="1" fill="none"/>
+<text x="948.9" y="717.0" font-size="14" fill="#496574" text-anchor="middle" font-weight="400">100</text>
+<text x="848.5" y="742.0" font-size="16" fill="#13344a" text-anchor="middle" font-weight="600">Milliseconds per maze</text>
+<path d="M650.3,640.7 L681.1,588.2" stroke="#98480d" stroke-width="2.5" fill="none"/>
+<path d="M681.1,588.2 L801.4,551.0" stroke="#98480d" stroke-width="2.5" fill="none"/>
+<circle cx="650.3" cy="640.7" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<circle cx="681.1" cy="588.2" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<circle cx="801.4" cy="551.0" r="5.6" fill="#98480d" stroke="white" stroke-width="1.3"/>
+<path d="M774.6,583.7 L805.3,551.6" stroke="#03766b" stroke-width="2.5" fill="none"/>
+<path d="M805.3,551.6 L926.2,526.8" stroke="#03766b" stroke-width="2.5" fill="none"/>
+<rect x="769.4" y="578.5" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<rect x="800.1" y="546.4" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<rect x="921.0" y="521.6" width="10.4" height="10.4" fill="#03766b" stroke="white" stroke-width="1.3"/>
+<path d="M898.3,566.4 L929.5,537.4" stroke="#305ab1" stroke-width="2.5" fill="none"/>
+<path d="M929.5,537.4 L1050.6,516.2" stroke="#305ab1" stroke-width="2.5" fill="none"/>
+<path d="M898.3,559.4 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<path d="M929.5,530.4 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<path d="M1050.6,509.2 l7,7 l-7,7 l-7,-7 Z" fill="#305ab1" stroke="white" stroke-width="1.3"/>
+<path d="M42.0,766.0 L1074.0,766.0" stroke="#d5e0e5" stroke-width="1" fill="none"/>
+<text x="42.0" y="793.0" font-size="15" fill="#496574" text-anchor="start" font-weight="400">Costs use logarithmic axes. Both policies read complete guesses at 42, 84 and 168 steps whenever reached.</text>
+<text x="42.0" y="818.0" font-size="15" fill="#496574" text-anchor="start" font-weight="400">GH200, batch 16. Timings include solver, decoding and selection on development inputs. Test accuracy uses nested starts.</text>
+</g></svg>

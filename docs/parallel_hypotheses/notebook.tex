@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{Where we stand.}{Temporary guesses helped on Sudoku. On Maze, asking other attempts when to edit produced little change. Keeping earlier guesses raised accuracy from 96.60\% to 96.78\%. Can a learned reader do better after just 42 steps than the original scorer after 168? Pages 10--14 explain why this might work.}
+\note{Where we stand.}{Temporary guesses helped on Sudoku. On new mazes, a learned reader chose a shortest route 97.59\% of the time in a quarter of the steps, beating energy ranking at 96.79\%. It still needs a good route to choose. Can two wrong attempts help a new one succeed? Pages 10--14 explain the test.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -380,7 +380,7 @@ The two fits gained 144 and lost 84 decisions. The gain was \ok{0.183 points} $[
 \pagefoot{\recordfile{conditional_paths/evidence/report.json}{Edit diagnostics}\quad\textbullet\quad\recordfile{answer_archive/evidence/examples.json}{Both examples}\quad\textbullet\quad\recordfile{answer_archive/evidence/confirmation.json}{Fresh test}}
 \newpage
 \startpage{LEARNING TO CHOOSE}{What can the other attempts tell us?}
-Suppose two attempts disagree at a square. Each time we look, one says \emph{route} and the other says \emph{empty}. Are they both uncertain? Votes alone cannot tell us.
+Two attempts disagree at a square. Each time we look, one says \emph{route} and one says \emph{empty}. Are they both uncertain? Votes alone cannot tell us.
 \begin{center}\small
 \begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
 Reading of that square & 42 & 84 & 168\\\midrule
@@ -388,42 +388,44 @@ A and B stay committed & route / empty & route / empty & route / empty\\
 A and B switch sides & route / empty & empty / route & route / empty\\\bottomrule
 \end{tabular*}
 \end{center}
-We trained a small network to choose one of the 24 complete answers from page 12. It can never draw a new route. For duplicate grids keep the lowest-energy occurrence, taking the earliest on a tie. Every score starts with a preference for lower energy.
+We trained a small network to pick one of the 24 complete answers from page 12. It can never draw a new route. For duplicates keep the lowest-energy copy, taking the earliest on a tie.
 
 \sub{From one square to a whole-answer score}
 Give each square six indicators for the proposed symbol and six for the input. Add two learned vectors of 12 numbers each. What goes into those vectors defines the experiment.
 
 \textbf{Individual.} Read the candidate at the square and average over nearby $3\times3$ and $7\times7$ windows. Supply this local record and its mean over the grid. This reader can detect a break without consulting another attempt.
 
-\textbf{Votes.} Supply support for proposed symbols and a record of the group's vote fractions at each clock. \textbf{Linked.} Follow one attempt through all three times. Supply its record and a mixture of the pooled records and the votes. A nonlinear transformation before averaging can distinguish the rows above.
+\textbf{Votes.} Supply support for proposed symbols and the group's vote fractions at each clock. \textbf{Linked.} Follow one attempt through all three times. Supply its record and a mixture of pooled records and votes. A nonlinear transformation before averaging can distinguish the rows above.
 
-Three residual convolution blocks inspect these features. A network reads the minimum, mean and maximum of eight learned maps, the clock, energy and changes in symbol counts. Its score gets a learned penalty for energy and a separate learned weight for each count. Return the highest-scoring intact grid. There is no built-in length, move or connectivity check.
+Three residual convolution blocks inspect these features. A network reads the minimum, mean and maximum of eight learned maps, the clock, energy and changes in symbol counts. Its score gets a learned penalty for energy and a learned weight per count. Return the highest-scoring grid. No length, move or connectivity check runs here.
 
 \sub{How the reader learns}
-The frozen solver produced 16,384 training sets. In 2,150, some answers were right and some wrong. Each update draws eight such sets, two all right and two all wrong. Training rewards detecting correct grids, putting every correct grid above every mistake and assigning high total probability to valid choices. Only training and later measurement see the shortest-route grader.
+Of 16,384 training sets, 2,150 mixed right and wrong answers. Each update draws eight mixed sets, two all right and two all wrong. Reward detecting correct grids, ranking each above every mistake and giving correct choices high total probability. Only training and later measurement see the shortest-route grader.
 
-\note{The strongest objection.}{The linked reader might rely entirely on its own stability. We also trained a rival with its own complete history and the group's votes. It cannot tell whether other attempts have switched sides.}
-\pagefoot{\recordfile{answer_archive/reader.py}{Reader and losses}\quad\textbullet\quad\recordfile{answer_archive/DIAGNOSTICS.md}{Interventions}\quad\textbullet\quad\href{https://arxiv.org/html/2603.03417v1}{Related verification work}}
+\note{After 3,200 updates.}{On page 12's test, the linked reader raised 96.78\% to \ok{98.34\%}. It rescued 533 decisions and spoiled 23. Of 571 mistakes with a correct alternative, 61 remained. But scrambling only the other attempts' histories changed \emph{zero} choices. Could an individual reader catch up with more training?}
+\pagefoot{\recordfile{answer_archive/reader.py}{Reader and losses}\quad\textbullet\quad\recordfile{answer_archive/OUTCOMES.md}{Evidence and speed}\quad\textbullet\quad\href{https://arxiv.org/html/2603.03417v1}{Related verification work}}
 \newpage
-\startpage{FRESH TESTS}{How many steps does a good reader need?}
-\sub{Is learning to select enough?}
-On 512 development mazes, the original energy archive selected 501 correct answers out of 507 available. After 3,200 updates, individual readers selected 507 and 501, voting readers 507 and 502, linked readers 506 and 505. There were only six opportunities for improvement. Performance varied from one training run to the next.
+\startpage{THE CONFIRMATION}{How far can a better reader take us?}
+The first two individual readers reached 507 and 501 of 507 possible solves on our development set. The weaker fit still had high loss. Before seeing the page 13 test scores, we decided to train each reader from scratch for 9,600 updates with four seeds. We added two rivals that see an attempt's own history, with or without the group's votes. All five have 44,260 parameters.
 
-\sub{Could we stop after 42 steps?}
-The first 1,024 layouts in a new random draw support different divisions of the same 1,344 solver steps. These numbers use energy among the answers at the chosen stopping point.
+\sub{The speed test}
+Can an individual reader stop at 42 and beat energy ranking through 168? On \textbf{16,384 different mazes}, we paired each reader with both frozen solvers. Each run uses one reader. At 42 it can see only the eight current guesses. The full archive adds the same attempts' answers at 84 and 168.
 \begin{center}\small
-\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-Attempts and steps & Any valid & Energy & Net solves\\\midrule
-$8\times168$ & 97.95\% & 96.83\% & baseline\\
-$16\times84$ & 98.78\% & 97.71\% & $+18$\\
-$32\times42$ & 99.07\% & 97.31\% & $+10$\\\bottomrule
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Eight attempts & Steps each & Any valid & Selected & Exact\\\midrule
+Energy & 42 & 97.60\% & 96.15\% & 92.79\%\\
+Individual reader & 42 & 97.60\% & \ok{97.59\%} & 93.77\%\\
+Archive energy & 168 & 98.49\% & 96.79\% & 93.29\%\\
+Individual reader & 168 & 98.49\% & \ok{98.47\%} & 94.30\%\\\bottomrule
 \end{tabular*}
 \end{center}
-Widening uncovered more correct routes. The highest availability did not give the best selection. At the same descent count, the widest run needs four times as many final decodes as the narrowest.
+The short reader beat archive energy in all eight pairings. The mean advantage was \ok{0.80 percentage points} $[0.66,0.94]$, resampling whole mazes. End to end on one GH200 at batch 16 it took \ok{43.8 ms} per maze against 174.3 ms. This buys a fourfold speedup on our generated mazes with extra training supervision.
 
-\sub{Longer training, separate data}
-We tripled training to 9,600 updates with four seeds for all five readers. The individual reader reached the development ceiling in all four fits. We fixed a new test using 16,384 other mazes. We will compare an individual reader on the eight guesses at step 42 against energy over all 24 answers through 168. That is a quarter of the solver work and a separate question about elapsed time.
+\sub{What did the longer run buy?}
+At full depth, linking all attempts gained 17 decisions and spoiled 16 against individual scoring over 131,072 repeated decisions. Votes alone reached 98.47\%. Even at 42 steps, the individual reader missed just 16 of 14,588 choices where it saw both right and wrong answers. We have no convincing advantage from linking peers.
 
-\note{What would change our next move?}{If the reader selects most correct answers, most remaining errors require generating a new solution. We could then teach the solver to choose which attempts to continue and which should start fresh. This remains a proposal.}
-\pagefoot{\recordfile{history_control/PLAN.md}{Fresh protocol}\quad\textbullet\quad\recordfile{history_control/evidence/training.json}{Longer training}\quad\textbullet\quad\recordfile{conditional_paths/SCORING.md}{Width comparison}}
+More solver steps still helped. Across two solvers, 787 of 32,768 sets lacked a correct route at 42. Another 209 first had one at 84, and 82 at 168. The other 496 never had one at a reading. Those cases account for \textbf{99\% of the full reader's remaining mistakes} across the four reader seeds.
+
+\note{Next experiment, proposed.}{Save four guesses. Give four fresh attempts information from two earlier attempts each. When all four originals fail, does a new attempt solve with both sources, yet fail with either alone at the same noise? Count the reverse cases too. Keep the reader fixed.}
+\pagefoot{\recordfile{history_control/PLAN.md}{Protocol}\quad\textbullet\quad\recordfile{history_control/OUTCOMES.md}{Full results and costs}\quad\textbullet\quad\recordfile{history_control/NEXT.md}{Next design}}
 \end{document}

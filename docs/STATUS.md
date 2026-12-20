@@ -1,5 +1,13 @@
 # Status
 
+## 20 December 2026 · A faster learned reader, with little room left for selection
+
+The [fresh predeclared comparison](../experiments/history_control/OUTCOMES.md) passed for speed and accuracy. On 16,384 new generated mazes, the individual reader at 42 steps reached **97.586%** versus **96.786%** for energy on all readings through 168, +0.800 points [0.661,0.943]. All eight solver–reader pairings improved. One GH200, batch 16, 43.8 versus 174.3 ms per maze. Exact-reference accuracy improved by 0.481 points. At full depth the individual reader reached **98.471%**. The linked reader gained 17 and lost 16 against it. The separate mechanism rule failed. On the [earlier test](../experiments/answer_archive/OUTCOMES.md), linking had appeared more useful in part because one individual fit underperformed.
+
+Of 2,004 full-depth individual reader errors across the crossed deployments, 1,984 lacked any correct proposal. Preserve the reader. Test [generation from paired earlier attempts](../experiments/history_control/NEXT.md) against strong private and fixed alternatives. This is a proposal. No new model has run. The two solver checkpoints and the generated data limit generality. No benchmark or Sudoku improvement is claimed from the Maze results.
+
+All studies in this sequence are closed. The controller, original reader and longer study used 78,960, 3,966 and 8,565 GPU-seconds respectively (25.41 GPU-hours including audits and retries). No outstanding jobs. The 362 CPU checks passed. The two reader reports, availability bounds and deployment curves reproduced. The [14-page notebook](parallel_hypotheses/notebook.pdf) and project guide were rebuilt.
+
 ## 20 December 2026 · Keeping earlier answers replicated
 
 The [controller comparison](../experiments/conditional_paths/OUTCOMES.md) closed with peer versus temporal +0.015 points [−0.018,+0.049] on all 16,384 layouts. Only 919 of 131,072 final challenger grids differed from never, with 140 repairs and 140 harms. In the 938 sets missed by the protected half, both policies selected 130 correct answers. Forcing all peer edits hurt. Deprioritize this edit mechanism. The [archive](../experiments/answer_archive/evidence/confirmation.json) improved strict 96.597% to 96.780%, +0.183 points [+0.092,+0.272], on the same fresh mazes. It gained 144 and lost 84 decisions. The policy missed 571 available solutions. See two [opposite cases](../experiments/answer_archive/evidence/examples.json) and pages 11–13.

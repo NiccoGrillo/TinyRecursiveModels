@@ -1,6 +1,6 @@
 # Which answers should survive continued reasoning?
 
-[Ordinary archive criterion](LOCK.md) · [Reader design](READERS.md) · [Reader controls and matched budgets](DIAGNOSTICS.md) · [Discovery comparison](evidence/discovery.json) · [Failure counts](../prefix_memory/evidence/misses.json) · [Study status](../../docs/parallel_hypotheses/STATUS.md)
+[Reader results and timing](OUTCOMES.md) · [Ordinary archive criterion](LOCK.md) · [Reader design](READERS.md) · [Reader controls and matched budgets](DIAGNOSTICS.md) · [Discovery comparison](evidence/discovery.json) · [Failure counts](../prefix_memory/evidence/misses.json) · [Study status](../../docs/parallel_hypotheses/STATUS.md)
 
 ### Confirmed on new layouts
 
