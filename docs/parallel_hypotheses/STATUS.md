@@ -1,5 +1,9 @@
 # Parallel hypotheses · 20 December 2026
 
+## 20 December 2026 · Whose history matters?
+
+The critic pointed out that shuffling trajectories can contradict a recipient's own current symbol. Add probes preserving either that symbol or the entire recipient history. The architect proposed four 84-step attempts with two reads against eight 42-step attempts with one. Both rank eight candidates after 336 descents. Measure compact latency separately. See the [pre-test controls](../../experiments/answer_archive/DIAGNOSTICS.md). All 349 CPU checks passed, including suppression of later identical grids at an early stop. No held-out scores yet. The reader test uses package judgeeval2, archive weights from both complete fits, the four primary partitions and the width pack. The independent reader gets the old clock identities but no missing or future grids. The original linked-minus-individual comparison is unchanged.
+
 ## 20 December 2026 · Keeping earlier answers
 
 The [paired replay](../../experiments/conditional_paths/SCORING.md) passed for width 8 and 32. The 10k EMAs declined every edit across all four segments on development. At 15k, three of four fits accepted most final-segment proposals. All four selected 250/256. These are development observations. Keep the final 20k EMAs and 16,384 reserved layouts. The current CPU suite passed 336 cases.
