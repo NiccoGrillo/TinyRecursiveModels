@@ -1,0 +1,325 @@
+{
+  "exact": {
+    "continued_minus_released": {
+      "depth_minus_restarts": {
+        "by_fit_pp": [
+          1.23291015625,
+          1.1474609375
+        ],
+        "change_pp": 1.190185546875,
+        "high_pp": 1.470947265625,
+        "low_pp": 0.921630859375
+      },
+      "equal_work_depth_minus_restarts": {
+        "by_fit_pp": [
+          1.0009765625,
+          0.89111328125
+        ],
+        "change_pp": 0.946044921875,
+        "high_pp": 1.226806640625,
+        "low_pp": 0.67138671875
+      },
+      "extra_126": {
+        "by_fit_pp": [
+          0.830078125,
+          0.732421875
+        ],
+        "change_pp": 0.78125,
+        "high_pp": 0.927734375,
+        "low_pp": 0.640869140625
+      },
+      "extra_42": {
+        "by_fit_pp": [
+          -0.40283203125,
+          -0.4150390625
+        ],
+        "change_pp": -0.408935546875,
+        "high_pp": -0.140380859375,
+        "low_pp": -0.68359375
+      },
+      "extra_42_same_lanes": {
+        "by_fit_pp": [
+          0.59814453125,
+          0.47607421875
+        ],
+        "change_pp": 0.537109375,
+        "high_pp": 0.653076171875,
+        "low_pp": 0.421142578125
+      },
+      "selected_depth": {
+        "by_fit_pp": [
+          3.7017822265625,
+          3.4698486328125
+        ],
+        "change_pp": 3.5858154296875,
+        "high_pp": 4.15496826171875,
+        "low_pp": 3.04107666015625
+      },
+      "selected_depth_minus_wide": {
+        "by_fit_pp": [
+          0.5279541015625,
+          0.335693359375
+        ],
+        "change_pp": 0.43182373046875,
+        "high_pp": 0.75225830078125,
+        "low_pp": 0.11287689208984378
+      },
+      "selected_full": {
+        "by_fit_pp": [
+          3.8787841796875,
+          3.6346435546875
+        ],
+        "change_pp": 3.7567138671875,
+        "high_pp": 4.32586669921875,
+        "low_pp": 3.19671630859375
+      },
+      "selected_full_minus_wide": {
+        "by_fit_pp": [
+          0.7049560546875,
+          0.50048828125
+        ],
+        "change_pp": 0.60272216796875,
+        "high_pp": 0.933837890625,
+        "low_pp": 0.274658203125
+      },
+      "selected_short": {
+        "by_fit_pp": [
+          3.155517578125,
+          3.1219482421875
+        ],
+        "change_pp": 3.13873291015625,
+        "high_pp": 3.6865615844726527,
+        "low_pp": 2.60009765625
+      },
+      "selected_wide": {
+        "by_fit_pp": [
+          3.173828125,
+          3.1341552734375
+        ],
+        "change_pp": 3.15399169921875,
+        "high_pp": 3.6911392211914027,
+        "low_pp": 2.61993408203125
+      }
+    },
+    "counts": {
+      "17": {
+        "both": 28,
+        "depth": 73,
+        "failed_at_42": 447,
+        "first_hit_168": 21,
+        "first_hit_84": 52,
+        "lanes_lost_at_168": 413,
+        "lanes_recovered_at_168": 1233,
+        "lanes_wrong_at_42": 6336,
+        "lost_all_by_168": 38,
+        "neither": 334,
+        "only_depth": 45,
+        "only_restarts": 40,
+        "restarts": 68,
+        "wide_prefix_hit_changes": 0
+      },
+      "53": {
+        "both": 28,
+        "depth": 65,
+        "failed_at_42": 442,
+        "first_hit_168": 23,
+        "first_hit_84": 42,
+        "lanes_lost_at_168": 301,
+        "lanes_recovered_at_168": 992,
+        "lanes_wrong_at_42": 6035,
+        "lost_all_by_168": 30,
+        "neither": 338,
+        "only_depth": 37,
+        "only_restarts": 39,
+        "restarts": 67,
+        "wide_prefix_hit_changes": 0
+      },
+      "released": {
+        "both": 2,
+        "depth": 5,
+        "failed_at_42": 515,
+        "first_hit_168": 2,
+        "first_hit_84": 3,
+        "lanes_lost_at_168": 85,
+        "lanes_recovered_at_168": 328,
+        "lanes_wrong_at_42": 8840,
+        "lost_all_by_168": 6,
+        "neither": 411,
+        "only_depth": 3,
+        "only_restarts": 99,
+        "restarts": 101,
+        "wide_prefix_hit_changes": 0
+      }
+    }
+  },
+  "jobs": {
+    "17": "9703056",
+    "53": "9703057",
+    "released": "9705056"
+  },
+  "layout_count": 8192,
+  "notes": [
+    "Exploratory analysis conditional on three checkpoints and their different random streams.",
+    "Each count is per layout except lanes, which count 8 attempts per layout.",
+    "Depth reads at 84 and 168 after retaining step 42. Restarts add eight attempts of 42.",
+    "Equal work uses the 84 reading only in addition to the retained 42 reading.",
+    "Recombine the original first eight answers with the last eight from wide for availability.",
+    "Selected rates use actual standalone banks. Each reader makes a separate choice.",
+    "Intervals use 20000 draws resampling 512 common blocks of 16 layouts.",
+    "No inference about the population of checkpoints, training recipes or unseen random streams."
+  ],
+  "sha256": "823b99612fed3e8c0a3b12e694b619e519c085e91938183d2f68f87b548e69d7",
+  "strict": {
+    "continued_minus_released": {
+      "depth_minus_restarts": {
+        "by_fit_pp": [
+          0.8056640625,
+          0.84228515625
+        ],
+        "change_pp": 0.823974609375,
+        "high_pp": 1.0498046875,
+        "low_pp": 0.6103515625
+      },
+      "equal_work_depth_minus_restarts": {
+        "by_fit_pp": [
+          0.52490234375,
+          0.6103515625
+        ],
+        "change_pp": 0.567626953125,
+        "high_pp": 0.7875061035156117,
+        "low_pp": 0.35400390625
+      },
+      "extra_126": {
+        "by_fit_pp": [
+          0.93994140625,
+          0.78125
+        ],
+        "change_pp": 0.860595703125,
+        "high_pp": 1.019287109375,
+        "low_pp": 0.7080078125
+      },
+      "extra_42": {
+        "by_fit_pp": [
+          0.13427734375,
+          -0.06103515625
+        ],
+        "change_pp": 0.03662109375,
+        "high_pp": 0.25634765625,
+        "low_pp": -0.177001953125
+      },
+      "extra_42_same_lanes": {
+        "by_fit_pp": [
+          0.6591796875,
+          0.54931640625
+        ],
+        "change_pp": 0.604248046875,
+        "high_pp": 0.738525390625,
+        "low_pp": 0.47607421875
+      },
+      "selected_depth": {
+        "by_fit_pp": [
+          0.89111328125,
+          1.0528564453125
+        ],
+        "change_pp": 0.97198486328125,
+        "high_pp": 1.336669921875,
+        "low_pp": 0.61492919921875
+      },
+      "selected_depth_minus_wide": {
+        "by_fit_pp": [
+          0.5157470703125,
+          0.592041015625
+        ],
+        "change_pp": 0.55389404296875,
+        "high_pp": 0.7720947265625,
+        "low_pp": 0.34332275390625
+      },
+      "selected_full": {
+        "by_fit_pp": [
+          1.171875,
+          1.28173828125
+        ],
+        "change_pp": 1.226806640625,
+        "high_pp": 1.5899658203125,
+        "low_pp": 0.8819580078125
+      },
+      "selected_full_minus_wide": {
+        "by_fit_pp": [
+          0.7965087890625,
+          0.8209228515625
+        ],
+        "change_pp": 0.8087158203125,
+        "high_pp": 1.02996826171875,
+        "low_pp": 0.59661865234375
+      },
+      "selected_short": {
+        "by_fit_pp": [
+          0.2288818359375,
+          0.5126953125
+        ],
+        "change_pp": 0.37078857421875,
+        "high_pp": 0.74462890625,
+        "low_pp": 0.00152587890625
+      },
+      "selected_wide": {
+        "by_fit_pp": [
+          0.3753662109375,
+          0.4608154296875
+        ],
+        "change_pp": 0.4180908203125,
+        "high_pp": 0.73699951171875,
+        "low_pp": 0.1068115234375
+      }
+    },
+    "counts": {
+      "17": {
+        "both": 40,
+        "depth": 79,
+        "failed_at_42": 201,
+        "first_hit_168": 24,
+        "first_hit_84": 55,
+        "lanes_lost_at_168": 589,
+        "lanes_recovered_at_168": 1595,
+        "lanes_wrong_at_42": 4708,
+        "lost_all_by_168": 32,
+        "neither": 97,
+        "only_depth": 39,
+        "only_restarts": 25,
+        "restarts": 65,
+        "wide_prefix_hit_changes": 1
+      },
+      "53": {
+        "both": 31,
+        "depth": 66,
+        "failed_at_42": 180,
+        "first_hit_168": 20,
+        "first_hit_84": 46,
+        "lanes_lost_at_168": 438,
+        "lanes_recovered_at_168": 1281,
+        "lanes_wrong_at_42": 4199,
+        "lost_all_by_168": 37,
+        "neither": 96,
+        "only_depth": 35,
+        "only_restarts": 18,
+        "restarts": 49,
+        "wide_prefix_hit_changes": 0
+      },
+      "released": {
+        "both": 2,
+        "depth": 2,
+        "failed_at_42": 222,
+        "first_hit_168": 1,
+        "first_hit_84": 1,
+        "lanes_lost_at_168": 77,
+        "lanes_recovered_at_168": 380,
+        "lanes_wrong_at_42": 4925,
+        "lost_all_by_168": 2,
+        "neither": 168,
+        "only_depth": 0,
+        "only_restarts": 52,
+        "restarts": 54,
+        "wide_prefix_hit_changes": 0
+      }
+    }
+  }
+}

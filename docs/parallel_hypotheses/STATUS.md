@@ -1,5 +1,11 @@
 # Parallel hypotheses · 20 December 2026
 
+## 20 December 2026 · A second chance for failed guesses
+
+The [refreshed paper](../../experiments/submission/paper.pdf) and [notebook](notebook.pdf) separate early selection, late recovery and generation. The [released checkpoint](../../experiments/live_budget/OUTCOMES.md) confirms the short-reader result but shows little benefit from depth once all eight early guesses failed. Fresh starts won that comparison. On continued weights, extra time and fresh starts rescued different layouts. The checkpoint comparison is exploratory.
+
+The first two [generator fits](../../experiments/paired_generation/evidence/training.json) shared an identical draw schedule. At seed 17 their untouched restarts solved 252 development mazes, the paired system 250 and the single system 251. Only seven cases had failed first waves. A critic identified limited training credit and a high risk of reporting hindsight opportunities as deployment wins. The [new design](../../experiments/recovery_generator/LOCK.md) learns whether to apply a temporary input change at all, enumerates the joint training choices, and retains matched fully parallel controls. Job 9712073 adds [cheap reader alternatives](../../experiments/reader_challenge/PLAN.md) and [Sudoku controls](../../experiments/branch_controls/PLAN.md). The [reproduction guide](../../experiments/replication/README.md) covers the separate data roots, new tests and accounting.
+
 ## 20 December 2026 · Learning from earlier attempts
 
 The individual reader already selected almost every valid answer that existed at full depth. Page 14 of the [notebook](notebook.pdf) now asks whether the model can also change the candidates. The [paired generator](../../experiments/paired_generation/LOCK.md) uses two time histories and 42 differentiable steps. Two GH200 audits verified source replay, intervention size, exchange symmetry and nonzero endpoint gradients. Matched independent fits see two histories, a repeated single history or neither. Both increased availability and selected success matter. A factorial interaction alone is insufficient.

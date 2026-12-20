@@ -1,0 +1,78 @@
+{
+  "total": {
+    "job_count": 13,
+    "completed": 8,
+    "active": [
+      "9707276",
+      "9703861",
+      "9703863",
+      "9707339",
+      "9712073"
+    ],
+    "failed": [],
+    "elapsed_gpu_seconds": 52164,
+    "open_reservation_seconds": 103931,
+    "peak_running": 5
+  },
+  "groups": {
+    "live_budget/evidence": {
+      "job_count": 3,
+      "completed": 3,
+      "active": [],
+      "failed": [],
+      "elapsed_gpu_seconds": 16011,
+      "open_reservation_seconds": 0,
+      "peak_running": 3
+    },
+    "grid_reader/evidence": {
+      "job_count": 1,
+      "completed": 1,
+      "active": [],
+      "failed": [],
+      "elapsed_gpu_seconds": 916,
+      "open_reservation_seconds": 0,
+      "peak_running": 1
+    },
+    "marginal_value/evidence": {
+      "job_count": 1,
+      "completed": 0,
+      "active": [
+        "9707276"
+      ],
+      "failed": [],
+      "elapsed_gpu_seconds": 5998,
+      "open_reservation_seconds": 22802,
+      "peak_running": 1
+    },
+    "paired_generation/evidence": {
+      "job_count": 7,
+      "completed": 4,
+      "active": [
+        "9703861",
+        "9703863",
+        "9707339"
+      ],
+      "failed": [],
+      "elapsed_gpu_seconds": 28459,
+      "open_reservation_seconds": 60309,
+      "peak_running": 3
+    },
+    "replication/evidence": {
+      "job_count": 1,
+      "completed": 0,
+      "active": [
+        "9712073"
+      ],
+      "failed": [],
+      "elapsed_gpu_seconds": 780,
+      "open_reservation_seconds": 20820,
+      "peak_running": 1
+    }
+  },
+  "rules": [
+    "Scope starts with the 20 December decision campaign, including caches, audits and failed jobs.",
+    "One GPU per job. Active jobs include pending requests at snapshot time.",
+    "Peak running uses allocation intervals. Submitters separately check all queued user jobs before sbatch.",
+    "Remaining reservations are upper bounds for open jobs only. No cumulative GPU-hour ceiling."
+  ]
+}

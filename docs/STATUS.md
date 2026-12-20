@@ -1,5 +1,9 @@
 # Status
 
+## 20 December 2026 · A second chance for failed guesses
+
+The [14-page notebook](parallel_hypotheses/notebook.pdf) now explains why extra steps can repair a trajectory without solving a new maze. On the released EBR, the frozen reader at 42 steps reached 97.278% versus 96.179% for archive energy at 168. Extra depth recovered two of 222 failed sets. Eight fresh starts recovered 54. See the [transfer analysis](../experiments/live_budget/OUTCOMES.md), [training design](../experiments/recovery_generator/LOCK.md) and [replications](../experiments/replication/README.md). The first paired and single training seeds are complete. Tiny development differences do not establish benefit.
+
 ## 20 December 2026 · Learning from earlier attempts
 
 The [14-page notebook](parallel_hypotheses/notebook.pdf) now follows a new attempt conditioned on two earlier histories. We are testing generation, allocation and transfer in parallel on Isambard. See the [experiment record](../experiments/decision_campaign/RUNS.md), [design](../experiments/decision_campaign/README.md) and [working paper](../experiments/submission/paper.pdf). The [live Maze result](../experiments/live_budget/OUTCOMES.md) met the speed target and missed the accuracy target. Sixteen short starts remain competitive. The [Sudoku test](../experiments/grid_reader/OUTCOMES.md) at 26 updates gave 90.11% for branching and 88.89% for continuing serially. Mean confidence equaled the learned readers.

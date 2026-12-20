@@ -4,6 +4,12 @@ See the [study design and reproduction instructions](README.md) for what each co
 
 All roots are under the existing private TRM project allocation. The prefix for each directory below is `ph-`, and the suffix is `-54b78e0`. Use `squeue --me --all -r` and the allocation ledgers to refresh the snapshot. No monitoring service is installed.
 
+## Follow-up at 22:43 UTC
+
+The [replications](../replication/README.md) extend the campaign. [Job 9705056](../live_budget/OUTCOMES.md) confirmed early selection on the released checkpoint. The deployed short reader beat full-depth energy ranking by 1.099 points. Continuing eight failed attempts through 168 steps recovered two of 222 failed sets. Eight fresh attempts recovered 54. Job 9712073 is fitting matched controls before an independent Sudoku test. The first paired and single-history fits at seed 17 finished their 8,000 updates with identical schedule digests. Both are now on seed 53. The [training report](../paired_generation/evidence/training.json) uses natural development cases separately from enriched training. There is no fresh generation result yet.
+
+Eight jobs have finished and five are running. Since this campaign began, [14.49 GPU-hours](../replication/evidence/budget.json) have elapsed. Open reservations allow at most another 28.87 hours combined. The user set no cumulative cap. Keep all pending and running jobs together at five or fewer. The next generation study is [locked](../recovery_generator/LOCK.md), with independent test data staged separately. Preflight each solver on a free slot before scheduling any training.
+
 ## Can old guesses help generate new ones?
 
 **Training root** `ph-pairs-54b78e0`. Jobs 9702898 and 9702899 record the four ordinary starts on training and development examples for seeds 17 and 53. No evaluation CSV is in that root. [Audit 9703127](../paired_generation/evidence/jobs/9703127/audit.json) and [audit 9703277](../paired_generation/evidence/jobs/9703277/audit.json) passed exact source replay and finite gradient tests through all 42 steps. The 247,371-parameter generator was insensitive to source order, sensitive to removing a source and displaced the initial latent by RMS 0.60 after casting. Those are implementation checks. They say nothing about solving ability.

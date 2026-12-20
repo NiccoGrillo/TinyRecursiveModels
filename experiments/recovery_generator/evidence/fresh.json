@@ -1,0 +1,79 @@
+{
+  "test": {
+    "seed": 8054631,
+    "excludes": 218136,
+    "sha256": "042b968e8853da0b0b49c51ca65f9ac62730bdbe31042b69a5e48f9491d14255",
+    "rows": 16384,
+    "vertices": {
+      "mean": 114.98907,
+      "sd": 5.15291,
+      "min": 110,
+      "median": 113.0,
+      "max": 155
+    },
+    "walls": {
+      "mean": 335.45911,
+      "sd": 22.75441,
+      "min": 260,
+      "median": 335.0,
+      "max": 417
+    },
+    "manhattan": {
+      "mean": 19.59308,
+      "sd": 9.66546,
+      "min": 2,
+      "median": 18.0,
+      "max": 56
+    },
+    "turns": {
+      "mean": 48.82788,
+      "sd": 5.57991,
+      "min": 29,
+      "median": 49.0,
+      "max": 75
+    },
+    "log2_shortest_paths": {
+      "mean": 22.20019,
+      "sd": 5.35444,
+      "min": 5.906890595608519,
+      "median": 22.05214480170958,
+      "max": 45.06187399550173
+    },
+    "wall_fraction": 0.372732,
+    "unique_shortest": 0,
+    "multiple_shortest": 16384,
+    "all_tied": true,
+    "min_shortest_paths": 60,
+    "max_shortest_paths": 36726177890304
+  },
+  "previous": {
+    "branch/train.csv": [
+      65536,
+      "4e92f2132c189fc8f2bd6c5fbdf0d3e9dad65e41477b8b7ae2e1ae32900a0c61"
+    ],
+    "branch/dev.csv": [
+      1024,
+      "a97c3fb3dec4a609fc3b622c81b85a2ff4d48df333c4f8b1d0f8a93b21188a4b"
+    ],
+    "branch/test.csv": [
+      16384,
+      "0edd62ba1bb0b5344029f5d918907eefc5d6a54622e0ade9c34db344ff80001a"
+    ],
+    "long-reader/test.csv": [
+      16384,
+      "f0d362f4438d94284859b25d570c2c0efabed45b14adb340099eb0763eee8a35"
+    ],
+    "decision/test.csv": [
+      8192,
+      "823b99612fed3e8c0a3b12e694b619e519c085e91938183d2f68f87b548e69d7"
+    ],
+    "decision/generation.csv": [
+      16384,
+      "578f34eb377de62e910ae9b33197ed7fdec24cb539b7715043fe557e23e98ef9"
+    ],
+    "decision/value.csv": [
+      8192,
+      "92db265f3cae4edfa0a431a35ff0efe8875aad52ff02cb0cb70c821e91076af6"
+    ]
+  }
+}

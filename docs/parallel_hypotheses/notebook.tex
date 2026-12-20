@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{Where we stand.}{On Sudoku, temporary guesses beat extra serial steps. Confidence found every available solution. On generated mazes, a trained reader beat energy ranking by 1.76 points on the same full set of guesses. Sixteen short attempts proved a fast rival to selective extra steps. Can two wrong attempts help a fresh one succeed? Pages 10--14 explain the test.}
+\note{Where we stand.}{On Sudoku, temporary guesses beat extra serial steps in an internal test. On generated mazes, a trained reader beat energy ranking even on a different checkpoint. But if every guess is wrong, a better ranking cannot help. Pages 13--14 explain which failures extra time can fix and how we train new attempts to use earlier mistakes.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -371,68 +371,59 @@ Of 16,384 training sets, 2,150 mixed right and wrong answers. Each update draws 
 \note{After 3,200 updates.}{On page 11's test, the linked reader raised 96.78\% to \ok{98.34\%}. It rescued 533 decisions and spoiled 23. Of 571 mistakes with a correct alternative, 61 remained. But scrambling only the other attempts' histories changed \emph{zero} choices. Could an individual reader catch up with more training?}
 \pagefoot{\recordfile{answer_archive/reader.py}{Reader and losses}\quad\textbullet\quad\recordfile{answer_archive/OUTCOMES.md}{Evidence and speed}\quad\textbullet\quad\href{https://arxiv.org/html/2603.03417v1}{Related verification work}}
 \newpage
-\startpage{TWO CONFIRMATIONS}{How far can a better reader take us?}
-Before seeing the page 12 scores we chose a longer schedule. We trained five readers for 9,600 updates with four seeds each. Two extra rivals saw their own histories, with or without votes. Each reader has 44,260 parameters.
+\startpage{CHOOSING AN ANSWER}{When does more time help?}
+We trained the reader for 9,600 updates with four random seeds. Each reader ranks whole guesses independently. Pair each with two frozen energy solvers that received extra training, then average the eight runs on 16,384 new mazes. At 42 steps there are eight guesses. At full depth we also keep each guess at 84 and 168.
 
-\sub{One reader per run on 16,384 new mazes}
-Pair each reader with both frozen solvers. At step 42 it sees the eight current guesses. The full archive adds each attempt's answers at 84 and 168.
 \begin{center}\small
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
-Eight attempts & Steps each & Any valid & Selected & Exact\\\midrule
+Ranking rule & Steps each & Any valid & Selected & Exact\\\midrule
 Energy & 42 & 97.60\% & 96.15\% & 92.79\%\\
 Individual reader & 42 & 97.60\% & \ok{97.59\%} & 93.77\%\\
 Archive energy & 168 & 98.49\% & 96.79\% & 93.29\%\\
 Individual reader & 168 & 98.49\% & \ok{98.47\%} & 94.30\%\\\bottomrule
 \end{tabular*}
 \end{center}
-The short reader beat archive energy in all eight pairings by an average of \ok{0.80 percentage points} $[0.66,0.94]$, in 43.8 versus 174.3 ms per maze. At full depth, linking histories helped 17 decisions and spoiled 16. In \textbf{99\% of the individual reader's remaining errors}, no correct answer existed.
+The short reader beat full archive energy by \ok{0.80 percentage points} $[0.66,0.94]$, in 43.8 versus 174.3 ms per maze. At full depth, sharing histories helped 17 decisions and spoiled 16. In \textbf{99\% of the individual reader's remaining errors}, no correct answer existed.
 
-\sub{Which mazes get more time?}
-On a further \textbf{8,192 new mazes}, stop eleven of each batch of sixteen at step 42. Continue the five lowest-scoring ones to 168. Actually run those five together. All policies use the same trained reader. Times include selection and moving the five states into a smaller batch on one GH200.
-\vspace{-2pt}
-\begin{center}\small\renewcommand{\arraystretch}{1.08}
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-Policy & Mean steps & Selected & ms per maze\\\midrule
-8 starts, 42 steps & 336 & 97.65\% & 44.3\\
-8 starts, 84 steps & 672 & 98.25\% & 89.3\\
-16 starts, 42 steps & 672 & \ok{98.34\%} & \ok{88.2}\\
-Extend five by energy & 651 & 98.36\% & 101.5\\
-Extend five by reader & 651 & 98.40\% & 102.0\\
-8 starts, 168 steps & 1,344 & 98.52\% & 178.0\\\bottomrule
+\sub{A second chance for eight failed guesses}
+On 8,192 further mazes we also tried the original released solver. Without retraining, the short reader still beat full archive energy, \ok{97.28\% versus 96.18\%}. Now take only mazes where all eight attempts were wrong at 42. Count mazes with a correct answer after continuing to 84 or 168, or trying eight new starts of 42 steps each. A maze can appear in both columns.
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Solver & All failed & Continue & Restart & Both helped\\\midrule
+Original release & 222 & 2 & 54 & 2\\
+Continued training, seed 17 & 201 & 79 & 65 & 40\\
+Continued training, seed 53 & 180 & 66 & 49 & 31\\\bottomrule
 \end{tabular*}
 \end{center}
-\vspace{-3pt}
-\note{The fast rival.}{Extending five ran $1.73$--$1.76$ times faster than full depth, but lost 0.116 points $[0.064,0.172]$. We wanted to rule out losses above 0.10. Sixteen short attempts ran faster still. The reader's lead over them was uncertain, $+0.064$ points $[-0.070,0.198]$. Can we predict which mazes will actually improve?}
-\pagefoot{\recordfile{history_control/OUTCOMES.md}{Selection}\quad\textbullet\quad\recordfile{live_budget/OUTCOMES.md}{Live results}\quad\textbullet\quad\recordfile{marginal_value/VALUE.md}{Learning to allocate}}
+On the release, 380 wrong attempts became correct by 168. Almost every time, another attempt had already solved that maze at 42. With the continued weights, extra depth helped on many more unsolved mazes. Random draws differed across checkpoints, so we cannot isolate the cause.
+
+\note{What about using time selectively?}{On the two continued solvers, extending just the five lowest-scoring mazes per batch of 16 gave 98.40\% in 102 ms. This missed our target of losing at most 0.10 points against 98.52\% at full depth. Sixteen short starts gave 98.34\% in 88 ms, using twice the peak working memory.}
+\pagefoot{\recordfile{history_control/OUTCOMES.md}{Selection}\quad\textbullet\quad\recordfile{live_budget/OUTCOMES.md}{Transfer and timing}\quad\textbullet\quad\recordfile{marginal_value/VALUE.md}{Learning to allocate}}
 \newpage
-\startpage{THE NEW ARCHITECTURE}{Can two mistakes help a fresh attempt?}
-Imagine a maze where A starts well but loses the route near the exit. B makes an early mistake and recovers near the exit. Neither is selectable as a correct answer. We want C to learn what to take from each before it starts solving. We never tell it where the mistakes are.
+\startpage{GENERATING BETTER GUESSES}{What should a new attempt borrow?}
+Suppose A starts well but loses the route near the exit. B makes an early mistake and recovers near the exit. Neither is a correct answer. Can C use their histories to solve the maze? We never tell C which parts are right.
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth,
- p/.style={rounded corners=3pt,align=center,inner sep=6pt,minimum height=.85cm,fill=mist},
+ p/.style={rounded corners=3pt,align=center,inner sep=5pt,minimum height=.85cm,fill=mist},
  a/.style={->,thick,ocean}]
-\node[p] (old) at (1.45,0) {Four starts\\42 steps each};
-\node[p,fill=mint] (gen) at (5.0,0) {Learn a start\\from two histories};
-\node[p] (child) at (8.6,0) {Four new tries\\42 steps each};
-\node[p,fill=mint] (read) at (12.1,0) {Reader picks\\one of eight};
-\draw[a] (old)--(gen);
-\draw[a] (gen)--(child);
-\draw[a] (child)--(read);
+\node[p] (old) at (1.35,0) {Four starts\\42 steps each};
+\node[p,fill=mint] (gen) at (4.9,0) {C starts freely\\steps 1--6};
+\node[p,fill=peach] (child) at (8.5,0) {Optional hint\\steps 7--18};
+\node[p,fill=mint] (read) at (12.1,0) {Remove hint\\steps 19--42};
+\draw[a] (old)--(gen);\draw[a] (gen)--(child);\draw[a] (child)--(read);
 \draw[a] (old.south)--++(0,-.55) -| (read.south);
-\node[fill=white,text=ocean] at (6.8,-1.06) {keep all four original answers};
+\node[fill=white,text=ocean] at (6.8,-1.06) {keep all four originals and all four new answers};
 \end{tikzpicture}
 \end{center}
 \vspace{-5pt}
-\textbf{What C sees.} At each of 900 squares A and B each give six symbol probabilities at steps 18, 30 and 42. A route probability of $0.2,0.7,0.9$ becomes the final $0.9$ and two changes, $+0.5,+0.2$. The same network encodes each history. Their mean and elementwise product let the model use both without favouring the first. Two attention layers connect distant squares.
+\textbf{First design.} At each square, A and B give six symbol probabilities at steps 18, 30 and 42. For one symbol, $0.2,0.7,0.9$ becomes the final $0.9$ and two changes, $+0.5,+0.2$. A network reads both histories and chooses one of four changes to C's starting state. Every change has the same overall size. Across the first paired fit, replacing one edited attempt with its untouched twin changed the training reward only 5.6\% of the time. This gives a weak signal about which change to choose.
 
-\textbf{What C does.} Given the maze, those signals and a random start, the network proposes four ways to change the starting state across the board. It chooses one for the entire attempt. All changes have the same overall size. Each new attempt gets its own random draw and a different pair. The solver and final reader stay frozen. Eight times 42 still costs 336 solver steps, but the second wave has to wait for the first.
+\sub{A temporary hint C can ignore}
+In the new design C first sees how its own guesses change at steps 2, 4 and 6. Two attention layers compare this with A and B. The network proposes two hints, each adjusting the internal representation of the input at up to 72 of 900 squares. It picks one hint or leaves C alone. The hint lasts 12 steps. C then has 24 ordinary steps to recover from a bad idea.
 
-\textbf{How C learns.} For each new attempt, also run the untouched start with identical noise. Substitute it in the final eight and ask whether the reader would still choose a correct answer. This difference helps train the choice. Errors measured at steps 6, 18, 30 and 42 propagate back to the start. Only training and later measurement see correct answers.
+\textbf{Training.} Four new attempts can each make three choices, so there are $3^4=81$ combinations. Run each action once per attempt with the same noise. Reuse those twelve outcomes to score all 81 combinations with the four originals. Reward getting a correct answer back and having one available. Errors at the end also train the hints through all 36 remaining steps. At deployment each attempt takes one action. The reader chooses one of eight intact grids.
 
-\sub{One replay, four possible outcomes}
-Suppose C fails with no history, fails with A, fails with B and succeeds with both. This is a joint rescue. We repeat all four trials using the same initial draw and update noise. If C instead succeeds with no history and with both, the two single histories could simply be harmful. A large interaction alone would mislead us.
-
-\note{What would convince us?}{On 16,384 new mazes, beat equally trained models with one source and with neither, plus ordinary restarts. On cases where all four old attempts fail, replay C with both sources, each alone and neither. Count new successes \emph{before} ranking and count the reverse losses. A lucky restart can solve a maze too.}
-\pagefoot{\recordfile{paired_generation/LOCK.md}{Generation test}\quad\textbullet\quad\recordfile{grid_reader/PLAN.md}{Sudoku transfer}\quad\textbullet\quad\recordfile{submission/paper.pdf}{Paper draft}}
+\note{The test.}{Can paired histories beat equally trained attempts using just their own early guesses, one older history, and ordinary restarts? Count both new solutions and losses. Keep the 336 solver steps fixed and time the extra network. The architecture is a proposal until the fresh comparisons finish.}
+\pagefoot{\recordfile{paired_generation/LOCK.md}{First design}\quad\textbullet\quad\recordfile{recovery_generator/LOCK.md}{Temporary hints}\quad\textbullet\quad\recordfile{submission/paper.pdf}{Paper draft}}
 \end{document}

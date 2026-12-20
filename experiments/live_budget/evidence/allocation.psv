@@ -1,4 +1,4 @@
 JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
 9703056|ph-live-9682669-17|COMPLETED|0:0|5376|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T19:32:01|2026-12-20T21:01:37
 9703057|ph-live-9682669-53|COMPLETED|0:0|5303|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T19:32:01|2026-12-20T21:00:24
-9705056|ph-live-9682669-released|RUNNING|0:0|2026|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T20:35:09|Unknown
+9705056|ph-live-9682669-released|COMPLETED|0:0|5332|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T20:35:09|2026-12-20T22:04:01

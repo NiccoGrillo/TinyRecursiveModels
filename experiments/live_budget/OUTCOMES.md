@@ -1,4 +1,4 @@
-# Live execution on two continued Maze solvers
+# Live execution on continued and released Maze solvers
 
 **The reader helps choose an answer. Its score is a less convincing guide to where we should spend time.** On the same full set of guesses, the learned reader beat minimum energy by 1.761 percentage points [1.538, 1.991]. Extending the five lowest-scoring puzzles in a batch of sixteen improved on stopping early. It used 48.44% of full solver work, but fell short of the [planned accuracy target](PLAN.md). Sixteen independent short attempts were faster at similar accuracy.
 
@@ -46,4 +46,29 @@ Increasing width to sixteen was faster than adaptive continuation on both solver
 
 [Main report](evidence/continued.json) · [Ledger](evidence/allocation.psv) · [Precommitted protocol](PLAN.md) · [Scoring code](report.py)
 
-Rebuild the main comparison from the two completed jobs with `python -m experiments.live_budget.continued --out /tmp/continued.json`. The output is the main section of the combined report. Run `python -m experiments.live_budget.report --out /tmp/report.json` once the separate released EBR run and its accounting record have been collected.
+Rebuild the main comparison from the two completed jobs with `python -m experiments.live_budget.continued --out /tmp/continued.json`. The output is the main section of the combined report.
+
+## Transfer to the released solver
+
+Job 9705056 ran the same policies and readers on the original released EBR checkpoint from which we trained the two continued solvers. No reader was refitted.
+
+* **Early selection held up.** Eight starts at 42 steps plus the frozen reader reached 97.278% strict, compared with 96.069% for energy on those answers and 96.179% for energy over the full archive. The latter difference was +1.099 points [0.873, 1.337], with 368 gains and 8 losses across 32,768 decisions. Exact reference match was 90.384% versus 89.429% for the full energy archive.
+* **Early restarts were stronger here.** Extending five layouts by reader gave 97.281% in 101.5 ms per maze. Full depth gave 97.293% in 179.2 ms. Sixteen short starts reached 97.922% in 88.7 ms. The selective policy lost 0.641 points [0.473, 0.815] to sixteen starts, with 210 losses and zero gains. Extra starts require more peak memory.
+
+### Where did late solutions come from?
+
+Take the mazes on which all eight guesses were wrong at step 42. A success below means that at least one correct grid existed. Compare keeping the same attempts alive to starting eight more. The first two continuation columns are disjoint. The overlap column counts layouts recovered by both strategies. Each row has 8,192 layouts, and the same layouts appear on every row.
+
+| Solver | Failed at 42 | First solved at 84 | First solved at 168 | Solved by extra starts | Overlap | Neither helped |
+|---|---:|---:|---:|---:|---:|---:|
+| Released | 222 | 1 | 1 | 54 | 2 | 168 |
+| Continued 17 | 201 | 55 | 24 | 65 | 40 | 97 |
+| Continued 53 | 180 | 46 | 20 | 49 | 31 | 96 |
+
+On the released model, 380 of the 4,925 individual attempts wrong at 42 were right at 168. Almost every such recovery happened on a maze that another attempt had already solved by 42. Counting improved trajectories alone would exaggerate the benefit for a system returning one answer. On the continued models, 39 and 35 mazes were recovered by depth alone. Another 25 and 18 were recovered by restarts alone.
+
+At **equal work of 672 descents**, compare eight starts through 84 with sixteen through 42. For the actual chosen answers the relative advantage of depth shifted by +0.554 percentage points [0.343, 0.772] from the released checkpoint to the average of the continued ones. Width was still ahead on average in both groups. The shift in answer availability was +0.568 points [0.354, 0.788]. These are exploratory differences of paired differences over all layouts, resampling 512 common batches. The two continued checkpoints share one release. Random streams differ by checkpoint. We cannot assign the shift to one change in the training recipe.
+
+For the availability analysis we retain the original eight outcomes and add the last eight from the wide execution. Repacking the shared eight changed whether a correct answer existed on one layout with solver 17 and none with either other solver. Selected scores use each policy as actually run. See the [decomposition](../replication/evidence/late.json), [code](../replication/late.py) and [full transfer report](evidence/report.json).
+
+Rebuild the transfer analysis using `python -m experiments.live_budget.report --out /tmp/report.json` and `python -m experiments.replication.late --out /tmp/late.json`. Both check the records against the locked source and checkpoint hashes.

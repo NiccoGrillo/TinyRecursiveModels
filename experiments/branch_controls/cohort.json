@@ -1,0 +1,38 @@
+{
+  "n": 16384,
+  "order": "4ff7654ff9d41657ba733e1f4aa29ed6c26bd6e9d3de7232bf66e8ab85c60eb2",
+  "files": {
+    "fresh": "1080ebe426c79056470560293c66a627d5a3cb1f32366190ee98940dcfd67630"
+  },
+  "provenance": {
+    "blocked_ids": 1071494,
+    "sealed_ids": 1024,
+    "scanned": 1342437,
+    "prefix": "a3e5128979d2d3e2334da9433f655c1ce36b79b5354d92a8fbd39ee4df255400",
+    "extra": "95b09f84d15c03a69066bee7d549c68811acadcd92ecef303a4668183e57589b",
+    "reference": "f5b761971e833f72a92129efc904c3b0b543e49bc80a1175a8de31764ab7169d"
+  },
+  "generator": "6e95e99bfcafeb92597b2b6dd7fe6e0149439155b79792233b2f32a3264d28ac",
+  "candidates": "769e7b5fe88850279846651d1b0abe45b585550ba16db5b2565f4196081ae397",
+  "enumerator": "0f3795059540032af2798dd020eeb0e7883f5ee0b0874b2cebb8d7f31023ba37",
+  "metadata": "54243b09690306c3eeb062786275bc60ea8d5da34a324f9432feef98742ce1bd",
+  "selector": "58dc2919386c13e74c568401974972ff52e46525f168c3691e59cf7b077bd5f3",
+  "strata": [
+    {
+      "clues": 26,
+      "pool": 8192,
+      "selected": 8192,
+      "min": 56,
+      "median": 240.0,
+      "max": 10547
+    },
+    {
+      "clues": 24,
+      "pool": 32768,
+      "selected": 8192,
+      "min": 960,
+      "median": 1607.0,
+      "max": 27612
+    }
+  ]
+}
