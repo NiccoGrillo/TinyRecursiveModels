@@ -1,0 +1,21 @@
+# Reading the conditional-path trial · 20 December 2026
+
+This implements the [earlier lock](LOCK.md) before the held-out outcomes. Partial training logs and 256-layout development summaries at 250, 5k and 10k were already visible. The final-segment switches in the 5k and 10k development summaries were all off. Record decisions at **every** segment. Testing on the final 20k EMAs is unchanged. No extension, threshold search or retraining on test data.
+
+## Primary
+
+Use all 16,384 reserved layouts with 8 paths packed on 16 layouts per batch. For each of seeds 17 and 53, partition indices into [0,8192) and [8192,16384). Use initialization draw 7072217 or 7072253 plus 100 × the global batch number, starting from zero. Reset to that draw plus the segment number (1–4) for each block of 42 steps. The first minimum energy wins in A0, B0, A1, B1, … order. Return the final whole answer after 168 steps. Earlier outcomes are descriptive. No early stopping.
+
+The primary is peer minus temporal, strict success, after averaging the two fitted differences for each complete layout, with 20,000 paired whole-layout bootstrap resamples, seed 27611, conditional on those fits. Report both seeds, effects, helps, harms, available and selected answers, reference exact and official shortest. Use a null interval when there is no variation. Report ties as such. Apply the decision criterion in LOCK.md. No claim about Sudoku or official low-data performance.
+
+Run six variants on this same draw. Never forces the action off from the very start with the peer controller in place. Peer and temporal are the two separately trained policies. Peer_all and temporal_all each force their own proposal every segment. Cross rotates only the preceding predictions across the four A's when the trained peer makes each decision. Never uses the same ordinary solver as the other arms. This is the matched ordinary outcome comparator. Also record the faster cost of plain independent descent with the controller absent.
+
+Check that all ordinary A grids and energies agree and that every B which has yet to act still matches never exactly. Record all action decisions, logits and strength averages. An earlier intervention can affect a later decision, including one where the policy declines to act. A training-time untreated ending after earlier edits is a different counterfactual from the full never run.
+
+## Width, compute and controls
+
+For extrapolation, use the first 1,024 layouts in a new 32-path pack, batch four, offset 100,000. Read widths 2, 4, 8, 16, 32 in one tensor for never, peer and temporal. Do not mix the two eight-path estimates. On this draw compare 8 × 168, 16 × 84 and 32 × 42 at 1,344 native descents. Count the price of reading more candidates. The crossed intervention has a different group at 32 and is performed only on the primary pack. Standalone timings on development data use the actual single model, no shared evaluation, one warmup, six synchronized batches of four at each width for each fit, offset 300,000. They include initialization, attention, the implemented intermediate energy reads and final selection. Plain independent timing omits controller and unused intermediate reads.
+
+The paired evaluator saves work across experimental arms. When solver states agree exactly at the start of a segment their next thirty ordinary steps are identical at fixed shape, input and random stream. The ordinary A tail is common to all. Completely passive B tails from identical states can be reused. Every controller and history is still computed independently. A parity check compares all latent states, histories, outputs, energies, actions, logit values and choices against full uncached execution for every segment and variant on the first batch. No efficiency claim uses the resulting multi-model throughput.
+
+Before test access, exercise the code on the first 256 development layouts at EMA 10,000, offset 400,000, with an additional width-32 parity batch. This is for correctness and planning. Score once all predictions for a seed and partition have been made. Keep raw proposals and grids private. Retain lightweight scores, energy, change indicators, timings, source hashes and checkpoint provenance for replay.

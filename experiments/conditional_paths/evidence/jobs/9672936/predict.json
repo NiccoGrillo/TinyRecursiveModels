@@ -1,0 +1,138 @@
+{
+  "code": {
+    "LOCK.md": "8b7c83e00cab65597cc13b15d519cc04cacd10d488b71fdc025814b8e63b891e",
+    "audit.py": "9f931051c4d8edc43393d085e17db060ee9240925d9ab721b14ff64630096c22",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+    "checks.py": "4c635f6ee5e2b00792ab6804042e313047b06d922e97a10aab1f7d8c3520ef8d",
+    "evaluate.py": "685a6d66b0330c6ca70dafc4efb6e83714c6f2e79b62aded537ce67254bddf1c",
+    "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+    "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+    "metrics.py": "faa87422533d902ab38ec75cf6509f9d61e209e40a5a03d60e594fb553b3192d",
+    "objective.py": "a949ab6ed3b02c4a10621e0dfb4c61377c3ca74e5b371b19d4bb29448ac8ea0b",
+    "paired_rollout.py": "b9f27ffeb63c4ec427f3232fa2f6083b8ac6c1a48d6b43b5bc94741f5531d98c",
+    "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+    "run.slurm": "d32886b3a44329ebf33df424272e2893637f51673e71e600287803907dc8555a",
+    "schedule.py": "328ff10156b8974a6e9499df39253ff7cf4fbf20e88f9ad5b783716b581db926",
+    "train.py": "09cff8c20629f01557e231b57452eb3c38baac53662608770b96019c7153418f",
+    "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9",
+    "score.slurm": "be6e37b68cdc413177a5157822ba937021c27cad7aba0381b15ed8736f8da133",
+    "SCORING.md": "e97b30e317888fc061b6a010f6c38941bf17c35dd2454bfab3fc19f6a8106425"
+  },
+  "scorer": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+  "job": "9672936",
+  "split": "dev",
+  "table_sha": "a97c3fb3dec4a609fc3b622c81b85a2ff4d48df333c4f8b1d0f8a93b21188a4b",
+  "checkpoint": 10000,
+  "part": "smoke",
+  "runs": {
+    "17": {
+      "root": 7472217,
+      "start": 0,
+      "size": 256,
+      "k": 8,
+      "batch": 16,
+      "checked_first": true,
+      "names": [
+        "never",
+        "peer",
+        "temporal",
+        "peer_all",
+        "temporal_all",
+        "cross"
+      ],
+      "seconds": 123.30337585811503,
+      "peak_bytes": 4088809472,
+      "calls": [
+        [
+          16,
+          48
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          48,
+          48
+        ]
+      ],
+      "fits": [
+        {
+          "fit": "9666880",
+          "arm": "peer",
+          "ema": "59d3573cd3d37e56dd3dae7e72405dd7ed5c3a61cdc27dc9786169c13075111b",
+          "schedule": "784baf144c345477ee1ac809d73f4814e191d9a9c8effd3203f59c2971217ea6"
+        },
+        {
+          "fit": "9666882",
+          "arm": "temporal",
+          "ema": "69550933d3bb050c82ab6a50865c2a7291d01cf1949ba006067a3fb7c5f1989b",
+          "schedule": "784baf144c345477ee1ac809d73f4814e191d9a9c8effd3203f59c2971217ea6"
+        }
+      ],
+      "seed": 17,
+      "outcomes_sha": "3e5c43031a0a6cc0daf1b4d52467bbce20428c539d1c8795e6a01f9d845ef477",
+      "private_sha": "02156afc04ef39799e8132fde1fcfec70d612cfb17748c33c19986a40e2bc4b4",
+      "protected_sha": "6c770ae0c3b1236ec637e34f45b578d212345fb60f1b27fddf382dff92a465d4"
+    },
+    "53": {
+      "root": 7472253,
+      "start": 0,
+      "size": 256,
+      "k": 8,
+      "batch": 16,
+      "checked_first": true,
+      "names": [
+        "never",
+        "peer",
+        "temporal",
+        "peer_all",
+        "temporal_all",
+        "cross"
+      ],
+      "seconds": 123.42348393180873,
+      "peak_bytes": 4088809472,
+      "calls": [
+        [
+          16,
+          48
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          48,
+          48
+        ]
+      ],
+      "fits": [
+        {
+          "fit": "9666883",
+          "arm": "peer",
+          "ema": "45967583d0679858b240e6bb1d75e5a25399c4a46e0ff85eb90180aeaf3b9cd2",
+          "schedule": "0b73a27ad101fa56b13438e3eac5755fef27490f79d2213149a9b4c9d18348d2"
+        },
+        {
+          "fit": "9666884",
+          "arm": "temporal",
+          "ema": "1a3fe1f0c336197d65389a1c55427e4052d82d0610743642b6379fad3fc9e9f0",
+          "schedule": "0b73a27ad101fa56b13438e3eac5755fef27490f79d2213149a9b4c9d18348d2"
+        }
+      ],
+      "seed": 53,
+      "outcomes_sha": "f8415629ec9606d792371c48884aba8bdbdc7267eea5b46ed22ea39667aae2b7",
+      "private_sha": "5fc8dd7347c841fcd7c8d880060da850bbff253972b22ed25ca44cd7f5841eb9",
+      "protected_sha": "6e9636c777c229701a3c5ce391428603a1595f4677e9e13fd7db83599eba10e6"
+    }
+  }
+}

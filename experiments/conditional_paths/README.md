@@ -57,3 +57,9 @@ We train the proposal even when the gate declines it. Preserve an already succes
 * [DivSkill-SQL, §3.2](https://arxiv.org/html/2605.21792v1#S3.SS2) optimizes further skills on unresolved cases. Here the remaining errors are identified during the current segment and used to weight a shared neural proposal. [Dynamic-Width Looped Transformers, §3.2](https://arxiv.org/html/2612.14915v1#S3.SS2) also exchange information across parallel states. We protect ordinary trajectories and learn a selective action conditioned on their live predictions.
 
 The proposed contribution is to train the decision to change a continuing trajectory on its observed effect on a complete, energy-selected answer. Whether cross-trajectory information helps remains open.
+
+## Development and test separation
+
+[Scoring plan](SCORING.md) · [Integrity checks](checks.py) · [Paired contrasts](comparison.py) · [Development replay](evidence/development.json) · [Training and evaluation commands](REPRODUCE.md)
+
+The 10,000-update development replay found no accepted edits among 16,384 decisions. By update 15,000, three models accepted over 75% of their final-segment proposals on the regular development draw. Each selected 250 correct grids from 256. The separate [archive study](../answer_archive/README.md) asks what can be recovered from earlier complete answers of the ordinary solver on the same layouts. Its decision cannot replace the primary peer versus temporal comparison.

@@ -1,5 +1,11 @@
 # Status
 
+## 20 December 2026 · Keeping earlier answers
+
+The [paired replay](../experiments/conditional_paths/SCORING.md) passed for width 8 and 32. The 10k EMAs declined every edit across all four segments on development. At 15k, three of four fits accepted most final-segment proposals. All four selected 250/256. These are development observations. Keep the final 20k EMAs and 16,384 reserved layouts. The current CPU suite passed 336 cases.
+
+**Discovery on previous outputs.** Selecting the lowest-energy of 24 complete answers across three times gave 96.22% versus 95.94% for the final eight. It gained 90 and lost 44 solves across two fits on 8,192 layouts. Of 335 remaining mistakes with a correct alternative, 253 selected routes were broken and 82 were too long. Freeze the [confirmation](../experiments/answer_archive/LOCK.md) and [learned readers](../experiments/answer_archive/READERS.md) separately, before evaluating the reserved set. Treat a gain from an independent reader as evidence for verification only.
+
 ## 20 December 2026 · Training on the consequences of changing one attempt
 
 [Shared forecast memory](../experiments/prefix_memory/README.md) lost 0.574 percentage points to matched private memory on 8,192 new Maze layouts with two paired seeds. It produced 367 extra successful attempts yet covered 145 fewer sets. [Four new fits](../experiments/conditional_paths/README.md) freeze the ordinary solver and train a controller to revise only half the paths. The matched control can observe its own earlier states. Paired training endings receive additional shortest-route feedback. The reserved 16,384 new test layouts stay separate. See [the launch record](parallel_hypotheses/STATUS.md) and pages 12–14 of the [notebook](parallel_hypotheses/notebook.pdf).

@@ -1,0 +1,110 @@
+{
+  "9653909": {
+    "n": 8192,
+    "selected": 7854,
+    "available": 7984,
+    "mixed": 1157,
+    "archive_misses": {
+      "overlooked": {
+        "cases": 163,
+        "legal_longer": 33,
+        "broken": 130
+      },
+      "no_success": {
+        "cases": 143,
+        "legal_longer": 83,
+        "broken": 60
+      }
+    },
+    "available_at_any_read": 8049,
+    "best_energy_all_reads": 7886,
+    "archive_gain": 51,
+    "archive_loss": 19,
+    "misses": {
+      "overlooked": {
+        "cases": 130,
+        "legal_longer": 30,
+        "broken": 100,
+        "too_few": 53,
+        "same_length": 7,
+        "too_many": 70,
+        "all_identical": 0,
+        "missing_reference_symbols": 32
+      },
+      "earlier_only": {
+        "cases": 65,
+        "legal_longer": 3,
+        "broken": 62,
+        "too_few": 22,
+        "same_length": 9,
+        "too_many": 34,
+        "all_identical": 0,
+        "missing_reference_symbols": 47
+      },
+      "no_success": {
+        "cases": 143,
+        "legal_longer": 84,
+        "broken": 59,
+        "too_few": 33,
+        "same_length": 6,
+        "too_many": 104,
+        "all_identical": 48,
+        "missing_reference_symbols": 129
+      }
+    }
+  },
+  "9656676": {
+    "n": 8192,
+    "selected": 7865,
+    "available": 8012,
+    "mixed": 1032,
+    "archive_misses": {
+      "overlooked": {
+        "cases": 172,
+        "legal_longer": 49,
+        "broken": 123
+      },
+      "no_success": {
+        "cases": 141,
+        "legal_longer": 89,
+        "broken": 52
+      }
+    },
+    "available_at_any_read": 8051,
+    "best_energy_all_reads": 7879,
+    "archive_gain": 39,
+    "archive_loss": 25,
+    "misses": {
+      "overlooked": {
+        "cases": 147,
+        "legal_longer": 50,
+        "broken": 97,
+        "too_few": 59,
+        "same_length": 13,
+        "too_many": 75,
+        "all_identical": 0,
+        "missing_reference_symbols": 44
+      },
+      "earlier_only": {
+        "cases": 39,
+        "legal_longer": 4,
+        "broken": 35,
+        "too_few": 17,
+        "same_length": 6,
+        "too_many": 16,
+        "all_identical": 1,
+        "missing_reference_symbols": 30
+      },
+      "no_success": {
+        "cases": 141,
+        "legal_longer": 90,
+        "broken": 51,
+        "too_few": 33,
+        "same_length": 9,
+        "too_many": 99,
+        "all_identical": 68,
+        "missing_reference_symbols": 128
+      }
+    }
+  }
+}

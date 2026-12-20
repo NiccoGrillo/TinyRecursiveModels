@@ -61,3 +61,27 @@ The [replay logs](evidence/audit_checks.txt) show each check. The first audit (9
 For causal3 the training code calls the ordinary inference microstep on each edited state and re-evaluates the same state and noise through EBR's differentiable microstep. The next state uses the inference result exactly. The derivative uses the training computation at the actual state. This is a surrogate derivative of a rounded operation. It adds computation during training only. The two results are never allowed to evolve along separate state histories. The frozen model's parameters receive no updates. See [the adapter](branches.py), [the value and derivative rule](proposal.py), and the [analytical fixture](test_proposal.py).
 
 The [third audit](evidence/jobs/9666873/audit.json) passed without weakening replay. It checks decision and proposal logits, chosen states, native and edited energies, unedited recovery, grids, histories, gradients from the endpoint alone and the absence of a second ending in deployment. At initialization, forcing the edit on the fixed 192-layout training panel changed 30 immediate token choices and 2,577 after recovery. These count changed tokens in 768 challengers, with no accuracy interpretation. The configuration has 423,304 trainable and 1,773,064 frozen parameters. See [requests](evidence/jobs.txt) and [accounting](evidence/allocation.psv).
+
+## Paired prediction
+
+Use a separate evaluation root, ph-consequences-841acb9. Copy the verified training inputs and manifest to data. For src/paired1 add SCORING.md, score.slurm, evaluate.py, paired_rollout.py, checks.py and ../prefix_memory/metrics.py to the flat causal3 source set above, preserving basenames. Regenerate hashes.txt including both Slurm scripts. Add score_queue.sh under src. Place each fit's config.json and ema_10000.pt under fits/ID. Use no test file for the smoke. Check the [replay and allocation](evidence/scoring.psv) before staging the reserved file. The [scoring plan](SCORING.md) fixes the random draws and all clocks.
+
+```bash
+bash src/score_queue.sh paired1 40 smoke both
+# After completion and training checks, add done.json and verified ema_20000.pt to each fits/ID.
+sha256sum fits/*/done.json fits/*/config.json fits/*/ema_20000.pt > fits.sha256
+# Verify data/test.csv against the reserved digest in validation.json. Recheck slots before each request.
+bash src/score_queue.sh paired1 330 first 17
+bash src/score_queue.sh paired1 330 first 53
+bash src/score_queue.sh paired1 330 last 17
+bash src/score_queue.sh paired1 330 last 53
+bash src/score_queue.sh paired1 330 wide both
+```
+
+Record src/jobs.txt and accounting as scoring.txt and scoring.psv in evidence. Per run copy environment.json, predict.json and outcomes_SEED.npz only, preserving job numbers. The latter contain flags and diagnostics. Keep nominated grids private. After collecting all requested artifacts run the following at the repository root.
+
+```bash
+python -m experiments.conditional_paths.report --smoke --out "$PRIVATE/development.json"
+python -m experiments.conditional_paths.training_report --out "$PRIVATE/training.json"
+python -m experiments.conditional_paths.report --out "$PRIVATE/report.json"
+```

@@ -1,0 +1,286 @@
+{
+  "metrics": {
+    "exact": {
+      "archive": {
+        "pct": 92.266845703125,
+        "per_fit": [
+          7582,
+          7535
+        ]
+      },
+      "archive_minimum_tied": [
+        0,
+        0
+      ],
+      "available": {
+        "pct": 95.281982421875,
+        "per_fit": [
+          7811,
+          7800
+        ]
+      },
+      "chosen_by_depth": [
+        [
+          591,
+          935
+        ],
+        [
+          1933,
+          2241
+        ],
+        [
+          5668,
+          5016
+        ]
+      ],
+      "earlier_minimum": [
+        2524,
+        3176
+      ],
+      "missed": {
+        "pct": 3.01513671875,
+        "per_fit": [
+          229,
+          265
+        ]
+      },
+      "paired": {
+        "by_fit_pp": [
+          0.25634765625,
+          -0.048828125
+        ],
+        "change_pp": 0.103759765625,
+        "fits": 2,
+        "gains": [
+          41,
+          25
+        ],
+        "high_pp": 0.23193359375,
+        "losses": [
+          20,
+          29
+        ],
+        "low_pp": -0.0244140625,
+        "puzzles": 8192
+      },
+      "same_winner": [
+        5668,
+        5016
+      ],
+      "terminal": {
+        "pct": 92.1630859375,
+        "per_fit": [
+          7561,
+          7539
+        ]
+      },
+      "terminal_available": {
+        "pct": 94.62890625,
+        "per_fit": [
+          7742,
+          7762
+        ]
+      },
+      "wins_despite_final_solution": [
+        22,
+        22
+      ],
+      "wins_no_final_solution": [
+        19,
+        3
+      ]
+    },
+    "shortest": {
+      "archive": {
+        "pct": 96.221923828125,
+        "per_fit": [
+          7886,
+          7879
+        ]
+      },
+      "archive_minimum_tied": [
+        0,
+        0
+      ],
+      "available": {
+        "pct": 98.2666015625,
+        "per_fit": [
+          8049,
+          8051
+        ]
+      },
+      "chosen_by_depth": [
+        [
+          591,
+          935
+        ],
+        [
+          1933,
+          2241
+        ],
+        [
+          5668,
+          5016
+        ]
+      ],
+      "earlier_minimum": [
+        2524,
+        3176
+      ],
+      "missed": {
+        "pct": 2.044677734375,
+        "per_fit": [
+          163,
+          172
+        ]
+      },
+      "paired": {
+        "by_fit_pp": [
+          0.390625,
+          0.1708984375
+        ],
+        "change_pp": 0.28076171875,
+        "fits": 2,
+        "gains": [
+          51,
+          39
+        ],
+        "high_pp": 0.421142578125,
+        "losses": [
+          19,
+          25
+        ],
+        "low_pp": 0.146484375,
+        "puzzles": 8192
+      },
+      "same_winner": [
+        5668,
+        5016
+      ],
+      "terminal": {
+        "pct": 95.941162109375,
+        "per_fit": [
+          7854,
+          7865
+        ]
+      },
+      "terminal_available": {
+        "pct": 97.6318359375,
+        "per_fit": [
+          7984,
+          8012
+        ]
+      },
+      "wins_despite_final_solution": [
+        28,
+        34
+      ],
+      "wins_no_final_solution": [
+        23,
+        5
+      ]
+    },
+    "strict": {
+      "archive": {
+        "pct": 96.221923828125,
+        "per_fit": [
+          7886,
+          7879
+        ]
+      },
+      "archive_minimum_tied": [
+        0,
+        0
+      ],
+      "available": {
+        "pct": 98.2666015625,
+        "per_fit": [
+          8049,
+          8051
+        ]
+      },
+      "chosen_by_depth": [
+        [
+          591,
+          935
+        ],
+        [
+          1933,
+          2241
+        ],
+        [
+          5668,
+          5016
+        ]
+      ],
+      "earlier_minimum": [
+        2524,
+        3176
+      ],
+      "missed": {
+        "pct": 2.044677734375,
+        "per_fit": [
+          163,
+          172
+        ]
+      },
+      "paired": {
+        "by_fit_pp": [
+          0.390625,
+          0.1708984375
+        ],
+        "change_pp": 0.28076171875,
+        "fits": 2,
+        "gains": [
+          51,
+          39
+        ],
+        "high_pp": 0.421142578125,
+        "losses": [
+          19,
+          25
+        ],
+        "low_pp": 0.146484375,
+        "puzzles": 8192
+      },
+      "same_winner": [
+        5668,
+        5016
+      ],
+      "terminal": {
+        "pct": 95.941162109375,
+        "per_fit": [
+          7854,
+          7865
+        ]
+      },
+      "terminal_available": {
+        "pct": 97.6318359375,
+        "per_fit": [
+          7984,
+          8012
+        ]
+      },
+      "wins_despite_final_solution": [
+        28,
+        34
+      ],
+      "wins_no_final_solution": [
+        23,
+        5
+      ]
+    }
+  },
+  "paths": 8,
+  "positive": true,
+  "sample": "discovery",
+  "seeds": [
+    17,
+    53
+  ],
+  "times": [
+    42,
+    84,
+    168
+  ]
+}

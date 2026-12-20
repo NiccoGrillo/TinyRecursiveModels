@@ -1,0 +1,225 @@
+{
+  "methods": {
+    "cross": {
+      "correct_last": [
+        246,
+        249
+      ],
+      "displaced": [
+        0,
+        0
+      ],
+      "layouts_with_any_edit": [
+        0,
+        0
+      ],
+      "layouts_with_changed_last_grid": [
+        0,
+        0
+      ],
+      "rescued": [
+        0,
+        0
+      ],
+      "taken_by_segment": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "never": {
+      "correct_last": [
+        246,
+        249
+      ],
+      "displaced": [
+        0,
+        0
+      ],
+      "layouts_with_any_edit": [
+        0,
+        0
+      ],
+      "layouts_with_changed_last_grid": [
+        0,
+        0
+      ],
+      "rescued": [
+        0,
+        0
+      ],
+      "taken_by_segment": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "peer": {
+      "correct_last": [
+        246,
+        249
+      ],
+      "displaced": [
+        0,
+        0
+      ],
+      "layouts_with_any_edit": [
+        0,
+        0
+      ],
+      "layouts_with_changed_last_grid": [
+        0,
+        0
+      ],
+      "rescued": [
+        0,
+        0
+      ],
+      "taken_by_segment": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "peer_all": {
+      "correct_last": [
+        247,
+        249
+      ],
+      "displaced": [
+        1,
+        0
+      ],
+      "layouts_with_any_edit": [
+        256,
+        256
+      ],
+      "layouts_with_changed_last_grid": [
+        23,
+        22
+      ],
+      "rescued": [
+        2,
+        0
+      ],
+      "taken_by_segment": [
+        [
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024,
+          1024,
+          1024
+        ]
+      ]
+    },
+    "temporal": {
+      "correct_last": [
+        246,
+        249
+      ],
+      "displaced": [
+        0,
+        0
+      ],
+      "layouts_with_any_edit": [
+        0,
+        0
+      ],
+      "layouts_with_changed_last_grid": [
+        0,
+        0
+      ],
+      "rescued": [
+        0,
+        0
+      ],
+      "taken_by_segment": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "temporal_all": {
+      "correct_last": [
+        247,
+        249
+      ],
+      "displaced": [
+        1,
+        0
+      ],
+      "layouts_with_any_edit": [
+        256,
+        256
+      ],
+      "layouts_with_changed_last_grid": [
+        21,
+        20
+      ],
+      "rescued": [
+        2,
+        0
+      ],
+      "taken_by_segment": [
+        [
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024,
+          1024,
+          1024
+        ]
+      ]
+    }
+  },
+  "note": "Development, first 256, EMA 10,000, separate noise. Descriptive only.",
+  "seeds": [
+    17,
+    53
+  ]
+}
