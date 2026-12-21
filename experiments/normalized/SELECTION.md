@@ -1,6 +1,6 @@
 # Stage A3 scorer proposal
 
-**Untrained.** This is a candidate for the second lock in [the solver protocol](LOCK.md). Only synthetic CPU checks have run. The scientific question is whether spatial context beyond local patches improves reference exact match when the generator, supervision and answer choices stay fixed.
+These controls were fixed before training in the [second lock](A3_TRAIN.md) following [the solver protocol](LOCK.md). The scientific question is whether spatial context beyond local patches improves reference exact match when the generator, supervision and answer choices stay fixed.
 
 ## Compare the same 24 answers
 
@@ -27,6 +27,6 @@ loss, components = exact_loss(decision, grids, training_reference)  # training o
 
 The shared decision enumerates time first, then start. Identical whole grids retain the lowest-energy occurrence, with earliest occurrence breaking a tie. The highest surviving score wins, earliest on ties. The initial head prefers low energy. For the energy-free variant omit energy and use the same constant in both scoring and duplicate handling. Whole-answer voting counts all occurrences, resolving tied counts by energy then order. Every selection returns an existing grid.
 
-Use only complete equality with the training reference in the inherited binary, pairwise and positive-mass losses. The latter two terms require mixed panels. Freeze the panel rule after the training-only audit, then lock the optimizer, initialization seeds, identical draw schedule, validation policy and update limit before fitting. Compare full against local as the primary pair. Report scalar, energy and vote alongside it. If scalar matches full, the evidence for requiring spatial reasoning is weak. If correct candidates are scarce, separate generation failures from ranking failures via availability and missed opportunities. Only the predeclared paired test can support the primary claim.
+Use only complete equality with the training reference in the inherited binary, pairwise and positive-mass losses. The latter two terms require mixed panels. The training-only audit selected equal weight on ten solver snapshots. The second lock records the optimizer, initialization seeds, identical draw schedule, validation policy and update limit. Compare full against local as the primary pair. Report scalar, energy and vote alongside it. If scalar matches full, the evidence for requiring spatial reasoning is weak. If correct candidates are scarce, separate generation failures from ranking failures via availability and missed opportunities. Only the predeclared paired test can support the primary claim.
 
 Run `python -m pytest -q experiments/normalized/test_selection.py` for alignment, local receptive field, score isolation, duplicate handling, parameter use and operation counts.

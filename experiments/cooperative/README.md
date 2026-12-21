@@ -2,6 +2,8 @@
 
 The [interactive notebook](../../docs/parallel_hypotheses/results.html#cooperative) explains what changes in the solver. The [training and analysis lock](LOCK.md) and [independent review](REVIEW.md) distinguish this extra-data study from the [original-data comparison](../normalized/README.md).
 
+The [C4 draft](C4.md) combines the [architecture proposal](ARCHITECT.md) and [independent critique](CRITIC.md). Its [router](utility.py) and [joint replay](joint_credit.py) have synthetic tests. The C3 control comparisons still decide whether the existing architecture improved the outcome. After scoring, run `python3 -B -m experiments.cooperative.flow` with the same verified inputs as step 5 and a separate output file. This [exploratory analysis](flow.py) tracks changes from individual answers to group coverage and selection.
+
 ## Reproduce the jobs
 
 1. From the repository root, run `bash experiments/cooperative/stage.sh /private/path/c1 experiments/conditional_paths/evidence/validation.json`. Check the resulting hashes against [c1](evidence/c1.sha256). The flat stage has the same cache signatures and frozen reader as the earlier work. The upstream EBR checkout and data are private job inputs.
