@@ -1,5 +1,11 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · C5 research cycle and launch
+
+The [evidence review](../../experiments/cooperative/C5_REVIEW.md) led to a new [energy specialist](../../experiments/cooperative/C5_LOCK.md). Four continued and three C3-private trajectories retain their answers. A released EBR uses their histories to change its energy for steps 7–30 and completes 12 clean steps. The private control measures the value of observations. A third fit tests whether extra weight on complete team failures matters. The [65,536-maze evaluation](../../experiments/cooperative/evidence/c5_fresh.json) excludes the C3 test and all earlier registered wall layouts. This comparison uses additional generated mazes, separate from standardized benchmarks.
+
+[Job records](../../experiments/cooperative/evidence/c5.json) at 23:58 UTC show shared collection 9795401 waiting for a GPU. Full 9795429 and private 9795431 depend on that collection. Standard weighting follows as soon as the five-job limit permits. No C5 score is available. The first three requests were cancelled unstarted after a reviewer identified a missing gradient context in the frozen solver’s setup. The corrected stages are h2, f2 and j2. The independent audit, 959 regression tests and offline desktop and mobile HTML checks passed. C3 seed 17 reached 384 of 2,048 prediction batches and seed 53 was queued.
+
 ## 21 December 2026 · C4 results and final C3 training
 
 [C4 seed 17](../../experiments/cooperative/C4_RESULTS.md) completed on one GH200 in 65 minutes. On the difficult generated Maze screen the router returned 508 of 560, private evidence 509 and shuffled scores 510. No write returned 509. Of 14 cases where a write could rescue one worker, another attempt already solved 13. Only one of the 50 cases initially lacking an answer acquired one under any action. Even hindsight reached just 511 returns. The [replay checks](../../experiments/cooperative/evidence/c4_replay.json) separate choices from evidence. Prioritize a writer that adds missing solutions before another router fit. This was an exploratory screen on previously studied development sets.

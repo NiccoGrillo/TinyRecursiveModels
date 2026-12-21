@@ -1,8 +1,18 @@
-# C3 and C4 · Generated Maze studies
+# C3, C4 and C5 · Generated Maze studies
 
 The [interactive notebook](../../docs/parallel_hypotheses/results.html#cooperative) explains what changes in the solver. The [training and analysis lock](LOCK.md) and [independent review](REVIEW.md) distinguish this extra-data study from the [original-data comparison](../normalized/README.md).
 
 The [C4 design](C4.md) combines the [architecture proposal](ARCHITECT.md) and [independent critique](CRITIC.md). Read the [one-seed protocol](C4_LOCK.md), [results](C4_RESULTS.md), [aggregate measurements](evidence/c4.json) and [reconstructed opportunities](evidence/c4_replay.json). The C3 control comparisons still decide whether the existing architecture improved the outcome. After scoring, run `python3 -B -m experiments.cooperative.flow` with the same verified inputs as step 5 and a separate output file. This [exploratory analysis](flow.py) tracks changes from individual answers to group coverage and selection.
+
+## C5 · Can one attempt solve what the other seven missed?
+
+[Research review](C5_REVIEW.md) · [Prospective protocol](C5_LOCK.md) · [HTML](../../docs/parallel_hypotheses/results.html#cooperative/c5) · [Slurm ledger](evidence/c5.json) · [Independent test audit](evidence/c5_fresh.json)
+
+1. Stage the three releases from the repository root with `bash experiments/cooperative/c5_stage.sh PRIVATE_STAGE/TAG TAG`, substituting h2, f2 and j2 for TAG in turn. Use a new directory per stage. Compare each hashes.txt to its counterpart under evidence. The h1 and f1 manifests record withdrawn requests and are retained for audit only. Keep the private C5 stages in src beneath the C5 run root, with jobs alongside. Use the same PH_SIF and sibling projects as for C4.
+2. Run `bash src/h2/submit.sh h2 bank` from the C5 root. Its job builds the shared history file with the verified C3-private solver. Run `bash src/f2/submit.sh f2 full BANK_JOB`, then repeat with private and standard as space opens. The launcher checks pending and active jobs under a common lock. It enforces successful completion of the bank. For interruption, append the interrupted matching job ID to resume from its last verified checkpoint. All jobs use one GH200. Maximum times for collection, fitting and evaluation are one, six and nine hours respectively.
+3. Prepare the disjoint set with `python3 -B -m experiments.cooperative.c5_fresh ../ph-energy/cooperative/c5-eval` using the previous C3 table and historical exclusion files. Append `--verify` to recheck existing files. Only fresh.json and questions.bin belong on Isambard in the sibling directory ph-c5-cases-25e419f. The local answer table stays private. From the C5 root use `bash src/j2/submit.sh j2 FULL_JOB PRIVATE_JOB STANDARD_JOB SHARD COUNT`. Use a consistent shard count and every zero-based shard number, with a separate allocation per shard. The evaluator preserves global batch and noise indices. Check all manifests, deployment replay and timing before interpreting results.
+4. Execute [c5_snapshot.py](c5_snapshot.py) in the C5 root for aggregate progress. Mirror the bank and training receipts privately as documented in [c5_score.py](c5_score.py). Verify each completed evaluation job’s receipts.sha256 in its directory. Keep predictions and trained weights out of the repository. Pass the original fresh.json SHA-256, local cases, training root and each job with the corresponding seal to the offline scorer. Include every job exactly once. The scorer verifies coverage, frozen model identities and prediction provenance before loading the labels.
+5. The registered comparison is one seed on the separate generated Maze task. Report paired comparisons against private, standard weighting, release and C3. Eight concurrent C3 starts are a practical alternative. All methods use 336 solver updates. Conditional rescue rates and ordinary returned success have different denominators.
 
 ## Reproduce C4
 

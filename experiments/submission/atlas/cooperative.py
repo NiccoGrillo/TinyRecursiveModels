@@ -18,7 +18,10 @@ def read_c3(root):
     replay = folder/"c4_replay.json"
     if c4 and replay.exists():
         c4["verification"] = json.loads(replay.read_text())
-    return dict(**jobs,fresh=manifest["test"],c4=c4)
+    c5 = json.loads((folder/"c5.json").read_text()) if (folder/"c5.json").exists() else None
+    if c5:
+        c5["fresh"] = json.loads((folder/"c5_fresh.json").read_text())["test"]
+    return dict(**jobs,fresh=manifest["test"],c4=c4,c5=c5)
 
 
 def validate_c3(c,root):
@@ -148,4 +151,77 @@ def validate_c3(c,root):
                     assert r["off_success"]+r["could_rescue"]==r["hindsight_success"]
                     assert r["could_rescue"]+r["could_harm"]==sum(
                         row["replay"][key][i] for key in ("varied_layouts","varied_both"))
+    if c.get("c5"):
+        v=c["c5"]
+        files.update({"evidence/c5.json","evidence/c5_fresh.json","C5_REVIEW.md","C5_LOCK.md",
+                      "c5_fresh.py","c5_analysis.py","c5_score.py","c5_snapshot.py","c5_stage.sh"})
+        datetime.strptime(v["checked"],"%Y-%m-%d %H:%M:%S")
+        assert v["fresh"]["rows"]==v["fresh"]["multiple_shortest"]==65536
+        assert v["fresh"]["excludes"]==328728
+        assert hashlib.sha256((root/BASE/"evidence/c5_fresh.json").read_bytes()).hexdigest()==(
+            "12302a49ef9967d68395d0477f4134de1a8060eed6b20b048c7ca7997c8d22ad")
+        assert [(a["id"],a["seed"]) for a in v["c3"]]==[("9787148",17),("9793902",53)]
+        for a in v["c3"]:
+            assert a["minutes"]==540 and 0<=a.get("batches",0)<=2048
+        common=None
+        checked=set()
+        for job in v["jobs"]:
+            tag,arm=job["version"],job["arm"]
+            assert re.fullmatch("[hfj][1-9][0-9]*",tag)
+            assert job["id"] not in ids and job["id"].isdigit()
+            ids.add(job["id"])
+            assert 0<=job["seconds"]<=job["minutes"]*60+60
+            assert job["minutes"]=={"h":60,"f":360,"j":540}[tag[0]]
+            path="evidence/"+tag+".sha256"
+            files.add(path)
+            assert job["code"]==hashlib.sha256((root/BASE/path).read_bytes()).hexdigest()
+            if tag in ("h1","f1"):
+                assert job["seconds"]==0 and job["state"]=="CANCELLED"
+                continue
+            checked.add(tag)
+            if arm.startswith("eval"):
+                if job["state"]=="COMPLETED":
+                    assert re.fullmatch("[a-f0-9]{64}",job["seal"])
+                continue
+            d=job["done"]
+            if job["state"]=="COMPLETED":
+                assert d and d["job"]==job["id"] and d["code"]==job["code"] and d["seed"]==17
+            if arm=="bank":
+                if d:
+                    assert d["layouts"]==4591 and d["groups"]==[1519,1536,1536]
+                    assert sum(d["misses"])==d["distinct_misses"]+d["both"]<=3038
+                continue
+            assert arm in ("full","private","standard")
+            cfg=job["config"]
+            if cfg:
+                assert cfg["arm"]==arm and cfg["code"]==job["code"] and cfg["bank"]==job["bank"]
+                assert cfg["steps"]==3600 and cfg["batch"]==8 and cfg["seed"]==17
+                key=[cfg[k] for k in ("gain","initial","parameters","bank_sha")]
+                if common is None:
+                    common=key
+                assert common==key
+            audit=job["audit"]
+            if audit:
+                assert audit["native"] and audit["private"] and audit["replay"]
+                assert audit["donor_rms"]>0 and min(audit["terminal_grads"].values())>0
+            step=0
+            for row in job["trace"] or []:
+                assert row["step"]==step+row["updates"]<=3600
+                step=row["step"]
+                assert row["rows"]==8*row["updates"]
+                assert 0<=row["recoveries"]<=row["misses"]<=row["rows"]
+                assert all(math.isfinite(row[k]) for k in ("loss","nll","grad","shift"))
+            if d:
+                assert d["step"]==step==3600 and d["arm"]==arm
+        for tag in checked|{"j2"}:
+            files.add("evidence/"+tag+".sha256")
+            renames={"LOCK.md":"C5_LOCK.md","run.slurm":"c5_eval.slurm" if tag.startswith("j") else "c5.slurm",
+                     "submit.sh":{"h":"c5_submit.sh","f":"c5_submit_fit.sh","j":"c5_submit_eval.sh"}[tag[0]]}
+            for f,sha in entries(tag).items():
+                if f in entries("w1") and f not in renames:
+                    assert sha==entries("w1")[f]
+                    continue
+                src=renames.get(f,f)
+                assert hashlib.sha256((root/BASE/src).read_bytes()).hexdigest()==sha
+                files.add(src)
     return {BASE+p for p in files}

@@ -6,6 +6,18 @@ from .build import collect,ROOT
 from .cooperative import read_c3, validate_c3
 
 
+def test_c5_independence_and_staging():
+    c=read_c3(ROOT)
+    v=c["c5"]
+    files=validate_c3(c,ROOT)
+    assert "experiments/cooperative/evidence/j2.sha256" in files
+    assert v["fresh"]["excludes"]==295960+c["fresh"]["rows"]
+    assert {j["arm"] for j in v["jobs"] if j["version"]=="f2"}>={"full","private"}
+    v["fresh"]["excludes"]-=1
+    with pytest.raises(AssertionError):
+        validate_c3(c,ROOT)
+
+
 def test_c3_not_counted_as_benchmark():
     d = collect()
     c = d["cooperative"]

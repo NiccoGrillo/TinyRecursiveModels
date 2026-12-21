@@ -59,7 +59,7 @@ const N=D.normalized;
 const C3=D.cooperative;
 const c3name={linked:"Four histories",private:"Own history",single:"One history"};
 const c3summary=()=>C3.jobs.length?C3.jobs.flatMap(j=>j.fits).filter(f=>f.final).length+' of 6 fits complete':'Protocol locked';
-const c3link=()=>`<a class="nLink" href="#cooperative"><div><span class="kicker">C3 · Generated Maze · ${esc(C3.checked?.slice(0,16)||'21 Dec 2026')}${C3.checked?' UTC':''}</span><strong>Can another attempt help the solver change its mind?</strong><span>Four protected answers · four new attempts · two chances to revise</span></div><div><b>${c3summary()}</b><span>Design & training →</span></div></a>${C3.c4?.verification?`<a class="nLink" href="#cooperative/c4"><div><span class="kicker">C4 · Generated Maze · seed 17</span><strong>How much can a better choice of advice recover?</strong><span>Four new attempts · one decision per attempt · six possible actions</span></div><div><b>${C3.c4.jobs.at(-1).done.screen.failed.methods.router.returned.hits} / 560 returned</b><span>Development results →</span></div></a>`:''}`;
+const c3link=()=>`<a class="nLink" href="#cooperative"><div><span class="kicker">C3 · Generated Maze · ${esc(C3.checked?.slice(0,16)||'21 Dec 2026')}${C3.checked?' UTC':''}</span><strong>Can another attempt help the solver change its mind?</strong><span>Four protected answers · four new attempts · two chances to revise</span></div><div><b>${c3summary()}</b><span>Design & training →</span></div></a>${C3.c4?.verification?`<a class="nLink" href="#cooperative/c4"><div><span class="kicker">C4 · Generated Maze · seed 17</span><strong>How much can a better choice of advice recover?</strong><span>Four new attempts · one decision per attempt · six possible actions</span></div><div><b>${C3.c4.jobs.at(-1).done.screen.failed.methods.router.returned.hits} / 560 returned</b><span>Development results →</span></div></a>`:''}${C3.c5?`<a class="nLink" href="#cooperative/c5"><div><span class="kicker">C5 · Generated Maze · seed 17</span><strong>Can an eighth attempt solve what the first seven missed?</strong><span>Conditional energy · three matched fits · 65,536 test layouts</span></div><div><b>${fiveSummary()}</b><span>Design & training →</span></div></a>`:''}`;
 function c3item(j,seed){
  const f=j.fits.find(f=>f.seed===seed),p=f?.points.at(-1),v=f?.points||[],steps=f?.steps||0;
  const levels=v.map(q=>q.nll),lo=Math.min(...levels),hi=Math.max(...levels);
@@ -126,6 +126,48 @@ function c4Opportunity(part,s){
  <p>The writer can respond to a history even when it makes no difference to the final answer. These small counts provide little evidence for which choice is better.</p></details>
  <details><summary>What happens when the noise changes?</summary><p>For each worker, pick the action with the highest average returned success over all 216 ways the other three could act. Break ties in action order, starting with no write. This diagnostic uses the outcome labels on one draw. It returned ${s.replay.cross_draw.same[0]} when scored on the same draw and ${s.replay.cross_draw.fresh[0]} when those choices were applied to the other draw. We sum both directions. No write returned ${b.off_success}. The two draws share each layout and its starting states.</p></details>`
 }
+const fiveNames={bank:'Shared training examples',full:'C5 · seven histories',private:'Private specialist',standard:'Standard weighting'};
+const fiveJob=k=>C3.c5?.jobs.filter(j=>j.arm===k&&j.state!=='CANCELLED').at(-1);
+const fiveSummary=()=>['full','private','standard'].filter(k=>fiveJob(k)?.done).length+' of 3 fits complete';
+function c5Progress(){
+ const study=C3.c5;if(!study)return '';
+ const bank=fiveJob('bank'),g=bank?.done,arms=['full','private','standard'],jobs=arms.map(fiveJob);
+ const card=(k,i)=>{
+  const j=jobs[i],t=j?.trace||[],p=t.at(-1), max=Math.max(1,...t.map(v=>v.nll));
+  return `<article class="card nCard"><div class="kicker">${j?'Job '+j.id+' · '+esc(j.state.toLowerCase()):'Awaiting a slot'}</div><h3>${fiveNames[k]}</h3>
+   <p>${[
+   'Reads all seven histories. Gives extra training weight to examples the seven missed.',
+   'Uses copies of its own early predictions in all seven slots. Uses the identical extra weighting.',
+   'Reads the same seven histories as C5. Each example in the same enriched batch receives equal weight.'][i]}</p>
+   <p><b>${num(p?.step||0)} / 3,600</b> updates · ${val((j?.seconds||0)/60,1)} min</p>
+   ${j?.audit?`<p>First update RMS change ${val(j.audit.projected,4)} at scale ${j.audit.gain}. The terminal loss reached the history encoder and energy projection.</p>`:''}
+   ${t.length>1?`<svg width="100%" viewBox="0 0 300 65" role="img" aria-label="Mean terminal negative log likelihood over training updates"><path stroke="#dce4df" d="M4 4H296 M4 60H296"/><polyline fill="none" stroke="#0b6d59" stroke-width="1.7" points="${t.map(v=>(4+292*v.step/3600)+','+(60-55*v.nll/max)).join(' ')}"/></svg><p class="sub">Training loss at step 42 · ${val(p.nll,2)} · ${num(p.unique)} layouts sampled</p>`:''}</article>`
+ };
+ return `<section class="card nCard wide" id="c5"><div class="kicker">C5 · Generated Maze · seed 17 · ${esc(study.checked)} UTC</div>
+ <div class="nByline"><h2>Can an eighth attempt solve what the first seven missed?</h2>${jobs.some(j=>j?.trace?.length)?'<button class="quiet" id="c5CSV">Training records ↓</button>':''}</div>
+ <p>In C4, changing advice could improve a worker in 14 of 560 difficult cases. In 13, another attempt already had the answer. That leaves only one new solution. This time we train one specialist on failures of a fixed team, and test whether showing it the team’s work helps.</p>
+ <div class="nSeeds"><article class="card nCard"><h3>1 · Keep seven answers</h3><p>Four attempts use a released Energy-Based Reasoner (EBR) continued for 12,000 updates. Three use the C3 private solver trained for 6,000 more updates with its controller switched off at inference. Keep every final grid and each cell’s probabilities at steps 18, 30 and 42.</p></article>
+ <article class="card nCard"><h3>2 · Change the search</h3><p>The eighth attempt starts from the original EBR release. After six steps it compares its own early predictions with the seven histories. Its small network changes how the solver scores the current state at steps 7–30. For the last 12 steps the original scoring function takes over.</p></article>
+ <article class="card nCard"><h3>3 · Measure new solutions</h3><p>The same frozen reader chooses one of the eight final grids. First measure how often the eighth found a valid route when the other seven failed. Then check whether the reader actually returned it, and how many previously solved mazes were lost.</p></article></div>
+ <h3>What each comparison can tell us</h3><p>One seed, three separately trained specialists, identical starting weights and 3,600 batches of eight layouts per fit. Compare C5 with private to test access to other histories. Compare it with standard weighting to test extra attention to failures. The curves track the unweighted loss of the eighth attempt at the end of its solve. We judge gains on separate test mazes.</p>
+ <div class="nSeeds">${arms.map(card).join('')}</div>
+ <p>Shared examples · ${bank?`job ${bank.id} · ${esc(bank.state.toLowerCase())}`:'waiting'}. We use 4,591 training mazes. Keep four frozen answers per maze, then repeat the three additional C3 attempts with new noise. ${g?`Of the 1,519 mazes where all four failed, all seven failed at least once on <b>${num(g.distinct_misses)}</b> and twice on <b>${num(g.both)}</b>.`:'Both draws train the same specialist. Their failure counts are recorded after collection.'}</p>
+ <div class="callout"><b>Independent test · ${num(study.fresh.rows)} new mazes · awaiting paired scores</b><p>Each maze admits multiple shortest paths. We score any valid shortest route preserving all other cells, plus exact agreement with a single stored reference. Wall layouts were checked against ${num(study.fresh.excludes)} earlier layouts including rotations and reflections. This generated dataset is separate from the public 1,000-maze benchmark.</p></div>
+ ${study.jobs.filter(j=>j.arm.startsWith('eval')).map(j=>`<p>Evaluation job ${esc(j.id)} · ${esc(j.state.toLowerCase())} · ${num(j.progress?.batches||0)} of ${num(j.progress?.total_batches||4096/Number(j.bank))} batches</p>`).join('')}
+ <details><summary>How the specialist changes the energy</summary>
+ <p>A lower energy is a state the solver prefers. Ordinary EBR takes a noisy step downhill, then normalizes the state. C5 retrieves four spatial summaries from each earlier trajectory. Each site combines them with local changes in symbol probabilities and the specialist’s readings from steps 2, 4 and 6.</p>
+ <p>At step six it produces eight numbers per site. For the next 24 updates those numbers weight eight learned features of the <em>current</em> state. The sum changes the energy and hence the direction of descent. A fixed bonus based only on the seven earlier answers would have zero derivative with respect to the current state. The live features are essential.</p>
+ <p>Calibrate the common scale once on training inputs. Aim for a root mean square (RMS) change of 0.05 in the first updated state after rounding and normalization. Keep the underlying solver weights fixed. The private control has the same parameter shapes. Its 18 history-difference inputs are zero, so 576 connections receive no task gradient.</p></details>
+ <details><summary>Training examples, loss and controls</summary>
+ <p>Sample four layouts where all four original attempts failed, two with mixed outcomes and two where all four succeeded. For each layout choose one of the two sets of three additional retries. C5 and private give weight 1 if both teams succeeded, 5 if only the other team failed, 13 if only the visible team failed and 17 if both failed. The standard model uses weight 1 throughout.</p>
+ <p>For supervision choose the nearest verified grid by number of differing cells, considering the reference, the specialist itself, an untouched release using the same noise and the seven prior grids. Minimize summed negative log likelihood at step 42 plus one tenth of the loss at step 30. AdamW warms up for 200 updates to 0.00035 and decays to 0.000035. We evaluate the final moving average with decay 0.995.</p>
+ <p>Two additional controls fill slot eight with the unmodified release or another C3 worker. A practical competitor runs eight C3 workers together. The main comparison needs at least 20 layouts where full and private disagree on rescue and a positive lower bound for a 95% paired interval. The study also checks whether a conditional gain harms the overall answer rate.</p></details>
+ <details><summary>Compute and job history</summary>
+ <p>Eight attempts of 42 steps cost 336 solver updates. The two logical waves have depth 84. On one GPU the implementation runs the two different first-wave checkpoints separately, giving 126 sequential steps. Eight independent C3 attempts can run at depth 42. We time complete calls at batch 16 and count cached comparisons separately.</p>
+ <p>Jobs 9794936, 9795125 and 9795126 were replaced before starting, using zero GPU time. A code review found that frozen data collection also disabled the solver’s required startup gradient check. The new job enables that check. The scheduling limit counts pending jobs too.</p></details>
+ <p>${href('experiments/cooperative/C5_REVIEW.md','Earlier experiments and alternatives')} · ${href('experiments/cooperative/C5_LOCK.md','Protocol')} · ${href('experiments/cooperative/c5_model.py','Model')} · ${href('experiments/cooperative/evidence/c5.json','Training records')} · ${href('experiments/cooperative/evidence/c5_fresh.json','Layout audit')}</p></section>`
+}
+
 function c4Progress(){
  const study=C3.c4;if(!study)return '';
  const j=study.jobs.at(-1),v=j.trace||[],last=v.at(-1),d=j.done;
@@ -189,6 +231,7 @@ function cooperative(id){
  <p>At each position the writer sees the difference between the selected history and the worker’s own predictions. Eight learned queries also look for evidence elsewhere in that history. The deployed worker executes only one continuation. During training, the 1,296 combinations come from the same maze and count as one observation.</p>
  ${href('experiments/cooperative/C4.md','Design and decisions')} · ${href('experiments/cooperative/ARCHITECT.md','Architect')} · ${href('experiments/cooperative/CRITIC.md','Critic')} · ${href('experiments/cooperative/joint_credit.py','Joint replay')}</section>
  ${c4Progress()}
+ ${c5Progress()}
  <details class="primer"><summary>Which model, data, supervision and optimizer?</summary>
  <p>Start from the public Maze EBR continued for 12,000 updates on 32,768 generated layouts. The scoring network is the matching 9,600-update reader trained without energy. The four original attempts, the reader and the recipient input and output layers stay fixed. Only the recipient energy layers and 279,729-parameter controller learn.</p>
  <p>For each of 6,000 updates draw four layouts from a pool of 40,960 with replacement. Two have no successful original, one has a mix of successes and failures, and one is uniform. The hard subsets contain 1,519 and 1,358 layouts for seeds 17 and 53. Frequent reuse is why a fresh evaluation matters.</p>
@@ -197,6 +240,7 @@ function cooperative(id){
  ${href('experiments/cooperative/credit.py','Training loss')} · ${href('experiments/cooperative/c3train.py','Trainer')}</details>
  <section class="card nCard wide"><div class="kicker">Held-out decision · pending</div><h2>Did sharing find a solution or just change the choice?</h2>
  <p>All three training jobs completed successfully. We verified all six checkpoint hashes. Jobs 9787148 (seed 17) and 9793902 (seed 53) use the original protocol. We only score these predictions after both jobs cover the full set.</p>
+ ${C3.c5?`<p>Last check ${esc(C3.c5.checked)} UTC · ${C3.c5.c3.map(j=>`seed ${j.seed} · ${esc(j.state.toLowerCase())} · ${num(j.batches||0)} / 2,048 batches`).join(' · ')}</p>`:''}
  <p>Test the two fits on the same ${num(C3.fresh.rows)} new generated mazes. All admit multiple shortest routes. <b>Strict success</b> requires a shortest route with every other token preserved. <b>Exact</b> requires the particular stored grid. <b>Availability</b> means any of the eight attempts achieved strict success.</p>
  <p>Compare four histories with one first, then with private guidance. For a positive claim, both fits must improve in strict success and the 95% interval must lie above zero. Resample whole mazes 50,000 times keeping the two fits paired. A gain in generation also requires better availability. Report lost answers as well as rescues.</p>
  <p>Run ordinary retries too. Disable guidance, partially shuffle the links between positions or average histories in the trained four-history system as diagnostics. These changes test sensitivity. A separately trained average-history model would be needed to isolate the value of keeping each attempt intact.</p>
@@ -205,6 +249,8 @@ function cooperative(id){
  $('#c3Seed').onchange=show;show();
  if($('#c4CSV'))$('#c4CSV').onclick=()=>csv('c4-writer-training',C3.c4.jobs.at(-1).trace);
  if($('#c4Split')){const update=()=>{$('#c4Compare').innerHTML=c4Rows($('#c4Split').value)};$('#c4Split').onchange=update;update()}
+ if($('#c5CSV'))$('#c5CSV').onclick=()=>csv('c5-training',C3.c5.jobs.flatMap(j=>(j.trace||[]).map(r=>({job:j.id,arm:j.arm,...r}))));
+ if(id==='c5')$('#c5')?.scrollIntoView();
  if(id==='c4')$('#c4')?.scrollIntoView();
  $('#c3CSV').disabled=!C3.jobs.some(j=>j.fits.some(f=>f.points.length));
  $('#c3CSV').onclick=()=>csv('c3-training',C3.jobs.flatMap(j=>j.fits.flatMap(f=>f.points.map(({counts,dev,...p})=>({checked:C3.checked,job:j.id,arm:j.arm,seed:f.seed,...p,...counts})))));
@@ -590,6 +636,7 @@ function search(){
  ...Object.entries(rbTabs).map(([k,name])=>[name+' · Robustness','Frozen comparisons · '+ROB.checked,rbSetup[k]+' '+ROB.jobs.filter(j=>j.group===(k==='natural'||k==='induced_unique'?'maze':k)).map(j=>j.id).join(' '),'href="#robustness/'+k+'"']),
  ...D.published.map(r=>[r.model+' · '+r.dataset+' · '+r.score,'Published · '+r.setting,paperIndex(r),'href="#papers/'+r.id+'"']),
  ['Original-data Maze study','Protocol & jobs','EBR 50000 training seeds '+N.jobs.map(j=>j.id).join(' '),'href="#program"'],
+ ['C5 · Generated Maze','Conditional energy','energy specialist training eighth attempt '+(C3.c5?.jobs||[]).map(j=>j.id).join(' '),'href="#cooperative/c5"'],
  ['C4 · Generated Maze','One-seed screen','writer router post-cast action outcomes 9790543','href="#cooperative/c4"'],
  ['C3 · Generated Maze','Architecture study','controller revision linked temporary guidance '+C3.jobs.map(j=>j.id).join(' '),'href="#cooperative"'],
  ['Revision from coherent attempts','Prototype','linked private marginal swap revision','href="#program/revision"'],

@@ -1,0 +1,194 @@
+{
+  "code": {
+    "c5_fresh.py": "82595a10258d058f19cd0291cf03557604ce447c5896c542c9c97b44ad35cc14",
+    "fresh.py": "c05e908527f3840c3d46a30cceacd987264450e02320d78e920e09f42817067b",
+    "generate.cpp": "a720352dfb619b3c55c19a0644b3c73fc0590422941e7caeb0f41d5d57cf16e5",
+    "maze_generate.py": "1ac7a1ebba3514caafb965f222c8cfda2374193406b458fb41acb9e66d1e1112",
+    "validate.py": "7201bc6d22574f56c33d1f7c1774ec8d1b1c914559579c9cbffacdf67e707cec"
+  },
+  "d4_disjoint": true,
+  "draws": {
+    "adapted_eight_offset": 60,
+    "batch": 16,
+    "batches_per_fit": 4096,
+    "columns": [
+      "fit",
+      "global_batch",
+      "donor",
+      "retries",
+      "specialist",
+      "adapted_eight"
+    ],
+    "donor_start": {
+      "17": 411000000
+    },
+    "fits": [
+      17
+    ],
+    "retry_offset": 20,
+    "schedule_sha256": "e33e95105d74fabdd96e514686572a7b2615503da164bdc33e808e46ae725fc4",
+    "specialist_noise_offsets": [
+      7,
+      8
+    ],
+    "specialist_offset": 40,
+    "stride": 100
+  },
+  "min_vertices": 110,
+  "pilot_subset_sha256": "e5f2f993fa3a3a1602c5e167b046c8fa0b0cbaa74998c56735b6e3fa818ef694",
+  "previous": {
+    "branch/dev.csv": [
+      1024,
+      "a97c3fb3dec4a609fc3b622c81b85a2ff4d48df333c4f8b1d0f8a93b21188a4b"
+    ],
+    "branch/test.csv": [
+      16384,
+      "0edd62ba1bb0b5344029f5d918907eefc5d6a54622e0ade9c34db344ff80001a"
+    ],
+    "branch/train.csv": [
+      65536,
+      "4e92f2132c189fc8f2bd6c5fbdf0d3e9dad65e41477b8b7ae2e1ae32900a0c61"
+    ],
+    "cooperative/c3-eval/test.csv": [
+      32768,
+      "7a0a6e90924ee3c041fa45512c65b364b6ca23df0175756c5289d5145c2597c1"
+    ],
+    "decision/generation.csv": [
+      16384,
+      "578f34eb377de62e910ae9b33197ed7fdec24cb539b7715043fe557e23e98ef9"
+    ],
+    "decision/test.csv": [
+      8192,
+      "823b99612fed3e8c0a3b12e694b619e519c085e91938183d2f68f87b548e69d7"
+    ],
+    "decision/value.csv": [
+      8192,
+      "92db265f3cae4edfa0a431a35ff0efe8875aad52ff02cb0cb70c821e91076af6"
+    ],
+    "long-reader/test.csv": [
+      16384,
+      "f0d362f4438d94284859b25d570c2c0efabed45b14adb340099eb0763eee8a35"
+    ],
+    "maze-transfer-check.csv": [
+      256,
+      "e2a9744ad05956dabb59d504b1069ee7250b2e309ddc82748c264cea7adf5246"
+    ],
+    "maze-transfer-dev.csv": [
+      256,
+      "e2a9744ad05956dabb59d504b1069ee7250b2e309ddc82748c264cea7adf5246"
+    ],
+    "maze-transfer-prefix.csv": [
+      128,
+      "fd2802c511aa5a87fa4099011caf2ad717c77bfa2fff0b795269ac4d0b0a4550"
+    ],
+    "maze/test.csv": [
+      1000,
+      "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62"
+    ],
+    "maze/train.csv": [
+      1000,
+      "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0"
+    ],
+    "prefix/dev.csv": [
+      1024,
+      "6f90d24d5457562623f9459e7a9754613fb3a522093a87c73808a334916e28a9"
+    ],
+    "prefix/test.csv": [
+      8192,
+      "42f262e64acb4b4cb51713efb94832b962eebc47dd878603f1a20a477e3a85a8"
+    ],
+    "prefix/train.csv": [
+      32768,
+      "e999b657cc6ebc17a4eff2e128170757d584d4ee78bc69065c487c265e9b3c4a"
+    ],
+    "rank-test.csv": [
+      25000,
+      "a9339d06509c36912e9c9c600f3aa0a4952092360fdf57c70dacb38f3e62dd06"
+    ],
+    "reader-test.csv": [
+      4000,
+      "a0752c55c81bc4f180d8e0952f85659e67d54c9265292872cc3919ff5ddd4e76"
+    ],
+    "replication/budget.csv": [
+      16384,
+      "09d865585b98c559da8e4671e3abddc1e7ab40fdb7df796d422c382bc0443680"
+    ],
+    "replication/diverse.csv": [
+      8192,
+      "cb186687f44ad3c96e87ca16426bf45b74ca9f1962c92c11bffaab7fabdc7b15"
+    ],
+    "replication/family.csv": [
+      8192,
+      "cbe434e04415b507e71c60bf540be99c48a3ef57e286419fbf69ca6acb7c0c1d"
+    ],
+    "replication/frontier.csv": [
+      8192,
+      "6ff12380d4768aeca30173cb8804be904acaa697af4edec6c91f9f28e2852fd0"
+    ],
+    "replication/revise.csv": [
+      16384,
+      "0e501df21bbd5ca3113343dafd101ce1041cf26bd775f5bfff8fb8851f900246"
+    ],
+    "replication/test.csv": [
+      16384,
+      "042b968e8853da0b0b49c51ca65f9ac62730bdbe31042b69a5e48f9491d14255"
+    ],
+    "robustness/mz1/challenge.csv": [
+      4096,
+      "2f8b377a41bb4cfe9c7045b8f539493da3620900a45ad7eb2b4d311c5c943243"
+    ],
+    "transfer.csv": [
+      12800,
+      "610b37ff1b7b34a3f5111e378d1f866297f130778336a087784cb755a22e5c5c"
+    ]
+  },
+  "questions_sha256": "9de0959fe4fa31c13abc5bf5220544765eb905a7d8a7a769c7d60b2e91821b1c",
+  "test": {
+    "all_tied": true,
+    "excludes": 328728,
+    "log2_shortest_paths": {
+      "max": 47.9683759808025,
+      "mean": 22.17225,
+      "median": 21.973652527995426,
+      "min": 4.0,
+      "sd": 5.31766
+    },
+    "manhattan": {
+      "max": 57,
+      "mean": 19.54684,
+      "median": 18.0,
+      "min": 2,
+      "sd": 9.61228
+    },
+    "max_shortest_paths": 275372148804480,
+    "min_shortest_paths": 16,
+    "multiple_shortest": 65536,
+    "rows": 65536,
+    "seed": 62122217,
+    "sha256": "ffe05fe8be85c359bc07c688fcea41b96581f809a0e5b9ee3e20be9cfa0a42a6",
+    "turns": {
+      "max": 76,
+      "mean": 48.8385,
+      "median": 49.0,
+      "min": 28,
+      "sd": 5.62196
+    },
+    "unique_shortest": 0,
+    "vertices": {
+      "max": 162,
+      "mean": 114.98181,
+      "median": 113.0,
+      "min": 110,
+      "sd": 5.23335
+    },
+    "wall_fraction": 0.372537,
+    "walls": {
+      "max": 436,
+      "mean": 335.28365,
+      "median": 335.0,
+      "min": 258,
+      "sd": 22.5372
+    }
+  },
+  "tie_order": "DLRU"
+}
