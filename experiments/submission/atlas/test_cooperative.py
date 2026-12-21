@@ -3,7 +3,7 @@ from copy import deepcopy
 import pytest
 
 from .build import collect,ROOT
-from .cooperative import validate_c3
+from .cooperative import read_c3, validate_c3
 
 
 def test_c3_not_counted_as_benchmark():
@@ -16,3 +16,17 @@ def test_c3_not_counted_as_benchmark():
     fake["fresh"]["rows"] = 1000
     with pytest.raises(AssertionError):
         validate_c3(fake,ROOT)
+
+
+def test_c4_replay_matches_registered_counts():
+    c = read_c3(ROOT)
+    v = c["c4"]["verification"]
+    assert v["verified"] and v["job"]=="9790543"
+    files = validate_c3(c,ROOT)
+    assert "experiments/cooperative/evidence/c4_replay.json" in files
+    failed = v["panels"]["failed"]
+    assert failed["returned"]["could_rescue"]==2
+    assert failed["available"]["could_rescue"]==1
+    failed["panels_with_worker_gain"]+=1
+    with pytest.raises(AssertionError):
+        validate_c3(c,ROOT)

@@ -1,12 +1,14 @@
-# C3 · Generated Maze study
+# C3 and C4 · Generated Maze studies
 
 The [interactive notebook](../../docs/parallel_hypotheses/results.html#cooperative) explains what changes in the solver. The [training and analysis lock](LOCK.md) and [independent review](REVIEW.md) distinguish this extra-data study from the [original-data comparison](../normalized/README.md).
 
-The [C4 design](C4.md) combines the [architecture proposal](ARCHITECT.md) and [independent critique](CRITIC.md). Read the [one-seed protocol](C4_LOCK.md) and [aggregate measurements](evidence/c4.json). The C3 control comparisons still decide whether the existing architecture improved the outcome. After scoring, run `python3 -B -m experiments.cooperative.flow` with the same verified inputs as step 5 and a separate output file. This [exploratory analysis](flow.py) tracks changes from individual answers to group coverage and selection.
+The [C4 design](C4.md) combines the [architecture proposal](ARCHITECT.md) and [independent critique](CRITIC.md). Read the [one-seed protocol](C4_LOCK.md), [results](C4_RESULTS.md), [aggregate measurements](evidence/c4.json) and [reconstructed opportunities](evidence/c4_replay.json). The C3 control comparisons still decide whether the existing architecture improved the outcome. After scoring, run `python3 -B -m experiments.cooperative.flow` with the same verified inputs as step 5 and a separate output file. This [exploratory analysis](flow.py) tracks changes from individual answers to group coverage and selection.
 
 ## Reproduce C4
 
 Run `bash experiments/cooperative/c4_stage.sh PRIVATE_STAGE/w1` from the repository root. Check the [w1 manifest](evidence/w1.sha256) against hashes.txt. Place the flat stage in a dedicated C4 directory at src/w1 next to the C3, pairs and revision project directories. Create a private jobs directory. From the C4 root with PH_SIF set to the same PyTorch image as C3, use `bash src/w1/submit.sh w1`. The launcher verifies both C3 parent weights and all staged files, checks the five-request limit and requests one GH200 for at most four hours. The job runs the C3 source probe, then trains and checks one C4 seed. For a stopped allocation use the interrupted job ID as a second argument only if the writer progress receipt exists and code matches exactly. Collection restarts at the beginning after loading the writer. Keep weights and per-layout outcomes private. Execute [c4_snapshot.py](c4_snapshot.py) from the private C4 root to export aggregate measurements. The probe uses only the first 128 development questions with new donor draws. C3's fresh 32,768-maze test remains separate.
+
+After the job has completed, check the hashes in receipts.sha256 from the private job directory. Transfer only failed.pt, mixed.pt and natural.pt into a private directory. From the repository root, run `PYTHONPATH=.:scripts python -m experiments.cooperative.c4_verify PRIVATE_DIRECTORY` and compare the output to [the aggregate checks](evidence/c4_replay.json). The verifier checks the three files against the hashes in the C4 job ledger and reconstructs availability from worker flags. It uses stored reader decisions for the returned metric.
 
 ## Reproduce C3
 

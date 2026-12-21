@@ -1,0 +1,504 @@
+{
+  "job": "9790543",
+  "verified": true,
+  "panels": {
+    "failed": {
+      "returned": {
+        "off_success": 509,
+        "hindsight_success": 511,
+        "could_rescue": 2,
+        "could_harm": 4,
+        "no_joint_solution": 49,
+        "peer_slot_required": 1,
+        "peer_slots_diverge": 3,
+        "fixed_action_success_both": 255,
+        "fixed_action_requires_peer_both": 0
+      },
+      "available": {
+        "off_success": 510,
+        "hindsight_success": 511,
+        "could_rescue": 1,
+        "could_harm": 4,
+        "no_joint_solution": 49,
+        "peer_slot_required": 1,
+        "peer_slots_diverge": 2,
+        "fixed_action_success_both": 255,
+        "fixed_action_requires_peer_both": 0
+      },
+      "worker_could_gain": 20,
+      "worker_could_lose": 38,
+      "panels_with_worker_gain": 14,
+      "already_covered_panels_with_worker_gain": 13,
+      "newly_covered_panels": 1,
+      "off_reader_misses": 1,
+      "layouts": 280,
+      "continued_panels": 560,
+      "worker_draws": 2240,
+      "worker_switches_among_peer_actions": 39,
+      "distinct_switching_layouts": 21,
+      "decomposition": {
+        "private": {
+          "donor_slot_decisions": 176,
+          "changed_decisions": 271,
+          "returned": {
+            "control": 509,
+            "restored": 510,
+            "deployed": 508,
+            "restore_evidence": {
+              "gains": 1,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 2
+            }
+          },
+          "available": {
+            "control": 510,
+            "restored": 511,
+            "deployed": 509,
+            "restore_evidence": {
+              "gains": 1,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 2
+            }
+          },
+          "worker": {
+            "control": 1987,
+            "restored": 1983,
+            "deployed": 1978,
+            "restore_evidence": {
+              "gains": 3,
+              "losses": 7
+            },
+            "change_actions": {
+              "gains": 3,
+              "losses": 8
+            }
+          }
+        },
+        "single": {
+          "donor_slot_decisions": 440,
+          "changed_decisions": 37,
+          "returned": {
+            "control": 510,
+            "restored": 508,
+            "deployed": 508,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 2
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "available": {
+            "control": 511,
+            "restored": 509,
+            "deployed": 509,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 2
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "worker": {
+            "control": 1981,
+            "restored": 1978,
+            "deployed": 1978,
+            "restore_evidence": {
+              "gains": 2,
+              "losses": 5
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        },
+        "endpoint": {
+          "donor_slot_decisions": 439,
+          "changed_decisions": 17,
+          "returned": {
+            "control": 508,
+            "restored": 508,
+            "deployed": 508,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "available": {
+            "control": 509,
+            "restored": 509,
+            "deployed": 509,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "worker": {
+            "control": 1978,
+            "restored": 1978,
+            "deployed": 1978,
+            "restore_evidence": {
+              "gains": 5,
+              "losses": 5
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        }
+      }
+    },
+    "mixed": {
+      "returned": {
+        "off_success": 560,
+        "hindsight_success": 560,
+        "could_rescue": 0,
+        "could_harm": 0,
+        "no_joint_solution": 0,
+        "peer_slot_required": 0,
+        "peer_slots_diverge": 0,
+        "fixed_action_success_both": 280,
+        "fixed_action_requires_peer_both": 0
+      },
+      "available": {
+        "off_success": 560,
+        "hindsight_success": 560,
+        "could_rescue": 0,
+        "could_harm": 0,
+        "no_joint_solution": 0,
+        "peer_slot_required": 0,
+        "peer_slots_diverge": 0,
+        "fixed_action_success_both": 280,
+        "fixed_action_requires_peer_both": 0
+      },
+      "worker_could_gain": 37,
+      "worker_could_lose": 21,
+      "panels_with_worker_gain": 31,
+      "already_covered_panels_with_worker_gain": 31,
+      "newly_covered_panels": 0,
+      "off_reader_misses": 0,
+      "layouts": 280,
+      "continued_panels": 560,
+      "worker_draws": 2240,
+      "worker_switches_among_peer_actions": 41,
+      "distinct_switching_layouts": 27,
+      "decomposition": {
+        "private": {
+          "donor_slot_decisions": 185,
+          "changed_decisions": 267,
+          "returned": {
+            "control": 560,
+            "restored": 560,
+            "deployed": 560,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "available": {
+            "control": 560,
+            "restored": 560,
+            "deployed": 560,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "worker": {
+            "control": 1994,
+            "restored": 1991,
+            "deployed": 1991,
+            "restore_evidence": {
+              "gains": 2,
+              "losses": 5
+            },
+            "change_actions": {
+              "gains": 2,
+              "losses": 2
+            }
+          }
+        },
+        "single": {
+          "donor_slot_decisions": 434,
+          "changed_decisions": 29,
+          "returned": {
+            "control": 560,
+            "restored": 560,
+            "deployed": 560,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "available": {
+            "control": 560,
+            "restored": 560,
+            "deployed": 560,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "worker": {
+            "control": 1994,
+            "restored": 1992,
+            "deployed": 1991,
+            "restore_evidence": {
+              "gains": 2,
+              "losses": 4
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 1
+            }
+          }
+        },
+        "endpoint": {
+          "donor_slot_decisions": 443,
+          "changed_decisions": 18,
+          "returned": {
+            "control": 560,
+            "restored": 560,
+            "deployed": 560,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "available": {
+            "control": 560,
+            "restored": 560,
+            "deployed": 560,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "worker": {
+            "control": 1995,
+            "restored": 1992,
+            "deployed": 1991,
+            "restore_evidence": {
+              "gains": 1,
+              "losses": 4
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 1
+            }
+          }
+        }
+      }
+    },
+    "natural": {
+      "returned": {
+        "off_success": 512,
+        "hindsight_success": 512,
+        "could_rescue": 0,
+        "could_harm": 0,
+        "no_joint_solution": 0,
+        "peer_slot_required": 0,
+        "peer_slots_diverge": 0,
+        "fixed_action_success_both": 256,
+        "fixed_action_requires_peer_both": 0
+      },
+      "available": {
+        "off_success": 512,
+        "hindsight_success": 512,
+        "could_rescue": 0,
+        "could_harm": 0,
+        "no_joint_solution": 0,
+        "peer_slot_required": 0,
+        "peer_slots_diverge": 0,
+        "fixed_action_success_both": 256,
+        "fixed_action_requires_peer_both": 0
+      },
+      "worker_could_gain": 12,
+      "worker_could_lose": 9,
+      "panels_with_worker_gain": 11,
+      "already_covered_panels_with_worker_gain": 11,
+      "newly_covered_panels": 0,
+      "off_reader_misses": 0,
+      "layouts": 256,
+      "continued_panels": 512,
+      "worker_draws": 2048,
+      "worker_switches_among_peer_actions": 7,
+      "distinct_switching_layouts": 7,
+      "decomposition": {
+        "private": {
+          "donor_slot_decisions": 148,
+          "changed_decisions": 164,
+          "returned": {
+            "control": 512,
+            "restored": 512,
+            "deployed": 512,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "available": {
+            "control": 512,
+            "restored": 512,
+            "deployed": 512,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "worker": {
+            "control": 1972,
+            "restored": 1973,
+            "deployed": 1973,
+            "restore_evidence": {
+              "gains": 1,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 2,
+              "losses": 2
+            }
+          }
+        },
+        "single": {
+          "donor_slot_decisions": 312,
+          "changed_decisions": 10,
+          "returned": {
+            "control": 512,
+            "restored": 512,
+            "deployed": 512,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "available": {
+            "control": 512,
+            "restored": 512,
+            "deployed": 512,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "worker": {
+            "control": 1973,
+            "restored": 1973,
+            "deployed": 1973,
+            "restore_evidence": {
+              "gains": 1,
+              "losses": 1
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        },
+        "endpoint": {
+          "donor_slot_decisions": 314,
+          "changed_decisions": 10,
+          "returned": {
+            "control": 512,
+            "restored": 512,
+            "deployed": 512,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "available": {
+            "control": 512,
+            "restored": 512,
+            "deployed": 512,
+            "restore_evidence": {
+              "gains": 0,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "worker": {
+            "control": 1970,
+            "restored": 1973,
+            "deployed": 1973,
+            "restore_evidence": {
+              "gains": 3,
+              "losses": 0
+            },
+            "change_actions": {
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

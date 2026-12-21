@@ -15,6 +15,9 @@ def read_c3(root):
     path = folder/"jobs.json"
     jobs = json.loads(path.read_text()) if path.exists() else dict(checked=None,jobs=[])
     c4 = json.loads((folder/"c4.json").read_text()) if (folder/"c4.json").exists() else None
+    replay = folder/"c4_replay.json"
+    if c4 and replay.exists():
+        c4["verification"] = json.loads(replay.read_text())
     return dict(**jobs,fresh=manifest["test"],c4=c4)
 
 
@@ -113,4 +116,36 @@ def validate_c3(c,root):
                             delta = row["contrasts"][name]["returned"]
                             assert delta["net"]==delta["gains"]-delta["losses"]
                             assert delta["net"]==row["methods"]["router"]["returned"]["hits"]-a["hits"]
+        if c["c4"].get("verification"):
+            files.update({"evidence/c4_replay.json","c4_verify.py","C4_RESULTS.md"})
+            verification = c["c4"]["verification"]
+            job = c["c4"]["jobs"][-1]
+            assert verification["verified"] and verification["job"]==job["id"]
+            assert job["state"]=="COMPLETED" and job["exit"]=="0:0"
+            screen = job["done"]["screen"]
+            assert set(screen)==set(verification["panels"])
+            for part,checks in verification["panels"].items():
+                row = screen[part]
+                assert checks["layouts"]==row["layouts"]
+                assert checks["panels_with_worker_gain"]==(
+                    checks["already_covered_panels_with_worker_gain"]+checks["newly_covered_panels"])
+                assert checks["newly_covered_panels"]==checks["available"]["could_rescue"]
+                for arm in ("private","single","endpoint"):
+                    path = checks["decomposition"][arm]
+                    assert path["donor_slot_decisions"]==sum(row["actions"][arm][2:])
+                    for metric in ("worker","available","returned"):
+                        d = path[metric]
+                        assert d["control"]==row["methods"][arm][metric]["hits"]
+                        assert d["deployed"]==row["methods"]["router"][metric]["hits"]
+                        for x,y,key in (("control","restored","restore_evidence"),
+                                        ("restored","deployed","change_actions")):
+                            assert d[y]-d[x]==d[key]["gains"]-d[key]["losses"]
+                for i,m in enumerate(("returned","available")):
+                    r = checks[m]
+                    assert row["methods"]["off"][m]["hits"]==r["off_success"]
+                    assert row["replay"]["oracle_success"][i]==r["hindsight_success"]
+                    assert r["hindsight_success"]+r["no_joint_solution"]==row["layouts"]*2
+                    assert r["off_success"]+r["could_rescue"]==r["hindsight_success"]
+                    assert r["could_rescue"]+r["could_harm"]==sum(
+                        row["replay"][key][i] for key in ("varied_layouts","varied_both"))
     return {BASE+p for p in files}
