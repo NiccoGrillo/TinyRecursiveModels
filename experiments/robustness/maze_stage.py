@@ -1,4 +1,9 @@
-"""Flat Isambard stage for the paired fresh Maze evaluation."""
+"""Reproduce the exact frozen flat Isambard stage for fresh Maze.
+
+Run python3 -B -m experiments.robustness.maze_stage DEST CHALLENGE_DIR
+where CHALLENGE_DIR contains challenge.csv and challenge.json. Use the same
+source revision, generated cohort and analysis plan as the registered run.
+"""
 import argparse
 import hashlib
 import json
@@ -9,10 +14,12 @@ from experiments.official_eval.maze_stage import sources as official
 from experiments.robustness import maze_generate as g
 
 HERE = Path(__file__).resolve().parent
+MANIFEST = "bccd449842e7cdc8b4213855f0195ec096506d2bd362a762cf4032fc212593eb"
 
 
 def sources():
     files = official()
+    files.update({name: HERE/name for name in ("PLAN.md", "evaluate.slurm", "queue.sh")})
     files["official_maze.py"] = files.pop("maze.py")
     files["maze.py"] = HERE / "maze_run.py"
     files["maze_generate.py"] = HERE / "maze_generate.py"
@@ -40,7 +47,10 @@ def stage(destination, challenge):
         target = destination / name
         shutil.copyfile(path, target)
         lines.append(f"{hashlib.sha256(target.read_bytes()).hexdigest()}  {name}\n")
-    (destination / "hashes.txt").write_text("".join(lines))
+    payload = "".join(lines).encode("ascii")
+    if hashlib.sha256(payload).hexdigest() != MANIFEST:
+        raise ValueError("staged sources, cohort or plan differ from the frozen run")
+    (destination / "hashes.txt").write_bytes(payload)
 
 
 if __name__ == "__main__":

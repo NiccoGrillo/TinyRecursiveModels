@@ -1,0 +1,788 @@
+{
+  "dataset": "sapientinc/sudoku-extreme",
+  "split": "test",
+  "n": 422786,
+  "test_sha256": "a2fd52aea23d331d5b4ee723c856236e838a9fb9a70e66f4e0e0cf26c338c6a8",
+  "scoreboard_sha256": "6e8fb6b7bb9966446b45a32594d6f82b77f50a8b9eed58afbc88a5a0e4837941",
+  "model": "gaoxin492/TinyRecursiveModels-Sudoku-Extreme-mlp",
+  "checkpoint_sha256": "20e9dc7ebf83b9b41a8b3f58f5fd94ee3a7eb0b0d245bdeeb14e2f1488d1daaf",
+  "cuts": [
+    3,
+    17,
+    34
+  ],
+  "family": 30,
+  "level": 95,
+  "exploratory": true,
+  "protocol": "Whole-grid exact match in percent. Within each band, wins are boards solved by A only, losses by B only. The difference in percentage points is 100 × (wins − losses) / boards. Every contrast uses 26 TRM rounds per puzzle.",
+  "grouping": "Empirical quartiles of the public rating field, ties assigned to the lower band. Keep zeros as recorded. The source mix differs strongly across bands. The sensitivity table repeats the upper three bands within each source having ≥25,000 boards in each. These rows overlap the main table.",
+  "uncertainty": "Conservative simultaneous 95% limits over every reported pair and band. Bonferroni-adjusted Clopper–Pearson limits for discordance and the conditional win fraction, projected onto the paired difference. Treats boards as independent draws from a common distribution within each band, with fixed weights and procedure.",
+  "scope": "Retrospective analysis of a previously examined benchmark. Intervals describe puzzle variation only. Rating is metadata and cannot establish a causal effect of difficulty. Source families may contain related puzzles. No new model runs.",
+  "groups": [
+    {
+      "label": "0–3",
+      "rating_min": 0,
+      "rating_max": 3,
+      "n": 111833,
+      "source": null,
+      "source_counts": {
+        "01_file1": 572,
+        "puzzles0_kaggle": 9954,
+        "puzzles1_unbiased": 94316,
+        "puzzles2_17_clue": 4746,
+        "puzzles3_magictour_top1465": 63,
+        "puzzles4_forum_hardest_1905": 2164,
+        "puzzles5_forum_hardest_1905_11+": 18
+      },
+      "rows": [
+        {
+          "id": "serial16",
+          "n": 111833,
+          "count": 110261,
+          "exact": 98.59433262096161
+        },
+        {
+          "id": "serial26",
+          "n": 111833,
+          "count": 110547,
+          "exact": 98.85007108814035
+        },
+        {
+          "id": "uncertainty",
+          "n": 111833,
+          "count": 110874,
+          "exact": 99.14247136355101
+        },
+        {
+          "id": "views",
+          "n": 111833,
+          "count": 110979,
+          "exact": 99.2363613602425
+        },
+        {
+          "id": "hybrid",
+          "n": 111833,
+          "count": 111100,
+          "exact": 99.3445584040489
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "uncertainty",
+          "b": "serial26",
+          "n": 111833,
+          "wins": 426,
+          "losses": 99,
+          "delta": 0.29240027541065694,
+          "low": 0.20124809800275192,
+          "high": 0.39491126932211723
+        },
+        {
+          "a": "hybrid",
+          "b": "views",
+          "n": 111833,
+          "wins": 230,
+          "losses": 109,
+          "delta": 0.10819704380638988,
+          "low": 0.04461861567908522,
+          "high": 0.18814321825307234
+        },
+        {
+          "a": "hybrid",
+          "b": "serial26",
+          "n": 111833,
+          "wins": 702,
+          "losses": 149,
+          "delta": 0.4944873159085422,
+          "low": 0.3763105688972193,
+          "high": 0.6233099747925749
+        }
+      ]
+    },
+    {
+      "label": "4–17",
+      "rating_min": 4,
+      "rating_max": 17,
+      "n": 105972,
+      "source": null,
+      "source_counts": {
+        "01_file1": 28589,
+        "puzzles1_unbiased": 5430,
+        "puzzles2_17_clue": 97,
+        "puzzles3_magictour_top1465": 73,
+        "puzzles4_forum_hardest_1905": 70408,
+        "puzzles5_forum_hardest_1905_11+": 1367,
+        "puzzles6_forum_hardest_1106": 8
+      },
+      "rows": [
+        {
+          "id": "serial16",
+          "n": 105972,
+          "count": 82148,
+          "exact": 77.51858981617787
+        },
+        {
+          "id": "serial26",
+          "n": 105972,
+          "count": 85843,
+          "exact": 81.00535990639037
+        },
+        {
+          "id": "uncertainty",
+          "n": 105972,
+          "count": 87979,
+          "exact": 83.02098667572567
+        },
+        {
+          "id": "views",
+          "n": 105972,
+          "count": 88922,
+          "exact": 83.91084437398558
+        },
+        {
+          "id": "hybrid",
+          "n": 105972,
+          "count": 90179,
+          "exact": 85.09700675650171
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "uncertainty",
+          "b": "serial26",
+          "n": 105972,
+          "wins": 4278,
+          "losses": 2142,
+          "delta": 2.015626769335296,
+          "low": 1.703180610362991,
+          "high": 2.344679722302699
+        },
+        {
+          "a": "hybrid",
+          "b": "views",
+          "n": 105972,
+          "wins": 2782,
+          "losses": 1525,
+          "delta": 1.1861623825161363,
+          "low": 0.9368404744909211,
+          "high": 1.4530148248811987
+        },
+        {
+          "a": "hybrid",
+          "b": "serial26",
+          "n": 105972,
+          "wins": 7126,
+          "losses": 2790,
+          "delta": 4.09164685011135,
+          "low": 3.6846353010537665,
+          "high": 4.512950941365849
+        }
+      ]
+    },
+    {
+      "label": "18–34",
+      "rating_min": 18,
+      "rating_max": 34,
+      "n": 102971,
+      "source": null,
+      "source_counts": {
+        "01_file1": 33355,
+        "puzzles1_unbiased": 3,
+        "puzzles2_17_clue": 8,
+        "puzzles3_magictour_top1465": 6,
+        "puzzles4_forum_hardest_1905": 68175,
+        "puzzles5_forum_hardest_1905_11+": 1415,
+        "puzzles6_forum_hardest_1106": 9
+      },
+      "rows": [
+        {
+          "id": "serial16",
+          "n": 102971,
+          "count": 81012,
+          "exact": 78.67457827932137
+        },
+        {
+          "id": "serial26",
+          "n": 102971,
+          "count": 84203,
+          "exact": 81.77350904623631
+        },
+        {
+          "id": "uncertainty",
+          "n": 102971,
+          "count": 86456,
+          "exact": 83.96150372434957
+        },
+        {
+          "id": "views",
+          "n": 102971,
+          "count": 87220,
+          "exact": 84.70346019753134
+        },
+        {
+          "id": "hybrid",
+          "n": 102971,
+          "count": 88379,
+          "exact": 85.82901982111468
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "uncertainty",
+          "b": "serial26",
+          "n": 102971,
+          "wins": 4076,
+          "losses": 1823,
+          "delta": 2.187994678113255,
+          "low": 1.8723316771131122,
+          "high": 2.519987834256603
+        },
+        {
+          "a": "hybrid",
+          "b": "views",
+          "n": 102971,
+          "wins": 2554,
+          "losses": 1395,
+          "delta": 1.125559623583339,
+          "low": 0.8799198897063458,
+          "high": 1.389255344338011
+        },
+        {
+          "a": "hybrid",
+          "b": "serial26",
+          "n": 102971,
+          "wins": 6591,
+          "losses": 2415,
+          "delta": 4.055510774878364,
+          "low": 3.6523089298759635,
+          "high": 4.473014637536478
+        }
+      ]
+    },
+    {
+      "label": "35–385",
+      "rating_min": 35,
+      "rating_max": 385,
+      "n": 102010,
+      "source": null,
+      "source_counts": {
+        "01_file1": 31036,
+        "puzzles2_17_clue": 4,
+        "puzzles3_magictour_top1465": 1,
+        "puzzles4_forum_hardest_1905": 68854,
+        "puzzles5_forum_hardest_1905_11+": 2087,
+        "puzzles6_forum_hardest_1106": 28
+      },
+      "rows": [
+        {
+          "id": "serial16",
+          "n": 102010,
+          "count": 84836,
+          "exact": 83.16439564748553
+        },
+        {
+          "id": "serial26",
+          "n": 102010,
+          "count": 87468,
+          "exact": 85.74453484952456
+        },
+        {
+          "id": "uncertainty",
+          "n": 102010,
+          "count": 89202,
+          "exact": 87.44436819919616
+        },
+        {
+          "id": "views",
+          "n": 102010,
+          "count": 90087,
+          "exact": 88.31193020292129
+        },
+        {
+          "id": "hybrid",
+          "n": 102010,
+          "count": 91061,
+          "exact": 89.26673855504362
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "uncertainty",
+          "b": "serial26",
+          "n": 102010,
+          "wins": 3190,
+          "losses": 1456,
+          "delta": 1.6998333496716007,
+          "low": 1.418639032528343,
+          "high": 1.9978617199805526
+        },
+        {
+          "a": "hybrid",
+          "b": "views",
+          "n": 102010,
+          "wins": 1996,
+          "losses": 1022,
+          "delta": 0.9548083521223409,
+          "low": 0.7352023703334796,
+          "high": 1.1923440535417418
+        },
+        {
+          "a": "hybrid",
+          "b": "serial26",
+          "n": 102010,
+          "wins": 5344,
+          "losses": 1751,
+          "delta": 3.522203705519067,
+          "low": 3.1553372014311813,
+          "high": 3.9029465088703907
+        }
+      ]
+    }
+  ],
+  "sensitivity": [
+    {
+      "label": "4–17",
+      "rating_min": 4,
+      "rating_max": 17,
+      "n": 28589,
+      "source": "01_file1",
+      "source_counts": {
+        "01_file1": 28589
+      },
+      "rows": [
+        {
+          "id": "serial16",
+          "n": 28589,
+          "count": 26124,
+          "exact": 91.37780265136941
+        },
+        {
+          "id": "serial26",
+          "n": 28589,
+          "count": 26380,
+          "exact": 92.27325195005072
+        },
+        {
+          "id": "uncertainty",
+          "n": 28589,
+          "count": 26550,
+          "exact": 92.86788624995627
+        },
+        {
+          "id": "views",
+          "n": 28589,
+          "count": 26726,
+          "exact": 93.48350764279968
+        },
+        {
+          "id": "hybrid",
+          "n": 28589,
+          "count": 26855,
+          "exact": 93.93473014096331
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "uncertainty",
+          "b": "serial26",
+          "n": 28589,
+          "wins": 315,
+          "losses": 145,
+          "delta": 0.594634299905558,
+          "low": 0.29795775301724753,
+          "high": 0.9537820420498307
+        },
+        {
+          "a": "hybrid",
+          "b": "views",
+          "n": 28589,
+          "wins": 214,
+          "losses": 85,
+          "delta": 0.45122249816362936,
+          "low": 0.20897346924101903,
+          "high": 0.7524679679859712
+        },
+        {
+          "a": "hybrid",
+          "b": "serial26",
+          "n": 28589,
+          "wins": 652,
+          "losses": 177,
+          "delta": 1.6614781909125889,
+          "low": 1.2160519316763796,
+          "high": 2.1540250386906994
+        }
+      ]
+    },
+    {
+      "label": "18–34",
+      "rating_min": 18,
+      "rating_max": 34,
+      "n": 33355,
+      "source": "01_file1",
+      "source_counts": {
+        "01_file1": 33355
+      },
+      "rows": [
+        {
+          "id": "serial16",
+          "n": 33355,
+          "count": 30984,
+          "exact": 92.89162044670964
+        },
+        {
+          "id": "serial26",
+          "n": 33355,
+          "count": 31242,
+          "exact": 93.66511767351221
+        },
+        {
+          "id": "uncertainty",
+          "n": 33355,
+          "count": 31451,
+          "exact": 94.29171038824764
+        },
+        {
+          "id": "views",
+          "n": 33355,
+          "count": 31617,
+          "exact": 94.78938689851597
+        },
+        {
+          "id": "hybrid",
+          "n": 33355,
+          "count": 31717,
+          "exact": 95.08919202518364
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "uncertainty",
+          "b": "serial26",
+          "n": 33355,
+          "wins": 354,
+          "losses": 145,
+          "delta": 0.626592714735422,
+          "low": 0.35322321378698496,
+          "high": 0.9509219217737727
+        },
+        {
+          "a": "hybrid",
+          "b": "views",
+          "n": 33355,
+          "wins": 205,
+          "losses": 105,
+          "delta": 0.299805126667666,
+          "low": 0.10176767941602974,
+          "high": 0.5540977140536066
+        },
+        {
+          "a": "hybrid",
+          "b": "serial26",
+          "n": 33355,
+          "wins": 639,
+          "losses": 164,
+          "delta": 1.4240743516714136,
+          "low": 1.0462466930501706,
+          "high": 1.8412160218950469
+        }
+      ]
+    },
+    {
+      "label": "35–385",
+      "rating_min": 35,
+      "rating_max": 385,
+      "n": 31036,
+      "source": "01_file1",
+      "source_counts": {
+        "01_file1": 31036
+      },
+      "rows": [
+        {
+          "id": "serial16",
+          "n": 31036,
+          "count": 28444,
+          "exact": 91.64840830003867
+        },
+        {
+          "id": "serial26",
+          "n": 31036,
+          "count": 28710,
+          "exact": 92.5054775099884
+        },
+        {
+          "id": "uncertainty",
+          "n": 31036,
+          "count": 28907,
+          "exact": 93.14022425570306
+        },
+        {
+          "id": "views",
+          "n": 31036,
+          "count": 29109,
+          "exact": 93.79108132491301
+        },
+        {
+          "id": "hybrid",
+          "n": 31036,
+          "count": 29206,
+          "exact": 94.10362160072174
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "uncertainty",
+          "b": "serial26",
+          "n": 31036,
+          "wins": 346,
+          "losses": 149,
+          "delta": 0.634746745714654,
+          "low": 0.3455615559772694,
+          "high": 0.9798695382315133
+        },
+        {
+          "a": "hybrid",
+          "b": "views",
+          "n": 31036,
+          "wins": 221,
+          "losses": 124,
+          "delta": 0.3125402758087382,
+          "low": 0.09299411861725138,
+          "high": 0.5944675236657551
+        },
+        {
+          "a": "hybrid",
+          "b": "serial26",
+          "n": 31036,
+          "wins": 694,
+          "losses": 198,
+          "delta": 1.598144090733342,
+          "low": 1.1740400717005242,
+          "high": 2.066941344515337
+        }
+      ]
+    },
+    {
+      "label": "4–17",
+      "rating_min": 4,
+      "rating_max": 17,
+      "n": 70408,
+      "source": "puzzles4_forum_hardest_1905",
+      "source_counts": {
+        "puzzles4_forum_hardest_1905": 70408
+      },
+      "rows": [
+        {
+          "id": "serial16",
+          "n": 70408,
+          "count": 49813,
+          "exact": 70.74906260652199
+        },
+        {
+          "id": "serial26",
+          "n": 70408,
+          "count": 53093,
+          "exact": 75.40762413362118
+        },
+        {
+          "id": "uncertainty",
+          "n": 70408,
+          "count": 54930,
+          "exact": 78.01670264742643
+        },
+        {
+          "id": "views",
+          "n": 70408,
+          "count": 55705,
+          "exact": 79.11742983751846
+        },
+        {
+          "id": "hybrid",
+          "n": 70408,
+          "count": 56760,
+          "exact": 80.61583910919214
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "uncertainty",
+          "b": "serial26",
+          "n": 70408,
+          "wins": 3767,
+          "losses": 1930,
+          "delta": 2.6090785138052492,
+          "low": 2.1701343867675877,
+          "high": 3.0727992392260797
+        },
+        {
+          "a": "hybrid",
+          "b": "views",
+          "n": 70408,
+          "wins": 2455,
+          "losses": 1400,
+          "delta": 1.4984092716736734,
+          "low": 1.1483301113444258,
+          "high": 1.874960697342862
+        },
+        {
+          "a": "hybrid",
+          "b": "serial26",
+          "n": 70408,
+          "wins": 6197,
+          "losses": 2530,
+          "delta": 5.208214975570958,
+          "low": 4.640588138149968,
+          "high": 5.797082897292809
+        }
+      ]
+    },
+    {
+      "label": "18–34",
+      "rating_min": 18,
+      "rating_max": 34,
+      "n": 68175,
+      "source": "puzzles4_forum_hardest_1905",
+      "source_counts": {
+        "puzzles4_forum_hardest_1905": 68175
+      },
+      "rows": [
+        {
+          "id": "serial16",
+          "n": 68175,
+          "count": 49075,
+          "exact": 71.98386505317198
+        },
+        {
+          "id": "serial26",
+          "n": 68175,
+          "count": 51945,
+          "exact": 76.1936193619362
+        },
+        {
+          "id": "uncertainty",
+          "n": 68175,
+          "count": 53937,
+          "exact": 79.11551155115511
+        },
+        {
+          "id": "views",
+          "n": 68175,
+          "count": 54524,
+          "exact": 79.97653098643198
+        },
+        {
+          "id": "hybrid",
+          "n": 68175,
+          "count": 55566,
+          "exact": 81.5049504950495
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "uncertainty",
+          "b": "serial26",
+          "n": 68175,
+          "wins": 3628,
+          "losses": 1636,
+          "delta": 2.921892189218922,
+          "low": 2.4740147964367996,
+          "high": 3.394045634721693
+        },
+        {
+          "a": "hybrid",
+          "b": "views",
+          "n": 68175,
+          "wins": 2304,
+          "losses": 1262,
+          "delta": 1.5284195086175285,
+          "low": 1.1771973087126821,
+          "high": 1.9066314145259204
+        },
+        {
+          "a": "hybrid",
+          "b": "serial26",
+          "n": 68175,
+          "wins": 5816,
+          "losses": 2195,
+          "delta": 5.3113311331133115,
+          "low": 4.742699147640208,
+          "high": 5.901141103679812
+        }
+      ]
+    },
+    {
+      "label": "35–385",
+      "rating_min": 35,
+      "rating_max": 385,
+      "n": 68854,
+      "source": "puzzles4_forum_hardest_1905",
+      "source_counts": {
+        "puzzles4_forum_hardest_1905": 68854
+      },
+      "rows": [
+        {
+          "id": "serial16",
+          "n": 68854,
+          "count": 54882,
+          "exact": 79.70778749237518
+        },
+        {
+          "id": "serial26",
+          "n": 68854,
+          "count": 57148,
+          "exact": 82.9988090742731
+        },
+        {
+          "id": "uncertainty",
+          "n": 68854,
+          "count": 58628,
+          "exact": 85.14828477648358
+        },
+        {
+          "id": "views",
+          "n": 68854,
+          "count": 59285,
+          "exact": 86.10247770645134
+        },
+        {
+          "id": "hybrid",
+          "n": 68854,
+          "count": 60126,
+          "exact": 87.32390275074796
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "uncertainty",
+          "b": "serial26",
+          "n": 68854,
+          "wins": 2733,
+          "losses": 1253,
+          "delta": 2.1494757022104745,
+          "low": 1.7653639734294602,
+          "high": 2.5582905694036877
+        },
+        {
+          "a": "hybrid",
+          "b": "views",
+          "n": 68854,
+          "wins": 1703,
+          "losses": 862,
+          "delta": 1.2214250442966277,
+          "low": 0.9217770274398402,
+          "high": 1.547353561692332
+        },
+        {
+          "a": "hybrid",
+          "b": "serial26",
+          "n": 68854,
+          "wins": 4461,
+          "losses": 1483,
+          "delta": 4.32509367647486,
+          "low": 3.83063962781806,
+          "high": 4.8398467223112265
+        }
+      ]
+    }
+  ]
+}

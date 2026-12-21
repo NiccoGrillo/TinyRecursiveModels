@@ -13,6 +13,7 @@ from .earlier import earlier
 from .terms import glossary, plans
 from .training import training
 from .official import results, validate_groups
+from .robust import read_robust, validate_robust
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
@@ -63,7 +64,7 @@ def validate(data,root=ROOT):
     terms={t["id"] for t in data["terms"]}
     assert len(terms)==len(data["terms"])
     assert len({p["id"] for p in data["plans"]})==len(data["plans"])
-    paths=validate_groups(data["official"])
+    paths=validate_groups(data["official"]) | validate_robust(data["robust"])
     for t in data["terms"]:
         paths.add(t["source"])
     for s in data["studies"]:
@@ -160,6 +161,7 @@ def collect(root=ROOT):
     annotate(data,root)
     data["published"]=registry()
     data["official"]=results(root)
+    data["robust"]=read_robust(root)
     paths=validate(data,root)
     data["hashes"]={p:hashlib.sha256((root/p.split("#")[0]).read_bytes()).hexdigest() for p in paths}
     return data

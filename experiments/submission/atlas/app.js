@@ -76,7 +76,7 @@ function home(){
  const activePlan=D.plans[0];
  content.innerHTML=intro('Internal experiments   /   '+shortDate(D.stamp),'Main results','We test how a solver generates several answers, chooses one and revises mistakes. Maze rewards a valid shortest route. Sudoku requires every digit to match the solution.',`<a href="#scoreboard" class="action">Official scoreboard →</a>`)+
  `<div class="scope"><div><strong>Which models?</strong> Most Maze tests use the Energy-Based Reasoner (EBR) after 12,000 extra training updates. We also test the Fixed-Point Reasoning Model (FPRM) on Maze and the Tiny Recursive Model (TRM-MLP) on Sudoku. These are our own evaluation sets.</div><a class="text" href="#papers">Published baselines →</a></div>
- <details class="primer"><summary>How do the solver, reader and editor work together?</summary>
+ ${rbLink()}<details class="primer"><summary>How do the solver, reader and editor work together?</summary>
  <div class="primerFlow"><div><h4>1 · Make candidate answers</h4><p>The solver repeatedly updates an internal state. One attempt starts from a particular initial state or view of a puzzle. A step is one update during that attempt. We can read a proposed board at several steps.</p></div>
  <div><h4>2 · Optionally revise a draft</h4><p>In the editor experiments only, a separate network reads an attempt’s earlier predictions and proposes a new answer. The paired editor also sees another attempt. The originals remain eligible.</p></div>
  <div><h4>3 · Choose one answer</h4><p>The reader is a trained scoring network. It ranks the candidates and returns one. Simpler methods choose the most frequent answer or the lowest energy, EBR’s own score. The evaluation then checks the chosen grid.</p></div></div>
@@ -113,7 +113,7 @@ const filter={date:'',task:'',status:'',q:''};
 const indexText=s=>[s.model,s.backbone,...Object.values(s.guide),s.title,s.question,s.finding,s.change,s.training,s.id,...s.terms,...s.terms.map(k=>T[k]?.name),...s.rows.map(r=>r.name),...s.jobs].join(' ').toLowerCase();
 function log(){
  content.innerHTML=intro('Experiment journal','Results by date','Browse experiments by their evaluation date in UTC. Select a study for the protocol, plots and individual outcomes.',statusLink())+
- officialLinks()+`<h2 class="wide">Internal comparisons</h2><div class="filter"><input type="search" id="query" placeholder="Find an experiment or job…" aria-label="Search experiments" value="${esc(filter.q)}">
+ rbLink()+officialLinks()+`<h2 class="wide">Internal comparisons</h2><div class="filter"><input type="search" id="query" placeholder="Find an experiment or job…" aria-label="Search experiments" value="${esc(filter.q)}">
  ${[['date','All dates',dates],['task','Both tasks',['Maze','Sudoku']],['status','All outcomes',[...new Set(D.studies.map(s=>s.status))]]].map(([key,title,values])=>`<select aria-label="Filter by ${key}" data-filter="${key}">${options([['',title],...values.map(v=>[v,key==='date'?shortDate(v):v])],filter[key])}</select>`).join('')}
  <button data-reset="log" class="text reset">Clear filters</button></div><div class="sub" id="matches" aria-live="polite"></div><div id="results"></div>`;
  const refilter=()=>{
@@ -131,8 +131,8 @@ function log(){
 }
 function plan(id){
  content.innerHTML=intro('Research queue','Future tests','Proposed experiments and the decisions they would change. These proposals are separate from submitted jobs.',statusLink())+
- D.plans.map((p,i)=>`<article class="card pad plan" id="plan-${p.id}"><div class="index">${String(i+1).padStart(2,'0')}</div>
- <div><div class="spread"><h2>${esc(p.title)}</h2>${tag(['matchmaze','matchsudoku'].includes(p.id)?'Started':p.priority)}</div>${['matchmaze','matchsudoku'].includes(p.id)?`<p><a class="text" href="#scoreboard/${p.id==='matchmaze'?'release_five':'serial16'}">First benchmark runs and settings →</a> · The design below also includes follow-up controls.</p>`:''}<p>${esc(p.why)}</p><div class="bodycols">
+ rbLink()+D.plans.map((p,i)=>`<article class="card pad plan" id="plan-${p.id}"><div class="index">${String(i+1).padStart(2,'0')}</div>
+ <div><div class="spread"><h2>${esc(p.title)}</h2>${tag(['matchmaze','matchsudoku'].includes(p.id)?'Started':p.id==='forkcontrol'?(ROB.fresh?'Evaluated':'Running'):p.priority)}</div>${['matchmaze','matchsudoku'].includes(p.id)?`<p><a class="text" href="#scoreboard/${p.id==='matchmaze'?'release_five':'serial16'}">First benchmark runs and settings →</a> · The design below also includes follow-up controls.</p>`:p.id==='forkcontrol'?`<p><a class="text" href="#robustness/fresh">Inspect the matched forks →</a> · The new runs cover the random site, archive and unchanged single-view control. A forced top-digit comparison remains open.</p>`:''}<p>${esc(p.why)}</p><div class="bodycols">
  <div><h4>Test design</h4><p>${esc(p.design)}</p></div><div><h4>Strongest control</h4><p>${esc(p.rival)}</p></div></div>
  <div class="callout"><b>Decision rule</b><p>${esc(p.decision)}</p></div><div class="spread flex">${chips(p.terms)}${linkStudy(p.study,'Motivating result')}</div></div></article>`).join('');
  if(id)document.getElementById('plan-'+id)?.scrollIntoView()
@@ -163,6 +163,7 @@ function search(){
  const fill=()=>{
  const q=box.value.toLowerCase().trim(), rows=[...sorted.map(s=>[s.guide.title+' · '+s.title,'Experiment · '+s.task+' · '+s.model+' · '+shortDate(s.date),indexText(s),'href="#study/'+s.id+'"']),
  ...D.official.groups.flatMap(g=>g.rows.map(r=>[r.name,'Official · '+g.dataset,r.rule+' '+r.training+' '+g.jobs.map(j=>j.id).join(' '),'href="#scoreboard/'+r.id+'"'])),
+ ...Object.entries(rbTabs).map(([k,name])=>[name+' · Robustness','Frozen comparisons · '+ROB.checked,rbSetup[k]+' '+ROB.jobs.filter(j=>j.group===(k==='natural'||k==='induced_unique'?'maze':k)).map(j=>j.id).join(' '),'href="#robustness/'+k+'"']),
  ...D.published.map(r=>[r.model+' · '+r.dataset+' · '+r.score,'Published · '+r.setting,paperIndex(r),'href="#papers/'+r.id+'"']),
  ...D.plans.map(p=>[p.title,'Future test',p.why+' '+p.rival,'href="#plan/'+p.id+'"']),
  ...D.terms.map(t=>[t.name,'Definition · '+t.category,t.summary+' '+t.body,'data-term="'+t.id+'"'])];
@@ -302,7 +303,7 @@ function runs(jobs){
 function jobs(){
  const t=D.totals;
  content.innerHTML=breadcrumb('main','Main results','Isambard')+intro('Compute ledger','Isambard runs','Internal campaign that began on 20 December. Snapshot taken '+timeLabel+'. Each job uses one GPU. Times come from Slurm. For active jobs the end time may be a reservation limit.',`<button class="quiet" id="jobsCsv">Export CSV ↓</button>`)+
- `<div class="callout" style="margin-bottom:18px"><b>Official evaluations · separate accounting</b><p>${D.official.jobs.length} benchmark jobs at the ${D.official.checked} UTC check. These are separate from the earlier campaign totals. <a class="text" href="#scoreboard">Benchmark scores and jobs →</a></p></div>
+ `${rbLink()}<div class="callout" style="margin-bottom:18px"><b>Official evaluations · separate accounting</b><p>${D.official.jobs.length} benchmark jobs at the ${D.official.checked} UTC check. These are separate from the earlier campaign totals. <a class="text" href="#scoreboard">Benchmark scores and jobs →</a></p></div>
  <div class="card pad">${kv({'Recorded jobs':t.job_count,'Completed':t.completed,'Active at snapshot':t.active.length,'Failed':t.failed.length,'Peak simultaneous':t.peak_running,'Elapsed GPU hours':val(t.elapsed_gpu_seconds/3600,2)})}</div>
  <div class="filter wide" style="margin-top:24px"><input id="jobquery" type="search" aria-label="Search jobs" placeholder="Job ID, experiment or state…"><select id="jobstate" aria-label="Run state">${options([['','All states'],...[...new Set(D.jobs.map(j=>j.state))].map(k=>[k,k])],'')}</select></div>
  <div id="runs" class="card"></div>
@@ -575,7 +576,7 @@ function scoreboard(id){
  const all=D.official.groups.slice().sort((a,b)=>Number(b.rows[0].exact!=null)-Number(a.rows[0].exact!=null));
  content.innerHTML=intro('Official test sets   /   '+D.official.checked+' UTC','Benchmark scoreboard','Our runs on the full public Maze-Hard and Sudoku-Extreme test files. Each method returns one grid per puzzle. Scores default to exact agreement with every cell in the stored answer.',`<a class="quiet" href="#papers">Published baselines →</a>`)+
  `<div class="scope"><div><strong>What can we compare?</strong> Rank methods within a table. Prior studies examined all 1,000 Maze-Hard mazes and a subset of Sudoku-Extreme. We fixed the new methods before scoring. These results describe performance on the public benchmarks. They cannot establish generalization to untouched puzzles.</div></div>
- ${benchmarkHighlights()}<div class="dual"><div class="callout"><h4>Depth and total steps</h4><p>Depth counts the longest chain of dependent solver updates. Total steps add up all attempts and branches, counting a shared prefix once. Five independent runs of 336 steps have depth 336 and cost 1,680 steps. EBR and TRM use different units.</p></div>
+ ${rbLink()}${benchmarkHighlights()}<div class="dual"><div class="callout"><h4>Depth and total steps</h4><p>Depth counts the longest chain of dependent solver updates. Total steps add up all attempts and branches, counting a shared prefix once. Five independent runs of 336 steps have depth 336 and cost 1,680 steps. EBR and TRM use different units.</p></div>
  <div class="callout"><h4>Execution time</h4><p>We synchronize a GH200 before and after each method and divide elapsed time by the number of puzzles. This measures batched throughput, including selection. The implementation executes Sudoku branches sequentially, so a shorter dependency chain can take as long as a deeper one. Loading, warm-up and grading are excluded. Lower milliseconds per puzzle is faster.</p></div></div>
  <p class="sub wide">The scoreboard is an offline snapshot. For the new Maze runs, switch the scoring rule to count any shortest route, or require the rest of the input grid to stay unchanged as well. Only full test sets receive a score. <a class="text" href="#papers">Compare the authors’ protocols →</a></p>
  <div class="sectionnav">${all.map(g=>`<button data-jump="board-${g.id}">${esc(g.title)} ↓</button>`).join('')}</div>
@@ -592,11 +593,163 @@ function scoreboard(id){
  }
 }
 
+const ROB=D.robust;
+const rbLabel={serial:'Serial · final',archive:'Serial · confidence',noop:'Unchanged children',uncertainty:'Uncertain blank',random:'Random blank',views:'Two ordinary views',hybrid:'Two views · uncertain',hybrid_random:'Two views · random',continued_full:'Learned reader',continued_mode:'Most frequent grid',continued_archive:'Minimum energy',continued_short:'Early reader',continued_gain:'Selective depth',two:'Two continued solvers',mixed:'Continued + original'};
+const rbRule={
+ serial:'Run one ordinary trajectory and return its last grid at round 26.',
+ archive:'Run exactly the same trajectory, saving the grid after every round. Pick the most confident of all 26 readings.',
+ noop:'At rounds 6, 10 and 14, copy the state twice and give each copy two ordinary rounds. Keep both duplicate readings. This spends the same work as a fork without suggesting a digit.',
+ uncertainty:'At rounds 6, 10 and 14, select the blank whose two most likely digits are closest in probability. Try one digit per child. Compare the three parents and six released children.',
+ random:'Use the identical clock and local top two digits, choosing the blank uniformly at random each time. This isolates the importance of choosing the site.',
+ views:'Use the original puzzle and an equivalent rearrangement. Take 13 rounds on each and choose among all 26 readings after undoing the rearrangement.',
+ hybrid:'Run both views to round 9. On each, make a pair of temporary guesses at its most uncertain blank. Select among both parents at 9 and all four children at 11.',
+ hybrid_random:'Keep the rearrangement, clock, ranking, and six candidates per decision. Choose a uniformly random blank independently in each view before trying its top two digits.'
+};
+const rbQuestions=[
+ ['uncertainty','archive','Can forks beat keeping every serial answer?'],
+ ['uncertainty','random','Does choosing the blank matter?'],
+ ['hybrid','views','Do forks add to two ordinary views?'],
+ ['hybrid','hybrid_random','Does location matter in both views?'],
+ ['continued_full','continued_mode','Can a trained reader beat a vote?'],
+ ['continued_full','continued_archive','Can it beat the solver’s energy score?']
+];
+const rbPrimaries=()=>rbQuestions.map(([a,b,q],i)=>{
+ const maze=i>3, g=maze?ROB.maze?.natural:ROB.fresh;
+ return {a,b,q,maze,g,c:g?.pairs.find(p=>p.a===a&&p.b===b&&p.status)}
+});
+function rbLink(){
+ const ready=rbPrimaries().filter(r=>r.c),positive=ready.filter(r=>r.c.status==='supported').length;
+ return `<a class="rbLink" href="#robustness"><div><div class="kicker">Robustness · ${shortDate(ROB.checked)}</div><strong>Which gains hold up on new puzzles?</strong><p>16,384 Sudoku puzzles and 3,072 new mazes, plus 1,024 matched variants. ${ready.length?positive+' of '+ready.length+' verified comparisons meet the preset rule.':'Six comparisons fixed before evaluation.'}</p></div><b>Inspect tests →</b></a>`
+}
+const rbCI=c=>!c||c[0]==null?'No estimate':'['+signed(c[0])+', '+signed(c[1])+']';
+const rbRow=(g,id)=>g.groups?g.groups[id]:named(g,id);
+const rbState=c=>c?({supported:'Supported',unresolved:'Inconclusive',reversed:'Reversed'}[c.status]):'Awaiting checks';
+function rbForest(){
+ const arms=rbPrimaries();
+ const span=Math.max(1,...arms.flatMap(({c})=>c?[c.delta_pp,...c.ci_adjusted_pp].map(Math.abs):[]));
+ const limit=Math.ceil(span*2)/2, pos=x=>50+48*x/limit;
+ return `<div class="card rbForest"><div class="rbLine rbKey"><span>Tested method vs baseline</span><span class="rbTicks"><i>−${limit} pp</i><i>0</i><i>+${limit} pp</i></span><span>Change · 99.17% interval</span></div>${arms.map(({a,b,maze,q,c,g},i)=>{
+ const metric=maze?'strict':'exact',ci=c?.ci_adjusted_pp;
+ return `<details class="rbArm"><summary class="rbLine"><span><small>${maze?'Maze · strict':'Sudoku · exact'} &nbsp; / &nbsp; 0${i+1}</small><strong>${q}</strong><span>${rbLabel[a]} vs ${rbLabel[b]}</span></span>
+ <span class="rbTrack" aria-hidden="true">${c?`${ci[0]==null?'':`<i style="left:${pos(ci[0])}%;width:${pos(ci[1])-pos(ci[0])}%"></i>`}<b style="left:${pos(c.delta_pp)}%"></b>`:''}</span>
+ <span>${c?`<strong>${signed(c.delta_pp)} pp</strong><span>${rbCI(ci)}</span>`:''}<small class="rb-${c?.status||'wait'}">${rbState(c)} &nbsp; ⌄</small></span></summary>
+ <div class="rbMore">${c?`<p>${rbLabel[b]} solved <b>${pct(rbRow(g,b)[metric])}</b>. ${rbLabel[a]} solved <b>${pct(rbRow(g,a)[metric])}</b>. We gained ${num(c.gains)} and lost ${num(c.losses)} decisions across ${num(c.trials??g.n*2)} matched evaluations.</p>
+ <p>${maze?'Fits 17 and 53':c.by_fit_pp.length>1?'Three matched draws':'Fixed model'} · ${c.by_fit_pp.map(signed).join(' / ')} pp. ${maze?'Both fits share the same layouts.':'24 and 23 clues · '+c.by_stratum_pp.map(signed).join(' / ')+' pp.'}</p>`:''}
+ ${c&&!maze?`<p>The chance of generating at least one correct grid changed by ${signed(c.availability_pp)} pp. The share of decisions where a correct grid was generated but overlooked changed by ${signed(c.availability_pp-c.delta_pp)} pp.</p>`:''}
+ <p>${maze?i===4?'The vote counts identical complete grids. The trained reader can use the input, predicted grid, reading time and energy.':'Minimum energy ranks the same 24 grids using EBR’s own score. A positive result establishes the value of the complete trained selection procedure.':i%2===1?'Both sides spend the same 26 rounds, use the same parent readings and try two local digit choices. Only the rule for picking the blank changes.':'This tests the complete policy at equal total rounds. Depth and the number of candidate grids both change.'}</p>
+ <a href="#robustness/${maze?'natural':'fresh'}" class="text">See the methods and per-puzzle costs →</a></div></details>`}).join('')}</div>`
+}
+function rbBands(){
+ const sub=ROB.subgroups;
+ const groups=(arr)=>`<div class="scroll"><table><thead><tr><th>Rating</th><th>Puzzles</th><th>Serial 26</th><th>Two views</th><th>Two views + forks</th><th>Change vs views</th><th>Simultaneous limits</th></tr></thead><tbody>${arr.map(g=>{
+ const c=g.comparisons[1];return `<tr><td>${esc(g.label)}</td><td>${num(g.n)}</td>${['serial26','views','hybrid'].map(k=>`<td>${pct(named(g,k).exact)}</td>`).join('')}<td><b>${signed(c.delta)} pp</b></td><td>${rbCI([c.low,c.high])}</td></tr>`}).join('')}</tbody></table></div>`;
+ return `<section class="card pad rbBlock" id="rb-bands"><div class="kicker">Retrospective · original 422,786 test results</div><h2>Does the Sudoku gain come from a single rating band?</h2>
+ <p>We split the earlier Sudoku-Extreme results by the dataset’s numeric rating, keeping equal ratings together. All three methods use the same TRM-MLP checkpoint and 26 rounds. The difference measures the extra percentage of exact boards solved by two views with forks over two ordinary views.</p>
+ ${groups(sub.groups)}
+ <p>All four bands show a gain. It is smallest in the lowest band, where serial TRM already solves 98.85%. The highest-rated boards were easier for this model than the middle bands. Puzzle sources also differ across bands.</p>
+ <details><summary>Check within the two largest common sources</summary><p>These are the two collections with at least 25,000 boards in each of the upper three bands. These boards are already counted above.</p>
+ ${[...new Set(sub.sensitivity.map(g=>g.source))].map(src=>`<h4>${esc(src)}</h4>${groups(sub.sensitivity.filter(g=>g.source===src))}`).join('')}</details>
+ <p class="sub">${esc(sub.uncertainty)} Every public puzzle has a distinct clue mask. Four rows share a solution with another board after renaming digits. Other related puzzles could still narrow the intervals. ${href('experiments/robustness/evidence/subgroups.json','All 30 comparisons')}</p></section>`
+}
+
+const rbTabs={fresh:'Sudoku · new',natural:'Maze · new',induced_unique:'Maze · altered',official:'Sudoku · public subset'};
+const rbSetup={
+ fresh:'We generated 65,536 puzzles and independently checked each has a unique answer. From each clue count (24 or 23), we kept the 8,192 with most blanks remaining after filling obvious single choices. We broke ties by solver search effort and then puzzle hash. All 16,384 stall with at least 42 blanks left. This is a deliberately difficult sample for that procedure.',
+ official:'These 32,768 puzzles were included in the original Sudoku-Extreme scoreboard. Sort all 422,786 rows by rating and sample 8,192 from each quarter of the ordered list. Here equal ratings can fall in different quarters. We use new random draws to check the controls on familiar data. Only the full official split belongs on the scoreboard.',
+ natural:'We drew 3,072 new layouts with the Maze-Hard generator. All have multiple shortest routes. The main score accepts any shortest route and requires the rest of the input grid to stay unchanged. Exact match instead requires every cell to agree with one reference route, so another correct path can fail that test.',
+ induced_unique:'Starting from the first 1,024 new mazes, we blocked alternatives until only one shortest route remained. The start, goal and shortest distance stay fixed. We added 7–50 walls per maze, about 24 on average. Changes can come from the altered layout as well as removal of ties. The random starts are paired to the originals.'
+};
+function rbDesign(key){
+ const maze=key==='natural'||key==='induced_unique';
+ return `<h2>${maze?'Maze-Hard generator':'Sudoku'} · ${{natural:'3,072 new layouts',induced_unique:'1,024 single-route variants',fresh:'16,384 new boards',official:'32,768 previously scored boards'}[key]}</h2><p>${esc(rbSetup[key])}</p>
+ <div class="dual"><div><h4>Model and training</h4>${maze?`<p>The public Energy-Based Reasoner (EBR) trained for 50,000 updates on 1,000 mazes. We continued it for 12,000 updates on 32,768 extra mazes. A separate reader learned to score its grids in 9,600 updates on 16,384 other mazes. We average two solver and reader fits, seeds 17 and 53, each returning one answer per maze.</p>`:`<p>All methods use the frozen gaoxin492 reproduction of the Tiny Recursive Model (TRM-MLP), step 16,275. Its Sudoku-Extreme configuration uses a global batch of 4,608. Precise training membership and weight averaging are unverified. No model was trained for these tests. A success matches all 81 digits, including clues.</p>`}</div>
+ <div><h4>What changes?</h4>${maze?`<p>Each solver makes eight attempts. Save the predicted grid at steps 42, 84 and 168. Give the same 24 grids to three selectors. One votes for the most frequent full grid, one takes the lowest energy and one uses a trained reader. We verify identical grids and energies before scoring. The shorter policies change the search itself.</p>`:`<p>A fork copies the current state twice. Each child tries one of the two most likely digits for one round, then gets the original input back for another round. The parent stays unchanged. We choose a complete board by averaging each original blank’s highest token probability. No answer checker or cross-branch message is used.</p>`}</div></div>
+ ${maze?`<p class="sub">We excluded 291,864 previous wall patterns and their rotations and reflections. Strict scoring uses the original puzzle and an independent path check after inference. <a class="text" href="#scoreboard/continued_full">See the public benchmark →</a></p>`:`<p class="sub">A second view permutes digits, rows and columns within Sudoku’s allowed symmetries and can transpose the board. It uses task knowledge. Matched methods share the transformation. Random policies report the mean of three deployments, each allowed one answer. A round runs the shared two-layer module 21 times. Every method spends 546 module calls. <a class="text" href="#scoreboard/hybrid">See the public benchmark →</a></p>`}
+ ${chips(maze?['maze','ebr','reader','strict','exact','pp']:['trm','exact','pp'])}`
+}
+const rbMazeRules={
+ continued_full:'Use the trained reader to rank the full archive. For a repeated grid keep its lowest-energy occurrence.',
+ continued_mode:'Count identical grids. Break ties using average confidence on open cells, then use the fixed order.',
+ continued_archive:'Choose the grid with lowest EBR energy across all attempts and reading depths.',
+ continued_short:'At 42 steps let the trained reader choose among all eight attempts.',
+ continued_gain:'Use the predicted benefit of another 126 steps to continue five of every 16 mazes. The other 11 stop at 42. The longest dependency chain is 168. Counts of steps and grids are averages.',
+ mixed:'Make four attempts with the continued solver and four with the original release. The reader chooses among the eight grids at step 42.',
+ two:'Make four attempts with each of the two continued solvers. The reader chooses among the eight grids at step 42.'
+};
+function rbTable(key,g,metric){
+ const maze=!g.groups, rows=(maze?g.rows:Object.values(g.groups)).slice().sort((x,y)=>y[metric]-x[metric]);
+ const pairs=g.pairs.filter(p=>p.metric===metric);
+ const cost=(x)=>Number.isInteger(x)?num(x):val(x,2);
+ return `<div class="spread rbTitle"><h3>${maze?'Route selection':'Exact answers'} · ranked by ${metric==='strict'?'strict success':'exact match'}</h3>
+ <button class="text" id="rbSave">Export methods ↓</button></div>
+ <p class="sub">Select a row for its rule and individual runs. Depth is the longest dependent chain. Work adds steps across branches. Time is synchronized GH200 wall time per puzzle at batch ${maze?16:64}, including selection. Branches run sequentially in this implementation. ${maze?'Selective depth shows maximum depth and mean work.':'Available counts a correct board anywhere among the candidates, even when selection missed it.'}</p>
+ <div class="scroll"><table class="rbTable"><thead><tr><th>Method</th>${maze?'<th>Strict</th><th>Exact</th>':'<th>Exact</th><th>Available</th>'}<th>Grids</th><th>Depth</th><th>Work</th><th>ms / puzzle</th></tr></thead><tbody>
+ ${rows.map((r,i)=>{
+ const draws=maze?r.by_seed:g.rows.filter(d=>d.group===r.id);
+ return `<tr class="pick" data-rb="${r.id}"><td><button class="text" aria-expanded="false" aria-controls="rb-info-${i}">${rbLabel[r.id]} ⌄</button></td><td>${pct(maze?r.strict:r.exact)}</td><td>${pct(maze?r.exact:r.available_pct)}</td><td>${num(r.mean_candidates??r.candidates)}</td><td>${num(r.depth)}</td><td>${cost(r.total_steps)}</td><td>${val(r.ms)}</td></tr>
+ <tr id="rb-info-${i}" hidden><td colspan="7"><b>${esc((maze?rbMazeRules:rbRule)[r.id])}</b>
+ <p>Peak extra GPU memory during a timed call · ${val((maze?r.peak_bytes:Math.max(...draws.map(d=>d.peak_bytes)))/1048576,1)} MiB. This excludes already resident weights and buffers.</p>
+ <p>${maze?num(r.counts[metric])+' / '+num(r.total)+' correct across two fits.':num(r.successes)+' / '+num(r.scanned)+' correct decisions. The method had the answer but chose another grid '+num(r.available_total-r.successes)+' times.'}</p>
+ <p>${draws.map((d,k)=>`${maze?'Fit '+d.seed:draws.length>1?'Draw '+(k+1):'Fixed'} · ${pct(d[metric])} · ${val(d.ms)} ms`).join('<br>')}</p>
+ ${maze?'':`<p>${key==='fresh'?'24 / 23 clues':'Rating ranks Q1 to Q4'} · ${r.by_stratum_pct.map(pct).join(' / ')}</p>`}</td></tr>`}).join('')}</tbody></table></div>
+ ${maze?`<p class="sub">For the three full-depth selectors, at least one of the 24 grids was correct on ${pct(g.available_pct[metric])} of decisions by this metric. That is the most a perfect selector could recover from those grids.</p>`:''}
+ <div id="rb-time" class="officialPlot"></div>${maze?'<div id="rb-work" class="officialPlot"></div>':'<p class="sub">Total work is constant at 26 rounds for every row, so only execution time varies on the cost axis.</p>'}
+ <h3 class="wide">Paired comparisons</h3><p class="sub">Every difference subtracts the named baseline on the same puzzles. Gains and losses count decisions across all matched draws or fits. Intervals marked * use the stricter six-test threshold. Other intervals describe individual comparisons at 95%. A constant batch difference gives no interval.</p>
+ <div class="scroll"><table class="rbTable"><thead><tr><th>Tested method</th><th>Baseline</th><th>Gains / losses</th><th>Change in pp</th><th>Interval</th><th>${maze?'Fits 17 / 53':'Draws'} · pp</th></tr></thead><tbody>
+ ${pairs.map(c=>`<tr><td>${rbLabel[c.a]}</td><td>${rbLabel[c.b]}</td><td>${num(c.gains)} / ${num(c.losses)}</td><td><b>${signed(c.delta_pp)}</b></td><td>${rbCI(c.ci_adjusted_pp||c.ci95_pp)}${c.status?' *':''}</td><td>${c.by_fit_pp.map(signed).join(' / ')}</td></tr>`).join('')}</tbody></table></div>
+ ${key==='induced_unique'?`<details><summary>How much did the advantage change on the same mazes?</summary><p>Subtract each original paired gap from the gap after closing routes. A positive number favors the tested method more after the change. Both readings use the same 1,024 layout pairs.</p>${pairs.map(c=>`<p>${rbLabel[c.a]} vs ${rbLabel[c.b]} · ${signed(c.paired_shift.delta_pp)} pp ${rbCI(c.paired_shift.ci95_pp)}</p>`).join('')}</details>`:''}
+ ${key==='official'?`<p>After shuffling rows, ${num(g.changed.serial)} serial decisions and ${num(g.changed.uncertainty)} single-view fork decisions changed correctness relative to the earlier full-split run.</p>`:''}
+ ${(g.warnings||[]).map(w=>`<p class="sub">${esc(w)}</p>`).join('')}`
+}
+
+function rbSummary(){
+ const ready=rbPrimaries().filter(x=>x.c);
+ return ready.length===6?`<p>${ready.filter(x=>x.c.status==='supported').length} of six comparisons meet the rule. A gain establishes better performance under the stated conditions. None of these methods teaches two branches to exchange information.</p>`:`<p>${ready.length} of six comparisons have verified outcomes. Results appear after we check the job receipts and independently rescore the saved answers. This file is a snapshot.</p>`
+}
+function robustness(id){
+ const key=Object.hasOwn(rbTabs,id)?id:'fresh',maze=key==='natural'||key==='induced_unique';
+ const g=maze?ROB.maze?.[key]:ROB[key],metric=maze&&location.hash.split('/')[2]!=='exact'?'strict':'exact';
+ const jobs=ROB.jobs.filter(j=>j.group===(maze?'maze':key));
+ content.innerHTML=intro('Replication checks   /   '+ROB.checked+' UTC','Which gains survive tougher tests?','We froze the models, six comparisons and the decision rule before running on new puzzles. The public benchmark stays separate.',`<a class="quiet" href="#scoreboard">Benchmark scores →</a>`)+
+ `<div class="scope"><div><strong>What counts as a gain?</strong> On Sudoku we count exact boards. On Maze we count shortest routes that leave the rest of the grid intact. Each change subtracts the named baseline in percentage points (pp). We require the whole adjusted interval and each repeat’s estimate to be above zero. ${rbSummary()}</div></div>
+ ${rbForest()}
+ <details class="primer"><summary>Why use 99.17% intervals, and what do they tell us?</summary><p>We set a 5% error budget across six comparisons. Dividing by six gives an individual two-sided confidence level of 99.1667%. We estimate the bounds by resampling 50,000 times. These bootstrap intervals approximate uncertainty from which puzzles were drawn. An interval entirely below zero reverses the comparison. If it includes zero, we leave the claim open.</p>
+ <p>Each draw keeps both methods on the same puzzles and keeps repeat runs together. We sample whole batches of 64 Sudoku puzzles within each clue group and 16 Maze layouts across both fits. This matters when a batch shares a quota for extra steps. Different draws using one set of model weights do not count as additional training runs.</p>
+ <p>The analysis applies to these checkpoints and generators. For Sudoku we excluded prior IDs and checked known boards and solutions after renaming digits, including all 422,786 public puzzles. A second implementation recovered the same stress sample in the same order. Geometric equivalents and the checkpoint’s complete training history remain unverified.</p>${href('experiments/robustness/PLAN.md','Frozen protocol')}</details>
+ <section class="card pad rbBlock" id="rb-methods"><div class="kicker">Methods and measurements</div>
+ <div class="rbTabs">${Object.entries(rbTabs).map(([k,v])=>`<a href="#robustness/${k}" ${key===k?'aria-current="true"':''}>${v}</a>`).join('')}</div>
+ ${rbDesign(key)}${maze&&g?`<div class="rbTabs"><a href="#robustness/${key}" ${metric==='strict'?'aria-current="true"':''}>Strict shortest route</a><a href="#robustness/${key}/exact" ${metric==='exact'?'aria-current="true"':''}>Exact reference match</a></div>`:''}
+ ${g?rbTable(key,g,metric):`<div class="callout"><b>Awaiting verified measurements</b><p>${jobs.map(j=>j.id+' · '+esc(j.state.toLowerCase())).join(' &nbsp; / &nbsp; ')}</p></div>
+ <details><summary>See all planned methods</summary>${Object.entries(maze?rbMazeRules:rbRule).map(([k,v])=>`<p><b>${rbLabel[k]}</b> &nbsp; ${esc(v)}</p>`).join('')}</details>`}</section>
+ ${rbBands()}
+ <section class="card pad rbBlock" id="rb-jobs"><div class="spread"><h2>Isambard evaluation record</h2>${href('experiments/robustness/PLAN.md','Study design')}</div>
+ <p>One GH200 per job, four hours maximum. We used ${val(ROB.jobs.reduce((s,j)=>s+j.elapsed,0)/3600,3)} GPU-hours by this check. Active reservations have at most ${val(ROB.jobs.filter(j=>['PENDING','RUNNING'].includes(j.state)).reduce((s,j)=>s+j.limit*60-j.elapsed,0)/3600,3)} hours left in total. The five jobs are separate from the benchmark and earlier training accounts. Recorded ${ROB.checked} UTC. The three public Sudoku partitions contribute one result together.</p>
+ <div class="scroll"><table><thead><tr><th>Job</th><th>Evaluation</th><th>Status</th><th>Start</th><th>Elapsed</th></tr></thead><tbody>
+ ${ROB.jobs.map(j=>`<tr><td>${j.id}</td><td>${rbTabs[j.group==='maze'?'natural':j.group]}</td><td>${esc(j.state)}</td><td>${esc(j.start.replace('T',' '))}</td><td>${val(j.elapsed/60,1)} min</td></tr>`).join('')}</tbody></table></div>
+ <details><summary>Evidence, code and checksums</summary>${ROB.sources.map(p=>`<p>${href(p,p.split('/').slice(2).join('/'))} <code>${esc(D.hashes[p])}</code></p>`).join('')}</details></section>`;
+ for(const row of $$('[data-rb]'))row.onclick=()=>{const btn=row.querySelector('button'),detail=row.nextElementSibling;detail.hidden=!detail.hidden;btn.setAttribute('aria-expanded',String(!detail.hidden))};
+ if(g){
+  const rows=(maze?g.rows:Object.values(g.groups)).map(r=>({...r,name:rbLabel[r.id]}));
+  const spec={id:key,metric,rows,replication:true,primary:[maze?'continued_full':'hybrid']};
+  timingChart(spec,$('#rb-time'));
+  if(maze)timingChart(spec,$('#rb-work'),false,'total_steps');
+  $('#rb-methods').onclick=e=>{
+   const name=e.target.closest('[data-rb-inspect]')?.dataset.rbInspect;
+   if(!name)return;
+   const node=$('[data-rb="'+name+'"]');
+   if(node.nextElementSibling.hidden)node.click();
+   node.scrollIntoView({block:'center'})
+  }
+ }
+ if(g)$('#rbSave').onclick=()=>csv('replication-'+key,(maze?g.rows:Object.values(g.groups)).map(r=>({sample:key,method:rbLabel[r.id],rule:(maze?rbMazeRules:rbRule)[r.id],n:g.n,exact_pct:r.exact,strict_pct:r.strict,available_pct:r.available_pct,grids:r.mean_candidates??r.candidates,depth:r.depth,steps:r.total_steps,ms:r.ms,batch:maze?16:64,jobs:jobs.map(j=>j.id).join(' ')})));
+ if(id)document.getElementById('rb-'+(['bands','jobs'].includes(id)?id:'methods')).scrollIntoView()
+}
+
 function render(){
  modal.close();chartResize?.disconnect();
  const [route,id,section,ref]=location.hash.slice(1).split('/');
- const routes={main:home,log,study,reference,plan,jobs,papers,scoreboard};
- const page=Object.hasOwn(routes,route)?route:'main',tab=page==='study'?'log':page;
+ const routes={main:home,log,study,reference,plan,jobs,papers,scoreboard,robustness};
+ const page=Object.hasOwn(routes,route)?route:'main',tab=page==='study'?'log':page==='robustness'?'scoreboard':page;
  $$('nav a').forEach(n=>{const active=n.hash==='#'+tab;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
  window.scrollTo(0,0);routes[page](id);
  if(page==='study'&&S[id]&&section){
@@ -710,29 +863,30 @@ function failureBreakdown(s){
 }
 
 
-function timingChart(s,mount=$('#timing'),official=false){
- const ID=official?'time-'+s.id:'timeread';
+function timingChart(s,mount=$('#timing'),official=false,cost='ms'){
+ const rb=!!s.replication,work=cost==='total_steps';
+ const ID=rb?'rb-axis-'+cost:official?'time-'+s.id:'timeread';
  const rows=s.rows.filter(r=>Number.isFinite(r.ms)&&Number.isFinite(r[s.metric]));
  if(rows.length<2)return;
- const x=rows.map(r=>r.ms),y=rows.map(r=>r[s.metric]);
+ const x=rows.map(r=>r[cost]),y=rows.map(r=>r[s.metric]);
  const x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y);
  const pos=(v,min,max)=>5+90*(v-min)/(max-min||1);
- const point=(r,i)=>`<button class="point" data-point="${i}" style="left:${pos(x[i],x0,x1)}%;bottom:${pos(y[i],y0,y1)}%" title="${esc(r.name)} · ${val(r.ms,2)} ms · ${pct(r[s.metric])}" aria-label="${esc(r.name)}">${i+1}</button>`;
+ const point=(r,i)=>`<button class="point" data-point="${i}" style="left:${pos(x[i],x0,x1)}%;bottom:${pos(y[i],y0,y1)}%" title="${esc(r.name)} · ${work?num(r.total_steps)+' steps':val(r.ms,2)+' ms'} · ${pct(r[s.metric])}" aria-label="${esc(r.name)}">${i+1}</button>`;
  const ref=rows.findIndex(r=>r.id===s.primary[0]);
- mount.innerHTML=`<details class="panel"><summary>Accuracy and runtime · ${measures[s.metric]}</summary><div class="pad"><p>Higher points solve more puzzles. Points toward the left are faster. Select a method from the chart or its key.</p>
+ mount.innerHTML=`<details class="panel"><summary>Accuracy and ${work?'total work':'runtime'} · ${measures[s.metric]}</summary><div class="pad"><p>Higher points solve more puzzles. Points toward the left ${work?'use fewer solver steps':'are faster'}. Select a method from the chart or its key.</p>
  <div class="trade"><div>
  <div class="sub">${measures[s.metric]} ↑</div>
  <div class="plane">${[0,.25,.5,.75,1].map(f=>`<span class="gridline" style="bottom:${5+90*f}%"><span>${val(y0+(y1-y0)*f,2)}%</span></span>`).join('')}
  ${[0,.5,1].map(f=>`<span class="axislabel" style="left:${5+90*f}%">${val(x0+f*(x1-x0),2)}</span>`).join('')}
  ${rows.map(point).join('')}</div>
- <div class="sub right">Milliseconds per puzzle →</div></div>
+ <div class="sub right">${work?'Total steps per puzzle':'Milliseconds per puzzle'} →</div></div>
  <div class="key">${rows.map((r,i)=>`<button data-point="${i}"><b>${i+1}</b> ${esc(r.name)}</button>`).join('')}</div></div>
  <div class="readout" id="${ID}" aria-live="polite"></div><p class="sub gap">Only methods with comparable end-to-end measurements appear here. The axes zoom in on observed values. Some points overlap. Small timing differences may reflect run-to-run variation.</p></div></details>`;
  const pick=i=>{
   const r=rows[i];
   mount.querySelectorAll('[data-point]').forEach(n=>{const on=+n.dataset.point===i;n.classList.toggle('chosen',on);n.setAttribute('aria-pressed',String(on))});
-  const link=official?'#scoreboard/'+r.id+'/'+s.metric+'/'+ledgers[s.id].reference:'#study/'+s.id+'/row/'+r.id;
-  document.getElementById(ID).innerHTML=`<b>${esc(r.name)}</b> <span>${pct(r[s.metric])} · ${val(r.ms,3)} ms per puzzle</span><a class="text" href="${link}">Inspect method ↑</a>`
+  const link=rb?'#robustness/'+s.id+'/'+s.metric:official?'#scoreboard/'+r.id+'/'+s.metric+'/'+ledgers[s.id].reference:'#study/'+s.id+'/row/'+r.id;
+  document.getElementById(ID).innerHTML=`<b>${esc(r.name)}</b> <span>${pct(r[s.metric])} · ${val(r.ms,3)} ms per puzzle${rb?' · '+num(r.total_steps)+' steps':''}</span>${rb?'<button class="text" data-rb-inspect="'+r.id+'">Inspect method ↑</button>':'<a class="text" href="'+link+'">Inspect method ↑</a>'}`
  };
  mount.querySelectorAll('[data-point]').forEach(n=>n.onclick=()=>pick(+n.dataset.point));pick(Math.max(ref,0))
 }

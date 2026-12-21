@@ -1,0 +1,24 @@
+{
+  "order": "cc30758875e07ec9f28657d84d5914a501ee5885c6af6ec93eb09c3761ee2d3d",
+  "selected": 16384,
+  "certified": 65536,
+  "official": "a2fd52aea23d331d5b4ee723c856236e838a9fb9a70e66f4e0e0cf26c338c6a8",
+  "public": {
+    "digit_canonical_question": {
+      "unique": 422786,
+      "max_group": 1,
+      "rows_in_repeats": 0
+    },
+    "digit_canonical_answer": {
+      "unique": 422784,
+      "max_group": 2,
+      "rows_in_repeats": 4
+    },
+    "clue_mask": {
+      "unique": 422786,
+      "max_group": 1,
+      "rows_in_repeats": 0
+    }
+  },
+  "audit": "4949f0c5cfd4fb971559e415d4cc9cee516a98fb770ae91696233f523ae0e307"
+}
