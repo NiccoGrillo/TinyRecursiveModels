@@ -1,17 +1,16 @@
 {
   "total": {
-    "job_count": 34,
-    "completed": 29,
+    "job_count": 35,
+    "completed": 31,
     "active": [
       "9727266",
       "9727633",
       "9728736",
-      "9731348",
-      "9732044"
+      "9731348"
     ],
     "failed": [],
-    "elapsed_gpu_seconds": 149536,
-    "open_reservation_seconds": 66000,
+    "elapsed_gpu_seconds": 158453,
+    "open_reservation_seconds": 55225,
     "peak_running": 5
   },
   "groups": {
@@ -70,8 +69,8 @@
         "9731348"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 38566,
-      "open_reservation_seconds": 62409,
+      "elapsed_gpu_seconds": 45750,
+      "open_reservation_seconds": 55225,
       "peak_running": 4
     },
     "family_transfer/evidence": {
@@ -111,14 +110,12 @@
       "peak_running": 1
     },
     "revision_budget/evidence": {
-      "job_count": 1,
-      "completed": 0,
-      "active": [
-        "9732044"
-      ],
+      "job_count": 2,
+      "completed": 2,
+      "active": [],
       "failed": [],
-      "elapsed_gpu_seconds": 9,
-      "open_reservation_seconds": 3591,
+      "elapsed_gpu_seconds": 1742,
+      "open_reservation_seconds": 0,
       "peak_running": 1
     }
   },
