@@ -439,7 +439,7 @@ def plans():
              rival="Match private editing, marginal pooling and ordinary additional reasoning by cost. Check whether real donors improve on equally trained controls.",
              decision="Count new correct grids when none were available. Also report returned successes and losses. A gain in choosing an old answer cannot establish revision.",
              terms=["editor","rescue","reader","maze"]),
-        dict(id="c4", priority="Draft", study="budget",
+        dict(id="c4", priority="One-seed screen", study="budget",
              title="C4 · Learn which other attempt is worth following",
              why="On the enriched development set the first four-history model matched its own guidance-disabled result. The new design asks what would have happened if the same worker had received different advice.",
              design="Begin with one seed. Replay six actions for each worker from a fixed state under identical continuation noise. Recombine the resulting 24 endings into 1,296 possible panels. Learn to predict a change in returned success relative to using the worker’s own history.",

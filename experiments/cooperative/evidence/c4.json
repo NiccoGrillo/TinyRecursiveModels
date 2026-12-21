@@ -1,0 +1,486 @@
+{
+  "checked": "2026-12-21 22:17:59",
+  "jobs": [
+    {
+      "id": "9790543",
+      "version": "w1",
+      "prior": "none",
+      "state": "RUNNING",
+      "seed": 17,
+      "seconds": 142,
+      "minutes": 240,
+      "start": "2026-12-21T22:15:37",
+      "exit": "0:0",
+      "end": null,
+      "code": "83c40e08a3130037bd8e665459a9ffda81156377aa1b41651ca77b5e8a2943a8",
+      "layouts": {
+        "train": 2048,
+        "failed": 280,
+        "mixed": 280,
+        "natural": 256
+      },
+      "parameters": 69514,
+      "audit": {
+        "native": true,
+        "replay": true,
+        "private": true,
+        "precast_delta": 0.08543269336223602,
+        "donor_changed_positions": 1154,
+        "terminal_grads": {
+          "output": 0.18180905282497406,
+          "writer": 0.056943584233522415,
+          "aligned": 0.01533552911132574,
+          "retrieval": 0.017612313851714134
+        },
+        "peak_bytes": 38110589952,
+        "preflight": {
+          "layouts": 8,
+          "varied_layouts": [
+            0,
+            0
+          ],
+          "varied_both": [
+            0,
+            0
+          ],
+          "oracle_success": [
+            16,
+            16
+          ],
+          "worker_status_varies": 2,
+          "worker_layouts": 2,
+          "mean_changed_cells": [
+            0,
+            71.96875,
+            71.84375,
+            71.9375,
+            71.9375,
+            71.96875
+          ],
+          "mean_rms": [
+            0,
+            0.0081810113042593,
+            0.008155019953846931,
+            0.008070511743426323,
+            0.008070058189332485,
+            0.008026250638067722
+          ],
+          "grid_diff_vs_off": [
+            0,
+            0.03125,
+            0.03125,
+            0.03125,
+            0.03125,
+            0.015625
+          ],
+          "cross_draw": {
+            "same": [
+              16,
+              16
+            ],
+            "fresh": [
+              16,
+              16
+            ],
+            "private": [
+              16,
+              16
+            ],
+            "off": [
+              16,
+              16
+            ]
+          }
+        },
+        "stages": true
+      },
+      "trace": [
+        {
+          "step": 1,
+          "seconds": 1.159,
+          "updates": 1,
+          "loss": 235.521728515625,
+          "nll": 94.78661346435547,
+          "grad": 1.915487289428711,
+          "successes": 12,
+          "workers": 16,
+          "allowed": 13,
+          "changed": 13,
+          "positions": 935,
+          "peak_bytes": 38110589952
+        },
+        {
+          "step": 10,
+          "seconds": 8.481,
+          "updates": 9,
+          "loss": 81.67976017793019,
+          "nll": 33.41082645787133,
+          "grad": 43.392247875945436,
+          "successes": 134,
+          "workers": 144,
+          "allowed": 133,
+          "changed": 133,
+          "positions": 9566,
+          "peak_bytes": 38110589952
+        },
+        {
+          "step": 25,
+          "seconds": 20.879,
+          "updates": 15,
+          "loss": 75.0365469376246,
+          "nll": 36.73432501554489,
+          "grad": 39.1730201584287,
+          "successes": 216,
+          "workers": 240,
+          "allowed": 204,
+          "changed": 204,
+          "positions": 14675,
+          "peak_bytes": 38110589952
+        },
+        {
+          "step": 50,
+          "seconds": 41.621,
+          "updates": 25,
+          "loss": 74.23042845010758,
+          "nll": 38.76893622040748,
+          "grad": 163.01255764529108,
+          "successes": 337,
+          "workers": 400,
+          "allowed": 349,
+          "changed": 349,
+          "positions": 25106,
+          "peak_bytes": 38110589952
+        }
+      ],
+      "probe": {
+        "seed": 17,
+        "split": "dev",
+        "file_start": 768,
+        "file_stop_exclusive": 896,
+        "layouts": 128,
+        "batch": 8,
+        "workers": 512,
+        "paired_panels": 256,
+        "solver_steps_per_layout": 1512,
+        "first_draw": 271700000,
+        "batch_stride": 100,
+        "offsets": {
+          "A": 0,
+          "B": 20,
+          "recipient": 40
+        },
+        "notes": [
+          "Panel names give protected set then visible history. Off disables both writes.",
+          "Sensitivity counts compare A with each other condition. Gains favor the other condition.",
+          "Repeat replays A. Permuted rotates all A histories. Joint permutation also rotates protected grids.",
+          "first_B and second_B substitute B at one call. Only second_B holds the first write fixed.",
+          "TV is total variation of the digit probabilities per cell. RMS covers all cast embedding components.",
+          "Matched contrasts favor same-set advice. Two panels per layout share recipient noise.",
+          "Exploratory development counts only."
+        ],
+        "donors": {
+          "changed_histories": 512,
+          "changed_grids": 46,
+          "layouts_changed_history": 128,
+          "layouts_changed_grid": 18
+        },
+        "sensitivity": {
+          "B": {
+            "changed_grids": 4,
+            "changed_layouts": 4,
+            "strict_A": 494,
+            "strict_other": 493,
+            "gains": 0,
+            "losses": 1,
+            "write_1_active_A": 36668,
+            "write_1_active_other": 36670,
+            "write_1_changed_cells": 20707,
+            "write_1_changed_support": 110,
+            "write_1_changed_workers": 512,
+            "write_1_changed_layouts": 128,
+            "write_1_rms_difference": 0.000025640713886027036,
+            "write_2_active_A": 36126,
+            "write_2_active_other": 36172,
+            "write_2_changed_cells": 29012,
+            "write_2_changed_support": 1342,
+            "write_2_changed_workers": 512,
+            "write_2_changed_layouts": 128,
+            "write_2_rms_difference": 0.000020350423153228826,
+            "step_18_mean_cell_tv": 0.000056380536989308894,
+            "step_18_changed_workers": 512,
+            "step_30_mean_cell_tv": 0.00006341972039081156,
+            "step_30_changed_workers": 512,
+            "step_42_mean_cell_tv": 0.00009782351844478399,
+            "step_42_changed_workers": 512
+          },
+          "off": {
+            "changed_grids": 5,
+            "changed_layouts": 4,
+            "strict_A": 494,
+            "strict_other": 493,
+            "gains": 1,
+            "losses": 2,
+            "write_1_active_A": 36668,
+            "write_1_active_other": 0,
+            "write_1_changed_cells": 36668,
+            "write_1_changed_support": 36668,
+            "write_1_changed_workers": 512,
+            "write_1_changed_layouts": 128,
+            "write_1_rms_difference": 0.00033441363234874865,
+            "write_2_active_A": 36126,
+            "write_2_active_other": 0,
+            "write_2_changed_cells": 36126,
+            "write_2_changed_support": 36126,
+            "write_2_changed_workers": 512,
+            "write_2_changed_layouts": 128,
+            "write_2_rms_difference": 0.00008521530219141647,
+            "step_18_mean_cell_tv": 0.000053784991905558854,
+            "step_18_changed_workers": 512,
+            "step_30_mean_cell_tv": 0.00005731529381591827,
+            "step_30_changed_workers": 512,
+            "step_42_mean_cell_tv": 0.0001114681945182383,
+            "step_42_changed_workers": 512
+          },
+          "repeat": {
+            "changed_grids": 0,
+            "changed_layouts": 0,
+            "strict_A": 494,
+            "strict_other": 494,
+            "gains": 0,
+            "losses": 0,
+            "write_1_active_A": 36668,
+            "write_1_active_other": 36668,
+            "write_1_changed_cells": 0,
+            "write_1_changed_support": 0,
+            "write_1_changed_workers": 0,
+            "write_1_changed_layouts": 0,
+            "write_1_rms_difference": 0,
+            "write_2_active_A": 36126,
+            "write_2_active_other": 36126,
+            "write_2_changed_cells": 0,
+            "write_2_changed_support": 0,
+            "write_2_changed_workers": 0,
+            "write_2_changed_layouts": 0,
+            "write_2_rms_difference": 0,
+            "step_18_mean_cell_tv": 0,
+            "step_18_changed_workers": 0,
+            "step_30_mean_cell_tv": 0,
+            "step_30_changed_workers": 0,
+            "step_42_mean_cell_tv": 0,
+            "step_42_changed_workers": 0
+          },
+          "permuted": {
+            "changed_grids": 4,
+            "changed_layouts": 4,
+            "strict_A": 494,
+            "strict_other": 496,
+            "gains": 3,
+            "losses": 1,
+            "write_1_active_A": 36668,
+            "write_1_active_other": 36667,
+            "write_1_changed_cells": 823,
+            "write_1_changed_support": 3,
+            "write_1_changed_workers": 244,
+            "write_1_changed_layouts": 119,
+            "write_1_rms_difference": 0.000004202321064920987,
+            "write_2_active_A": 36126,
+            "write_2_active_other": 36155,
+            "write_2_changed_cells": 11372,
+            "write_2_changed_support": 487,
+            "write_2_changed_workers": 328,
+            "write_2_changed_layouts": 127,
+            "write_2_rms_difference": 0.000011816281998959567,
+            "step_18_mean_cell_tv": 0.000018413738871458918,
+            "step_18_changed_workers": 198,
+            "step_30_mean_cell_tv": 0.00001402616635459708,
+            "step_30_changed_workers": 292,
+            "step_42_mean_cell_tv": 0.00003211563307559118,
+            "step_42_changed_workers": 292
+          },
+          "first_B": {
+            "changed_grids": 5,
+            "changed_layouts": 5,
+            "strict_A": 494,
+            "strict_other": 493,
+            "gains": 0,
+            "losses": 1,
+            "write_1_active_A": 36668,
+            "write_1_active_other": 36670,
+            "write_1_changed_cells": 20707,
+            "write_1_changed_support": 110,
+            "write_1_changed_workers": 512,
+            "write_1_changed_layouts": 128,
+            "write_1_rms_difference": 0.000025640713886027036,
+            "write_2_active_A": 36126,
+            "write_2_active_other": 36187,
+            "write_2_changed_cells": 28956,
+            "write_2_changed_support": 1329,
+            "write_2_changed_workers": 512,
+            "write_2_changed_layouts": 128,
+            "write_2_rms_difference": 0.000020260474796121503,
+            "step_18_mean_cell_tv": 0.000056380536989308894,
+            "step_18_changed_workers": 512,
+            "step_30_mean_cell_tv": 0.00006493959517683834,
+            "step_30_changed_workers": 512,
+            "step_42_mean_cell_tv": 0.00010353967809351161,
+            "step_42_changed_workers": 512
+          },
+          "second_B": {
+            "changed_grids": 1,
+            "changed_layouts": 1,
+            "strict_A": 494,
+            "strict_other": 495,
+            "gains": 1,
+            "losses": 0,
+            "write_1_active_A": 36668,
+            "write_1_active_other": 36668,
+            "write_1_changed_cells": 0,
+            "write_1_changed_support": 0,
+            "write_1_changed_workers": 0,
+            "write_1_changed_layouts": 0,
+            "write_1_rms_difference": 0,
+            "write_2_active_A": 36126,
+            "write_2_active_other": 36124,
+            "write_2_changed_cells": 16913,
+            "write_2_changed_support": 308,
+            "write_2_changed_workers": 512,
+            "write_2_changed_layouts": 128,
+            "write_2_rms_difference": 0.000010297733392332258,
+            "step_18_mean_cell_tv": 0,
+            "step_18_changed_workers": 0,
+            "step_30_mean_cell_tv": 0.0000074745225902006496,
+            "step_30_changed_workers": 512,
+            "step_42_mean_cell_tv": 0.000009553841664455831,
+            "step_42_changed_workers": 512
+          }
+        },
+        "panels": {
+          "AA": {
+            "protected_empty": 4,
+            "new_coverage": 4,
+            "rescues": 4,
+            "available": 128,
+            "selected": 128,
+            "recipient_chosen": 14
+          },
+          "AB": {
+            "protected_empty": 4,
+            "new_coverage": 4,
+            "rescues": 4,
+            "available": 128,
+            "selected": 128,
+            "recipient_chosen": 14
+          },
+          "BA": {
+            "protected_empty": 4,
+            "new_coverage": 4,
+            "rescues": 4,
+            "available": 128,
+            "selected": 128,
+            "recipient_chosen": 13
+          },
+          "BB": {
+            "protected_empty": 4,
+            "new_coverage": 4,
+            "rescues": 4,
+            "available": 128,
+            "selected": 128,
+            "recipient_chosen": 13
+          },
+          "Aoff": {
+            "protected_empty": 4,
+            "new_coverage": 4,
+            "rescues": 4,
+            "available": 128,
+            "selected": 128,
+            "recipient_chosen": 14
+          },
+          "Boff": {
+            "protected_empty": 4,
+            "new_coverage": 4,
+            "rescues": 4,
+            "available": 128,
+            "selected": 128,
+            "recipient_chosen": 13
+          },
+          "repeat": {
+            "protected_empty": 4,
+            "new_coverage": 4,
+            "rescues": 4,
+            "available": 128,
+            "selected": 128,
+            "recipient_chosen": 14,
+            "answers_changed_vs_AA": 0
+          },
+          "permuted": {
+            "protected_empty": 4,
+            "new_coverage": 4,
+            "rescues": 4,
+            "available": 128,
+            "selected": 128,
+            "recipient_chosen": 14,
+            "answers_changed_vs_AA": 0
+          },
+          "joint_permutation": {
+            "protected_empty": 4,
+            "new_coverage": 4,
+            "rescues": 4,
+            "available": 128,
+            "selected": 128,
+            "recipient_chosen": 14,
+            "answers_changed_vs_AA": 0
+          }
+        },
+        "matched_vs_crossed": {
+          "available": {
+            "matched": 256,
+            "baseline": 256,
+            "gains": 0,
+            "losses": 0,
+            "layouts_improved": 0,
+            "layouts_harmed": 0,
+            "delta_pp": 0
+          },
+          "selected": {
+            "matched": 256,
+            "baseline": 256,
+            "gains": 0,
+            "losses": 0,
+            "layouts_improved": 0,
+            "layouts_harmed": 0,
+            "delta_pp": 0
+          },
+          "choice_changes": 0,
+          "answer_changes": 0
+        },
+        "matched_vs_off": {
+          "available": {
+            "matched": 256,
+            "baseline": 256,
+            "gains": 0,
+            "losses": 0,
+            "layouts_improved": 0,
+            "layouts_harmed": 0,
+            "delta_pp": 0
+          },
+          "selected": {
+            "matched": 256,
+            "baseline": 256,
+            "gains": 0,
+            "losses": 0,
+            "layouts_improved": 0,
+            "layouts_harmed": 0,
+            "delta_pp": 0
+          },
+          "choice_changes": 0,
+          "answer_changes": 0
+        }
+      },
+      "collection": null,
+      "signal": null,
+      "progress": null,
+      "learning": null,
+      "done": null
+    }
+  ]
+}

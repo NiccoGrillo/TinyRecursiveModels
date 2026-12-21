@@ -1,5 +1,13 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · C4 implementation and C3 sensitivity
+
+[One seed on Isambard](../../experiments/cooperative/evidence/c4.json). Job 9790543 passed native forward replay, private isolation, post-cast donor sensitivity, terminal gradients and the full action collection preflight. The [frozen protocol](../../experiments/cooperative/C4_LOCK.md) uses the C3 seed 17 private solver as a fixed recipient. The writer trains for 3,200 updates before the routing head fits on paired outcomes. These are exploratory development measurements on generated Maze. The public standardized reader evaluation remains independent.
+
+The [C3 source probe](../../experiments/cooperative/c3_probe.py) replaced the advice by other attempts at the same puzzle with identical recipient noise. Both fields changed on all 512 workers, yet only four final grids changed. Even a consistent reordering changed four grids. Exact replay changed none. All 256 protected-panel decisions were already correct, so this sample cannot show whether advice improves selection. On the enriched development set the second C3 seed reached 103/128 rescues at update 1,500 in all three arms with or without guidance.
+
+The C3 evaluations depend on all three fits. The unstarted seed 53 evaluation 9789609 was released at zero cost for the four-hour C4 request. It must be restored with the original code and dependencies when the first slot opens. The [HTML notebook](../../experiments/cooperative/README.md) includes the trajectory probe and a separate C4 view.
+
 ## 21 December 2026 · Original-data readers and C4 design
 
 The [ten-checkpoint reader comparison](../../experiments/normalized/A3_RESULTS.md) is complete. Job 9787808 trained all nine readers in 798 seconds and job 9789165 evaluated five rules in 594 seconds. These two one-GPU allocations used 0.387 GPU hours. The [paired replay](../../experiments/normalized/evidence/opportunity.json) independently verifies the registered result. Exact reference rates were 89.00% for local patches, 88.53% for multiscale, 88.40% for counts, 86.63% for voting and 85.73% for minimum energy. Multiscale minus local was −0.467 points with 15 gains and 29 losses. Seed 17 alone favored multiscale. Analyze the three fits together. The early availability result motivates a timed step-42 reader comparison.

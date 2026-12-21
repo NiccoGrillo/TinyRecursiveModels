@@ -87,7 +87,48 @@ function c3dev(seed) {
  })).join('')}</tbody></table></div>
  <p>Natural counts correct selections on a fixed slice of 256 ordinary development mazes. Hard rescues count successes on another 128 where all four protected answers failed. Mixed losses count correct choices that became wrong on 128 layouts with both correct and incorrect originals. The diagnostic sets have been used before. All counts use strict success.</p></article>`
 }
-function cooperative(){
+function c4Probe(p){
+ if(!p)return '';
+ const m=p.matched_vs_crossed;
+ return `<details open><summary>Does C3 react to different advice for the same maze?</summary>
+ <p>We took the trained four-history model at seed 17 and ran it on ${p.layouts} development mazes. For each maze we generated two fresh sets of four histories, A and B. The recipients started from the same state and used the same future noise. Comparing with a repeat of A checks numerical reproducibility. Reordering A checks sensitivity to donor order.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Advice compared with A</th><th>First write differs</th><th>Second differs</th><th>Final grid differs</th><th>Strict gains / losses</th></tr></thead><tbody>
+ ${Object.entries({repeat:'Exact replay',permuted:'Reorder A',first_B:'B at first read',second_B:'B at second read',B:'B at both reads',off:'No writes'}).map(([k,name])=>{const s=p.sensitivity[k];return `<tr><th>${name}</th><td>${s.write_1_changed_workers}</td><td>${s.write_2_changed_workers}</td><td>${s.changed_grids}</td><td>+${s.gains} / −${s.losses}</td></tr>`}).join('')}</tbody></table></div>
+ <p>These are counts out of ${num(p.workers)} workers. A write differs if any actual input component changed after reduced-precision rounding. The last column credits the changed condition. The first read also changes what the worker sees at the second read.</p>
+ <p>We then held the four protected answers fixed and changed only which histories guided the workers. For each of the two protected sets, compare reading its own history with reading the other set’s history. Out of ${p.paired_panels} paired decisions the matching advice changed ${m.answer_changes} final answers, gaining ${m.selected.gains} strict solutions and losing ${m.selected.losses}. This checks whether advice helps with that particular set of protected answers. These are development diagnostics.</p></details>`
+}
+const c4names={router:'Learned choice',off:'No write',self:'Fixed private write',private:'Private choices',single:'One donor repeated',endpoint:'Final snapshots only',uniform:'Random action',scrambled:'Shuffle donor scores'};
+function c4Rows(part){
+ const s=C3.c4.jobs.at(-1).done.screen[part];
+ const r=s.replay;
+ return `<p>${s.layouts} different mazes × two continuations. Each row used the same four protected grids, recipient states, future noise and final reader. Strict success requires a shortest route with every other cell preserved. Available means at least one of the eight grids qualifies.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Condition</th><th>Returned</th><th>Available</th><th>Worker rate</th><th>Learned gains / losses</th><th>Difference</th><th>95% interval, pp</th></tr></thead><tbody>
+ ${Object.keys(c4names).map(k=>{const a=s.methods[k],c=s.contrasts[k]?.returned;return `<tr><th>${c4names[k]}</th><td>${num(a.returned.hits)} / ${num(a.returned.n)}</td><td>${num(a.available.hits)}</td><td>${pct(a.worker.pct)}</td><td>${c?'+'+c.gains+' / −'+c.losses:'—'}</td><td>${c?ppA(c.change_pp):'—'}</td><td>${c?.ci95_pp?c.ci95_pp.map(v=>val(v,2)).join(' to '):'—'}</td></tr>`}).join('')}</tbody></table></div>
+ <p>For each comparison the sign is learned choice minus the named method. We resampled layouts 50,000 times keeping the two draws together. Constant differences have no informative interval. Worker rate covers all four new attempts. Of ${s.layouts} mazes, ${r.varied_layouts[0]} had any difference in returned success across all 1,296 combinations on at least one draw. On ${r.varied_both[0]} there was a difference on both draws.</p>
+ <details><summary>How often did the worker choose a donor?</summary>
+ <p>Selections are made before future randomness, once per worker. The private control replaces all donors with the worker's own history. Single repeats the same donor in all four roles. Endpoint repeats each donor's last snapshot three times. These reuse the same learned weights. The shuffled control reassigns the four donor scores, including their associated action codes, leaving no-write and private scores untouched.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Condition</th><th>No write</th><th>Own history</th><th>Four other slots</th></tr></thead><tbody>
+ ${Object.entries(s.actions).map(([k,a])=>`<tr><th>${c4names[k]}</th><td>${a[0]}</td><td>${a[1]}</td><td>${a.slice(2).join(' · ')}</td></tr>`).join('')}</tbody></table></div></details>`
+}
+function c4Progress(){
+ const study=C3.c4;if(!study)return '';
+ const j=study.jobs.at(-1),v=j.trace||[],last=v.at(-1),d=j.done;
+ const max=Math.max(1,...v.map(x=>x.loss));
+ return `<section class="card nCard wide" id="c4"><div class="kicker">C4 · Generated Maze · seed 17 · ${esc(study.checked)} UTC</div>
+ <div class="nByline"><h2>Training a worker to choose its advice</h2>${v.length?'<button class="quiet" id="c4CSV">Writer training ↓</button>':''}</div>
+ <p>We freeze the solver learned by C3’s private arm at update 6,000. Only the new networks learn. The writer produces a temporary input change. The router predicts whether each change will improve the final choice. We keep the original four attempts and the existing energy-free reader. The solver uses additional generated mazes, outside the standardized benchmark.</p>
+ <div class="nSeeds"><article class="card nCard"><h3>1 · Learn the writes</h3><p>${num(last?.step||0)} / 3,200 updates. Each batch has four layouts, including two where all four donors failed. During this stage we assign the actions randomly. The curve tracks the training objective.</p>
+ ${v.length>1?`<svg width="100%" viewBox="0 0 300 68" role="img" aria-label="Writer objective by training update"><path stroke="#dce4df" d="M4 6H296 M4 60H296"/><polyline fill="none" stroke="#0b6d59" stroke-width="1.7" points="${v.map(p=>(4+292*p.step/3200)+','+(60-54*p.loss/max)).join(' ')}"/></svg><p class="sub">${val(v[0].loss,2)} → ${val(last.loss,2)} · Training only</p>`:''}</article>
+ <article class="card nCard"><h3>2 · Learn the choice</h3><p>Freeze the writer. Replay all actions for 2,048 training mazes under two noise draws. Estimate the change in group success relative to using the worker’s own history. Each maze stays together when fitting the two folds that supply teammate decisions.</p>${j.signal?`<p><b>${num(j.signal.varied_layouts[0])} / 2,048</b> mazes had any difference in returned success across the alternatives.</p>`:''}</article>
+ <article class="card nCard"><h3>3 · Test on reserved layouts</h3><p>Compare the learned choice with private advice and with reassigned scores. Look for at least 12 net additional correct returns out of 560 against each, gains on both draws, and at least 20 informative layouts. Check the cost on mixed and ordinary cases.</p></article></div>
+ <p>Job ${esc(j.id)} · ${esc(j.state.toLowerCase())} · ${val(j.seconds/60,1)} minutes on one GH200 · four-hour ceiling. ${j.audit?'GPU checks passed for the unchanged solver, gradient replay, source access and action reconstruction.':''} ${j.collection?`Most recent replay stage · ${esc(j.collection.part)} · ${num(j.collection.layouts)} / ${num(j.collection.total)} layouts.`:''}</p>
+ ${d?`<div class="nByline"><h3>What changed after training?</h3><label>Development set <select class="quiet" id="c4Split"><option value="failed">All four donors failed</option><option value="mixed">Some donors succeeded</option><option value="natural">Ordinary development</option></select></label></div>
+ <div id="c4Compare"></div><p>With live donors, the system took ${val(d.cost.ms,2)} ms per maze at batch eight, including donor energy computation and ranking. Two waves of 42 steps give depth 84 and 336 total solver updates. The training replay is excluded from deployment.</p>`:'<p><b>No final C4 comparison yet.</b> This is a one-seed development screen. The fresh C3 test remains separate.</p>'}
+ ${c4Probe(j.probe)}
+ <p>${href('experiments/cooperative/C4_LOCK.md','Training protocol')} · ${href('experiments/cooperative/c4_model.py','Writer')} · ${href('experiments/cooperative/c4_learn.py','Router training')} · ${href('experiments/cooperative/evidence/c4.json','Job records')}</p></section>`
+}
+
+function cooperative(id){
  content.innerHTML=breadcrumb('main','Main results','C3 · Generated Maze')+intro('Architecture study · Generated Maze · 21 December 2026','Can a solver use a second opinion twice?','A solver may commit to an unhelpful route early. We give four new attempts a chance to reconsider while they are still solving. The test asks whether having several earlier attempts to consult helps more than having just one.',`<a class="action" href="#program">Original-data study →</a>`)+
  `<div class="callout"><b>${c3summary()} · no held-out C3 score yet</b><p>This experiment uses additional generated mazes and verified training routes. The separate public Maze-Hard study starts from random weights on the original 1,000 training layouts.</p></div>
  <div class="nByline"><h2>One maze through the system</h2>${href('experiments/cooperative/LOCK.md','Protocol frozen before training')}</div>
@@ -116,14 +157,15 @@ function cooperative(){
  <h2>Why can different workers produce the same score?</h2>
  <p>After 6,000 updates on seed 17, all three systems rescued 114 of the 128 mazes where all four protected attempts failed. On the full enriched set of 256 mazes, the four-history system produced 914 correct individual worker answers out of 1,024. With the guidance writes switched off it produced 913. Both returned 242 correct answers. Equal totals can hide different rescues and losses.</p>
  <p>Training can improve the solver’s weights even when it later ignores its peers. An edit that helps one worker can also be redundant if another worker solves the maze. We will count actual edits after rounding, changed answers, newly available solutions and the final reader's gains and losses separately. ${href('experiments/cooperative/flow.py','Diagnostic code')}</p></section>
- <section class="card nCard wide"><div class="kicker">C4 · Architecture draft · no fitted model</div>
+ <section class="card nCard wide"><div class="kicker">C4 · Design · one decision per worker</div>
  <h2>Can a worker predict whose advice will help?</h2>
  <p>Imagine the same worker six steps into solving the same maze. It can leave its input alone, use its own history or take advice from one of four earlier attempts. The proposed model predicts which of these six choices will improve the final answer. At deployment it follows one choice and finishes at step 42.</p>
  <div class="nSeeds"><article class="card nCard"><h3>1 · Read separately</h3><p>Learn where to look in each history. Keep each donor’s evidence separate until the worker has scored the choices. Apply the chosen change at steps 7–18, then finish with the original input.</p></article>
  <article class="card nCard"><h3>2 · Compare endings</h3><p>During training, replay all six actions from exactly the same state and with identical future noise. Four workers produce 24 endings. Combining them gives 1,296 possible sets, each with the same four protected answers.</p></article>
  <article class="card nCard"><h3>3 · Test the choice</h3><p>Measure whether knowing the donor improves the returned answer on new draws. Scramble which score belongs to which donor while keeping all candidate actions. If the gain survives, the benefit may come from the updates themselves.</p></article></div>
- <p>First test the idea with one seed. The current prototype computes action scores and training feedback on synthetic cases. The learned writer and rollout integration still need implementation. The full held-out C3 comparison will guide that decision.</p>
+ <p>At each position the writer sees the difference between the selected history and the worker’s own predictions. Eight learned queries also look for evidence elsewhere in that history. The deployed worker executes only one continuation. During training, the 1,296 combinations come from the same maze and count as one observation.</p>
  ${href('experiments/cooperative/C4.md','Design and decisions')} · ${href('experiments/cooperative/ARCHITECT.md','Architect')} · ${href('experiments/cooperative/CRITIC.md','Critic')} · ${href('experiments/cooperative/joint_credit.py','Joint replay')}</section>
+ ${c4Progress()}
  <details class="primer"><summary>Which model, data, supervision and optimizer?</summary>
  <p>Start from the public Maze EBR continued for 12,000 updates on 32,768 generated layouts. The scoring network is the matching 9,600-update reader trained without energy. The four original attempts, the reader and the recipient input and output layers stay fixed. Only the recipient energy layers and 279,729-parameter controller learn.</p>
  <p>For each of 6,000 updates draw four layouts from a pool of 40,960 with replacement. Two have no successful original, one has a mix of successes and failures, and one is uniform. The hard subsets contain 1,519 and 1,358 layouts for seeds 17 and 53. Frequent reuse is why a fresh evaluation matters.</p>
@@ -131,13 +173,16 @@ function cooperative(){
  <p>AdamW peaks at 0.00035 for the controller and 0.000003 for the energy layers after 300 warmup steps. Cosine decay ends at one tenth of peak. We evaluate the final moving average with decay 0.995. Checkpoints on 256 natural development mazes and 256 deliberately difficult or mixed cases are diagnostic only.</p>
  ${href('experiments/cooperative/credit.py','Training loss')} · ${href('experiments/cooperative/c3train.py','Trainer')}</details>
  <section class="card nCard wide"><div class="kicker">Held-out decision · pending</div><h2>Did sharing find a solution or just change the choice?</h2>
- <p>Jobs 9787148 and 9789609 will evaluate seeds 17 and 53 after all three training jobs finish successfully. We requeued the second evaluation with identical code and dependencies after the standardized reader runs. Its earlier reservation 9787180 used zero GPU time.</p>
+ <p>Job 9787148 waits for all three training jobs to finish. The second evaluation reservation, 9789609, was temporarily released before using any GPU time to keep C4 inside the five-job limit.</p>
  <p>Test the two fits on the same ${num(C3.fresh.rows)} new generated mazes. All admit multiple shortest routes. <b>Strict success</b> requires a shortest route with every other token preserved. <b>Exact</b> requires the particular stored grid. <b>Availability</b> means any of the eight attempts achieved strict success.</p>
  <p>Compare four histories with one first, then with private guidance. For a positive claim, both fits must improve in strict success and the 95% interval must lie above zero. Resample whole mazes 50,000 times keeping the two fits paired. A gain in generation also requires better availability. Report lost answers as well as rescues.</p>
  <p>Run ordinary retries too. Disable guidance, partially shuffle the links between positions or average histories in the trained four-history system as diagnostics. These changes test sensitivity. A separately trained average-history model would be needed to isolate the value of keeping each attempt intact.</p>
  ${href('experiments/cooperative/evidence/fresh.json','Layout audit')} · ${href('experiments/cooperative/evaluate.py','Evaluation code')}</section>`;
  const show=()=>{$('#c3Fits').innerHTML=C3.jobs.map(j=>c3item(j,Number($('#c3Seed').value))).join('')||'<p>Waiting for a free job slot.</p>';$('#c3Dev').innerHTML=c3dev(Number($('#c3Seed').value))};
  $('#c3Seed').onchange=show;show();
+ if($('#c4CSV'))$('#c4CSV').onclick=()=>csv('c4-writer-training',C3.c4.jobs.at(-1).trace);
+ if($('#c4Split')){const update=()=>{$('#c4Compare').innerHTML=c4Rows($('#c4Split').value)};$('#c4Split').onchange=update;update()}
+ if(id==='c4')$('#c4')?.scrollIntoView();
  $('#c3CSV').disabled=!C3.jobs.some(j=>j.fits.some(f=>f.points.length));
  $('#c3CSV').onclick=()=>csv('c3-training',C3.jobs.flatMap(j=>j.fits.flatMap(f=>f.points.map(({counts,dev,...p})=>({checked:C3.checked,job:j.id,arm:j.arm,seed:f.seed,...p,...counts})))));
 }

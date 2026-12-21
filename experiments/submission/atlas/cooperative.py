@@ -14,7 +14,8 @@ def read_c3(root):
     manifest = json.loads((folder/"fresh.json").read_text())
     path = folder/"jobs.json"
     jobs = json.loads(path.read_text()) if path.exists() else dict(checked=None,jobs=[])
-    return dict(**jobs,fresh=manifest["test"])
+    c4 = json.loads((folder/"c4.json").read_text()) if (folder/"c4.json").exists() else None
+    return dict(**jobs,fresh=manifest["test"],c4=c4)
 
 
 def validate_c3(c,root):
@@ -62,4 +63,54 @@ def validate_c3(c,root):
             assert c1[file]==h
         else:
             assert hashlib.sha256((root/BASE/file).read_bytes()).hexdigest()==h
+    if c.get("c4"):
+        files.update({"evidence/c4.json","c4_stage.sh","c4_snapshot.py","C4_LOCK.md"})
+        datetime.strptime(c["c4"]["checked"],"%Y-%m-%d %H:%M:%S")
+        for job in c["c4"]["jobs"]:
+            assert job["seed"]==17 and job["id"].isdigit() and job["id"] not in ids
+            ids.add(job["id"])
+            assert 0<=job["seconds"]<=14460 and job["minutes"]==240
+            tag = job["version"]
+            assert re.fullmatch("w[1-9][0-9]*",tag)
+            path = "evidence/"+tag+".sha256"
+            files.add(path)
+            assert job["code"]==hashlib.sha256((root/BASE/path).read_bytes()).hexdigest()
+            for f,sha in entries(tag).items():
+                if f in c1 and f not in ("run.slurm","submit.sh","LOCK.md"):
+                    assert sha==c1[f]
+                    continue
+                f = {"run.slurm":"c4.slurm","submit.sh":"c4_submit.sh","LOCK.md":"C4_LOCK.md"}.get(f,f)
+                assert hashlib.sha256((root/BASE/f).read_bytes()).hexdigest()==sha
+                files.add(f)
+            if job["audit"]:
+                check = job["audit"]
+                assert all(check[k] for k in ("native","private","replay","stages"))
+                assert check["donor_changed_positions"]>0 and min(check["terminal_grads"].values())>0
+            if job["probe"]:
+                assert job["probe"]["seed"]==17 and job["probe"]["layouts"]==128
+            latest = 0
+            for row in job["trace"] or []:
+                assert row["step"]==latest+row["updates"]<=3200
+                latest = row["step"]
+                assert row["workers"]==row["updates"]*16
+                assert 0<=row["changed"]<=row["allowed"]<=row["workers"]
+                assert row["seconds"]<=job["seconds"]+120 and math.isfinite(row["loss"])
+            if job["state"]=="COMPLETED":
+                assert job["done"] and latest==3200
+            if job["done"]:
+                done = job["done"]
+                assert done["job"]==job["id"] and done["code"]==job["code"] and done["seed"]==17
+                assert done["cost"]["first_replay"] and done["cost"]["solver_steps"]==336
+                for part,n in (("failed",280),("mixed",280),("natural",256)):
+                    row = done["screen"][part]
+                    assert row["replay"]["layouts"]==n
+                    for name,method in row["methods"].items():
+                        a = method["returned"]
+                        assert 0<=a["hits"]<=method["available"]["hits"]<=a["n"]==2*n
+                        assert sum(a["hits_by_draw"])==a["hits"]
+                        assert sum(row["actions"][name])==4*n
+                        if name!="router":
+                            delta = row["contrasts"][name]["returned"]
+                            assert delta["net"]==delta["gains"]-delta["losses"]
+                            assert delta["net"]==row["methods"]["router"]["returned"]["hits"]-a["hits"]
     return {BASE+p for p in files}
