@@ -1,0 +1,18 @@
+{
+  "dataset": "sapientinc/maze-30x30-hard-1k",
+  "revision": "549754de3d67eebe57b6b22c7d226b9412d55b07",
+  "move_priority": "down, left, right, up",
+  "train": {
+    "rows": 1000,
+    "unique_shortest": 0,
+    "multiple_shortest": 1000,
+    "canonical_matches": 1000
+  },
+  "test": {
+    "rows": 1000,
+    "unique_shortest": 0,
+    "multiple_shortest": 1000,
+    "canonical_matches": 1000
+  },
+  "distinct_wall_masks_up_to_rotation_and_reflection": 2000
+}
