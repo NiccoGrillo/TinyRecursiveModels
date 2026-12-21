@@ -1,5 +1,11 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · Longer training improves repair, with a tie on sharing
+
+Both editors improved at both solver seeds. The [registered comparison](../../experiments/revision_budget/OUTCOMES.md) passed with 180 wins and 13 losses, or 127 layouts better on balance and seven worse. Every gain came from newly available answers. Every loss came from a lost option. Both longer models recovered 335 of 833 failed searches. The same three reader errors persisted. A [diagnostic](../../experiments/revision_budget/DIVERSITY.md) again finds that agreement on a wrong answer predicts failure to repair it.
+
+The [4+4 test](../../experiments/source_diversity/PLAN.md) is running under 9735677. The first development audit verified all 54 noise draws and 16 standalone deployment checks. [Accounting at 05:44 UTC](../../experiments/replication/evidence/budget.json) covers 33 completed jobs and five active. The temporary hint test needs all three verified fits per solver. Other outstanding comparisons are the first generator and the allocation replication.
+
 ## 21 December 2026 · A new answer after eight failures
 
 The [answer revision result](../../experiments/answer_revision/OUTCOMES.md) goes against sharing. Paired editing lost 0.153 points [−0.208, −0.101] to an equally trained private editor. Both solver fits declined. Private revision added 289 successes and lost none to the original eight. Among 806 failed panels, 204 returned corrections changed several cells. The gain over 12 ordinary starts was 0.485 points at 43.74 versus 64.58 ms per maze. These two private contrasts are exploratory.

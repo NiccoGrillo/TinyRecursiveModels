@@ -46,25 +46,21 @@
 When does verification help\\recurrent puzzle solvers?\par}
 \vspace{2mm}
 \kicker{Abstract}
-A recurrent solver can generate a correct grid and still choose a wrong one.
-We train a 44,260-parameter verifier, called the reader, on candidate correctness
-labels from two fine-tuned Energy-Based Reasoners (EBRs). On 16,384 generated
-mazes it solves 97.586\% from eight attempts at step 42. Choosing by lowest
-energy from those attempts at 42, 84 and 168 solves 96.786\%. The paired gain
-is 0.800 percentage points (95\% interval $[0.661,0.943]$) with $3.98\times$
-the batch throughput on one GH200. In a follow-up on the same grids, a
-reader trained without energy misses four of 127,924 available solutions.
-Without further fitting, this reader ranks eight transformed views from a
-Fixed-Point Reasoning Model on 8,192 new mazes. It selects a valid shortest
-path on 99.838\% against 97.449\% for the best of eight fixed controls,
-but matches the single reference path only 24.673\% of the time.
+A recurrent solver may generate a correct grid and still choose a wrong one.
+We train a 44,260-parameter verifier on candidate correctness labels from two
+fine-tuned Energy-Based Reasoners (EBRs). On 16,384 generated mazes, ranking
+eight guesses at step 42 gives 97.586\% success. Energy ranking at 42, 84 and 168
+gives 96.786\%. The gain is 0.800 points (95\% interval $[0.661,0.943]$) at
+$3.98\times$ the throughput on one GH200. A verifier trained without energy on
+EBR outputs also ranks eight transformed views from a Fixed-Point Reasoning
+Model. On 8,192 new mazes, it selects a shortest path on 99.838\% versus
+97.449\% for the best fixed control, but matches the reference only 24.673\%.
 On a separate test, a recurrent editor corrects 289 of 806 searches where
-all eight attempts failed, raising accuracy from 97.540\% to 98.422\% at
-1.3\% extra time. Giving the editor a peer reduces accuracy to 98.270\%.
-On 16,384 independently generated Sudoku puzzles, branching on an uncertain
-cell beats a random cell by 0.116 points and equal-work serial reasoning by
-0.256. Combining branches with a second view scores highest. Serial accuracy
-already exceeds 99\%, limiting the conclusions for harder puzzles.
+all eight attempts failed, raising accuracy from 97.540\% to 98.422\% for
+1.3\% extra time. Longer training helps on fresh data. Editors with and without
+a peer tie at 98.471\%. On 16,384 generated Sudoku puzzles, branching on an
+uncertain cell beats random sites by 0.116 points and serial reasoning by
+0.256. Serial accuracy exceeds 99\%, limiting extrapolation to harder puzzles.
 
 \section{Where does the solver lose answers?}
 A maze can admit many shortest routes. Suppose one attempt produces a shortest
@@ -522,6 +518,14 @@ could also have worked. Relative to twelve starts the
 \current{answer_revision/PRIVATE.md}{exploratory gain} is $0.485$ points
 $[0.378,0.595]$. Exact agreement gains 173 and loses 48 against eight.
 We cannot isolate the value of recurrence or of the earlier readings.
+
+\runin{A matched increase in training}
+On \current{revision_budget/OUTCOMES.md}{16,384 different mazes}, doubling the training
+schedule to 16,000 updates improves returned accuracy by $0.255$ points
+$[0.204,0.307]$ averaged over both editors and solvers. All four estimates
+are positive. Both editors reach 98.471\%, gaining 335 and losing zero against
+the original eight (97.449\%). Each wins 26 against the other. The longer
+cosine schedule changes the learning rates too. We measure no new timings.
 
 \clearpage
 \kicker{Sudoku study 1 \enspace / \enspace Transfer of the selection approach with a new fit}

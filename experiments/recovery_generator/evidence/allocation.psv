@@ -3,7 +3,7 @@ JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
 9716921|ph-recover1-audit-53-9702899|COMPLETED|0:0|44|30|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T23:23:27|2026-12-20T23:24:11
 9717038|ph-recover1-train-17-9702898-9716625-paired|COMPLETED|0:0|10902|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T23:26:16|2026-12-21T02:27:58
 9723405|ph-recover1-train-17-9702898-9716625-private|COMPLETED|0:0|10781|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T01:13:09|2026-12-21T04:12:50
-9727266|ph-recover1-train-17-9702898-9716625-single|RUNNING|0:0|7737|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T02:52:59|Unknown
-9727633|ph-recover1-train-53-9702899-9716921-paired|RUNNING|0:0|7270|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T03:00:46|Unknown
-9728736|ph-recover1-train-53-9702899-9716921-private|RUNNING|0:0|6085|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T03:20:31|Unknown
-9731348|ph-recover1-train-53-9702899-9716921-single|RUNNING|0:0|2883|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T04:13:53|Unknown
+9727266|ph-recover1-train-17-9702898-9716625-single|RUNNING|0:0|10252|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T02:52:59|Unknown
+9727633|ph-recover1-train-53-9702899-9716921-paired|RUNNING|0:0|9785|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T03:00:46|Unknown
+9728736|ph-recover1-train-53-9702899-9716921-private|RUNNING|0:0|8600|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T03:20:31|Unknown
+9731348|ph-recover1-train-53-9702899-9716921-single|RUNNING|0:0|5398|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T04:13:53|Unknown

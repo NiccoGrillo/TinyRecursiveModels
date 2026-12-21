@@ -1,5 +1,9 @@
 # Status
 
+## 21 December 2026 · Longer training improves repair, with a tie on sharing
+
+The [fresh training-budget comparison](../experiments/revision_budget/OUTCOMES.md) passed. On 16,384 new generated mazes, the 16,000-update schedule gained 0.255 points [0.204, 0.307] over 8,000 updates. Both editors reached 98.471% against 97.449% without editing. Each won 26 decisions against the other. The [notebook](parallel_hypotheses/notebook.pdf) and [paper](../experiments/submission/paper.pdf) report this separately from the earlier timed result.
+
 ## 21 December 2026 · A new answer after eight failures
 
 On [16,384 new mazes with two solver fits](../experiments/answer_revision/OUTCOMES.md), private editing rescued 289 of 806 failed searches without losing a valid route. Strict success rose from 97.540% to 98.422% at 43.74 versus 43.19 ms per maze. Giving the editor a peer scored 98.270%, failing the primary test. See page 14 of the [notebook](parallel_hypotheses/notebook.pdf) and page 7 of the [paper](../experiments/submission/paper.pdf).

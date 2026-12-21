@@ -1,0 +1,2385 @@
+{
+  "all_eight_failed": {
+    "by_seed": [
+      433,
+      400
+    ],
+    "distinct_layouts": 601,
+    "longer_minus_shorter": {
+      "paired": {
+        "both": {
+          "by_seed": [
+            118,
+            107
+          ],
+          "distinct_layouts": 188,
+          "panels": 225
+        },
+        "gains": {
+          "by_seed": [
+            55,
+            55
+          ],
+          "distinct_layouts": 104,
+          "panels": 110
+        },
+        "losses": {
+          "by_seed": [
+            8,
+            0
+          ],
+          "distinct_layouts": 8,
+          "panels": 8
+        },
+        "net": 102
+      },
+      "private": {
+        "both": {
+          "by_seed": [
+            130,
+            135
+          ],
+          "distinct_layouts": 222,
+          "panels": 265
+        },
+        "gains": {
+          "by_seed": [
+            43,
+            27
+          ],
+          "distinct_layouts": 68,
+          "panels": 70
+        },
+        "losses": {
+          "by_seed": [
+            4,
+            1
+          ],
+          "distinct_layouts": 5,
+          "panels": 5
+        },
+        "net": 65
+      }
+    },
+    "methods": {
+      "paired_16000": {
+        "any_edit": {
+          "by_seed": [
+            358,
+            316
+          ],
+          "distinct_layouts": 524,
+          "panels": 674
+        },
+        "available": {
+          "by_seed": [
+            173,
+            162
+          ],
+          "distinct_layouts": 279,
+          "panels": 335
+        },
+        "returned": {
+          "by_seed": [
+            173,
+            162
+          ],
+          "distinct_layouts": 279,
+          "panels": 335
+        }
+      },
+      "paired_8000": {
+        "any_edit": {
+          "by_seed": [
+            359,
+            256
+          ],
+          "distinct_layouts": 504,
+          "panels": 615
+        },
+        "available": {
+          "by_seed": [
+            126,
+            107
+          ],
+          "distinct_layouts": 196,
+          "panels": 233
+        },
+        "returned": {
+          "by_seed": [
+            126,
+            107
+          ],
+          "distinct_layouts": 196,
+          "panels": 233
+        }
+      },
+      "private_16000": {
+        "any_edit": {
+          "by_seed": [
+            357,
+            312
+          ],
+          "distinct_layouts": 525,
+          "panels": 669
+        },
+        "available": {
+          "by_seed": [
+            173,
+            162
+          ],
+          "distinct_layouts": 279,
+          "panels": 335
+        },
+        "returned": {
+          "by_seed": [
+            173,
+            162
+          ],
+          "distinct_layouts": 279,
+          "panels": 335
+        }
+      },
+      "private_8000": {
+        "any_edit": {
+          "by_seed": [
+            326,
+            273
+          ],
+          "distinct_layouts": 478,
+          "panels": 599
+        },
+        "available": {
+          "by_seed": [
+            134,
+            136
+          ],
+          "distinct_layouts": 227,
+          "panels": 270
+        },
+        "returned": {
+          "by_seed": [
+            134,
+            136
+          ],
+          "distinct_layouts": 227,
+          "panels": 270
+        }
+      },
+      "width10": {
+        "available": {
+          "by_seed": [
+            31,
+            35
+          ],
+          "distinct_layouts": 66,
+          "panels": 66
+        },
+        "returned": {
+          "by_seed": [
+            31,
+            35
+          ],
+          "distinct_layouts": 66,
+          "panels": 66
+        }
+      },
+      "width11": {
+        "available": {
+          "by_seed": [
+            52,
+            60
+          ],
+          "distinct_layouts": 110,
+          "panels": 112
+        },
+        "returned": {
+          "by_seed": [
+            52,
+            60
+          ],
+          "distinct_layouts": 110,
+          "panels": 112
+        }
+      },
+      "width12": {
+        "available": {
+          "by_seed": [
+            62,
+            68
+          ],
+          "distinct_layouts": 127,
+          "panels": 130
+        },
+        "returned": {
+          "by_seed": [
+            62,
+            68
+          ],
+          "distinct_layouts": 127,
+          "panels": 130
+        }
+      },
+      "width8": {
+        "available": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        }
+      },
+      "width9": {
+        "available": {
+          "by_seed": [
+            15,
+            21
+          ],
+          "distinct_layouts": 36,
+          "panels": 36
+        },
+        "returned": {
+          "by_seed": [
+            15,
+            21
+          ],
+          "distinct_layouts": 36,
+          "panels": 36
+        }
+      }
+    },
+    "net_longer_returns": 167,
+    "paired_minus_private": {
+      "16000": {
+        "both": {
+          "by_seed": [
+            160,
+            149
+          ],
+          "distinct_layouts": 257,
+          "panels": 309
+        },
+        "gains": {
+          "by_seed": [
+            13,
+            13
+          ],
+          "distinct_layouts": 26,
+          "panels": 26
+        },
+        "losses": {
+          "by_seed": [
+            13,
+            13
+          ],
+          "distinct_layouts": 26,
+          "panels": 26
+        },
+        "net": 0
+      },
+      "8000": {
+        "both": {
+          "by_seed": [
+            108,
+            104
+          ],
+          "distinct_layouts": 180,
+          "panels": 212
+        },
+        "gains": {
+          "by_seed": [
+            18,
+            3
+          ],
+          "distinct_layouts": 21,
+          "panels": 21
+        },
+        "losses": {
+          "by_seed": [
+            26,
+            32
+          ],
+          "distinct_layouts": 58,
+          "panels": 58
+        },
+        "net": -37
+      }
+    },
+    "panels": 833
+  },
+  "all_eight_identical": {
+    "any_editor": {
+      "by_seed": [
+        1,
+        0
+      ],
+      "distinct_layouts": 1,
+      "panels": 1
+    },
+    "any_editor_but_not_width12": {
+      "by_seed": [
+        0,
+        0
+      ],
+      "distinct_layouts": 0,
+      "panels": 0
+    },
+    "by_seed": [
+      88,
+      103
+    ],
+    "distinct_layouts": 139,
+    "every_editor": {
+      "by_seed": [
+        1,
+        0
+      ],
+      "distinct_layouts": 1,
+      "panels": 1
+    },
+    "longer_minus_shorter": {
+      "paired": {
+        "both": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        },
+        "gains": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "losses": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "net": 0
+      },
+      "private": {
+        "both": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        },
+        "gains": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "losses": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "net": 0
+      }
+    },
+    "methods": {
+      "paired_16000": {
+        "any_edit": {
+          "by_seed": [
+            27,
+            34
+          ],
+          "distinct_layouts": 52,
+          "panels": 61
+        },
+        "available": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        },
+        "returned": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        }
+      },
+      "paired_8000": {
+        "any_edit": {
+          "by_seed": [
+            26,
+            14
+          ],
+          "distinct_layouts": 38,
+          "panels": 40
+        },
+        "available": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        },
+        "returned": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        }
+      },
+      "private_16000": {
+        "any_edit": {
+          "by_seed": [
+            25,
+            38
+          ],
+          "distinct_layouts": 53,
+          "panels": 63
+        },
+        "available": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        },
+        "returned": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        }
+      },
+      "private_8000": {
+        "any_edit": {
+          "by_seed": [
+            1,
+            3
+          ],
+          "distinct_layouts": 4,
+          "panels": 4
+        },
+        "available": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        },
+        "returned": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        }
+      },
+      "width10": {
+        "available": {
+          "by_seed": [
+            1,
+            4
+          ],
+          "distinct_layouts": 5,
+          "panels": 5
+        },
+        "returned": {
+          "by_seed": [
+            1,
+            4
+          ],
+          "distinct_layouts": 5,
+          "panels": 5
+        }
+      },
+      "width11": {
+        "available": {
+          "by_seed": [
+            2,
+            4
+          ],
+          "distinct_layouts": 6,
+          "panels": 6
+        },
+        "returned": {
+          "by_seed": [
+            2,
+            4
+          ],
+          "distinct_layouts": 6,
+          "panels": 6
+        }
+      },
+      "width12": {
+        "available": {
+          "by_seed": [
+            2,
+            4
+          ],
+          "distinct_layouts": 6,
+          "panels": 6
+        },
+        "returned": {
+          "by_seed": [
+            2,
+            4
+          ],
+          "distinct_layouts": 6,
+          "panels": 6
+        }
+      },
+      "width8": {
+        "available": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        }
+      },
+      "width9": {
+        "available": {
+          "by_seed": [
+            0,
+            2
+          ],
+          "distinct_layouts": 2,
+          "panels": 2
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            2
+          ],
+          "distinct_layouts": 2,
+          "panels": 2
+        }
+      }
+    },
+    "net_longer_returns": 0,
+    "paired_minus_private": {
+      "16000": {
+        "both": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        },
+        "gains": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "losses": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "net": 0
+      },
+      "8000": {
+        "both": {
+          "by_seed": [
+            1,
+            0
+          ],
+          "distinct_layouts": 1,
+          "panels": 1
+        },
+        "gains": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "losses": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "net": 0
+      }
+    },
+    "panels": 191
+  },
+  "analysis_sha": "2343cad407485909ae2080638d6a83684be76ef924af86399c652e1933606de2",
+  "by_distinct_first_four": {
+    "1": {
+      "by_seed": [
+        104,
+        115
+      ],
+      "distinct_layouts": 157,
+      "longer_minus_shorter": {
+        "paired": {
+          "both": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "gains": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "losses": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "net": 0
+        },
+        "private": {
+          "both": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "gains": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "losses": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "net": 0
+        }
+      },
+      "methods": {
+        "paired_16000": {
+          "any_edit": {
+            "by_seed": [
+              32,
+              37
+            ],
+            "distinct_layouts": 60,
+            "panels": 69
+          },
+          "available": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "returned": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          }
+        },
+        "paired_8000": {
+          "any_edit": {
+            "by_seed": [
+              31,
+              15
+            ],
+            "distinct_layouts": 44,
+            "panels": 46
+          },
+          "available": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "returned": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          }
+        },
+        "private_16000": {
+          "any_edit": {
+            "by_seed": [
+              30,
+              42
+            ],
+            "distinct_layouts": 62,
+            "panels": 72
+          },
+          "available": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "returned": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          }
+        },
+        "private_8000": {
+          "any_edit": {
+            "by_seed": [
+              3,
+              4
+            ],
+            "distinct_layouts": 7,
+            "panels": 7
+          },
+          "available": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "returned": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          }
+        },
+        "width10": {
+          "available": {
+            "by_seed": [
+              2,
+              5
+            ],
+            "distinct_layouts": 7,
+            "panels": 7
+          },
+          "returned": {
+            "by_seed": [
+              2,
+              5
+            ],
+            "distinct_layouts": 7,
+            "panels": 7
+          }
+        },
+        "width11": {
+          "available": {
+            "by_seed": [
+              3,
+              5
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          },
+          "returned": {
+            "by_seed": [
+              3,
+              5
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          }
+        },
+        "width12": {
+          "available": {
+            "by_seed": [
+              3,
+              5
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          },
+          "returned": {
+            "by_seed": [
+              3,
+              5
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          }
+        },
+        "width8": {
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "width9": {
+          "available": {
+            "by_seed": [
+              0,
+              3
+            ],
+            "distinct_layouts": 3,
+            "panels": 3
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              3
+            ],
+            "distinct_layouts": 3,
+            "panels": 3
+          }
+        }
+      },
+      "net_longer_returns": 0,
+      "paired_minus_private": {
+        "16000": {
+          "both": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "gains": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "losses": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "net": 0
+        },
+        "8000": {
+          "both": {
+            "by_seed": [
+              1,
+              0
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "gains": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "losses": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "net": 0
+        }
+      },
+      "panels": 219
+    },
+    "2": {
+      "by_seed": [
+        41,
+        39
+      ],
+      "distinct_layouts": 75,
+      "longer_minus_shorter": {
+        "paired": {
+          "both": {
+            "by_seed": [
+              2,
+              1
+            ],
+            "distinct_layouts": 3,
+            "panels": 3
+          },
+          "gains": {
+            "by_seed": [
+              3,
+              1
+            ],
+            "distinct_layouts": 4,
+            "panels": 4
+          },
+          "losses": {
+            "by_seed": [
+              2,
+              0
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          },
+          "net": 2
+        },
+        "private": {
+          "both": {
+            "by_seed": [
+              2,
+              2
+            ],
+            "distinct_layouts": 4,
+            "panels": 4
+          },
+          "gains": {
+            "by_seed": [
+              4,
+              0
+            ],
+            "distinct_layouts": 4,
+            "panels": 4
+          },
+          "losses": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "net": 4
+        }
+      },
+      "methods": {
+        "paired_16000": {
+          "any_edit": {
+            "by_seed": [
+              39,
+              33
+            ],
+            "distinct_layouts": 68,
+            "panels": 72
+          },
+          "available": {
+            "by_seed": [
+              5,
+              2
+            ],
+            "distinct_layouts": 7,
+            "panels": 7
+          },
+          "returned": {
+            "by_seed": [
+              5,
+              2
+            ],
+            "distinct_layouts": 7,
+            "panels": 7
+          }
+        },
+        "paired_8000": {
+          "any_edit": {
+            "by_seed": [
+              40,
+              25
+            ],
+            "distinct_layouts": 62,
+            "panels": 65
+          },
+          "available": {
+            "by_seed": [
+              4,
+              1
+            ],
+            "distinct_layouts": 5,
+            "panels": 5
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              1
+            ],
+            "distinct_layouts": 5,
+            "panels": 5
+          }
+        },
+        "private_16000": {
+          "any_edit": {
+            "by_seed": [
+              39,
+              28
+            ],
+            "distinct_layouts": 64,
+            "panels": 67
+          },
+          "available": {
+            "by_seed": [
+              6,
+              2
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          },
+          "returned": {
+            "by_seed": [
+              6,
+              2
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          }
+        },
+        "private_8000": {
+          "any_edit": {
+            "by_seed": [
+              37,
+              23
+            ],
+            "distinct_layouts": 58,
+            "panels": 60
+          },
+          "available": {
+            "by_seed": [
+              2,
+              2
+            ],
+            "distinct_layouts": 4,
+            "panels": 4
+          },
+          "returned": {
+            "by_seed": [
+              2,
+              2
+            ],
+            "distinct_layouts": 4,
+            "panels": 4
+          }
+        },
+        "width10": {
+          "available": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          },
+          "returned": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          }
+        },
+        "width11": {
+          "available": {
+            "by_seed": [
+              3,
+              3
+            ],
+            "distinct_layouts": 6,
+            "panels": 6
+          },
+          "returned": {
+            "by_seed": [
+              3,
+              3
+            ],
+            "distinct_layouts": 6,
+            "panels": 6
+          }
+        },
+        "width12": {
+          "available": {
+            "by_seed": [
+              4,
+              4
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              4
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          }
+        },
+        "width8": {
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "width9": {
+          "available": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          },
+          "returned": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          }
+        }
+      },
+      "net_longer_returns": 6,
+      "paired_minus_private": {
+        "16000": {
+          "both": {
+            "by_seed": [
+              4,
+              1
+            ],
+            "distinct_layouts": 5,
+            "panels": 5
+          },
+          "gains": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          },
+          "losses": {
+            "by_seed": [
+              2,
+              1
+            ],
+            "distinct_layouts": 3,
+            "panels": 3
+          },
+          "net": -1
+        },
+        "8000": {
+          "both": {
+            "by_seed": [
+              2,
+              1
+            ],
+            "distinct_layouts": 3,
+            "panels": 3
+          },
+          "gains": {
+            "by_seed": [
+              2,
+              0
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          },
+          "losses": {
+            "by_seed": [
+              0,
+              1
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "net": 1
+        }
+      },
+      "panels": 80
+    },
+    "3": {
+      "by_seed": [
+        36,
+        26
+      ],
+      "distinct_layouts": 61,
+      "longer_minus_shorter": {
+        "paired": {
+          "both": {
+            "by_seed": [
+              4,
+              7
+            ],
+            "distinct_layouts": 11,
+            "panels": 11
+          },
+          "gains": {
+            "by_seed": [
+              1,
+              4
+            ],
+            "distinct_layouts": 5,
+            "panels": 5
+          },
+          "losses": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "net": 5
+        },
+        "private": {
+          "both": {
+            "by_seed": [
+              4,
+              7
+            ],
+            "distinct_layouts": 11,
+            "panels": 11
+          },
+          "gains": {
+            "by_seed": [
+              0,
+              3
+            ],
+            "distinct_layouts": 3,
+            "panels": 3
+          },
+          "losses": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "net": 3
+        }
+      },
+      "methods": {
+        "paired_16000": {
+          "any_edit": {
+            "by_seed": [
+              35,
+              26
+            ],
+            "distinct_layouts": 60,
+            "panels": 61
+          },
+          "available": {
+            "by_seed": [
+              5,
+              11
+            ],
+            "distinct_layouts": 16,
+            "panels": 16
+          },
+          "returned": {
+            "by_seed": [
+              5,
+              11
+            ],
+            "distinct_layouts": 16,
+            "panels": 16
+          }
+        },
+        "paired_8000": {
+          "any_edit": {
+            "by_seed": [
+              36,
+              22
+            ],
+            "distinct_layouts": 57,
+            "panels": 58
+          },
+          "available": {
+            "by_seed": [
+              4,
+              7
+            ],
+            "distinct_layouts": 11,
+            "panels": 11
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              7
+            ],
+            "distinct_layouts": 11,
+            "panels": 11
+          }
+        },
+        "private_16000": {
+          "any_edit": {
+            "by_seed": [
+              36,
+              26
+            ],
+            "distinct_layouts": 61,
+            "panels": 62
+          },
+          "available": {
+            "by_seed": [
+              4,
+              10
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              10
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          }
+        },
+        "private_8000": {
+          "any_edit": {
+            "by_seed": [
+              34,
+              26
+            ],
+            "distinct_layouts": 60,
+            "panels": 60
+          },
+          "available": {
+            "by_seed": [
+              4,
+              7
+            ],
+            "distinct_layouts": 11,
+            "panels": 11
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              7
+            ],
+            "distinct_layouts": 11,
+            "panels": 11
+          }
+        },
+        "width10": {
+          "available": {
+            "by_seed": [
+              4,
+              10
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              10
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          }
+        },
+        "width11": {
+          "available": {
+            "by_seed": [
+              4,
+              10
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              10
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          }
+        },
+        "width12": {
+          "available": {
+            "by_seed": [
+              4,
+              10
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              10
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          }
+        },
+        "width8": {
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "width9": {
+          "available": {
+            "by_seed": [
+              2,
+              6
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          },
+          "returned": {
+            "by_seed": [
+              2,
+              6
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          }
+        }
+      },
+      "net_longer_returns": 8,
+      "paired_minus_private": {
+        "16000": {
+          "both": {
+            "by_seed": [
+              4,
+              10
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          },
+          "gains": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          },
+          "losses": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "net": 2
+        },
+        "8000": {
+          "both": {
+            "by_seed": [
+              4,
+              7
+            ],
+            "distinct_layouts": 11,
+            "panels": 11
+          },
+          "gains": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "losses": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "net": 0
+        }
+      },
+      "panels": 62
+    },
+    "4": {
+      "by_seed": [
+        252,
+        220
+      ],
+      "distinct_layouts": 373,
+      "longer_minus_shorter": {
+        "paired": {
+          "both": {
+            "by_seed": [
+              111,
+              99
+            ],
+            "distinct_layouts": 176,
+            "panels": 210
+          },
+          "gains": {
+            "by_seed": [
+              51,
+              50
+            ],
+            "distinct_layouts": 95,
+            "panels": 101
+          },
+          "losses": {
+            "by_seed": [
+              6,
+              0
+            ],
+            "distinct_layouts": 6,
+            "panels": 6
+          },
+          "net": 95
+        },
+        "private": {
+          "both": {
+            "by_seed": [
+              123,
+              126
+            ],
+            "distinct_layouts": 209,
+            "panels": 249
+          },
+          "gains": {
+            "by_seed": [
+              39,
+              24
+            ],
+            "distinct_layouts": 61,
+            "panels": 63
+          },
+          "losses": {
+            "by_seed": [
+              4,
+              1
+            ],
+            "distinct_layouts": 5,
+            "panels": 5
+          },
+          "net": 58
+        }
+      },
+      "methods": {
+        "paired_16000": {
+          "any_edit": {
+            "by_seed": [
+              252,
+              220
+            ],
+            "distinct_layouts": 373,
+            "panels": 472
+          },
+          "available": {
+            "by_seed": [
+              162,
+              149
+            ],
+            "distinct_layouts": 258,
+            "panels": 311
+          },
+          "returned": {
+            "by_seed": [
+              162,
+              149
+            ],
+            "distinct_layouts": 258,
+            "panels": 311
+          }
+        },
+        "paired_8000": {
+          "any_edit": {
+            "by_seed": [
+              252,
+              194
+            ],
+            "distinct_layouts": 366,
+            "panels": 446
+          },
+          "available": {
+            "by_seed": [
+              117,
+              99
+            ],
+            "distinct_layouts": 182,
+            "panels": 216
+          },
+          "returned": {
+            "by_seed": [
+              117,
+              99
+            ],
+            "distinct_layouts": 182,
+            "panels": 216
+          }
+        },
+        "private_16000": {
+          "any_edit": {
+            "by_seed": [
+              252,
+              216
+            ],
+            "distinct_layouts": 373,
+            "panels": 468
+          },
+          "available": {
+            "by_seed": [
+              162,
+              150
+            ],
+            "distinct_layouts": 259,
+            "panels": 312
+          },
+          "returned": {
+            "by_seed": [
+              162,
+              150
+            ],
+            "distinct_layouts": 259,
+            "panels": 312
+          }
+        },
+        "private_8000": {
+          "any_edit": {
+            "by_seed": [
+              252,
+              220
+            ],
+            "distinct_layouts": 373,
+            "panels": 472
+          },
+          "available": {
+            "by_seed": [
+              127,
+              127
+            ],
+            "distinct_layouts": 214,
+            "panels": 254
+          },
+          "returned": {
+            "by_seed": [
+              127,
+              127
+            ],
+            "distinct_layouts": 214,
+            "panels": 254
+          }
+        },
+        "width10": {
+          "available": {
+            "by_seed": [
+              24,
+              19
+            ],
+            "distinct_layouts": 43,
+            "panels": 43
+          },
+          "returned": {
+            "by_seed": [
+              24,
+              19
+            ],
+            "distinct_layouts": 43,
+            "panels": 43
+          }
+        },
+        "width11": {
+          "available": {
+            "by_seed": [
+              42,
+              42
+            ],
+            "distinct_layouts": 82,
+            "panels": 84
+          },
+          "returned": {
+            "by_seed": [
+              42,
+              42
+            ],
+            "distinct_layouts": 82,
+            "panels": 84
+          }
+        },
+        "width12": {
+          "available": {
+            "by_seed": [
+              51,
+              49
+            ],
+            "distinct_layouts": 97,
+            "panels": 100
+          },
+          "returned": {
+            "by_seed": [
+              51,
+              49
+            ],
+            "distinct_layouts": 97,
+            "panels": 100
+          }
+        },
+        "width8": {
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "width9": {
+          "available": {
+            "by_seed": [
+              12,
+              11
+            ],
+            "distinct_layouts": 23,
+            "panels": 23
+          },
+          "returned": {
+            "by_seed": [
+              12,
+              11
+            ],
+            "distinct_layouts": 23,
+            "panels": 23
+          }
+        }
+      },
+      "net_longer_returns": 153,
+      "paired_minus_private": {
+        "16000": {
+          "both": {
+            "by_seed": [
+              151,
+              138
+            ],
+            "distinct_layouts": 240,
+            "panels": 289
+          },
+          "gains": {
+            "by_seed": [
+              11,
+              11
+            ],
+            "distinct_layouts": 22,
+            "panels": 22
+          },
+          "losses": {
+            "by_seed": [
+              11,
+              12
+            ],
+            "distinct_layouts": 23,
+            "panels": 23
+          },
+          "net": -1
+        },
+        "8000": {
+          "both": {
+            "by_seed": [
+              101,
+              96
+            ],
+            "distinct_layouts": 168,
+            "panels": 197
+          },
+          "gains": {
+            "by_seed": [
+              16,
+              3
+            ],
+            "distinct_layouts": 19,
+            "panels": 19
+          },
+          "losses": {
+            "by_seed": [
+              26,
+              31
+            ],
+            "distinct_layouts": 57,
+            "panels": 57
+          },
+          "net": -38
+        }
+      },
+      "panels": 472
+    }
+  },
+  "earlier_cohort": {
+    "all_eight_failed": {
+      "by_seed": [
+        425,
+        381
+      ],
+      "distinct_layouts": 599,
+      "panels": 806
+    },
+    "all_eight_identical": {
+      "by_seed": [
+        76,
+        102
+      ],
+      "distinct_layouts": 134,
+      "methods": {
+        "paired_8000": {
+          "any_edit": {
+            "by_seed": [
+              10,
+              7
+            ],
+            "distinct_layouts": 17,
+            "panels": 17
+          },
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "private_8000": {
+          "any_edit": {
+            "by_seed": [
+              1,
+              4
+            ],
+            "distinct_layouts": 5,
+            "panels": 5
+          },
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "width12": {
+          "available": {
+            "by_seed": [
+              2,
+              2
+            ],
+            "distinct_layouts": 4,
+            "panels": 4
+          },
+          "returned": {
+            "by_seed": [
+              2,
+              2
+            ],
+            "distinct_layouts": 4,
+            "panels": 4
+          }
+        }
+      },
+      "panels": 178
+    },
+    "by_distinct_first_four": {
+      "1": {
+        "by_seed": [
+          93,
+          126
+        ],
+        "distinct_layouts": 165,
+        "methods": {
+          "paired_8000": {
+            "any_edit": {
+              "by_seed": [
+                14,
+                13
+              ],
+              "distinct_layouts": 27,
+              "panels": 27
+            },
+            "available": {
+              "by_seed": [
+                1,
+                1
+              ],
+              "distinct_layouts": 2,
+              "panels": 2
+            },
+            "returned": {
+              "by_seed": [
+                1,
+                1
+              ],
+              "distinct_layouts": 2,
+              "panels": 2
+            }
+          },
+          "private_8000": {
+            "any_edit": {
+              "by_seed": [
+                5,
+                7
+              ],
+              "distinct_layouts": 12,
+              "panels": 12
+            },
+            "available": {
+              "by_seed": [
+                1,
+                2
+              ],
+              "distinct_layouts": 3,
+              "panels": 3
+            },
+            "returned": {
+              "by_seed": [
+                1,
+                2
+              ],
+              "distinct_layouts": 3,
+              "panels": 3
+            }
+          },
+          "width12": {
+            "available": {
+              "by_seed": [
+                6,
+                6
+              ],
+              "distinct_layouts": 12,
+              "panels": 12
+            },
+            "returned": {
+              "by_seed": [
+                6,
+                6
+              ],
+              "distinct_layouts": 12,
+              "panels": 12
+            }
+          }
+        },
+        "panels": 219
+      },
+      "2": {
+        "by_seed": [
+          39,
+          30
+        ],
+        "distinct_layouts": 66,
+        "methods": {
+          "paired_8000": {
+            "any_edit": {
+              "by_seed": [
+                34,
+                21
+              ],
+              "distinct_layouts": 52,
+              "panels": 55
+            },
+            "available": {
+              "by_seed": [
+                2,
+                2
+              ],
+              "distinct_layouts": 3,
+              "panels": 4
+            },
+            "returned": {
+              "by_seed": [
+                2,
+                2
+              ],
+              "distinct_layouts": 3,
+              "panels": 4
+            }
+          },
+          "private_8000": {
+            "any_edit": {
+              "by_seed": [
+                35,
+                22
+              ],
+              "distinct_layouts": 55,
+              "panels": 57
+            },
+            "available": {
+              "by_seed": [
+                3,
+                3
+              ],
+              "distinct_layouts": 5,
+              "panels": 6
+            },
+            "returned": {
+              "by_seed": [
+                3,
+                3
+              ],
+              "distinct_layouts": 5,
+              "panels": 6
+            }
+          },
+          "width12": {
+            "available": {
+              "by_seed": [
+                4,
+                4
+              ],
+              "distinct_layouts": 8,
+              "panels": 8
+            },
+            "returned": {
+              "by_seed": [
+                4,
+                4
+              ],
+              "distinct_layouts": 8,
+              "panels": 8
+            }
+          }
+        },
+        "panels": 69
+      },
+      "3": {
+        "by_seed": [
+          44,
+          19
+        ],
+        "distinct_layouts": 61,
+        "methods": {
+          "paired_8000": {
+            "any_edit": {
+              "by_seed": [
+                44,
+                15
+              ],
+              "distinct_layouts": 57,
+              "panels": 59
+            },
+            "available": {
+              "by_seed": [
+                14,
+                4
+              ],
+              "distinct_layouts": 18,
+              "panels": 18
+            },
+            "returned": {
+              "by_seed": [
+                14,
+                4
+              ],
+              "distinct_layouts": 18,
+              "panels": 18
+            }
+          },
+          "private_8000": {
+            "any_edit": {
+              "by_seed": [
+                43,
+                18
+              ],
+              "distinct_layouts": 59,
+              "panels": 61
+            },
+            "available": {
+              "by_seed": [
+                14,
+                5
+              ],
+              "distinct_layouts": 18,
+              "panels": 19
+            },
+            "returned": {
+              "by_seed": [
+                14,
+                5
+              ],
+              "distinct_layouts": 18,
+              "panels": 19
+            }
+          },
+          "width12": {
+            "available": {
+              "by_seed": [
+                7,
+                3
+              ],
+              "distinct_layouts": 10,
+              "panels": 10
+            },
+            "returned": {
+              "by_seed": [
+                7,
+                3
+              ],
+              "distinct_layouts": 10,
+              "panels": 10
+            }
+          }
+        },
+        "panels": 63
+      },
+      "4": {
+        "by_seed": [
+          249,
+          206
+        ],
+        "distinct_layouts": 364,
+        "methods": {
+          "paired_8000": {
+            "any_edit": {
+              "by_seed": [
+                249,
+                189
+              ],
+              "distinct_layouts": 356,
+              "panels": 438
+            },
+            "available": {
+              "by_seed": [
+                117,
+                98
+              ],
+              "distinct_layouts": 193,
+              "panels": 215
+            },
+            "returned": {
+              "by_seed": [
+                117,
+                98
+              ],
+              "distinct_layouts": 193,
+              "panels": 215
+            }
+          },
+          "private_8000": {
+            "any_edit": {
+              "by_seed": [
+                249,
+                206
+              ],
+              "distinct_layouts": 364,
+              "panels": 455
+            },
+            "available": {
+              "by_seed": [
+                134,
+                127
+              ],
+              "distinct_layouts": 223,
+              "panels": 261
+            },
+            "returned": {
+              "by_seed": [
+                134,
+                127
+              ],
+              "distinct_layouts": 223,
+              "panels": 261
+            }
+          },
+          "width12": {
+            "available": {
+              "by_seed": [
+                57,
+                43
+              ],
+              "distinct_layouts": 100,
+              "panels": 100
+            },
+            "returned": {
+              "by_seed": [
+                57,
+                43
+              ],
+              "distinct_layouts": 100,
+              "panels": 100
+            }
+          }
+        },
+        "panels": 455
+      }
+    },
+    "diagnostic_sha": "60b1353c65710517a579565711a8a0fb9154ebb9a0f6474cd91412f16fed22f3",
+    "layouts": 16384,
+    "seeds": [
+      17,
+      53
+    ]
+  },
+  "exploratory": true,
+  "layouts": 16384,
+  "notes": [
+    "The earlier exploratory endpoint groups are reused on a separate generated sample. The budget protocol did not specify subgroup tests.",
+    "Each panel is one solver and one layout. Solver order is fixed. Distinct layouts can occur in more than one group across solvers.",
+    "All groups require no strict solution among eight originals. The number of distinct first-four grids defines the four disjoint groups.",
+    "Eight identical is nested in one distinct first-four grid. Any edit means any worker changed an endpoint, whether selected or correct.",
+    "Returned counts score one selected strict answer per method and panel. Gains and losses compare those answers within the same panel.",
+    "Net longer returns sum signed changes across paired and private arms, so they are not counts of unique layouts.",
+    "The earlier and later samples share weights. Their row numbers are unrelated. Neither agreement nor improvement identifies a mechanism."
+  ],
+  "registered_report_sha": "8c923962b7261fb752b6c5fa7dbf3ef032d9d53edf7b242c48f7a452f50b0b3e",
+  "seeds": [
+    17,
+    53
+  ],
+  "sources": [
+    {
+      "choice_sha": "4175666469e9bd449e9d6130951e0f4ea810ba34533551bd1862e036b28551a5",
+      "evaluation_sha": "246a4db06fbf05b3edb6ee65bc03dac2d2fc0f18bbde84dd7d6a1bcc5cb3d2b5",
+      "groups_sha": "cec5ea402b24fb2f181543fbb893852b9121956bcb3191df3bc292a6436a7de0",
+      "job": "9733605",
+      "private_sha": "7d0b9a0fd63893a6ebddd73b270a05bce50614c8031e0215eb2d05ca25f30f95",
+      "seal_sha": "57bac842f190ad7d975677ec90b583d130ded91a9612f8e021586c04600d7763",
+      "seed": 17
+    },
+    {
+      "choice_sha": "7e292f962a061305b80bf1ec085e6ad3f2a019adb685f86bf782f3112d9ff017",
+      "evaluation_sha": "84dbebf51edc41d2cd7b25b4dd38ad79b91ac14f90829b8efe48a1f8f2797e43",
+      "groups_sha": "4011d6dbe524899ef746776279997991d026837b63d1cb0dc3d325cef7993fc1",
+      "job": "9734794",
+      "private_sha": "d6ca330e755ab9738ea1f5fbb56f6fc31e46d7a67c8108228db7fb6c2606df67",
+      "seal_sha": "198f1219ad578c1eef7d4348ad15bf05642006c2e67967bede1e2ce5ec4eede3",
+      "seed": 53
+    }
+  ]
+}

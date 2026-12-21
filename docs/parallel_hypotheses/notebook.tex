@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{Where we stand.}{On Sudoku, targeted guesses beat random guesses at equal cost. On mazes, the reader often finds a valid route if one exists. When all eight guesses failed, a learned editor recovered 289 of 806 searches. Adding another attempt's history hurt. Pages 13--14 explain why we are now testing whether more training helps.}
+\note{Where we stand.}{On Sudoku, targeted guesses beat random guesses at equal cost. On new mazes, a learned editor recovered 335 of 833 searches where all eight attempts failed. Longer training helped. Sharing another attempt's history gave no net gain. Pages 13--14 ask what to do when everyone agrees on the same wrong answer.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}\quad\textbullet\quad\recordfile{family_transfer/OUTCOMES.md}{Reader transfer}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -430,8 +430,8 @@ Four drafts using A and B & 239 & 98.270\% & 43.81\\
 Four drafts using only A & \ok{289} & \ok{98.422\%} & 43.74\\\bottomrule
 \end{tabular*}
 \end{center}
-Across 16,384 mazes and two solver fits, private editing changed multiple cells in 204 rescues and lost no successes. We timed batches of sixteen on one GH200.
+We tested 16,384 mazes with two solver fits and timed batches of sixteen on one GH200. Adding B gained 15 and lost 65 against private revision.
 
-\note{The simpler editor won.}{Adding B gained 15 and lost 65 against private revision. An \recordfile{answer_revision/DIVERSITY.md}{exploratory check} found that private revision rescued 261 of 455 failures with four different grids to edit. When all eight guesses agreed on one wrong grid, it rescued none of 178. Agreement may simply mark harder mazes.}
-\pagefoot{\recordfile{answer_revision/OUTCOMES.md}{Evidence}\quad\textbullet\quad\recordfile{answer_revision/LOCK.md}{Editor}\quad\textbullet\quad\recordfile{revision_budget/PLAN.md}{Longer fits}\quad\textbullet\quad\recordfile{recovery_generator/LOCK.md}{Temporary hints}}
+\note{Twice the training.}{On 16,384 new mazes, both editors improved, tying at \ok{98.471\%}. Each rescued 335 of 833 failed searches. Private revision recovered 312 of 472 when all four editable guesses differed, but only one of 191 when all eight agreed. Agreement may mark harder mazes.}
+\pagefoot{\recordfile{answer_revision/OUTCOMES.md}{Evidence}\quad\textbullet\quad\recordfile{answer_revision/LOCK.md}{Editor}\quad\textbullet\quad\recordfile{revision_budget/OUTCOMES.md}{Longer fits}\quad\textbullet\quad\recordfile{recovery_generator/LOCK.md}{Temporary hints}}
 \end{document}
