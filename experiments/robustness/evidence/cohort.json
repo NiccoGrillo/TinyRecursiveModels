@@ -1,0 +1,42 @@
+{
+  "n": 16384,
+  "order": "cc30758875e07ec9f28657d84d5914a501ee5885c6af6ec93eb09c3761ee2d3d",
+  "files": {
+    "stress": "e225d8e38f586810cdc3b5102ee75c986d54d557f5c989cc3c6e681b357d3879"
+  },
+  "prior": "1080ebe426c79056470560293c66a627d5a3cb1f32366190ee98940dcfd67630",
+  "public": "a2fd52aea23d331d5b4ee723c856236e838a9fb9a70e66f4e0e0cf26c338c6a8",
+  "public_scanned": 422786,
+  "provenance": {
+    "blocked_ids": 1071494,
+    "sealed_ids": 1024,
+    "scanned": 1342437,
+    "prefix": "a3e5128979d2d3e2334da9433f655c1ce36b79b5354d92a8fbd39ee4df255400",
+    "extra": "95b09f84d15c03a69066bee7d549c68811acadcd92ecef303a4668183e57589b",
+    "reference": "f5b761971e833f72a92129efc904c3b0b543e49bc80a1175a8de31764ab7169d"
+  },
+  "generator": "5fa64111bc44f241fc8d01dd33fb7830b5eb52814d7779de5866670081862d00",
+  "candidates": "65323af4e237022a278e947c50aadef38239c848f8f3e41c9a8901c45057f31f",
+  "enumerator": "0f3795059540032af2798dd020eeb0e7883f5ee0b0874b2cebb8d7f31023ba37",
+  "selector": "190e9a819846965fa4d04387c0d5599ceaecbe7fbbf2cc3679aded0c5756df63",
+  "strata": [
+    {
+      "clues": 24,
+      "pool": 32768,
+      "selected": 8192,
+      "min_blanks": 42,
+      "median_blanks": 47.0,
+      "stalled": 8192,
+      "median_nodes": 767.0
+    },
+    {
+      "clues": 23,
+      "pool": 32768,
+      "selected": 8192,
+      "min_blanks": 43,
+      "median_blanks": 49.0,
+      "stalled": 8192,
+      "median_nodes": 1062.5
+    }
+  ]
+}
