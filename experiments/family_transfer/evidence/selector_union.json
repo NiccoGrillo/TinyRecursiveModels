@@ -1,0 +1,976 @@
+{
+  "batches": 512,
+  "by_clock": {
+    "100": {
+      "exact": {
+        "available": 7638,
+        "by_successful_views": {
+          "0": {
+            "consensus": 0,
+            "layouts": 554,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          },
+          "1": {
+            "consensus": 148,
+            "layouts": 1465,
+            "reader_by_fit": [
+              310,
+              363,
+              332,
+              336
+            ],
+            "selector_union": 673,
+            "union_plus_identity": 1143
+          },
+          "2": {
+            "consensus": 1602,
+            "layouts": 6151,
+            "reader_by_fit": [
+              1541,
+              1850,
+              1594,
+              1708
+            ],
+            "selector_union": 4530,
+            "union_plus_identity": 6151
+          },
+          "3": {
+            "consensus": 3,
+            "layouts": 6,
+            "reader_by_fit": [
+              1,
+              2,
+              2,
+              3
+            ],
+            "selector_union": 5,
+            "union_plus_identity": 6
+          },
+          "4": {
+            "consensus": 9,
+            "layouts": 16,
+            "reader_by_fit": [
+              9,
+              10,
+              9,
+              9
+            ],
+            "selector_union": 14,
+            "union_plus_identity": 16
+          },
+          "5": {
+            "consensus": 0,
+            "layouts": 0,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          },
+          "6": {
+            "consensus": 0,
+            "layouts": 0,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          },
+          "7": {
+            "consensus": 0,
+            "layouts": 0,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          },
+          "8": {
+            "consensus": 0,
+            "layouts": 0,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          }
+        },
+        "extra_layouts_from_identity": 2094,
+        "reader_overlooked_by_fit": [
+          5777,
+          5413,
+          5701,
+          5582
+        ],
+        "reader_pct": 24.6551513671875,
+        "reader_solved_by_fit": [
+          1861,
+          2225,
+          1937,
+          2056
+        ],
+        "selector_union": {
+          "layouts_lost_by_any_fit": 5131,
+          "layouts_lost_by_every_fit": 1817,
+          "overlooked": 2416,
+          "overlooked_by_successful_view_count": [
+            0,
+            792,
+            1621,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pct": 63.7451171875,
+          "reader_minus_oracle": {
+            "by_fit_pp": [
+              -41.02783203125,
+              -36.58447265625,
+              -40.10009765625,
+              -38.6474609375
+            ],
+            "change_pp": -39.0899658203125,
+            "discordant_layouts": 6682,
+            "gains": [
+              571,
+              697,
+              637,
+              615
+            ],
+            "high_pp": -37.908859252929695,
+            "layouts_with_both_signs": 0,
+            "losses": [
+              3932,
+              3694,
+              3922,
+              3781
+            ],
+            "low_pp": -40.2557373046875
+          },
+          "recovered_by_every_fit": 47,
+          "recovered_by_no_fit": 865,
+          "solved": 5222
+        },
+        "successful_minority": {
+          "consensus": 1753,
+          "layouts": 7622,
+          "reader_by_fit": [
+            1852,
+            2215,
+            1928,
+            2047
+          ],
+          "selector_union": 5208,
+          "union_plus_identity": 7300
+        },
+        "unavailable": 554,
+        "union_plus_identity": {
+          "layouts_lost_by_any_fit": 7185,
+          "layouts_lost_by_every_fit": 2542,
+          "overlooked": 322,
+          "overlooked_by_successful_view_count": [
+            0,
+            322,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pct": 89.306640625,
+          "reader_minus_oracle": {
+            "by_fit_pp": [
+              -66.58935546875,
+              -62.14599609375,
+              -65.66162109375,
+              -64.208984375
+            ],
+            "change_pp": -64.6514892578125,
+            "discordant_layouts": 7367,
+            "gains": [
+              67,
+              82,
+              74,
+              65
+            ],
+            "high_pp": -63.922042846679695,
+            "layouts_with_both_signs": 0,
+            "losses": [
+              5522,
+              5173,
+              5453,
+              5325
+            ],
+            "low_pp": -65.3717041015625
+          },
+          "recovered_by_every_fit": 7,
+          "recovered_by_no_fit": 140,
+          "solved": 7316
+        }
+      },
+      "strict": {
+        "available": 8179,
+        "by_successful_views": {
+          "0": {
+            "consensus": 0,
+            "layouts": 13,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          },
+          "1": {
+            "consensus": 1,
+            "layouts": 30,
+            "reader_by_fit": [
+              30,
+              30,
+              30,
+              30
+            ],
+            "selector_union": 11,
+            "union_plus_identity": 13
+          },
+          "2": {
+            "consensus": 3,
+            "layouts": 48,
+            "reader_by_fit": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "selector_union": 33,
+            "union_plus_identity": 39
+          },
+          "3": {
+            "consensus": 26,
+            "layouts": 99,
+            "reader_by_fit": [
+              99,
+              99,
+              99,
+              99
+            ],
+            "selector_union": 92,
+            "union_plus_identity": 96
+          },
+          "4": {
+            "consensus": 155,
+            "layouts": 183,
+            "reader_by_fit": [
+              183,
+              183,
+              183,
+              183
+            ],
+            "selector_union": 180,
+            "union_plus_identity": 183
+          },
+          "5": {
+            "consensus": 332,
+            "layouts": 337,
+            "reader_by_fit": [
+              337,
+              337,
+              337,
+              337
+            ],
+            "selector_union": 337,
+            "union_plus_identity": 337
+          },
+          "6": {
+            "consensus": 639,
+            "layouts": 650,
+            "reader_by_fit": [
+              649,
+              650,
+              650,
+              649
+            ],
+            "selector_union": 650,
+            "union_plus_identity": 650
+          },
+          "7": {
+            "consensus": 1364,
+            "layouts": 1394,
+            "reader_by_fit": [
+              1392,
+              1391,
+              1394,
+              1393
+            ],
+            "selector_union": 1394,
+            "union_plus_identity": 1394
+          },
+          "8": {
+            "consensus": 5438,
+            "layouts": 5438,
+            "reader_by_fit": [
+              5438,
+              5438,
+              5438,
+              5438
+            ],
+            "selector_union": 5438,
+            "union_plus_identity": 5438
+          }
+        },
+        "extra_layouts_from_identity": 15,
+        "reader_overlooked_by_fit": [
+          3,
+          3,
+          0,
+          2
+        ],
+        "reader_pct": 99.81689453125,
+        "reader_solved_by_fit": [
+          8176,
+          8176,
+          8179,
+          8177
+        ],
+        "selector_union": {
+          "layouts_lost_by_any_fit": 5,
+          "layouts_lost_by_every_fit": 0,
+          "overlooked": 44,
+          "overlooked_by_successful_view_count": [
+            0,
+            19,
+            15,
+            7,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pct": 99.30419921875,
+          "reader_minus_oracle": {
+            "by_fit_pp": [
+              0.50048828125,
+              0.50048828125,
+              0.537109375,
+              0.5126953125
+            ],
+            "change_pp": 0.5126953125,
+            "discordant_layouts": 49,
+            "gains": [
+              44,
+              44,
+              44,
+              44
+            ],
+            "high_pp": 0.6744384765625,
+            "layouts_with_both_signs": 0,
+            "losses": [
+              3,
+              3,
+              0,
+              2
+            ],
+            "low_pp": 0.360107421875
+          },
+          "recovered_by_every_fit": 44,
+          "recovered_by_no_fit": 0,
+          "solved": 8135
+        },
+        "successful_minority": {
+          "consensus": 30,
+          "layouts": 177,
+          "reader_by_fit": [
+            177,
+            177,
+            177,
+            177
+          ],
+          "selector_union": 136,
+          "union_plus_identity": 148
+        },
+        "unavailable": 13,
+        "union_plus_identity": {
+          "layouts_lost_by_any_fit": 5,
+          "layouts_lost_by_every_fit": 0,
+          "overlooked": 29,
+          "overlooked_by_successful_view_count": [
+            0,
+            17,
+            9,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pct": 99.4873046875,
+          "reader_minus_oracle": {
+            "by_fit_pp": [
+              0.3173828125,
+              0.3173828125,
+              0.35400390625,
+              0.32958984375
+            ],
+            "change_pp": 0.32958984375,
+            "discordant_layouts": 34,
+            "gains": [
+              29,
+              29,
+              29,
+              29
+            ],
+            "high_pp": 0.4608154296875,
+            "layouts_with_both_signs": 0,
+            "losses": [
+              3,
+              3,
+              0,
+              2
+            ],
+            "low_pp": 0.20751953125
+          },
+          "recovered_by_every_fit": 29,
+          "recovered_by_no_fit": 0,
+          "solved": 8150
+        }
+      }
+    },
+    "400": {
+      "exact": {
+        "available": 7654,
+        "by_successful_views": {
+          "0": {
+            "consensus": 0,
+            "layouts": 538,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          },
+          "1": {
+            "consensus": 154,
+            "layouts": 1460,
+            "reader_by_fit": [
+              302,
+              360,
+              330,
+              338
+            ],
+            "selector_union": 664,
+            "union_plus_identity": 1144
+          },
+          "2": {
+            "consensus": 1615,
+            "layouts": 6172,
+            "reader_by_fit": [
+              1549,
+              1857,
+              1596,
+              1708
+            ],
+            "selector_union": 4577,
+            "union_plus_identity": 6172
+          },
+          "3": {
+            "consensus": 2,
+            "layouts": 6,
+            "reader_by_fit": [
+              1,
+              2,
+              2,
+              3
+            ],
+            "selector_union": 6,
+            "union_plus_identity": 6
+          },
+          "4": {
+            "consensus": 8,
+            "layouts": 16,
+            "reader_by_fit": [
+              9,
+              10,
+              9,
+              9
+            ],
+            "selector_union": 13,
+            "union_plus_identity": 16
+          },
+          "5": {
+            "consensus": 0,
+            "layouts": 0,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          },
+          "6": {
+            "consensus": 0,
+            "layouts": 0,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          },
+          "7": {
+            "consensus": 0,
+            "layouts": 0,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          },
+          "8": {
+            "consensus": 0,
+            "layouts": 0,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          }
+        },
+        "extra_layouts_from_identity": 2078,
+        "reader_overlooked_by_fit": [
+          5793,
+          5425,
+          5717,
+          5596
+        ],
+        "reader_pct": 24.6734619140625,
+        "reader_solved_by_fit": [
+          1861,
+          2229,
+          1937,
+          2058
+        ],
+        "selector_union": {
+          "layouts_lost_by_any_fit": 5161,
+          "layouts_lost_by_every_fit": 1822,
+          "overlooked": 2394,
+          "overlooked_by_successful_view_count": [
+            0,
+            796,
+            1595,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pct": 64.208984375,
+          "reader_minus_oracle": {
+            "by_fit_pp": [
+              -41.49169921875,
+              -36.99951171875,
+              -40.56396484375,
+              -39.0869140625
+            ],
+            "change_pp": -39.5355224609375,
+            "discordant_layouts": 6685,
+            "gains": [
+              574,
+              667,
+              617,
+              609
+            ],
+            "high_pp": -38.357467651367195,
+            "layouts_with_both_signs": 0,
+            "losses": [
+              3973,
+              3698,
+              3940,
+              3811
+            ],
+            "low_pp": -40.692138671875
+          },
+          "recovered_by_every_fit": 40,
+          "recovered_by_no_fit": 870,
+          "solved": 5260
+        },
+        "successful_minority": {
+          "consensus": 1771,
+          "layouts": 7638,
+          "reader_by_fit": [
+            1852,
+            2219,
+            1928,
+            2049
+          ],
+          "selector_union": 5247,
+          "union_plus_identity": 7322
+        },
+        "unavailable": 538,
+        "union_plus_identity": {
+          "layouts_lost_by_any_fit": 7207,
+          "layouts_lost_by_every_fit": 2554,
+          "overlooked": 316,
+          "overlooked_by_successful_view_count": [
+            0,
+            316,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pct": 89.5751953125,
+          "reader_minus_oracle": {
+            "by_fit_pp": [
+              -66.85791015625,
+              -62.36572265625,
+              -65.93017578125,
+              -64.453125
+            ],
+            "change_pp": -64.9017333984375,
+            "discordant_layouts": 7385,
+            "gains": [
+              66,
+              79,
+              71,
+              68
+            ],
+            "high_pp": -64.178466796875,
+            "layouts_with_both_signs": 0,
+            "losses": [
+              5543,
+              5188,
+              5472,
+              5348
+            ],
+            "low_pp": -65.6158447265625
+          },
+          "recovered_by_every_fit": 8,
+          "recovered_by_no_fit": 138,
+          "solved": 7338
+        }
+      },
+      "strict": {
+        "available": 8181,
+        "by_successful_views": {
+          "0": {
+            "consensus": 0,
+            "layouts": 11,
+            "reader_by_fit": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "selector_union": 0,
+            "union_plus_identity": 0
+          },
+          "1": {
+            "consensus": 1,
+            "layouts": 29,
+            "reader_by_fit": [
+              29,
+              29,
+              29,
+              29
+            ],
+            "selector_union": 11,
+            "union_plus_identity": 12
+          },
+          "2": {
+            "consensus": 2,
+            "layouts": 49,
+            "reader_by_fit": [
+              49,
+              49,
+              49,
+              49
+            ],
+            "selector_union": 31,
+            "union_plus_identity": 38
+          },
+          "3": {
+            "consensus": 23,
+            "layouts": 95,
+            "reader_by_fit": [
+              95,
+              95,
+              95,
+              95
+            ],
+            "selector_union": 88,
+            "union_plus_identity": 91
+          },
+          "4": {
+            "consensus": 150,
+            "layouts": 179,
+            "reader_by_fit": [
+              179,
+              179,
+              179,
+              179
+            ],
+            "selector_union": 177,
+            "union_plus_identity": 178
+          },
+          "5": {
+            "consensus": 312,
+            "layouts": 312,
+            "reader_by_fit": [
+              312,
+              312,
+              312,
+              312
+            ],
+            "selector_union": 312,
+            "union_plus_identity": 312
+          },
+          "6": {
+            "consensus": 614,
+            "layouts": 621,
+            "reader_by_fit": [
+              620,
+              620,
+              621,
+              621
+            ],
+            "selector_union": 621,
+            "union_plus_identity": 621
+          },
+          "7": {
+            "consensus": 1323,
+            "layouts": 1338,
+            "reader_by_fit": [
+              1335,
+              1335,
+              1338,
+              1337
+            ],
+            "selector_union": 1338,
+            "union_plus_identity": 1338
+          },
+          "8": {
+            "consensus": 5558,
+            "layouts": 5558,
+            "reader_by_fit": [
+              5558,
+              5558,
+              5558,
+              5558
+            ],
+            "selector_union": 5558,
+            "union_plus_identity": 5558
+          }
+        },
+        "extra_layouts_from_identity": 12,
+        "reader_overlooked_by_fit": [
+          4,
+          4,
+          0,
+          1
+        ],
+        "reader_pct": 99.8382568359375,
+        "reader_solved_by_fit": [
+          8177,
+          8177,
+          8181,
+          8180
+        ],
+        "selector_union": {
+          "layouts_lost_by_any_fit": 6,
+          "layouts_lost_by_every_fit": 0,
+          "overlooked": 45,
+          "overlooked_by_successful_view_count": [
+            0,
+            18,
+            18,
+            7,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pct": 99.31640625,
+          "reader_minus_oracle": {
+            "by_fit_pp": [
+              0.50048828125,
+              0.50048828125,
+              0.54931640625,
+              0.537109375
+            ],
+            "change_pp": 0.5218505859375,
+            "discordant_layouts": 51,
+            "gains": [
+              45,
+              45,
+              45,
+              45
+            ],
+            "high_pp": 0.6805419921875,
+            "layouts_with_both_signs": 0,
+            "losses": [
+              4,
+              4,
+              0,
+              1
+            ],
+            "low_pp": 0.3692626953125
+          },
+          "recovered_by_every_fit": 45,
+          "recovered_by_no_fit": 0,
+          "solved": 8136
+        },
+        "successful_minority": {
+          "consensus": 26,
+          "layouts": 173,
+          "reader_by_fit": [
+            173,
+            173,
+            173,
+            173
+          ],
+          "selector_union": 130,
+          "union_plus_identity": 141
+        },
+        "unavailable": 11,
+        "union_plus_identity": {
+          "layouts_lost_by_any_fit": 6,
+          "layouts_lost_by_every_fit": 0,
+          "overlooked": 33,
+          "overlooked_by_successful_view_count": [
+            0,
+            17,
+            11,
+            4,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pct": 99.462890625,
+          "reader_minus_oracle": {
+            "by_fit_pp": [
+              0.35400390625,
+              0.35400390625,
+              0.40283203125,
+              0.390625
+            ],
+            "change_pp": 0.3753662109375,
+            "discordant_layouts": 39,
+            "gains": [
+              33,
+              33,
+              33,
+              33
+            ],
+            "high_pp": 0.5157470703125,
+            "layouts_with_both_signs": 0,
+            "losses": [
+              4,
+              4,
+              0,
+              1
+            ],
+            "low_pp": 0.244140625
+          },
+          "recovered_by_every_fit": 33,
+          "recovered_by_no_fit": 0,
+          "solved": 8148
+        }
+      }
+    }
+  },
+  "exploratory": true,
+  "fit_order": [
+    17,
+    53,
+    79,
+    107
+  ],
+  "layouts": 8192,
+  "notes": [
+    "Post hoc analysis of the previously scored sample. The original decision remains in report.json.",
+    "The union succeeds when any fixed selector returns a correct grid. The extended union adds the original view.",
+    "Each union requires labels and bounds only policies that choose among these outputs. Other scoring rules may do better.",
+    "Successful views count all eight draws including repeats. A successful minority means one to three such views.",
+    "Overlooked means some view succeeds but the named method fails. Harms are reader losses where the union succeeds.",
+    "Counts refer to layouts. Reader gains and losses are separate for each fit. Reader percentages average all fits.",
+    "Intervals use 20000 paired bootstrap draws of whole batches of 16 at seed 27611, preserving all fits together.",
+    "Each 95% interval is descriptive and unadjusted for multiple comparisons, including both horizons and metrics.",
+    "The fits and random streams are fixed. Subgroups were examined after seeing outcomes and have no decision gate."
+  ],
+  "reader": "no_energy",
+  "selectors": [
+    "mean",
+    "logmean",
+    "weakest",
+    "q",
+    "residual",
+    "mode",
+    "medoid",
+    "consensus"
+  ],
+  "sources": {
+    "fit_sha": "af51bc3a5180b76cea9e2d5418d58dcbcca3add3792156210c6950642a27cc6b",
+    "halves": [
+      {
+        "groups_sha": "473bbc770bed736dba7d25edeff8060a633323adb49fe3353b706a093ed24808",
+        "job": "9717122",
+        "receipt_sha": "b18f5a53ba816767d4d8eb72650427d26b229b15362bd749bf53d11f765f10b4"
+      },
+      {
+        "groups_sha": "8f2d09187081dcc3d5636fb2606366c28b96856e3a086de49ea7edccf15f3af1",
+        "job": "9719749",
+        "receipt_sha": "26668dd5d1054286bb5ba49ae1b373f973f54101564b0d064f82cd50b5df0d0d"
+      }
+    ],
+    "report_sha": "d136fc776489dda26839f758c5c5f066b5072a10a141cb04559274e4ddd9dfd3",
+    "table_sha": "cbe434e04415b507e71c60bf540be99c48a3ef57e286419fbf69ca6acb7c0c1d"
+  }
+}

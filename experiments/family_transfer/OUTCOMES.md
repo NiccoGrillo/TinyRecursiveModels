@@ -30,6 +30,18 @@ Misses count layouts with a correct proposal where the policy returned an incorr
 
 **Why the difference is large.** At 400, eleven layouts had no valid answer. Of the 8,181 with a valid answer, consensus overlooked 198. Each reader recovered all 198 and displaced respectively 4, 4, 0 and 1 other correct answers. Across the four fits there were nine overlooked solutions in 32,724 opportunities. Counts alone miss 370 per fit. Removing explicit counts also costs accuracy. This is evidence for useful joint information from the grid and the count features. It cannot establish that the trained reader computes a particular algorithm.
 
+## Could a switch between existing rules do the same thing?
+
+For each maze, give a hypothetical chooser the correct answer key. Allow it to select any of the grids **returned** by the eight fixed rules. This is a deliberately generous test of switching between rules. Each rule has already reduced the eight proposals to one output.
+
+| Valid proposals out of eight at 400 | Layouts | Consensus solves | Best possible switch solves | Each reader solves |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 29 | 1 | 11 | 29 |
+| 2 | 49 | 2 | 31 | 49 |
+| 3 | 95 | 23 | 88 | 95 |
+
+Across all 8,192 layouts, that chooser could solve 8,136 (99.316%). Each reader recovered all 45 available solutions outside this set, while overlooking 4, 4, 0 and 1 other solutions. Adding the original view as a ninth choice still left 33 of the 45 out of reach. This [exploratory analysis](evidence/selector_union.json) rules out switching among those outputs as a complete explanation. A new combination of their scores or a simpler validity model might still work. We selected this question after inspecting the results. Rebuild with `python -m experiments.family_transfer.selector_union --out /tmp/selector_union.json`.
+
 ## What it means to solve the maze
 
 The [primary grader](../prefix_memory/metrics.py) checks for a simple shortest path, preserving every symbol except the blank cells marked as path. Every [layout](evidence/fresh.json) has at least 48 shortest routes. Matching the supplied path is a different target. At 400, the untransformed proposal matched it **86.475%** of the time and the reader selected it **24.673%** of the time. The eight orientations produced 7,084, 8, 0, 13, 6,760, 11, 0 and 10 exact matches respectively. Yet each yielded between 7,509 and 7,558 valid shortest paths. These counts are consistent with orientation-dependent tie breaking. They do not prove why the solver prefers a route.

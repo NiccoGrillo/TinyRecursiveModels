@@ -1,0 +1,95 @@
+{
+  "test": {
+    "seed": 8058631,
+    "excludes": 267288,
+    "sha256": "09d865585b98c559da8e4671e3abddc1e7ab40fdb7df796d422c382bc0443680",
+    "rows": 16384,
+    "vertices": {
+      "mean": 114.98364,
+      "sd": 5.16833,
+      "min": 110,
+      "median": 113.0,
+      "max": 168
+    },
+    "walls": {
+      "mean": 335.21558,
+      "sd": 22.79489,
+      "min": 256,
+      "median": 335.0,
+      "max": 428
+    },
+    "manhattan": {
+      "mean": 19.65283,
+      "sd": 9.68099,
+      "min": 2,
+      "median": 19.0,
+      "max": 55
+    },
+    "turns": {
+      "mean": 48.87427,
+      "sd": 5.61187,
+      "min": 24,
+      "median": 49.0,
+      "max": 75
+    },
+    "log2_shortest_paths": {
+      "mean": 22.24138,
+      "sd": 5.38436,
+      "min": 3.584962500721156,
+      "median": 22.002221558131833,
+      "max": 47.74696147208907
+    },
+    "wall_fraction": 0.372462,
+    "unique_shortest": 0,
+    "multiple_shortest": 16384,
+    "all_tied": true,
+    "min_shortest_paths": 12,
+    "max_shortest_paths": 236193316813440
+  },
+  "previous": {
+    "branch/train.csv": [
+      65536,
+      "4e92f2132c189fc8f2bd6c5fbdf0d3e9dad65e41477b8b7ae2e1ae32900a0c61"
+    ],
+    "branch/dev.csv": [
+      1024,
+      "a97c3fb3dec4a609fc3b622c81b85a2ff4d48df333c4f8b1d0f8a93b21188a4b"
+    ],
+    "branch/test.csv": [
+      16384,
+      "0edd62ba1bb0b5344029f5d918907eefc5d6a54622e0ade9c34db344ff80001a"
+    ],
+    "long-reader/test.csv": [
+      16384,
+      "f0d362f4438d94284859b25d570c2c0efabed45b14adb340099eb0763eee8a35"
+    ],
+    "decision/test.csv": [
+      8192,
+      "823b99612fed3e8c0a3b12e694b619e519c085e91938183d2f68f87b548e69d7"
+    ],
+    "decision/generation.csv": [
+      16384,
+      "578f34eb377de62e910ae9b33197ed7fdec24cb539b7715043fe557e23e98ef9"
+    ],
+    "decision/value.csv": [
+      8192,
+      "92db265f3cae4edfa0a431a35ff0efe8875aad52ff02cb0cb70c821e91076af6"
+    ],
+    "replication/test.csv": [
+      16384,
+      "042b968e8853da0b0b49c51ca65f9ac62730bdbe31042b69a5e48f9491d14255"
+    ],
+    "replication/family.csv": [
+      8192,
+      "cbe434e04415b507e71c60bf540be99c48a3ef57e286419fbf69ca6acb7c0c1d"
+    ],
+    "replication/frontier.csv": [
+      8192,
+      "6ff12380d4768aeca30173cb8804be904acaa697af4edec6c91f9f28e2852fd0"
+    ],
+    "replication/revise.csv": [
+      16384,
+      "0e501df21bbd5ca3113343dafd101ce1041cf26bd775f5bfff8fb8851f900246"
+    ]
+  }
+}

@@ -1,5 +1,9 @@
 # Status
 
+## 21 December 2026 · How much can a revision add?
+
+In the [FPRM test](../experiments/family_transfer/OUTCOMES.md), all four readers recovered 45 layouts on which every fixed selector missed an available valid answer. This is exploratory. The [revision training](../experiments/answer_revision/evidence/training.json) shows progress in correcting failures with or without another worker's history. A [matched longer schedule](../experiments/revision_budget/PLAN.md) tests whether the improvement continues beyond 8,000 updates on different layouts. The original comparison remains separate.
+
 ## 21 December 2026 · A reader trained on EBR can rank FPRM proposals
 
 On [8,192 new generated mazes](../experiments/family_transfer/OUTCOMES.md), the frozen reader selected a shortest path in 99.838% of decisions. The strongest of eight fixed alternatives reached 97.449%. Each maze admits at least 48 shortest routes. Matching the single supplied reference fell to 24.673% from 86.475% for the original view. The [notebook](parallel_hypotheses/notebook.pdf) and [paper](../experiments/submission/paper.pdf) now distinguish these goals.

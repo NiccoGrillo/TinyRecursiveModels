@@ -1,5 +1,13 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · How much can a revision add?
+
+The [new FPRM breakdown](../../experiments/family_transfer/evidence/selector_union.json) shows that each reader found the only valid answer on all 29 layouts with just one. Switching among the eight fixed rules with hindsight falls short on 45 layouts. The reader misses other solutions and this diagnostic cannot rule out simpler checks on decoded grids.
+
+At 8,000 updates on 128 deliberately difficult development panels per solver, paired revision recovered 49 and 31 failures. Private revision recovered 51 and 40. All four curves rose in the last 2,000 updates. Before seeing test scores we fixed [one matched increase to 16,000](../../experiments/revision_budget/PLAN.md), using a new 16,384-layout sample. Keep the 8,000-update [peer information test](../../experiments/answer_revision/EVALUATION.md) independent. Count useful new solutions only after retaining all eight original attempts.
+
+At 01:21 UTC the [ledger](../../experiments/replication/evidence/budget.json) shows 23 completed allocations, five active, none failed. The matched EBR replay, the first answer revision evaluation, two temporary hint fits and the final initial-state fit are running. The maximum simultaneous allocation count was five. The [workflow](../../experiments/replication/README.md) lists the separate training and scoring roots and supporting reports.
+
 ## 21 December 2026 · A reader trained on EBR can rank FPRM proposals
 
 The [test of solver transfer](../../experiments/family_transfer/OUTCOMES.md) passed for strict shortest routes, +2.390 points [2.072, 2.716] over consensus at 400 steps. None of the eight fixed rules matched the learned reader. Of 20,774 exact matches lost to the original view over four fits, 20,770 were replaced by other valid shortest routes. The reader selects an existing answer. These results do not tell us whether two failed attempts can help generate a new solution.

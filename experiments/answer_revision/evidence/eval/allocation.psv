@@ -1,0 +1,2 @@
+JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
+9723438|ph-repair-17|RUNNING|0:0|477|360|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T01:13:37|Unknown

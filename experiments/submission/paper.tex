@@ -447,6 +447,13 @@ All four fits recover all 198 solutions missed by consensus, the strongest
 fixed control, but lose 4, 4, 0 and 1 other solutions. At 100 the reader already
 beats 400-step consensus by 2.368 points $[2.054,2.692]$ in a secondary comparison.
 
+\runin{Can a switch among fixed rules suffice?}
+In an \current{family_transfer/evidence/selector_union.json}{exploratory check},
+even a perfect chooser among the eight rules' returned answers solves only
+8,136 mazes. All four reader fits recover all 45 available solutions outside
+this set. When exactly one view succeeds, each reader finds it in 29 of 29 cases,
+consensus in one. This leaves open a better combination of the original scores.
+
 \runin{A different answer can be correct}
 Every maze has at least 48 shortest routes. The untransformed view at 400
 solves 92.261\% and matches the supplied route on 86.475\%. The reader raises
