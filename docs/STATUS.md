@@ -1,5 +1,11 @@
 # Status
 
+## 21 December 2026 · Lock C3 before training
+
+The [C3 protocol](../experiments/cooperative/LOCK.md) tests two opportunities to guide a live EBR attempt. Train three matched variants with private, single or four-source observations across two solver fits. Keep the four donor answers available and score all eight with one fixed energy-free reader per fit. This study uses generated Maze training data and additional feedback. Keep standardized Maze-Hard results separate.
+
+The [evaluation manifest](../experiments/cooperative/evidence/fresh.json) covers 32,768 new layouts outside 295,960 earlier wall patterns up to symmetry. The independent recheck passed. Only the input questions will go into the inference jobs. All 836 checks in the targeted regression suite passed. Isambard verified the frozen training package, the earlier training inputs and the two reader digests. Actual GPU parity checks run inside each allocation. No C3 effectiveness result is available.
+
 ## 21 December 2026 · Reproduce Maze-Hard on the original training data
 
 The [interactive notebook](../docs/parallel_hypotheses/results.html) separates selection, selective depth, transfer and revision. The [training lock](../experiments/normalized/LOCK.md) fixes three independent EBR seeds, 50,000 updates each, one unaugmented set of 1,000 mazes and a final moving average. Check [Isambard progress](../experiments/normalized/evidence/jobs.json) and the [benchmark and training audit](../experiments/normalized/README.md) before interpreting a result. The matched local scorer and the new revision component are untrained.
