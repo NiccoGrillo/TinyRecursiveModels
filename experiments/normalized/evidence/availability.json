@@ -1,0 +1,50 @@
+{
+  "seeds": [
+    17,
+    53,
+    107
+  ],
+  "layouts": 1000,
+  "draws": 50000,
+  "rng": 2145307,
+  "unit": "maze with all three paired fits",
+  "outcome_sha": {
+    "17": "c3103946082dd7925c7a01d013126bf0e828f2ea4e0ab0b1a9451de9a7c85ea9",
+    "53": "46135ae73f9da1ba5c7bc00372d9fe9daa186ea8d8efed9b5ce3674d5ac2ae68",
+    "107": "5bc7f88e339e4c2970d562da5aea091f92c71464aef7bd07c1deaf93c2ff773f"
+  },
+  "metrics": {
+    "exact": {
+      "available_by_seed": [
+        913,
+        913,
+        916
+      ],
+      "available_pct": 91.4,
+      "missed": 171,
+      "gains": 80,
+      "losses": 74,
+      "delta_pp": 0.2,
+      "ci95": [
+        -0.6333333333333333,
+        1.0333333333333332
+      ]
+    },
+    "strict": {
+      "available_by_seed": [
+        949,
+        950,
+        956
+      ],
+      "available_pct": 95.16666666666667,
+      "missed": 102,
+      "gains": 62,
+      "losses": 48,
+      "delta_pp": 0.46666666666666673,
+      "ci95": [
+        -0.23333333333333334,
+        1.1666666666666667
+      ]
+    }
+  }
+}

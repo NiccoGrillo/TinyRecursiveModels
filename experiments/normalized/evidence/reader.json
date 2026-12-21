@@ -1,0 +1,2261 @@
+{
+  "recommendation": "uniform_ten_ema",
+  "reports": [
+    {
+      "training_only": true,
+      "seed": 17,
+      "steps": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "clocks": [
+        42,
+        84,
+        168
+      ],
+      "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+      "code": "ba6336dbd022dca43347e0c716ec9ac81225835b1ad2d1bf32a9fa3cdbd73f28",
+      "helpers": {
+        "adaptive.py": "1a451dc0ef35f923db29c2cac4f2521c871801ec7aef1d91f5c7d448002b2845",
+        "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+        "budget.py": "157b70f7a59a07c187effcb69a7c9d7cde629347418e41971b5018f24e4d9ca5",
+        "reader.py": "e5b5c48956f4dd7fe3f28959dc1ffb176f58edd80fed1204a2eeae91e0048d96"
+      },
+      "checkpoint_digests": {
+        "5000": "4e890b2345f8842f6ce46f1239f0217b03d21fff995e49664b186b5d925c3c64",
+        "10000": "2dcc18ac476109b283a0f4fe03cebb77f9e700614d08102bc3657f94a8b16737",
+        "15000": "a889420c851402d7ecfe2f24a34c5d8e0023b243c4c3d050e2c612e5f5885c2f",
+        "20000": "8f1b34dd19b3c29316995555aaf6dedfa56f2257a268aec8bcb990b104fbc581",
+        "25000": "9b822573f66d97bd260507d202be50a9a1f9deaac753cda87bcee813679c588f",
+        "30000": "95c8de43c8838f19dce936ecdf3558d1824bf156810e88fa4b4828d11faed3c2",
+        "35000": "4cdbd48c7900ca97aa0296f3f983e98b801d9b2d3eba4a92b6015bf6a9d8a23e",
+        "40000": "53b6682f2f56c904497a146996f2b0021e261f4bb5cdc748fe2aa8fc19ef4354",
+        "45000": "7a2b2119c0ccf6c77de0b663716b3ba594569a993113fd0d057e7f09a9350e38",
+        "50000": "67ede56ac96b89aa6546a76553f5703d453d7abd17441ff43c1bb3bbd45799b3"
+      },
+      "status": [
+        "79fab1487ab2febe5a783a0c311adffbe17ec61c56f1b3831ddf7b4161b7e440"
+      ],
+      "batch": 16,
+      "starts": 8,
+      "rows": 1000,
+      "environment": {
+        "gpu": "NVIDIA GH200 120GB",
+        "cuda": "12.9",
+        "triton": "3.3.0",
+        "torch": "2.8.0a0+5228986c39.nv25.05"
+      },
+      "order": "layout,start,time,position",
+      "draws": "46000000 + 100000*fit_seed + 100*batch",
+      "total_steps_per_panel": 1344,
+      "executed_steps": 13547520,
+      "padded_rows": 8,
+      "checkpoints": [
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 1677,
+            "total": 8000,
+            "available": 552,
+            "unavailable": 448,
+            "all_correct": 8,
+            "mixed": 544
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 4344,
+            "total": 24000,
+            "available": 560,
+            "unavailable": 440,
+            "all_correct": 4,
+            "mixed": 556
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 1143,
+              "total": 8000,
+              "available": 433,
+              "unavailable": 567,
+              "all_correct": 4,
+              "mixed": 429
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 1524,
+              "total": 8000,
+              "available": 519,
+              "unavailable": 481,
+              "all_correct": 8,
+              "mixed": 511
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 1677,
+              "total": 8000,
+              "available": 552,
+              "unavailable": 448,
+              "all_correct": 8,
+              "mixed": 544
+            }
+          ],
+          "mixed_at_any_one_time": 556,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 8
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 6252,
+            "total": 8000,
+            "available": 951,
+            "unavailable": 49,
+            "all_correct": 487,
+            "mixed": 464
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 18355,
+            "total": 24000,
+            "available": 952,
+            "unavailable": 48,
+            "all_correct": 419,
+            "mixed": 533
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 5936,
+              "total": 8000,
+              "available": 945,
+              "unavailable": 55,
+              "all_correct": 424,
+              "mixed": 521
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 6167,
+              "total": 8000,
+              "available": 951,
+              "unavailable": 49,
+              "all_correct": 465,
+              "mixed": 486
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 6252,
+              "total": 8000,
+              "available": 951,
+              "unavailable": 49,
+              "all_correct": 487,
+              "mixed": 464
+            }
+          ],
+          "mixed_at_any_one_time": 533,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 1
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7436,
+            "total": 8000,
+            "available": 981,
+            "unavailable": 19,
+            "all_correct": 808,
+            "mixed": 173
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 22207,
+            "total": 24000,
+            "available": 983,
+            "unavailable": 17,
+            "all_correct": 773,
+            "mixed": 210
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7357,
+              "total": 8000,
+              "available": 980,
+              "unavailable": 20,
+              "all_correct": 783,
+              "mixed": 197
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7414,
+              "total": 8000,
+              "available": 983,
+              "unavailable": 17,
+              "all_correct": 801,
+              "mixed": 182
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7436,
+              "total": 8000,
+              "available": 981,
+              "unavailable": 19,
+              "all_correct": 808,
+              "mixed": 173
+            }
+          ],
+          "mixed_at_any_one_time": 210,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 2
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7831,
+            "total": 8000,
+            "available": 996,
+            "unavailable": 4,
+            "all_correct": 928,
+            "mixed": 68
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23454,
+            "total": 24000,
+            "available": 996,
+            "unavailable": 4,
+            "all_correct": 913,
+            "mixed": 83
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7803,
+              "total": 8000,
+              "available": 995,
+              "unavailable": 5,
+              "all_correct": 921,
+              "mixed": 74
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7820,
+              "total": 8000,
+              "available": 995,
+              "unavailable": 5,
+              "all_correct": 926,
+              "mixed": 69
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7831,
+              "total": 8000,
+              "available": 996,
+              "unavailable": 4,
+              "all_correct": 928,
+              "mixed": 68
+            }
+          ],
+          "mixed_at_any_one_time": 83,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7935,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 959,
+            "mixed": 41
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23789,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 940,
+            "mixed": 60
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7923,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 962,
+              "mixed": 38
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7931,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 961,
+              "mixed": 39
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7935,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 959,
+              "mixed": 41
+            }
+          ],
+          "mixed_at_any_one_time": 60,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7990,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 991,
+            "mixed": 9
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23967,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 986,
+            "mixed": 14
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7988,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 990,
+              "mixed": 10
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7989,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 990,
+              "mixed": 10
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7990,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 991,
+              "mixed": 9
+            }
+          ],
+          "mixed_at_any_one_time": 14,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 8000,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 1000,
+            "mixed": 0
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23996,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 996,
+            "mixed": 4
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7998,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 998,
+              "mixed": 2
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7998,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 998,
+              "mixed": 2
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 8000,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 1000,
+              "mixed": 0
+            }
+          ],
+          "mixed_at_any_one_time": 4,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7998,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 998,
+            "mixed": 2
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23993,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 997,
+            "mixed": 3
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7998,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 998,
+              "mixed": 2
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7997,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 997,
+              "mixed": 3
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7998,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 998,
+              "mixed": 2
+            }
+          ],
+          "mixed_at_any_one_time": 3,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7999,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 999,
+            "mixed": 1
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23997,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 999,
+            "mixed": 1
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7999,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 999,
+              "mixed": 1
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7999,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 999,
+              "mixed": 1
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7999,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 999,
+              "mixed": 1
+            }
+          ],
+          "mixed_at_any_one_time": 1,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7996,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 996,
+            "mixed": 4
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23990,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 990,
+            "mixed": 10
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7999,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 999,
+              "mixed": 1
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7995,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 995,
+              "mixed": 5
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7996,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 996,
+              "mixed": 4
+            }
+          ],
+          "mixed_at_any_one_time": 10,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        }
+      ],
+      "final": {
+        "mixed_panels": 10,
+        "distinct_layouts": 10,
+        "effective_layouts": 10.0,
+        "layouts_by_mixed_count": [
+          990,
+          10
+        ]
+      },
+      "mixture": {
+        "mixed_panels": 1474,
+        "distinct_layouts": 915,
+        "effective_layouts": 734.5084516565247,
+        "layouts_by_mixed_count": [
+          85,
+          503,
+          295,
+          93,
+          18,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "mixed_at_every_checkpoint": 0,
+      "banks": {
+        "5000": {
+          "sha": "8d703bcc30c25adab7f04a1e2ad7effb5c0e3636257eb4b9635dbe6ba5615d92",
+          "generation_seconds": 180.33564375597052,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 181.44055043696426
+        },
+        "10000": {
+          "sha": "551a6b3c4342f181a854d17df6ae3b5d4a46103aa4a3614e45dbdaeeb777c31a",
+          "generation_seconds": 175.1932482420234,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.50850605894811
+        },
+        "15000": {
+          "sha": "ddb6be6e6fc8fde852dd537cb915c9b3a819c45397d07ec2282baf3cca2b9d87",
+          "generation_seconds": 175.13152094196994,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.417610077071
+        },
+        "20000": {
+          "sha": "2826cc5ce30fd3edfb922cd80758313cc609aa4399e10758596b5726ee1988ef",
+          "generation_seconds": 175.13865389907733,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.42194708401803
+        },
+        "25000": {
+          "sha": "68b01a754c0e6ef78d9cab5e42073fb4632658fde99a7bb75452f07076b3ad13",
+          "generation_seconds": 175.1920455090003,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.47155729599763
+        },
+        "30000": {
+          "sha": "343cb30ffeec8141bdd6069ff77c8b5f6afd5751ec00f86fbdaac676589a5a3e",
+          "generation_seconds": 175.18910852400586,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.46847917197738
+        },
+        "35000": {
+          "sha": "9c50c8810f6eee6a75ab0b9b983e2fe99435b6394b29854da73f4c609074cd5b",
+          "generation_seconds": 175.16843163606245,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.44840476603713
+        },
+        "40000": {
+          "sha": "da6261d6646f8a8249989d9dc5ed8271b8cf2680ea3a4ea016212afcb530d5f6",
+          "generation_seconds": 175.2038700709818,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.48330040706787
+        },
+        "45000": {
+          "sha": "56c83f5a7d0f90913effa681cc5e829b997a8d92be80c4b880ad8c1593c36910",
+          "generation_seconds": 175.10101834393572,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.38148168392945
+        },
+        "50000": {
+          "sha": "225cf0e57f0ea7d204e0aa3b7ad922da31c563a5a73f6cc10776c79205466c2f",
+          "generation_seconds": 175.02133183693513,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.32803976803552
+        }
+      },
+      "sealed": "83a3b21ff5910e9d886a0fb706f4918707b7bbe4a50d69eaaa7a34147655fc94",
+      "elapsed_seconds": 1762.1141230510548
+    },
+    {
+      "training_only": true,
+      "seed": 53,
+      "steps": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "clocks": [
+        42,
+        84,
+        168
+      ],
+      "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+      "code": "ba6336dbd022dca43347e0c716ec9ac81225835b1ad2d1bf32a9fa3cdbd73f28",
+      "helpers": {
+        "adaptive.py": "1a451dc0ef35f923db29c2cac4f2521c871801ec7aef1d91f5c7d448002b2845",
+        "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+        "budget.py": "157b70f7a59a07c187effcb69a7c9d7cde629347418e41971b5018f24e4d9ca5",
+        "reader.py": "e5b5c48956f4dd7fe3f28959dc1ffb176f58edd80fed1204a2eeae91e0048d96"
+      },
+      "checkpoint_digests": {
+        "5000": "85475394c6f8472f4be06e2a96ecdd8c8bf930733b6de06e6e12fad4c7f42591",
+        "10000": "a788e828626aaa944bdab5140c4ca7ac5534c170f6c5d07dd7e7e27fb1a2c025",
+        "15000": "283641a18856f5290c554a101f27be9f4065f35c4ed5450d714641e972cc9d12",
+        "20000": "e7caae66f3b7b4165cba90fe0171541889ba58f5074fab3d3a5ec887d5fdee04",
+        "25000": "0cba22e18d859ee03c970c55b327a6309510edf1cb0f7d746cd516922071db01",
+        "30000": "a31ea30202c6eaba2eae9ed740f7e2a63eee744d80f345ea7c1d0cbf1a5194ef",
+        "35000": "321e525ca8b7a0a0d3169e50396fa249043fc10dcde00feaad3eb2e9210629f5",
+        "40000": "044638a47f5350974c163b7df81f5266804c9ecb279e772b29ea751063aa5725",
+        "45000": "c19150058a7b513ab3a1e053d798fe985efc29c0bfc26d5f5c82c2731599a220",
+        "50000": "639171fe32abf1f6ee04eac7c9110a1181610e4223eeeb3ff9a37659d34fa25f"
+      },
+      "status": [
+        "1f47c58a5d26e0b68fe466ad8b3bf699b0e55170ff589a133ad014c9865dd657"
+      ],
+      "batch": 16,
+      "starts": 8,
+      "rows": 1000,
+      "environment": {
+        "gpu": "NVIDIA GH200 120GB",
+        "cuda": "12.9",
+        "triton": "3.3.0",
+        "torch": "2.8.0a0+5228986c39.nv25.05"
+      },
+      "order": "layout,start,time,position",
+      "draws": "46000000 + 100000*fit_seed + 100*batch",
+      "total_steps_per_panel": 1344,
+      "executed_steps": 13547520,
+      "padded_rows": 8,
+      "checkpoints": [
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 2265,
+            "total": 8000,
+            "available": 615,
+            "unavailable": 385,
+            "all_correct": 31,
+            "mixed": 584
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 5306,
+            "total": 24000,
+            "available": 618,
+            "unavailable": 382,
+            "all_correct": 3,
+            "mixed": 615
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 1126,
+              "total": 8000,
+              "available": 442,
+              "unavailable": 558,
+              "all_correct": 3,
+              "mixed": 439
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 1915,
+              "total": 8000,
+              "available": 581,
+              "unavailable": 419,
+              "all_correct": 10,
+              "mixed": 571
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 2265,
+              "total": 8000,
+              "available": 615,
+              "unavailable": 385,
+              "all_correct": 31,
+              "mixed": 584
+            }
+          ],
+          "mixed_at_any_one_time": 615,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 3
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 6610,
+            "total": 8000,
+            "available": 951,
+            "unavailable": 49,
+            "all_correct": 613,
+            "mixed": 338
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 19159,
+            "total": 24000,
+            "available": 954,
+            "unavailable": 46,
+            "all_correct": 479,
+            "mixed": 475
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 6076,
+              "total": 8000,
+              "available": 928,
+              "unavailable": 72,
+              "all_correct": 486,
+              "mixed": 442
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 6473,
+              "total": 8000,
+              "available": 946,
+              "unavailable": 54,
+              "all_correct": 579,
+              "mixed": 367
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 6610,
+              "total": 8000,
+              "available": 951,
+              "unavailable": 49,
+              "all_correct": 613,
+              "mixed": 338
+            }
+          ],
+          "mixed_at_any_one_time": 475,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 3
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7409,
+            "total": 8000,
+            "available": 987,
+            "unavailable": 13,
+            "all_correct": 797,
+            "mixed": 190
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 21977,
+            "total": 24000,
+            "available": 988,
+            "unavailable": 12,
+            "all_correct": 723,
+            "mixed": 265
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7209,
+              "total": 8000,
+              "available": 975,
+              "unavailable": 25,
+              "all_correct": 734,
+              "mixed": 241
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7359,
+              "total": 8000,
+              "available": 983,
+              "unavailable": 17,
+              "all_correct": 785,
+              "mixed": 198
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7409,
+              "total": 8000,
+              "available": 987,
+              "unavailable": 13,
+              "all_correct": 797,
+              "mixed": 190
+            }
+          ],
+          "mixed_at_any_one_time": 265,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 1
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7691,
+            "total": 8000,
+            "available": 995,
+            "unavailable": 5,
+            "all_correct": 876,
+            "mixed": 119
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 22990,
+            "total": 24000,
+            "available": 995,
+            "unavailable": 5,
+            "all_correct": 845,
+            "mixed": 150
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7628,
+              "total": 8000,
+              "available": 994,
+              "unavailable": 6,
+              "all_correct": 860,
+              "mixed": 134
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7671,
+              "total": 8000,
+              "available": 995,
+              "unavailable": 5,
+              "all_correct": 873,
+              "mixed": 122
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7691,
+              "total": 8000,
+              "available": 995,
+              "unavailable": 5,
+              "all_correct": 876,
+              "mixed": 119
+            }
+          ],
+          "mixed_at_any_one_time": 150,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 1972,
+            "total": 8000,
+            "available": 411,
+            "unavailable": 589,
+            "all_correct": 125,
+            "mixed": 286
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 6286,
+            "total": 24000,
+            "available": 551,
+            "unavailable": 449,
+            "all_correct": 107,
+            "mixed": 444
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 2221,
+              "total": 8000,
+              "available": 459,
+              "unavailable": 541,
+              "all_correct": 133,
+              "mixed": 326
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 2093,
+              "total": 8000,
+              "available": 443,
+              "unavailable": 557,
+              "all_correct": 134,
+              "mixed": 309
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 1972,
+              "total": 8000,
+              "available": 411,
+              "unavailable": 589,
+              "all_correct": 125,
+              "mixed": 286
+            }
+          ],
+          "mixed_at_any_one_time": 444,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 140
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7922,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 937,
+            "mixed": 63
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23737,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 908,
+            "mixed": 92
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7897,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 921,
+              "mixed": 79
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7918,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 935,
+              "mixed": 65
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7922,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 937,
+              "mixed": 63
+            }
+          ],
+          "mixed_at_any_one_time": 92,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7946,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 959,
+            "mixed": 41
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23840,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 955,
+            "mixed": 45
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7950,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 960,
+              "mixed": 40
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7944,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 958,
+              "mixed": 42
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7946,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 959,
+              "mixed": 41
+            }
+          ],
+          "mixed_at_any_one_time": 45,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7924,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 962,
+            "mixed": 38
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23767,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 941,
+            "mixed": 59
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7917,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 957,
+              "mixed": 43
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7926,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 963,
+              "mixed": 37
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7924,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 962,
+              "mixed": 38
+            }
+          ],
+          "mixed_at_any_one_time": 59,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7993,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 994,
+            "mixed": 6
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23977,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 992,
+            "mixed": 8
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7992,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 993,
+              "mixed": 7
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7992,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 993,
+              "mixed": 7
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7993,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 994,
+              "mixed": 6
+            }
+          ],
+          "mixed_at_any_one_time": 8,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7993,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 994,
+            "mixed": 6
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23981,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 990,
+            "mixed": 10
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7995,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 996,
+              "mixed": 4
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7993,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 994,
+              "mixed": 6
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7993,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 994,
+              "mixed": 6
+            }
+          ],
+          "mixed_at_any_one_time": 10,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        }
+      ],
+      "final": {
+        "mixed_panels": 10,
+        "distinct_layouts": 10,
+        "effective_layouts": 10.0,
+        "layouts_by_mixed_count": [
+          990,
+          10
+        ]
+      },
+      "mixture": {
+        "mixed_panels": 2163,
+        "distinct_layouts": 962,
+        "effective_layouts": 730.6838981727316,
+        "layouts_by_mixed_count": [
+          38,
+          319,
+          310,
+          197,
+          81,
+          32,
+          14,
+          7,
+          2,
+          0,
+          0
+        ]
+      },
+      "mixed_at_every_checkpoint": 0,
+      "banks": {
+        "5000": {
+          "sha": "cceb1c144137ebbdc09c9068b75b6b6ba4adf1f2a89d49962caf036d96236c5a",
+          "generation_seconds": 176.63764428999275,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 177.09927359502763
+        },
+        "10000": {
+          "sha": "3f5b32afb4240323aba5686a1dda7c49e8befde9681aebd4008c4b9acc72b1a8",
+          "generation_seconds": 175.36887833394576,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.66460313706193
+        },
+        "15000": {
+          "sha": "a5d7bda89a7cf89cecb15b0a8f0e80f2966007dcefe8113f67885adc540fa234",
+          "generation_seconds": 175.28629323106725,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.5721582720289
+        },
+        "20000": {
+          "sha": "2a7462509eb4d3457c0c93077932856aca45f93211443fec3aff4cae18cfb007",
+          "generation_seconds": 175.2704687450314,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.55424287798814
+        },
+        "25000": {
+          "sha": "1c82b115c651cc1713d85f2f349b5b265a450b121d413b22ae0bb18092cd6b62",
+          "generation_seconds": 175.2149681369774,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.4984876239905
+        },
+        "30000": {
+          "sha": "4c22345b49cf91d76699726e2fad356fa64c115aeae6ddca2947f926fd6a1c12",
+          "generation_seconds": 175.23855052900035,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.54135912202764
+        },
+        "35000": {
+          "sha": "06df569bea371659f418d03c1167ff9d1f8a34fd0e738d4a0a6afd080df61ed4",
+          "generation_seconds": 175.23420488205738,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.51422942010686
+        },
+        "40000": {
+          "sha": "c97d7de105432f7635841e5a2ecfc1de8f8a704cae06020fb27fe39c4fc05ca2",
+          "generation_seconds": 175.2195100679528,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.49327931599692
+        },
+        "45000": {
+          "sha": "ba7a041a42af5560cfb83b9c590d29fbb37a251a788d3595edc7143855b50c82",
+          "generation_seconds": 175.18403494893573,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.48378824291285
+        },
+        "50000": {
+          "sha": "1beeec695a9f777c9030e133727d1baf47fca61244d3cdf0f3952aa1d58944b1",
+          "generation_seconds": 175.2611144320108,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.5623005889356
+        }
+      },
+      "sealed": "57bf2224aebba6b1d792e27e1bf16be98ba75a0da8713b3e518b6e19b3ff967b",
+      "elapsed_seconds": 1758.417976951925
+    },
+    {
+      "training_only": true,
+      "seed": 107,
+      "steps": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "clocks": [
+        42,
+        84,
+        168
+      ],
+      "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+      "code": "ba6336dbd022dca43347e0c716ec9ac81225835b1ad2d1bf32a9fa3cdbd73f28",
+      "helpers": {
+        "adaptive.py": "1a451dc0ef35f923db29c2cac4f2521c871801ec7aef1d91f5c7d448002b2845",
+        "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+        "budget.py": "157b70f7a59a07c187effcb69a7c9d7cde629347418e41971b5018f24e4d9ca5",
+        "reader.py": "e5b5c48956f4dd7fe3f28959dc1ffb176f58edd80fed1204a2eeae91e0048d96"
+      },
+      "checkpoint_digests": {
+        "5000": "2366a4480d7a3a691e40ecef71de23e45272ab222c9452d64eb9c35cbc822b58",
+        "10000": "60bffaa5e23afe7346eba6e80ce22d8ff822b8dd9fc11bab3b50d32779f41c2b",
+        "15000": "3ff797c6c0613bcca9b3f4495c6e3ef9c6d02f801fced5d09a2503a5e9733d64",
+        "20000": "9c08afd8bf44e8a18a3982e79757d00de2220507a563c129db6078786a2600d1",
+        "25000": "5525231eb4e129a668d34608a32035bbd14c062e81147e337a8066875984be7e",
+        "30000": "20f529131e4e34399a1af86ce13853e02552ff354cc75ada89f762f44c76961e",
+        "35000": "5147021af0e468be280c0a204ca94412f05ad81acbaf576369b70695e4e4ce23",
+        "40000": "600bf11024bdf055112ff16ae7bed9441f906871e6121f83c9d3e6a368d462c7",
+        "45000": "f435c0e54310f65f3bdbc8956a8c023a55c7e82fb9edb0a34d0fe07bb55003d1",
+        "50000": "0a64a54e65eb62f0fe92d932388a78e36a5564ed59563445791015de2fabb013"
+      },
+      "status": [
+        "a20d63bc88de527d79ccd80c2d3447770c304d3d36bc0b21c88b4d48806bd687"
+      ],
+      "batch": 16,
+      "starts": 8,
+      "rows": 1000,
+      "environment": {
+        "gpu": "NVIDIA GH200 120GB",
+        "cuda": "12.9",
+        "triton": "3.3.0",
+        "torch": "2.8.0a0+5228986c39.nv25.05"
+      },
+      "order": "layout,start,time,position",
+      "draws": "46000000 + 100000*fit_seed + 100*batch",
+      "total_steps_per_panel": 1344,
+      "executed_steps": 13547520,
+      "padded_rows": 8,
+      "checkpoints": [
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 3452,
+            "total": 8000,
+            "available": 716,
+            "unavailable": 284,
+            "all_correct": 148,
+            "mixed": 568
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 9395,
+            "total": 24000,
+            "available": 717,
+            "unavailable": 283,
+            "all_correct": 59,
+            "mixed": 658
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 2645,
+              "total": 8000,
+              "available": 651,
+              "unavailable": 349,
+              "all_correct": 59,
+              "mixed": 592
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 3298,
+              "total": 8000,
+              "available": 708,
+              "unavailable": 292,
+              "all_correct": 124,
+              "mixed": 584
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 3452,
+              "total": 8000,
+              "available": 716,
+              "unavailable": 284,
+              "all_correct": 148,
+              "mixed": 568
+            }
+          ],
+          "mixed_at_any_one_time": 657,
+          "mixed_only_across_times": 1,
+          "correct_only_before_last": 1
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 6188,
+            "total": 8000,
+            "available": 917,
+            "unavailable": 83,
+            "all_correct": 546,
+            "mixed": 371
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 18203,
+            "total": 24000,
+            "available": 919,
+            "unavailable": 81,
+            "all_correct": 478,
+            "mixed": 441
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 5889,
+              "total": 8000,
+              "available": 907,
+              "unavailable": 93,
+              "all_correct": 487,
+              "mixed": 420
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 6126,
+              "total": 8000,
+              "available": 914,
+              "unavailable": 86,
+              "all_correct": 533,
+              "mixed": 381
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 6188,
+              "total": 8000,
+              "available": 917,
+              "unavailable": 83,
+              "all_correct": 546,
+              "mixed": 371
+            }
+          ],
+          "mixed_at_any_one_time": 441,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 2
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 4304,
+            "total": 8000,
+            "available": 813,
+            "unavailable": 187,
+            "all_correct": 305,
+            "mixed": 508
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 13825,
+            "total": 24000,
+            "available": 931,
+            "unavailable": 69,
+            "all_correct": 259,
+            "mixed": 672
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 5101,
+              "total": 8000,
+              "available": 884,
+              "unavailable": 116,
+              "all_correct": 375,
+              "mixed": 509
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 4420,
+              "total": 8000,
+              "available": 832,
+              "unavailable": 168,
+              "all_correct": 327,
+              "mixed": 505
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 4304,
+              "total": 8000,
+              "available": 813,
+              "unavailable": 187,
+              "all_correct": 305,
+              "mixed": 508
+            }
+          ],
+          "mixed_at_any_one_time": 668,
+          "mixed_only_across_times": 4,
+          "correct_only_before_last": 118
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7565,
+            "total": 8000,
+            "available": 989,
+            "unavailable": 11,
+            "all_correct": 852,
+            "mixed": 137
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 22606,
+            "total": 24000,
+            "available": 992,
+            "unavailable": 8,
+            "all_correct": 809,
+            "mixed": 183
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7488,
+              "total": 8000,
+              "available": 990,
+              "unavailable": 10,
+              "all_correct": 824,
+              "mixed": 166
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7553,
+              "total": 8000,
+              "available": 989,
+              "unavailable": 11,
+              "all_correct": 849,
+              "mixed": 140
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7565,
+              "total": 8000,
+              "available": 989,
+              "unavailable": 11,
+              "all_correct": 852,
+              "mixed": 137
+            }
+          ],
+          "mixed_at_any_one_time": 183,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 3
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7773,
+            "total": 8000,
+            "available": 993,
+            "unavailable": 7,
+            "all_correct": 905,
+            "mixed": 88
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23283,
+            "total": 24000,
+            "available": 995,
+            "unavailable": 5,
+            "all_correct": 871,
+            "mixed": 124
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7750,
+              "total": 8000,
+              "available": 994,
+              "unavailable": 6,
+              "all_correct": 897,
+              "mixed": 97
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7760,
+              "total": 8000,
+              "available": 994,
+              "unavailable": 6,
+              "all_correct": 899,
+              "mixed": 95
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7773,
+              "total": 8000,
+              "available": 993,
+              "unavailable": 7,
+              "all_correct": 905,
+              "mixed": 88
+            }
+          ],
+          "mixed_at_any_one_time": 124,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 2
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7927,
+            "total": 8000,
+            "available": 999,
+            "unavailable": 1,
+            "all_correct": 957,
+            "mixed": 42
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23726,
+            "total": 24000,
+            "available": 999,
+            "unavailable": 1,
+            "all_correct": 929,
+            "mixed": 70
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7884,
+              "total": 8000,
+              "available": 999,
+              "unavailable": 1,
+              "all_correct": 938,
+              "mixed": 61
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7915,
+              "total": 8000,
+              "available": 999,
+              "unavailable": 1,
+              "all_correct": 954,
+              "mixed": 45
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7927,
+              "total": 8000,
+              "available": 999,
+              "unavailable": 1,
+              "all_correct": 957,
+              "mixed": 42
+            }
+          ],
+          "mixed_at_any_one_time": 70,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7971,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 979,
+            "mixed": 21
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23891,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 965,
+            "mixed": 35
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7957,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 973,
+              "mixed": 27
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7963,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 973,
+              "mixed": 27
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7971,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 979,
+              "mixed": 21
+            }
+          ],
+          "mixed_at_any_one_time": 35,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7969,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 980,
+            "mixed": 20
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23910,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 970,
+            "mixed": 30
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7972,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 982,
+              "mixed": 18
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7969,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 980,
+              "mixed": 20
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7969,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 980,
+              "mixed": 20
+            }
+          ],
+          "mixed_at_any_one_time": 30,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7989,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 991,
+            "mixed": 9
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23965,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 984,
+            "mixed": 16
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7986,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 988,
+              "mixed": 12
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7990,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 991,
+              "mixed": 9
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7989,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 991,
+              "mixed": 9
+            }
+          ],
+          "mixed_at_any_one_time": 16,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        },
+        {
+          "layouts": 1000,
+          "starts": 8,
+          "times": 3,
+          "last": {
+            "layouts": 1000,
+            "candidates": 8,
+            "correct": 7995,
+            "total": 8000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 995,
+            "mixed": 5
+          },
+          "all": {
+            "layouts": 1000,
+            "candidates": 24,
+            "correct": 23989,
+            "total": 24000,
+            "available": 1000,
+            "unavailable": 0,
+            "all_correct": 992,
+            "mixed": 8
+          },
+          "by_time": [
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7996,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 996,
+              "mixed": 4
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7998,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 998,
+              "mixed": 2
+            },
+            {
+              "layouts": 1000,
+              "candidates": 8,
+              "correct": 7995,
+              "total": 8000,
+              "available": 1000,
+              "unavailable": 0,
+              "all_correct": 995,
+              "mixed": 5
+            }
+          ],
+          "mixed_at_any_one_time": 8,
+          "mixed_only_across_times": 0,
+          "correct_only_before_last": 0
+        }
+      ],
+      "final": {
+        "mixed_panels": 8,
+        "distinct_layouts": 8,
+        "effective_layouts": 8.0,
+        "layouts_by_mixed_count": [
+          992,
+          8
+        ]
+      },
+      "mixture": {
+        "mixed_panels": 2237,
+        "distinct_layouts": 966,
+        "effective_layouts": 769.9906139406063,
+        "layouts_by_mixed_count": [
+          34,
+          231,
+          402,
+          211,
+          71,
+          30,
+          13,
+          7,
+          1,
+          0,
+          0
+        ]
+      },
+      "mixed_at_every_checkpoint": 0,
+      "banks": {
+        "5000": {
+          "sha": "0ba828961335fde1e21b4c7d4084c70f1892dd3a1880992d7c9ed7a9d3dfd347",
+          "generation_seconds": 176.8354030830087,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 177.2722931219032
+        },
+        "10000": {
+          "sha": "b4a655a3120c4ac8522fe5206c93d76c2de56fb33d6bc4f9439e295366f79a0a",
+          "generation_seconds": 175.40460067300592,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.6975004269043
+        },
+        "15000": {
+          "sha": "e92d94bb052700232df9cdf55af1334375ff016ed77da316128eada391db98b7",
+          "generation_seconds": 175.35767733305693,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.64237417490222
+        },
+        "20000": {
+          "sha": "b994e63a02b54b138595d5ac3ddd4d22f7353d7334fbdf0ba8b38cae4362e76c",
+          "generation_seconds": 175.28236817393918,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.57019066996872
+        },
+        "25000": {
+          "sha": "05e4676c70e151cc6baf4b8340ec82c16f0425d9179629ac91933235bbb33143",
+          "generation_seconds": 175.26880727603566,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.55399837100413
+        },
+        "30000": {
+          "sha": "9714c44695311e5930362ae1bf97695f6e7ed21260b2d42673b72bba16c0f013",
+          "generation_seconds": 175.24524019705132,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.52734170493204
+        },
+        "35000": {
+          "sha": "842a4fb885dbb886e6f62d8529064a1c6a3533f27af2dfc59284eb2dfd4c848f",
+          "generation_seconds": 175.2428625159664,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.52317587495781
+        },
+        "40000": {
+          "sha": "a981427630d8ad0fb3e313fbd33b5f675a0d5336cd13651b64f3a53ece6d45e0",
+          "generation_seconds": 175.21353123697918,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.4925160529092
+        },
+        "45000": {
+          "sha": "6a8ce54890cdeb52b759228d80c973ff56c31c9ae521c0e04a183b6749b393fe",
+          "generation_seconds": 175.38419889006764,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.65983048500493
+        },
+        "50000": {
+          "sha": "bfdc586aee645ac05e02317a68c1f6b89d89222d946137db16252ccf729ca370",
+          "generation_seconds": 175.37438758800272,
+          "peak_bytes": 3121131008,
+          "load_through_save_seconds": 175.6787950360449
+        }
+      },
+      "sealed": "6dea0e3b787fda1d45e543d30f33a60a8339c2d01aa849f0baf82c8614ebbb85",
+      "elapsed_seconds": 1758.8793736540247
+    }
+  ]
+}

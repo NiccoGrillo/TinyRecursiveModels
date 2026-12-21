@@ -31,6 +31,7 @@ def read_normalized(root):
     return dict(**json.loads((path/"evidence/jobs.json").read_text()),
                 restore=json.loads(restore.read_text()) if restore.is_file() else [],
                 evaluate=_optional(path/"evidence/evaluate.json"),
+                available=_optional(path/"evidence/availability.json"),
                 reader=_optional(path/"evidence/reader.json"),
                 ties=json.loads((path/"evidence/ties.json").read_text()),
                 transitions=json.loads((path/"evidence/transitions.json").read_text()))
@@ -278,6 +279,19 @@ def validate_normalized(d, root):
             file = "experiments/"+extras[name]+"/"+name if name in extras else BASE+name
             assert hashlib.sha256((root/file).read_bytes()).hexdigest() == sha
             paths.add(file)
+    if d.get("available"):
+        a = d["available"]
+        assert a["seeds"]==SEEDS and a["layouts"]==1000 and a["draws"]==50000
+        assert all(_digest(a["outcome_sha"][str(s)]) for s in SEEDS)
+        first,chosen = d["evaluate"]["rows"]
+        for key in ("exact","strict"):
+            m = a["metrics"][key]
+            count = sum(m["available_by_seed"])
+            assert len(m["available_by_seed"])==3 and math.isclose(count/30,m["available_pct"])
+            b = sum(row["counts"][key] for row in chosen["by_seed"])
+            assert count-b==m["missed"] and b-sum(row["counts"][key] for row in first["by_seed"])==m["gains"]-m["losses"]
+            assert math.isclose(m["delta_pp"],(m["gains"]-m["losses"])/30)
+        paths.update({BASE+"availability.py",BASE+"evidence/availability.json"})
     for mode in ("evaluate", "reader"):
         paths.update(_downstream(d, mode, seen, root))
     return paths

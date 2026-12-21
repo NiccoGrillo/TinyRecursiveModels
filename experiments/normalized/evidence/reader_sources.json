@@ -1,0 +1,20 @@
+[
+  {
+    "job": "9772335",
+    "seed": 17,
+    "status": "79fab1487ab2febe5a783a0c311adffbe17ec61c56f1b3831ddf7b4161b7e440",
+    "solver": "f65a8f014fe94b2a2946976d2b48def0767028487506ab71d3bec356556a48eb"
+  },
+  {
+    "job": "9772336",
+    "seed": 53,
+    "status": "1f47c58a5d26e0b68fe466ad8b3bf699b0e55170ff589a133ad014c9865dd657",
+    "solver": "ffcfa94d5ba298c396054a58204e610dde8f3c9cf0d17dc5e4094b06a5e3af0e"
+  },
+  {
+    "job": "9772337",
+    "seed": 107,
+    "status": "a20d63bc88de527d79ccd80c2d3447770c304d3d36bc0b21c88b4d48806bd687",
+    "solver": "e561d9a93acdc4ee1398bda5a2db045c569b5932c939caeb1bc2ad2c6b574197"
+  }
+]

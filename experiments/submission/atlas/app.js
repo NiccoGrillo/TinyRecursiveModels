@@ -119,6 +119,7 @@ function cooperative(){
  <p>AdamW peaks at 0.00035 for the controller and 0.000003 for the energy layers after 300 warmup steps. Cosine decay ends at one tenth of peak. We evaluate the final moving average with decay 0.995. Checkpoints on 256 natural development mazes and 256 deliberately difficult or mixed cases are diagnostic only.</p>
  ${href('experiments/cooperative/credit.py','Training loss')} · ${href('experiments/cooperative/c3train.py','Trainer')}</details>
  <section class="card nCard wide"><div class="kicker">Held-out decision · pending</div><h2>Did sharing find a solution or just change the choice?</h2>
+ <p>On 21 December we queued jobs 9787148 and 9787180 for seeds 17 and 53. Both require all three training jobs to finish successfully.</p>
  <p>Test the two fits on the same ${num(C3.fresh.rows)} new generated mazes. All admit multiple shortest routes. <b>Strict success</b> requires a shortest route with every other token preserved. <b>Exact</b> requires the particular stored grid. <b>Availability</b> means any of the eight attempts achieved strict success.</p>
  <p>Compare four histories with one first, then with private guidance. For a positive claim, both fits must improve in strict success and the 95% interval must lie above zero. Resample whole mazes 50,000 times keeping the two fits paired. A gain in generation also requires better availability. Report lost answers as well as rescues.</p>
  <p>Run ordinary retries too. Disable guidance, partially shuffle the links between positions or average histories in the trained four-history system as diagnostics. These changes test sensitivity. A separately trained average-history model would be needed to isolate the value of keeping each attempt intact.</p>
@@ -134,7 +135,7 @@ const repMaze=k=>named(ROB.maze.natural,k);
 const paperScore=id=>esc(D.published.find(p=>p.id===id).score);
 const nStates=()=>[...new Set(N.jobs.map(j=>j.state))].map(s=>N.jobs.filter(j=>j.state===s).length+' '+s.toLowerCase()).join(' · ');
 const nLink=()=>`<a class="nLink" href="#program"><div><span class="kicker">Original data · Maze-Hard · ${esc(N.checked.slice(0,16))} UTC</span>
- <strong>Three fresh EBR training runs</strong><span>1,000 training mazes · 50,000 updates per seed · no extra puzzles</span></div>
+ <strong>${N.evaluate?'Three-seed EBR results and reader audit':'Three fresh EBR training runs'}</strong><span>1,000 training mazes · 50,000 updates per seed · no extra puzzles</span></div>
  <div><b>${esc(nStates())}</b><span>Protocol & progress →</span></div></a>`;
 const nRate=(name,row)=>`<tr><th scope="row">${esc(name)}</th><td>${pct(row.exact)}</td><td>${pct(row.strict)}</td><td>${val(row.ms,2)}</td></tr>`;
 function nTable(rows){return `<div class="nScroll"><table class="nTable"><thead><tr><th>Rule</th><th>Exact</th><th>Strict</th><th>ms</th></tr></thead><tbody>${rows.map(a=>nRate(...a)).join('')}</tbody></table></div>`}
@@ -249,6 +250,11 @@ function nMeasured(){
  <p>The numbers below use final weights from the three jobs above, with no reader or additional training data. Each fit sees the same 1,000 public test mazes. Values are the mean and sample standard deviation over the three training seeds. The test set has been examined before.</p>
  <div class="nScroll"><table class="nTable"><thead><tr><th>Our EBR</th><th>Depth / total</th><th>Exact</th><th>Any shortest</th><th>Strict</th><th>ms / maze</th></tr></thead><tbody>
  ${rows.map(r=>`<tr><th>${title(r)}</th><td>${r.depth} / ${num(r.total_steps)}</td>${['exact','shortest','strict','ms'].map(k=>`<td>${val(r.mean[k],2)}${k==='ms'?'':'%'} ± ${val(r.sample_sd[k],2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ ${N.available?`<h3>How often did the energy score miss a solution?</h3>
+ <p>Across 3,000 decisions on 1,000 mazes, the five attempts included an exact match ${pct(N.available.metrics.exact.available_pct)} of the time. The energy rule missed ${num(N.available.metrics.exact.missed)} of those matches. Availability uses labels after prediction and is an upper bound on choosing among those five answers.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Scoring rule</th><th>Available</th><th>Missed</th><th>Gains / losses</th><th>Change in points [95% interval]</th></tr></thead><tbody>
+ ${['exact','strict'].map(k=>{const a=N.available.metrics[k];return `<tr><th>${k==='exact'?'Reference exact':'Strict shortest'}</th><td>${pct(a.available_pct)}</td><td>${a.missed}</td><td>${a.gains} / ${a.losses}</td><td>${signed(a.delta_pp)} [${a.ci95.map(x=>signed(x)).join(', ')}]</td></tr>`}).join('')}</tbody></table></div>
+ <p>Gains and losses compare the lowest-energy selection with simply returning the first attempt. Both intervals include zero. These descriptive intervals resample mazes 50,000 times keeping the three solver fits together. ${href('experiments/normalized/evidence/availability.json','Paired counts')}</p>`:''}
  <p>Warmed, synchronized execution on a GH200 at batch 1,000. Time covers device input to chosen device answer. Batch time is divided by 1,000. Earlier timings at batch 16 use a different execution setup.</p>
  <details><summary>Each seed, number solved and peak memory</summary>
  <div class="nScroll"><table class="nTable"><thead><tr><th>Method</th><th>Seed</th><th>Exact</th><th>Shortest</th><th>Strict</th><th>ms / maze</th><th>Peak GB</th></tr></thead><tbody>
@@ -260,6 +266,7 @@ function nAudit(){
  return `<h3>${esc(choice[r.recommendation])}</h3>
  <div class="nScroll"><table class="nTable"><thead><tr><th>Seed</th><th>Final mixed</th><th>Mixed at any checkpoint</th><th>Effective layouts</th><th>Mixed at step 168, final</th></tr></thead><tbody>
  ${r.reports.map(p=>`<tr><th>${num(p.seed)}</th><td>${num(p.final.distinct_layouts)}</td><td>${num(p.mixture.distinct_layouts)}</td><td>${val(p.mixture.effective_layouts,1)}</td><td>${num(p.checkpoints.at(-1).last.mixed)}</td></tr>`).join('')}</tbody></table></div>
+ <p>At the final checkpoint at least 990 of 1,000 training mazes per fit already have the exact answer in all 24 slots. The earlier checkpoints supply mistakes the reader can learn to distinguish. We will train with equal weight on the ten checkpoints, then evaluate the reader on the final solver.</p>
  <p>A mixed maze has at least one exact and one different proposal among eight starts at steps 42, 84 and 168. A different answer can still be a shortest route. Effective layouts discount repetition when the same mazes supply most of the mixed cases. The mixture needs 250 distinct and 200 effective layouts in every fit.</p>
  <details><summary>Training contrasts at each checkpoint</summary>
  <p>Each entry counts distinct training mazes with at least one exact and one different proposal at that checkpoint. Each column has 1,000 possible layouts.</p>

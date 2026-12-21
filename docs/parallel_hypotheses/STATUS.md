@@ -1,5 +1,13 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · Three-seed Maze benchmark and reader supervision
+
+The [standardized benchmark](../../experiments/normalized/evidence/evaluate.json) finished all three seeds. First attempt versus minimum energy among five produced 85.50% versus 85.70% exact and 91.30% versus 91.77% strict shortest success. In the [paired replay](../../experiments/normalized/evidence/availability.json), exact gains and losses were 80 and 74. The descriptive 95% interval was −0.63 to +1.03 points. Five attempts contained the reference on 91.40% of decisions. The reduced retention window used the same batch, draws and depth as specified. GPU equivalence to the two out-of-memory attempts remains untested.
+
+The [training audit](../../experiments/normalized/evidence/reader.json) recommended an equal mixture of the ten checkpoints. Only 10, 10 and 8 of 1,000 training layouts per fit had both exact and different candidates at the final checkpoint. Across snapshots those counts rose to 915, 962 and 966. This is training supervision availability. No standardized reader was fitted by the audit.
+
+At step 4,500, seed 17, [C3](../../experiments/cooperative/evidence/jobs.json) rescued 114/128 difficult cases with four histories, 114 with one and 113 with private guidance. Disabling guidance on each adapted solver yielded 114, 115 and 113. All returned 256/256 on ordinary development mazes. No communication advantage is established. Isambard jobs 9787148 and 9787180 are queued after successful completion of all three C3 training jobs, one nine-hour maximum per evaluation. Verified the three solver exports against the downstream receipts and ran 49 atlas and paired-analysis tests.
+
 ## 21 December 2026 · C3 training and original-data evaluation on Isambard
 
 All three [solver fits](../../experiments/normalized/evidence/jobs.json) finished 50,000 updates with matching file receipts. Their durations were 2 h 24 min 50 s, 2 h 24 min 42 s and 2 h 23 min 9 s. The training-panel audit 9774300 is collecting predictions. Two benchmark jobs exhausted GPU memory before scoring. The [memory record](../../experiments/normalized/README.md) explains the revised retention window for 9781756. The complete 1,000 × 5 first-seed rollout reached timing. Neither follow-up has a final score here.

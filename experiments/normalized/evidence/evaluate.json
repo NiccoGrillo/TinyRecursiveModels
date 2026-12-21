@@ -1,0 +1,288 @@
+{
+  "task": "Maze-Hard",
+  "settings": {
+    "batch": 1000,
+    "starts": 5,
+    "segments": 16,
+    "cycles": 21,
+    "grad_chunk": 2500,
+    "noise": 0.4,
+    "step_size": 250.0,
+    "init_std": 1.0,
+    "reads": [
+      8,
+      16
+    ],
+    "test": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+    "step": 50000,
+    "ema": 0.999,
+    "revision": "5036bda850a3db12f0db381935d1a4cbbfda9c30",
+    "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+    "training_preset": "train/maze_hard_fast",
+    "test_split_reused": true,
+    "retained_moves": 2
+  },
+  "ids": [
+    "sample_0",
+    "minimum_energy_5"
+  ],
+  "rows": [
+    {
+      "id": "sample_0",
+      "n": 1000,
+      "starts": 1,
+      "depth": 336,
+      "total_steps": 336,
+      "by_seed": [
+        {
+          "seed": 17,
+          "id": "sample_0",
+          "counts": {
+            "exact": 860,
+            "shortest": 916,
+            "strict": 916,
+            "valid": 995
+          },
+          "n": 1000,
+          "exact": 86.0,
+          "shortest": 91.6,
+          "strict": 91.6,
+          "valid": 99.5,
+          "seconds": 25.814808600000106,
+          "ms": 25.814808600000106,
+          "batch": 1000,
+          "starts": 1,
+          "depth": 336,
+          "total_steps": 336,
+          "peak_bytes": 20874909184,
+          "extra_bytes": 19875045888,
+          "peak_reserved_bytes": 99792977920,
+          "measurements": 0
+        },
+        {
+          "seed": 53,
+          "id": "sample_0",
+          "counts": {
+            "exact": 843,
+            "shortest": 905,
+            "strict": 905,
+            "valid": 993
+          },
+          "n": 1000,
+          "exact": 84.3,
+          "shortest": 90.5,
+          "strict": 90.5,
+          "valid": 99.3,
+          "seconds": 25.83396784600336,
+          "ms": 25.83396784600336,
+          "batch": 1000,
+          "starts": 1,
+          "depth": 336,
+          "total_steps": 336,
+          "peak_bytes": 20874909184,
+          "extra_bytes": 19875045888,
+          "peak_reserved_bytes": 99792977920,
+          "measurements": 0
+        },
+        {
+          "seed": 107,
+          "id": "sample_0",
+          "counts": {
+            "exact": 862,
+            "shortest": 918,
+            "strict": 918,
+            "valid": 995
+          },
+          "n": 1000,
+          "exact": 86.2,
+          "shortest": 91.8,
+          "strict": 91.8,
+          "valid": 99.5,
+          "seconds": 25.830525684985332,
+          "ms": 25.830525684985332,
+          "batch": 1000,
+          "starts": 1,
+          "depth": 336,
+          "total_steps": 336,
+          "peak_bytes": 20874909184,
+          "extra_bytes": 19875045888,
+          "peak_reserved_bytes": 99792977920,
+          "measurements": 0
+        }
+      ],
+      "mean": {
+        "exact": 85.5,
+        "shortest": 91.3,
+        "strict": 91.3,
+        "valid": 99.43333333333334,
+        "ms": 25.826434043662932,
+        "seconds": 25.826434043662932,
+        "peak_bytes": 20874909184
+      },
+      "sample_sd": {
+        "exact": 1.0440306508910575,
+        "shortest": 0.6999999999999977,
+        "strict": 0.6999999999999977,
+        "valid": 0.1154700538379268,
+        "ms": 0.010213976864409202,
+        "seconds": 0.010213976864409202,
+        "peak_bytes": 0.0
+      }
+    },
+    {
+      "id": "minimum_energy_5",
+      "n": 1000,
+      "starts": 5,
+      "depth": 336,
+      "total_steps": 1680,
+      "by_seed": [
+        {
+          "seed": 17,
+          "id": "minimum_energy_5",
+          "counts": {
+            "exact": 848,
+            "shortest": 908,
+            "strict": 908,
+            "valid": 998
+          },
+          "n": 1000,
+          "exact": 84.8,
+          "shortest": 90.8,
+          "strict": 90.8,
+          "valid": 99.8,
+          "seconds": 157.9638647949323,
+          "ms": 157.9638647949323,
+          "batch": 1000,
+          "starts": 5,
+          "depth": 336,
+          "total_steps": 1680,
+          "peak_bytes": 100380995584,
+          "extra_bytes": 99381132288,
+          "peak_reserved_bytes": 101028200448,
+          "measurements": 1
+        },
+        {
+          "seed": 53,
+          "id": "minimum_energy_5",
+          "counts": {
+            "exact": 855,
+            "shortest": 916,
+            "strict": 916,
+            "valid": 1000
+          },
+          "n": 1000,
+          "exact": 85.5,
+          "shortest": 91.6,
+          "strict": 91.6,
+          "valid": 100.0,
+          "seconds": 157.8116171110887,
+          "ms": 157.8116171110887,
+          "batch": 1000,
+          "starts": 5,
+          "depth": 336,
+          "total_steps": 1680,
+          "peak_bytes": 100380995584,
+          "extra_bytes": 99381132288,
+          "peak_reserved_bytes": 101028200448,
+          "measurements": 1
+        },
+        {
+          "seed": 107,
+          "id": "minimum_energy_5",
+          "counts": {
+            "exact": 868,
+            "shortest": 929,
+            "strict": 929,
+            "valid": 999
+          },
+          "n": 1000,
+          "exact": 86.8,
+          "shortest": 92.9,
+          "strict": 92.9,
+          "valid": 99.9,
+          "seconds": 157.44949281599838,
+          "ms": 157.44949281599838,
+          "batch": 1000,
+          "starts": 5,
+          "depth": 336,
+          "total_steps": 1680,
+          "peak_bytes": 100380995584,
+          "extra_bytes": 99381132288,
+          "peak_reserved_bytes": 101028200448,
+          "measurements": 1
+        }
+      ],
+      "mean": {
+        "exact": 85.7,
+        "shortest": 91.76666666666667,
+        "strict": 91.76666666666667,
+        "valid": 99.9,
+        "ms": 157.74165824067313,
+        "seconds": 157.74165824067313,
+        "peak_bytes": 100380995584
+      },
+      "sample_sd": {
+        "exact": 1.0148891565092217,
+        "shortest": 1.0598742063723146,
+        "strict": 1.0598742063723146,
+        "valid": 0.10000000000000142,
+        "ms": 0.2642258803381446,
+        "seconds": 0.2642258803381446,
+        "peak_bytes": 0.0
+      }
+    }
+  ],
+  "seeds": [
+    17,
+    53,
+    107
+  ],
+  "units": "percent correct across 1,000 layouts per fit, milliseconds per layout in batch",
+  "fits": [
+    {
+      "seed": 17,
+      "job": "9781756-17",
+      "solver_sha": "f65a8f014fe94b2a2946976d2b48def0767028487506ab71d3bec356556a48eb",
+      "sealed_sha": "8c9adafb01a8e5a4ec71d847f78d9307e927b0ebdf3ceffa2b0d742a58b47823",
+      "environment": {
+        "gpu": "NVIDIA GH200 120GB",
+        "cuda": "12.9",
+        "triton": "3.3.0",
+        "total_memory": 102005473280,
+        "torch": "2.8.0a0+5228986c39.nv25.05",
+        "numpy": "1.26.4",
+        "python": "3.12.3"
+      }
+    },
+    {
+      "seed": 53,
+      "job": "9781756-53",
+      "solver_sha": "ffcfa94d5ba298c396054a58204e610dde8f3c9cf0d17dc5e4094b06a5e3af0e",
+      "sealed_sha": "c829cb3eb0013c044847f5ec1a315cd7604333294878904434b11d355ddb2b7c",
+      "environment": {
+        "gpu": "NVIDIA GH200 120GB",
+        "cuda": "12.9",
+        "triton": "3.3.0",
+        "total_memory": 102005473280,
+        "torch": "2.8.0a0+5228986c39.nv25.05",
+        "numpy": "1.26.4",
+        "python": "3.12.3"
+      }
+    },
+    {
+      "seed": 107,
+      "job": "9781756-107",
+      "solver_sha": "e561d9a93acdc4ee1398bda5a2db045c569b5932c939caeb1bc2ad2c6b574197",
+      "sealed_sha": "3397ac178e913d1049252b4c1f21f5c99d20eb37bdee0d0b5fc940f7b6396be0",
+      "environment": {
+        "gpu": "NVIDIA GH200 120GB",
+        "cuda": "12.9",
+        "triton": "3.3.0",
+        "total_memory": 102005473280,
+        "torch": "2.8.0a0+5228986c39.nv25.05",
+        "numpy": "1.26.4",
+        "python": "3.12.3"
+      }
+    }
+  ]
+}
