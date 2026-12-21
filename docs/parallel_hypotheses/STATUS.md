@@ -1,5 +1,9 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · Test the value of the released checkpoint
+
+A weak solver can still add routes the stronger solver misses. We have frozen a single [live replication](../../experiments/source_diversity/PLAN.md) of this possibility. Hold fixed each of two continued EBR models for the first four starts. The last four use either the release or the other continued fit with identical noise. Measure a second copy of the same model and an unsplit eight-start execution as controls. The [manifest](../../experiments/replication/packages/diverse1.txt) has been checked on Isambard. All 645 local tests pass. Neither communication nor speed follows from the [stored predictions](../../experiments/native_comparison/MIXTURES.md).
+
 ## 21 December 2026 · The matched Maze baseline
 
 The [matched replay](../../experiments/native_comparison/OUTCOMES.md) reproduced every archived short and full decision. On the continued solver our reader beat mode by 1.219 points [1.035, 1.411]. Of 901 remaining errors, 884 had no correct option among any of the 24 candidates. Keep verification and generation claims separate. The original 171.64 ms timing is a batch throughput measure. The replay measured 177.76 ms for the full reader and 177.65 ms for archive energy.

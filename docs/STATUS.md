@@ -1,5 +1,9 @@
 # Status
 
+## 21 December 2026 · Test the value of the released checkpoint
+
+The [new comparison](../experiments/source_diversity/PLAN.md) asks whether keeping the released solver for four of eight attempts beats using two separately continued models. In the [exploratory replay](../experiments/native_comparison/MIXTURES.md) this difference was +0.744 percentage points at 42 steps. The new evaluation will measure execution time on one GPU and use different mazes.
+
 ## 21 December 2026 · The matched Maze baseline
 
 On exactly the same 8,192 mazes as the 98.625% result, the [eight-start comparison](../experiments/native_comparison/OUTCOMES.md) gave 96.191% for the released EBR with terminal energy and 96.802% with continued training. Over the same 24 continued grids, energy returned 96.967%, the most frequent grid 97.406%, and the reader 98.625%. Page 13 of the [notebook](parallel_hypotheses/notebook.pdf) now walks through those comparisons.
