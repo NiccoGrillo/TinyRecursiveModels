@@ -1,6 +1,6 @@
 # Stress tests for the parallel hypothesis study
 
-Read the [interactive results](../../docs/parallel_hypotheses/results.html#robustness) and the [frozen six-comparison plan](PLAN.md). The pre-run commit c66552e includes the plan and the manifests checked inside the Slurm jobs. Each manifest carries the plan with SHA-256 `31927fea4fc7a61ad63a0174cef2e418164de6fb574a2d9f531b52ee66ceceef`. The time of the local freeze precedes the first inference. This is an internal registration.
+Read the [findings and limits](OUTCOMES.md), [interactive results](../../docs/parallel_hypotheses/results.html#robustness) and the [frozen six-comparison plan](PLAN.md). The pre-run commit c66552e includes the plan and the manifests checked inside the Slurm jobs. Each manifest carries the plan with SHA-256 `31927fea4fc7a61ad63a0174cef2e418164de6fb574a2d9f531b52ee66ceceef`. The time of the local freeze precedes the first inference. This is an internal registration.
 
 ## Which numbers go where?
 
@@ -43,13 +43,14 @@ Each job reserves one GH200 for at most 240 minutes. [The job ledger](evidence/j
 
 ### Verification and analysis
 
-Mirror the completed job directories to the corresponding private paths under WORK. Include receipts.sha256 and all its listed files, plus predictions.npz for Sudoku and private.npz for Maze. Query Slurm accounting for all five job states, start times, elapsed seconds, limits, end times and exit codes. Record the UTC time of the check. The HTML builder cross-checks the job IDs and only presents results for complete verified groups.
+Mirror the completed job directories to the corresponding private paths under WORK. Include receipts.sha256 and all its listed files, plus predictions.npz for Sudoku and private.npz for Maze. Query Slurm accounting for the five main jobs and the two follow-ups, recording states, start times, elapsed seconds, limits, end times and exit codes. Record the UTC time of the check. The HTML builder cross-checks the job IDs and only presents results for complete verified groups.
 
 ```bash
 python -m experiments.robustness.subgroups "$PUBLIC/test.csv" "$PUBLIC/sudoku/jobs"
 for sample in fresh official maze; do
   python -m experiments.robustness.analyze "$sample" "$WORK" "$PUBLIC"
 done
+python -m experiments.robustness.influence "$WORK"
 python -m pytest -q experiments/robustness experiments/official_eval experiments/submission/atlas
 python -m experiments.submission.atlas.build --stamp '2026-12-21 08:13'
 ```

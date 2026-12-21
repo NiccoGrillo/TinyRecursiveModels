@@ -1,0 +1,470 @@
+{
+  "post_hoc": true,
+  "rows": [
+    {
+      "a": "uncertainty",
+      "b": "archive",
+      "puzzles": 16384,
+      "any_change": 114,
+      "more": 95,
+      "fewer": 19,
+      "same": 16270,
+      "net_decisions": 76,
+      "by_repeat": [
+        {
+          "gains": 95,
+          "losses": 19
+        }
+      ],
+      "change_pp": 0.4638671875,
+      "omitting_one_batch_pp": [
+        0.4533902866633858,
+        0.47184501107283466
+      ],
+      "strata": [
+        {
+          "gains": 45,
+          "losses": 7,
+          "trials": 8192,
+          "clusters": 128,
+          "by_fit_pp": [
+            0.4638671875
+          ],
+          "delta_pp": 0.4638671875,
+          "ci95_pp": [
+            0.29296875,
+            0.64697265625
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        },
+        {
+          "gains": 50,
+          "losses": 12,
+          "trials": 8192,
+          "clusters": 128,
+          "by_fit_pp": [
+            0.4638671875
+          ],
+          "delta_pp": 0.4638671875,
+          "ci95_pp": [
+            0.28076171875,
+            0.64697265625
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        }
+      ]
+    },
+    {
+      "a": "uncertainty",
+      "b": "random",
+      "puzzles": 16384,
+      "any_change": 190,
+      "more": 123,
+      "fewer": 67,
+      "same": 16194,
+      "net_decisions": 98,
+      "by_repeat": [
+        {
+          "gains": 64,
+          "losses": 39
+        },
+        {
+          "gains": 66,
+          "losses": 31
+        },
+        {
+          "gains": 71,
+          "losses": 33
+        }
+      ],
+      "change_pp": 0.19938151041666666,
+      "omitting_one_batch_pp": [
+        0.18783128793471127,
+        0.20840061618274278
+      ],
+      "strata": [
+        {
+          "gains": 90,
+          "losses": 43,
+          "trials": 24576,
+          "clusters": 128,
+          "by_fit_pp": [
+            0.1220703125,
+            0.1708984375,
+            0.28076171875
+          ],
+          "delta_pp": 0.19124348958333331,
+          "ci95_pp": [
+            0.06510416666666667,
+            0.3214518229166667
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        },
+        {
+          "gains": 111,
+          "losses": 60,
+          "trials": 24576,
+          "clusters": 128,
+          "by_fit_pp": [
+            0.18310546875,
+            0.25634765625,
+            0.18310546875
+          ],
+          "delta_pp": 0.20751953125,
+          "ci95_pp": [
+            0.06917317708333334,
+            0.34993489583333337
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        }
+      ],
+      "leave_draw_out": [
+        {
+          "gains": 137,
+          "losses": 64,
+          "trials": 32768,
+          "clusters": 256,
+          "by_fit_pp": [
+            0.213623046875,
+            0.23193359375
+          ],
+          "delta_pp": 0.2227783203125,
+          "ci95_pp": [
+            0.1251220703125,
+            0.3204345703125
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        },
+        {
+          "gains": 135,
+          "losses": 72,
+          "trials": 32768,
+          "clusters": 256,
+          "by_fit_pp": [
+            0.152587890625,
+            0.23193359375
+          ],
+          "delta_pp": 0.1922607421875,
+          "ci95_pp": [
+            0.0885009765625,
+            0.2960205078125
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        },
+        {
+          "gains": 130,
+          "losses": 70,
+          "trials": 32768,
+          "clusters": 256,
+          "by_fit_pp": [
+            0.152587890625,
+            0.213623046875
+          ],
+          "delta_pp": 0.18310546875,
+          "ci95_pp": [
+            0.0823974609375,
+            0.286865234375
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        }
+      ]
+    },
+    {
+      "a": "hybrid",
+      "b": "views",
+      "puzzles": 16384,
+      "any_change": 158,
+      "more": 111,
+      "fewer": 45,
+      "same": 16228,
+      "net_decisions": 120,
+      "by_repeat": [
+        {
+          "gains": 54,
+          "losses": 20
+        },
+        {
+          "gains": 61,
+          "losses": 15
+        },
+        {
+          "gains": 58,
+          "losses": 18
+        }
+      ],
+      "change_pp": 0.244140625,
+      "omitting_one_batch_pp": [
+        0.23476908526082677,
+        0.2511732847358924
+      ],
+      "strata": [
+        {
+          "gains": 92,
+          "losses": 27,
+          "trials": 24576,
+          "clusters": 128,
+          "by_fit_pp": [
+            0.2197265625,
+            0.30517578125,
+            0.2685546875
+          ],
+          "delta_pp": 0.26448567708333337,
+          "ci95_pp": [
+            0.15869140625,
+            0.37434895833333337
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        },
+        {
+          "gains": 81,
+          "losses": 26,
+          "trials": 24576,
+          "clusters": 128,
+          "by_fit_pp": [
+            0.1953125,
+            0.25634765625,
+            0.2197265625
+          ],
+          "delta_pp": 0.22379557291666666,
+          "ci95_pp": [
+            0.12207031250000001,
+            0.32958984375
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        }
+      ],
+      "leave_draw_out": [
+        {
+          "gains": 119,
+          "losses": 33,
+          "trials": 32768,
+          "clusters": 256,
+          "by_fit_pp": [
+            0.28076171875,
+            0.244140625
+          ],
+          "delta_pp": 0.262451171875,
+          "ci95_pp": [
+            0.18310546875,
+            0.3448486328125
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        },
+        {
+          "gains": 112,
+          "losses": 38,
+          "trials": 32768,
+          "clusters": 256,
+          "by_fit_pp": [
+            0.20751953125,
+            0.244140625
+          ],
+          "delta_pp": 0.225830078125,
+          "ci95_pp": [
+            0.1434326171875,
+            0.311279296875
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        },
+        {
+          "gains": 115,
+          "losses": 35,
+          "trials": 32768,
+          "clusters": 256,
+          "by_fit_pp": [
+            0.20751953125,
+            0.28076171875
+          ],
+          "delta_pp": 0.244140625,
+          "ci95_pp": [
+            0.1617431640625,
+            0.3265380859375
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        }
+      ]
+    },
+    {
+      "a": "hybrid",
+      "b": "hybrid_random",
+      "puzzles": 16384,
+      "any_change": 152,
+      "more": 83,
+      "fewer": 61,
+      "same": 16240,
+      "net_decisions": 43,
+      "by_repeat": [
+        {
+          "gains": 35,
+          "losses": 24
+        },
+        {
+          "gains": 45,
+          "losses": 24
+        },
+        {
+          "gains": 40,
+          "losses": 29
+        }
+      ],
+      "change_pp": 0.08748372395833333,
+      "omitting_one_batch_pp": [
+        0.07947386093339895,
+        0.09587806040846455
+      ],
+      "strata": [
+        {
+          "gains": 67,
+          "losses": 36,
+          "trials": 24576,
+          "clusters": 128,
+          "by_fit_pp": [
+            0.09765625,
+            0.20751953125,
+            0.0732421875
+          ],
+          "delta_pp": 0.12613932291666669,
+          "ci95_pp": [
+            0.044759114583333336,
+            0.21158854166666669
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        },
+        {
+          "gains": 53,
+          "losses": 41,
+          "trials": 24576,
+          "clusters": 128,
+          "by_fit_pp": [
+            0.03662109375,
+            0.048828125,
+            0.06103515625
+          ],
+          "delta_pp": 0.048828125,
+          "ci95_pp": [
+            -0.03662109375,
+            0.13427734375
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        }
+      ],
+      "leave_draw_out": [
+        {
+          "gains": 85,
+          "losses": 53,
+          "trials": 32768,
+          "clusters": 256,
+          "by_fit_pp": [
+            0.128173828125,
+            0.067138671875
+          ],
+          "delta_pp": 0.09765625,
+          "ci95_pp": [
+            0.0335693359375,
+            0.164794921875
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        },
+        {
+          "gains": 75,
+          "losses": 53,
+          "trials": 32768,
+          "clusters": 256,
+          "by_fit_pp": [
+            0.067138671875,
+            0.067138671875
+          ],
+          "delta_pp": 0.067138671875,
+          "ci95_pp": [
+            0.0,
+            0.1373291015625
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        },
+        {
+          "gains": 80,
+          "losses": 48,
+          "trials": 32768,
+          "clusters": 256,
+          "by_fit_pp": [
+            0.067138671875,
+            0.128173828125
+          ],
+          "delta_pp": 0.09765625,
+          "ci95_pp": [
+            0.0274658203125,
+            0.1678466796875
+          ],
+          "ci_adjusted_pp": null,
+          "degenerate": false
+        }
+      ]
+    },
+    {
+      "a": "continued_full",
+      "b": "continued_mode",
+      "puzzles": 3072,
+      "any_change": 82,
+      "more": 81,
+      "fewer": 1,
+      "same": 2990,
+      "net_decisions": 93,
+      "by_repeat": [
+        {
+          "gains": 42,
+          "losses": 1
+        },
+        {
+          "gains": 52,
+          "losses": 0
+        }
+      ],
+      "change_pp": 1.513671875,
+      "omitting_one_batch_pp": [
+        1.4397905759162304,
+        1.537958115183246
+      ]
+    },
+    {
+      "a": "continued_full",
+      "b": "continued_archive",
+      "puzzles": 3072,
+      "any_change": 96,
+      "more": 96,
+      "fewer": 0,
+      "same": 2976,
+      "net_decisions": 115,
+      "by_repeat": [
+        {
+          "gains": 55,
+          "losses": 0
+        },
+        {
+          "gains": 60,
+          "losses": 0
+        }
+      ],
+      "change_pp": 1.8717447916666667,
+      "omitting_one_batch_pp": [
+        1.7833769633507854,
+        1.881544502617801
+      ]
+    }
+  ]
+}

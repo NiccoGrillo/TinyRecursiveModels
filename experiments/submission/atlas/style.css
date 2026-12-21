@@ -216,3 +216,4 @@ dialog:has(.matrix) .scroll{max-height:68vh;margin-top:15px}
 @media(max-width:850px){.rbLine{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;padding:14px}.rbLine>span:last-child{text-align:right}.rbTrack,.rbTicks{grid-column:1/-1;grid-row:2;height:24px}.rbArm strong{font-size:14px}.rbArm summary{font-size:12px}.rbBlock{padding:16px}.rbBlock table{font-size:13px}.rbBlock .scroll table{min-width:660px}.rbTabs a{padding:7px 10px}.rbBlock .spread{flex-wrap:wrap}}
 .rbStudy{margin:23px 0 0;padding-top:22px;border-top:1px solid var(--line)}.rbStudy h3{margin:7px 0 10px}.rbStudy table{background:#fbfcfb}.rbStudy .scroll{margin-top:15px}
 .rbBlock p,.rbMore p,.rbReading p{margin:8px 0 12px}.rbReading{margin-bottom:20px}.rbBlock details>p{margin-top:13px}.rbBlock .dual{margin:8px 0}.rbBlock .tags{margin:10px 0 19px}
+.rbReading{margin-top:17px}.rbReading .callout{margin:0}.rbBlock .rbReading{margin:20px 0}@media(max-width:850px){.rbReading{gap:12px}}

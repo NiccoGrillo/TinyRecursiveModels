@@ -1,14 +1,14 @@
 {
-  "checked": "2026-12-21 16:15",
+  "checked": "2026-12-21 16:38",
   "jobs": [
     {
       "id": "9763871",
       "group": "maze",
-      "state": "RUNNING",
-      "elapsed": 5070,
+      "state": "COMPLETED",
+      "elapsed": 6373,
       "limit": 240,
       "start": "2026-12-21T14:50:39",
-      "end": "Unknown",
+      "end": "2026-12-21T16:36:52",
       "exit": "0:0"
     },
     {

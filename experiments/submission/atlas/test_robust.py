@@ -47,3 +47,31 @@ class RobustNotebook(unittest.TestCase):
         study["rows"][0]["available"]+=0.1
         with self.assertRaises(AssertionError):
             validate_robust(d)
+
+    def test_strict_success_and_reference_agreement(self):
+        maze=self.data["maze"]
+        natural=maze["natural"]
+        by_id={r["id"]:r for r in natural["rows"]}
+        full=by_id["continued_full"]
+        self.assertEqual(full["total"],6144)
+        self.assertEqual(full["counts"]["strict"],6056)
+        self.assertEqual(full["counts"]["exact"],5746)
+        self.assertAlmostEqual(natural["available_pct"]["strict"],100*6057/6144)
+        self.assertEqual(by_id["continued_gain"]["total_steps"],651)
+        self.assertEqual(by_id["continued_gain"]["counts"]["strict"],6056)
+        self.assertTrue(all(r["strict"]==r["exact"] for r in maze["induced_unique"]["rows"]))
+        for row in natural["pairs"]:
+            if row["a"]=="continued_gain" and row["b"]=="continued_full" and row["metric"]=="strict":
+                self.assertEqual((row["gains"],row["losses"]),(0,0))
+                self.assertEqual(row["ci95_pp"],[None,None])
+
+    def test_puzzle_level_results(self):
+        d=self.data
+        primary=[r for group in (d["fresh"],d["maze"]["natural"])
+                 for r in group["pairs"] if "status" in r]
+        self.assertEqual(len(primary),6)
+        for row,inf in zip(primary,d["influence"],strict=True):
+            self.assertEqual((row["a"],row["b"]),(inf["a"],inf["b"]))
+            self.assertAlmostEqual(row["delta_pp"],inf["change_pp"])
+            self.assertEqual(row["gains"]-row["losses"],inf["net_decisions"])
+            self.assertEqual(inf["more"]+inf["fewer"]+inf["same"],inf["puzzles"])
