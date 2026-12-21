@@ -75,3 +75,28 @@ def cross_draw(a,b):
         results.append(dict(action=policy,same=source[ix],fresh=dest[ix],
                             private=dest[:,1,1,1,1],off=dest[:,0,0,0,0]))
     return results
+
+
+@torch.no_grad()
+def conditional(table, teammates):
+    """Hold peers at out-of-fold predictions instead of averaging all contexts.
+
+    teammates must be actions from a policy fitted without the current layout.
+    Gathering all 24 replacements uses the same fixed replay. Outcomes are
+    privileged targets, never observable features or deployable decisions.
+    """
+    if (table.ndim!=6 or len(set(table.shape[1:5]))!=1 or table.dtype!=torch.bool
+            or table.size(-1)!=2 or table.size(1) not in range(2,7)
+            or teammates.shape!=(len(table),4) or teammates.device!=table.device
+            or teammates.dtype!=torch.long or (teammates<0).any()
+            or (teammates>=table.size(1)).any() or (table[...,0] & ~table[...,1]).any()):
+        raise ValueError("one valid teammate action per worker and layout")
+    rows = torch.arange(len(table),device=table.device)[:,None]
+    actions = torch.arange(table.size(1),device=table.device)[None,:]
+    diff = []
+    for worker in range(4):
+        ix = [x[:,None] for x in teammates.unbind(1)]
+        ix[worker] = actions
+        values = table[(rows,*ix)].float()
+        diff.append(values-values[:,1:2])
+    return torch.stack(diff,1)

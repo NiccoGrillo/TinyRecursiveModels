@@ -24,6 +24,7 @@ def validate_c3(c,root):
     files = {"LOCK.md","REVIEW.md","snapshot.py","evidence/fresh.json","controller.py","credit.py",
              "c3train.py","rollout.py","evaluate.py","fresh.py","submit.sh","run.slurm","stage.sh",
              "evidence/c1.sha256","evidence/e1.sha256","eval.slurm","eval.sh","score.py","README.md"}
+    files.update({"C4.md","ARCHITECT.md","CRITIC.md","flow.py","utility.py","joint_credit.py"})
     if c["checked"]:
         files.add("evidence/jobs.json")
         datetime.strptime(c["checked"], "%Y-%m-%d %H:%M:%S")

@@ -32,9 +32,123 @@ def read_normalized(root):
                 restore=json.loads(restore.read_text()) if restore.is_file() else [],
                 evaluate=_optional(path/"evidence/evaluate.json"),
                 available=_optional(path/"evidence/availability.json"),
+                selector=_optional(path/"evidence/selector.json"),
+                selector_job=_optional(path/"evidence/selector_job.json"),
+                score=_optional(path/"evidence/score.json"),
+                opportunity=_optional(path/"evidence/opportunity.json"),
+                score_job=_optional(path/"evidence/score_job.json"),
                 reader=_optional(path/"evidence/reader.json"),
                 ties=json.loads((path/"evidence/ties.json").read_text()),
                 transitions=json.loads((path/"evidence/transitions.json").read_text()))
+
+
+def _selectors(root, data):
+    """Authenticate the fit and benchmark receipts, then rederive the main comparison."""
+    folder = root / BASE
+    paths = set()
+    for name in ("selector", "score"):
+        obj, job = data[name], data[name+"_job"]
+        if obj is None:
+            assert job is None
+            continue
+        assert job["state"] == "COMPLETED" and job["id"].isdigit()
+        assert 0 < job["seconds"] <= 60*job["minutes"]+60
+        assert job["minutes"] == (180 if name=="selector" else 60)
+        version = job["version"]
+        assert re.fullmatch("r[0-9]+" if name=="selector" else "q[0-9]+",version)
+        files = [f"evidence/{name}.json",f"evidence/{name}_job.json",
+                 f"evidence/{name}_receipts.sha256", f"evidence/{version}.sha256"]
+        paths.update(BASE+f for f in files)
+        receipt = {n:s for s,n in (l.split() for l in (folder/files[2]).read_text().splitlines())}
+        assert receipt["aggregate.json"] == _sha(folder/files[0])
+        assert receipt["code.txt"] == _sha(folder/files[3])
+        extras = {"adaptive.py":"live_budget","backbone.py":"alternative_descent",
+                  "reader.py":"answer_archive","budget.py":"answer_archive"}
+        for row in (folder/files[3]).read_text().splitlines():
+            sha, filename = row.split()
+            if filename=="inputs.txt":
+                assert sha == "f92cc2c241b7b9c03d1fce40b40761ece5de22ed86409bdb8252cc2d3c1d0b3b"
+                continue
+            if filename=="training.txt":
+                filename="evidence/"+data["selector_job"]["version"]+".sha256"
+            p = ("experiments/"+extras[filename]+"/"+filename if filename in extras
+                 else BASE+filename.removeprefix("scorelib/"))
+            assert _sha(root/p) == sha
+            paths.add(p)
+        if name=="selector":
+            assert str(obj["job"])==job["id"] and obj["code"]==receipt["code.txt"]
+            assert "GH200" in obj["gpu"] and obj["reader"]==_sha(folder/"evidence/reader.json")
+            assert [(f["seed"],f["kind"]) for f in obj["fits"]]==[
+                (seed,arm) for seed in SEEDS for arm in ("full","local","scalar")]
+            assert len({f["split"] for f in obj["fits"]})==1
+            for seed in SEEDS:
+                group = [f for f in obj["fits"] if f["seed"]==seed]
+                assert len({f["draws"] for f in group})==1
+                assert len({f["reserved"]["energy"] for f in group})==1
+                for fit in group:
+                    stem = f'{seed}-{fit["kind"]}'
+                    assert fit["weight_sha256"]==receipt[stem+".pt"]
+                    assert fit["code"]==obj["code"] and fit["peak_bytes"]>0
+                    points = fit["points"]
+                    assert [p["step"] for p in points]==list(range(300,9601,300))
+                    assert all(p["elapsed"]>0 and math.isfinite(p["loss"]) for p in points)
+                    assert 0<fit["train_seconds"]<=job["seconds"]+1
+                    r = fit["reserved"]
+                    assert r["layouts"]==200 and r["panels"]==2000 and r["digest"]==receipt[stem+".npz"]
+                    assert r["exact"]-r["energy"]==r["gain"]-r["loss"]
+                    assert 0<=max(r["exact"],r["energy"])<=r["available"]<=2000
+                    for key,v in r["by_step"].items():
+                        assert len(v)==10 and sum(v)==r[key] and min(v)>=0 and max(v)<=200
+            assert sum(f["train_seconds"] for f in obj["fits"])<=job["seconds"]+1
+        else:
+            o = data["opportunity"]
+            assert o["verified"] and o["passes"]==obj["passes"] and o["job"]==job["id"]
+            assert o["seeds"]==SEEDS and o["clocks"]==[42,84,168] and o["layouts"]==1000
+            paths.update({BASE+"verify_selection.py",BASE+"evidence/opportunity.json",BASE+"A3_RESULTS.md"})
+            for k,rec in o["opportunity"].items():
+                assert rec["by_time"]==sorted(rec["by_time"])
+                assert rec["by_time"][-1]==obj["metrics"][k]["available"]
+                assert rec["early_only"]==rec["by_time"][-1]-rec["at_time"][-1]
+                for v in rec["realized"].values():
+                    assert sum(v["time_of_pick"])==3000 and 0<=v["early_only_correct"]<=rec["early_only"]
+                for rival,comparison in o["exploratory_local"][k].items():
+                    r = obj["metrics"][k]["rates"]
+                    assert comparison["gains"]-comparison["losses"]==r["local"]["correct"]-r[rival]["correct"]
+            d = obj["deployment"]
+            assert d["code"]==receipt["code.txt"] and d["test"]==EVALUATION["test"]
+            assert d["job"]==job["id"] and d["train"]==data["selector_job"]["id"]
+            assert d["training_sha"]==_sha(folder/"evidence/selector.json")
+            assert obj["sealed"]==receipt["sealed.json"] and obj["seeds"]==SEEDS
+            assert obj["layouts"]==1000 and obj["rng"]==2145307 and obj["draws"]==50000
+            assert obj["ids"]==["full","local","scalar","energy","vote"]
+            assert [r["id"] for r in obj["rows"]]==obj["ids"]
+            for seed,deploy,details in zip(SEEDS,d["fits"],obj["details"],strict=True):
+                assert deploy["seed"]==details["seed"]==seed
+                assert deploy["readers"]=={f["kind"]:f["weight_sha256"] for f in
+                    data["selector"]["fits"] if f["seed"]==seed}
+                assert deploy["bank"]==receipt[f"predictions-{seed}.npz"]
+                assert details["outcomes"]==receipt[f"outcomes-{seed}.npz"]
+                t=deploy["timing"]
+                assert t["total_steps"]==1344 and t["depth"]==168 and t["batch"]==16
+                assert t["probe_exact"] and t["full_replay_exact"] and t["methods"]==obj["ids"]
+                assert t["full_end_to_end"]["ms"]>0 and min(t["additive_ms"].values())>0
+            for k,metric in obj["metrics"].items():
+                assert metric["available"]==sum(metric["available_by_seed"])
+                for row in obj["rows"]:
+                    r = metric["rates"][row["id"]]
+                    assert row["mean"][k]==r["percent"] and sum(r["counts_by_seed"])==r["correct"]
+                    assert math.isclose(r["percent"],r["correct"]/30)
+                    assert r["overlooked"]==metric["available"]-r["correct"]
+                rates = metric["rates"]
+                assert metric["gains"]-metric["losses"]==rates["full"]["correct"]-rates["local"]["correct"]
+                assert math.isclose(metric["change_pp"],(metric["gains"]-metric["losses"])/30)
+                for i,delta in enumerate(metric["by_seed_pp"]):
+                    assert math.isclose(delta,(rates["full"]["counts_by_seed"][i]-
+                                               rates["local"]["counts_by_seed"][i])/10)
+            main = obj["metrics"]["exact"]
+            assert obj["passes"]==bool(main["paired_ci95_pp"] and main["paired_ci95_pp"][0]>0
+                                        and min(main["by_seed_pp"])>0)
+    return paths
 
 
 def _digest(value):
@@ -294,4 +408,5 @@ def validate_normalized(d, root):
         paths.update({BASE+"availability.py",BASE+"evidence/availability.json"})
     for mode in ("evaluate", "reader"):
         paths.update(_downstream(d, mode, seen, root))
+    paths.update(_selectors(root,d))
     return paths

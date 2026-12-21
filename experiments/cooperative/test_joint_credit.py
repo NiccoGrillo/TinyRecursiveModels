@@ -47,3 +47,19 @@ def test_marginal_credit_avoids_a_single_censored_context():
     g.zero_()
     with pytest.raises(ValueError):
         replay(g,valid,valid.float())
+
+
+def test_teammate_actions_can_mask_redundant_choices():
+    from .joint_credit import conditional
+    table = torch.zeros((2,3,3,3,3,2),dtype=torch.bool)
+    table[:,2] = True
+    table[:,:,2] = True
+    teammates = torch.tensor([[2,2,1,1],[1,1,1,1]])
+    gain,_ = contrasts(table)
+    chosen = conditional(table,teammates)
+    assert (gain[:,:2,2]>0).all()
+    assert not chosen[0].any()
+    assert (chosen[1,:2,2]==1).all()
+    assert not chosen[1,2:].any()
+    with pytest.raises(ValueError):
+        conditional(table,teammates+2)

@@ -230,3 +230,26 @@ def test_receipts_must_use_same_fits_and_authenticated_first_checkpoint(snapshot
     sources[2]["status"] = "c"*64
     with pytest.raises(AssertionError):
         validate_normalized(_write(snapshot, "evaluate", _evaluate(sources)), root)
+
+
+def test_reader_stages_verify_completed_output_and_comparison():
+    d = read_normalized(ROOT)
+    if d["selector"]:
+        paths = validate_normalized(d,ROOT)
+        assert BASE+"evidence/selector.json" in paths
+        altered = copy.deepcopy(d)
+        altered["selector"]["fits"][0]["reserved"]["exact"] += 1
+        with pytest.raises(AssertionError):
+            validate_normalized(altered,ROOT)
+    if d["score"]:
+        paths = validate_normalized(d,ROOT)
+        assert BASE+"evidence/score.json" in paths
+        for key in ("gains","losses"):
+            altered = copy.deepcopy(d)
+            altered["score"]["metrics"]["exact"][key] += 1
+            with pytest.raises(AssertionError):
+                validate_normalized(altered,ROOT)
+        altered = copy.deepcopy(d)
+        altered["score"]["passes"] = not d["score"]["passes"]
+        with pytest.raises(AssertionError):
+            validate_normalized(altered,ROOT)

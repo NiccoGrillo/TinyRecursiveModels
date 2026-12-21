@@ -112,6 +112,18 @@ function cooperative(){
  <div class="nSeeds" id="c3Fits"></div>
  <p class="nNote">The plots show mean negative log probability of a complete target grid over the latest logged training interval. Lower means closer to the training target. Targets can differ across variants and the sampled batches deliberately contain many failures. Do not rank methods by this plot. Estimates use the recent rate, which can include development checks. They exclude the held-out comparison and queue time.</p>
  <div id="c3Dev"></div>
+ <section class="card nCard wide"><div class="kicker">C3 · Interpreting the development checks</div>
+ <h2>Why can different workers produce the same score?</h2>
+ <p>After 6,000 updates on seed 17, all three systems rescued 114 of the 128 mazes where all four protected attempts failed. On the full enriched set of 256 mazes, the four-history system produced 914 correct individual worker answers out of 1,024. With the guidance writes switched off it produced 913. Both returned 242 correct answers. Equal totals can hide different rescues and losses.</p>
+ <p>Training can improve the solver’s weights even when it later ignores its peers. An edit that helps one worker can also be redundant if another worker solves the maze. We will count actual edits after rounding, changed answers, newly available solutions and the final reader's gains and losses separately. ${href('experiments/cooperative/flow.py','Diagnostic code')}</p></section>
+ <section class="card nCard wide"><div class="kicker">C4 · Architecture draft · no fitted model</div>
+ <h2>Can a worker predict whose advice will help?</h2>
+ <p>Imagine the same worker six steps into solving the same maze. It can leave its input alone, use its own history or take advice from one of four earlier attempts. The proposed model predicts which of these six choices will improve the final answer. At deployment it follows one choice and finishes at step 42.</p>
+ <div class="nSeeds"><article class="card nCard"><h3>1 · Read separately</h3><p>Learn where to look in each history. Keep each donor’s evidence separate until the worker has scored the choices. Apply the chosen change at steps 7–18, then finish with the original input.</p></article>
+ <article class="card nCard"><h3>2 · Compare endings</h3><p>During training, replay all six actions from exactly the same state and with identical future noise. Four workers produce 24 endings. Combining them gives 1,296 possible sets, each with the same four protected answers.</p></article>
+ <article class="card nCard"><h3>3 · Test the choice</h3><p>Measure whether knowing the donor improves the returned answer on new draws. Scramble which score belongs to which donor while keeping all candidate actions. If the gain survives, the benefit may come from the updates themselves.</p></article></div>
+ <p>First test the idea with one seed. The current prototype computes action scores and training feedback on synthetic cases. The learned writer and rollout integration still need implementation. The full held-out C3 comparison will guide that decision.</p>
+ ${href('experiments/cooperative/C4.md','Design and decisions')} · ${href('experiments/cooperative/ARCHITECT.md','Architect')} · ${href('experiments/cooperative/CRITIC.md','Critic')} · ${href('experiments/cooperative/joint_credit.py','Joint replay')}</section>
  <details class="primer"><summary>Which model, data, supervision and optimizer?</summary>
  <p>Start from the public Maze EBR continued for 12,000 updates on 32,768 generated layouts. The scoring network is the matching 9,600-update reader trained without energy. The four original attempts, the reader and the recipient input and output layers stay fixed. Only the recipient energy layers and 279,729-parameter controller learn.</p>
  <p>For each of 6,000 updates draw four layouts from a pool of 40,960 with replacement. Two have no successful original, one has a mix of successes and failures, and one is uniform. The hard subsets contain 1,519 and 1,358 layouts for seeds 17 and 53. Frequent reuse is why a fresh evaluation matters.</p>
@@ -119,7 +131,7 @@ function cooperative(){
  <p>AdamW peaks at 0.00035 for the controller and 0.000003 for the energy layers after 300 warmup steps. Cosine decay ends at one tenth of peak. We evaluate the final moving average with decay 0.995. Checkpoints on 256 natural development mazes and 256 deliberately difficult or mixed cases are diagnostic only.</p>
  ${href('experiments/cooperative/credit.py','Training loss')} · ${href('experiments/cooperative/c3train.py','Trainer')}</details>
  <section class="card nCard wide"><div class="kicker">Held-out decision · pending</div><h2>Did sharing find a solution or just change the choice?</h2>
- <p>On 21 December we queued jobs 9787148 and 9787180 for seeds 17 and 53. Both require all three training jobs to finish successfully.</p>
+ <p>Jobs 9787148 and 9789609 will evaluate seeds 17 and 53 after all three training jobs finish successfully. We requeued the second evaluation with identical code and dependencies after the standardized reader runs. Its earlier reservation 9787180 used zero GPU time.</p>
  <p>Test the two fits on the same ${num(C3.fresh.rows)} new generated mazes. All admit multiple shortest routes. <b>Strict success</b> requires a shortest route with every other token preserved. <b>Exact</b> requires the particular stored grid. <b>Availability</b> means any of the eight attempts achieved strict success.</p>
  <p>Compare four histories with one first, then with private guidance. For a positive claim, both fits must improve in strict success and the 95% interval must lie above zero. Resample whole mazes 50,000 times keeping the two fits paired. A gain in generation also requires better availability. Report lost answers as well as rescues.</p>
  <p>Run ordinary retries too. Disable guidance, partially shuffle the links between positions or average histories in the trained four-history system as diagnostics. These changes test sensitivity. A separately trained average-history model would be needed to isolate the value of keeping each attempt intact.</p>
@@ -134,9 +146,9 @@ const benchMaze=k=>named(D.official.groups.find(g=>g.id==='maze'),k);
 const repMaze=k=>named(ROB.maze.natural,k);
 const paperScore=id=>esc(D.published.find(p=>p.id===id).score);
 const nStates=()=>[...new Set(N.jobs.map(j=>j.state))].map(s=>N.jobs.filter(j=>j.state===s).length+' '+s.toLowerCase()).join(' · ');
-const nLink=()=>`<a class="nLink" href="#program"><div><span class="kicker">Original data · Maze-Hard · ${esc(N.checked.slice(0,16))} UTC</span>
- <strong>${N.evaluate?'Three-seed EBR results and reader audit':'Three fresh EBR training runs'}</strong><span>1,000 training mazes · 50,000 updates per seed · no extra puzzles</span></div>
- <div><b>${esc(nStates())}</b><span>Protocol & progress →</span></div></a>`;
+const nLink=()=>`<a class="nLink" href="#program"><div><span class="kicker">Original data · Maze-Hard · ${esc(a3time().slice(0,16))} UTC</span>
+ <strong>${N.score?'Maze-Hard · Three solvers and five selection rules':N.evaluate?'Three-seed EBR results and reader audit':'Three fresh EBR training runs'}</strong><span>1,000 training mazes · 50,000 updates per seed · no extra puzzles</span></div>
+ <div><b>${N.score?'1,000 test mazes':esc(nStates())}</b><span>Protocol & progress →</span></div></a>`;
 const nRate=(name,row)=>`<tr><th scope="row">${esc(name)}</th><td>${pct(row.exact)}</td><td>${pct(row.strict)}</td><td>${val(row.ms,2)}</td></tr>`;
 function nTable(rows){return `<div class="nScroll"><table class="nTable"><thead><tr><th>Rule</th><th>Exact</th><th>Strict</th><th>ms</th></tr></thead><tbody>${rows.map(a=>nRate(...a)).join('')}</tbody></table></div>`}
 const switchLabels={continued_full:'Full reader',continued_mode:'Voting',continued_archive:'Lowest energy',continued_gain:'Selective depth',two:'Two continued solvers',mixed:'Public + continued solver',consensus:'Consensus',identity:'Original view',no_energy:'Frozen EBR reader'};
@@ -177,8 +189,11 @@ function home(){
  const pick=k=>named(t,k), arm=k=>named(b,k);
  const missed=Math.round(ROB.maze.natural.available_pct.strict*f.total/100)-f.counts.strict;
  content.innerHTML=intro('Maze-Hard   /   Research overview','Learning which attempts to trust','A solver tries several routes through the same maze. A reader scores the proposed grids. A separate model can decide which puzzles deserve more steps. Can we also learn to repair an answer when every attempt fails?',`<a class="action" href="#scoreboard">Benchmark scores →</a>`)+
- nLink()+c3link()+`<section class="nOverview">
- <div class="nByline"><h2>What the reader can do</h2><a href="#robustness/natural" class="text">All methods & paired tests →</a></div>
+ nLink()+c3link()+`${N.score?`<section class="card nCard wide"><div class="kicker">Original data · Public Maze-Hard · 21 December 2026</div>
+ <div class="nByline"><h2>Which reader helps after standard EBR training?</h2><a href="#program" class="text">All five methods and training curves →</a></div>
+ <p>Each of three solvers trained on the original 1,000 mazes for 50,000 updates. On 1,000 separate test mazes, each supplied 24 grids from eight attempts read at steps 42, 84 and 168. Our multiscale reader and a local patch reader received the same training examples from ten checkpoints and selected from the same grids.</p>
+ <p><b>Reference exact match</b> averaged ${pct(N.score.rows[0].mean.exact)} with multiscale features, ${pct(N.score.rows[1].mean.exact)} with local patches and ${pct(N.score.rows[3].mean.exact)} with minimum energy. Multiscale versus local changed ${N.score.metrics.exact.gains} wrong choices to right ones and ${N.score.metrics.exact.losses} right choices to wrong ones across 3,000 decisions. ${N.score.passes?'The registered comparison favors multiscale processing.':'The registered comparison does not establish a multiscale advantage.'}</p></section>`:''}<section class="nOverview">
+ <div class="nByline"><h2>Earlier results with extra training data</h2><a href="#robustness/natural" class="text">All methods & paired tests →</a></div>
  <p class="nIntro">On <b>3,072 new generated mazes</b>, two independently continued Energy-Based Reasoners (EBR) each made eight attempts per maze. That gives 6,144 decisions. The first two comparisons share those starts. These experiments used <b>extra training data</b>.</p>
  <div class="nGrid">
  <article class="card nCard"><div class="kicker">01 &nbsp; Choose an answer</div>
@@ -266,16 +281,87 @@ function nAudit(){
  return `<h3>${esc(choice[r.recommendation])}</h3>
  <div class="nScroll"><table class="nTable"><thead><tr><th>Seed</th><th>Final mixed</th><th>Mixed at any checkpoint</th><th>Effective layouts</th><th>Mixed at step 168, final</th></tr></thead><tbody>
  ${r.reports.map(p=>`<tr><th>${num(p.seed)}</th><td>${num(p.final.distinct_layouts)}</td><td>${num(p.mixture.distinct_layouts)}</td><td>${val(p.mixture.effective_layouts,1)}</td><td>${num(p.checkpoints.at(-1).last.mixed)}</td></tr>`).join('')}</tbody></table></div>
- <p>At the final checkpoint at least 990 of 1,000 training mazes per fit already have the exact answer in all 24 slots. The earlier checkpoints supply mistakes the reader can learn to distinguish. We will train with equal weight on the ten checkpoints, then evaluate the reader on the final solver.</p>
+ <p>At the final checkpoint at least 990 of 1,000 training mazes per fit already have the exact answer in all 24 slots. The earlier checkpoints supply mistakes the reader can learn to distinguish. The ten checkpoints receive equal weight in training. Each reader is paired with its final solver for evaluation.</p>
  <p>A mixed maze has at least one exact and one different proposal among eight starts at steps 42, 84 and 168. A different answer can still be a shortest route. Effective layouts discount repetition when the same mazes supply most of the mixed cases. The mixture needs 250 distinct and 200 effective layouts in every fit.</p>
  <details><summary>Training contrasts at each checkpoint</summary>
  <p>Each entry counts distinct training mazes with at least one exact and one different proposal at that checkpoint. Each column has 1,000 possible layouts.</p>
  <div class="nScroll"><table class="nTable"><thead><tr><th>Solver updates</th>${r.reports.map(p=>`<th>Seed ${num(p.seed)}</th>`).join('')}</tr></thead><tbody>
  ${r.reports[0].steps.map((t,i)=>`<tr><th>${num(t)}</th>${r.reports.map(p=>`<td>${num(p.checkpoints[i].all.mixed)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${href('experiments/normalized/evidence/reader.json','Full audit')}</details>`
 }
+const armLabel={full:'Multiscale',local:'Local patches',scalar:'Counts only',energy:'Lowest energy',vote:'Whole-grid vote'};
+const a3time=()=>N.score_job?.checked||N.selector_job?.checked||N.checked;
+const meanA=v=>v.reduce((a,b)=>a+b,0)/v.length;
+const ppA=v=>(v>0?'+':'')+val(v,3)+' pp';
+function selectorTraining(){
+ const t=N.selector;if(!t)return '';
+ const curves=t.fits, kinds=['full','local','scalar'], job=N.selector_job;
+ const domain=Math.max(...curves.flatMap(f=>f.points.map(p=>p.loss)))*1.02;
+ const selected=f=>`<tr><th>${f.seed} · ${armLabel[f.kind]}</th><td>${num(f.reserved.exact)}</td><td>${num(f.reserved.energy)}</td><td>${num(f.reserved.available)}</td><td>+${f.reserved.gain} / −${f.reserved.loss}</td><td>${val(f.train_seconds,1)} s</td><td>${val(f.peak_bytes/2**30,2)}</td></tr>`;
+ return `<section class="card nCard wide" id="a3train"><div class="kicker">A3 · Reader training · ${esc(job.end.replace('T',' '))} UTC</div>
+ <div class="nByline"><h2>How nine readers learned from ten checkpoints</h2><button class="quiet" id="a3CSV">Training curves ↓</button></div>
+ <p>Each of the three original EBR solvers supplies its own set of predictions at 5,000, 10,000, …, 50,000 training updates. We fit three small scorers separately per solver. Each sees a mixture of easy and difficult decisions. The ten snapshots make training examples. At test time only the final solver runs.</p>
+ <p>We use the same 800 training mazes for all readers. In each update, sample one maze per checkpoint. For that maze the reader scores all 24 outputs of a single checkpoint. Training rewards matching the supplied answer. Each scorer sees every maze at every checkpoint 12 times. Within each seed, all three follow the same sample order. The other 200 layouts stay out of reader fitting at every checkpoint.</p>
+ <div class="nSeeds">${kinds.map(k=>`<article class="card nCard"><h3>${armLabel[k]}</h3><span class="sub">${num(curves.find(f=>f.kind===k).parameters)} parameters</span>
+ <svg viewBox="0 0 300 106" width="100%" role="img" aria-label="Training loss against 9,600 updates for all three seeds">
+ <path stroke="#dce4df" d="M25 9H296 M25 48H296 M25 88H296"/><g fill="#64736a" font-size="10"><text x="0" y="13">${val(domain,1)}</text><text x="9" y="90">0</text><text x="25" y="102">0</text><text x="263" y="102">9,600</text></g>
+ ${curves.filter(f=>f.kind===k).map((f,i)=>`<polyline fill="none" stroke="${['#0b6d59','#b66527','#5952a9'][i]}" stroke-width="1.8" points="${f.points.map(p=>(25+271*p.step/9600)+','+(88-79*p.loss/domain)).join(' ')}"><title>Fit ${f.seed} · last loss ${val(f.points.at(-1).loss)}</title></polyline>`).join('')}</svg></article>`).join('')}</div>
+ <p class="sub"><b style="color:#0b6d59">● 17</b>　<b style="color:#b66527">● 53</b>　<b style="color:#5952a9">● 107</b>　Average training loss per 300 updates, common vertical scale. Lower is better on the training objective. The ranking terms need a mix of correct and incorrect answers. Loss alone cannot identify the best test reader.</p>
+ <details><summary>Training recipe, supervision and compute</summary>
+ <p>Start from a preference for lower solver energy. On distinct whole answers, combine binary classification, a pairwise ranking loss weighted 0.6 and a penalty for assigning little probability to exact matches weighted 0.35. No path checker supplies labels. AdamW warms up for 400 updates to 0.001 then decays to 0.00008. Use the final moving average with decay 0.99 at 9,600 updates.</p>
+ <p>One GH200 ran all nine fits sequentially in job ${job.id}, ${val(job.seconds/60,1)} minutes including setup and checks. Collecting all 30 training banks had already cost ${val(N.reader.reports.reduce((s,p)=>s+p.elapsed_seconds,0)/3600,2)} GPU hours. This is separate from the original EBR training and from benchmark timing. The table shows synchronized fit seconds and peak allocated GiB.</p>
+ ${href('experiments/normalized/A3_TRAIN.md','Frozen protocol')} · ${href('experiments/normalized/train_selector.py','Trainer')} · ${href('experiments/normalized/evidence/selector.json','Fit records')}</details>
+ <details><summary>Internal check on 200 reader-reserved mazes per solver</summary>
+ <p>The EBR solvers saw these mazes during training. Each row covers 2,000 panels, ten correlated snapshots for each of the 200 mazes. Correct means the exact reference was selected. Available means at least one of the 24 options matched. Gains and losses compare the reader with picking the lowest energy among the same options.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Seed · reader</th><th>Correct</th><th>Energy</th><th>Available</th><th>Gains / losses</th><th>Fit time</th><th>GiB</th></tr></thead><tbody>${curves.map(selected).join('')}</tbody></table></div>
+ <div class="nByline"><h3>Which checkpoints supplied the difficult choices?</h3><label>Solver seed <select id="a3Seed" class="quiet"><option>17</option><option>53</option><option>107</option></select></label></div>
+ <p>Each row represents the same 200 mazes at a different stage of EBR training. Mixed counts mazes that offer both the reference and another grid. The four selection columns give the number of reference matches. The closer each rule comes to available, the fewer correct choices it missed.</p>
+ <div id="a3ByStep"></div></details></section>`
+}
+function showA3Seed(){
+ const fits=N.selector.fits.filter(f=>f.seed===Number($('#a3Seed').value));
+ const r=fits[0].reserved.by_step;
+ $('#a3ByStep').innerHTML=`<div class="nScroll"><table class="nTable"><thead><tr><th>Solver update</th><th>Mixed</th><th>Available</th><th>Energy</th><th>Multiscale</th><th>Local</th><th>Counts</th></tr></thead><tbody>
+ ${r.mixed.map((n,i)=>`<tr><th>${num((i+1)*5000)}</th><td>${n}</td><td>${r.available[i]}</td><td>${r.energy[i]}</td>${fits.map(f=>`<td>${f.reserved.by_step.exact[i]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+}
+function selectorScore(){
+ const s=N.score;if(!s)return '';
+ const primary=s.metrics.exact,ci=primary.paired_ci95_pp, d=s.deployment.fits;
+ const edge=m=>m.paired_ci95_pp?'['+m.paired_ci95_pp.map(v=>val(v,3)).join(', ')+']':'No variability';
+ const cost=(arm,i)=>arm==='full'?d[i].timing.full_end_to_end.ms:d[i].timing.additive_ms[arm];
+ const badge=s.passes?'The multiscale reader clears both criteria.':'The local reader had the higher mean. The multiscale reader failed the registered test.';
+ return `<section class="card nCard wide" id="a3results"><div class="kicker">A3 · Maze-Hard · 1,000 public test mazes · ${esc(N.score_job.end.replace('T',' '))} UTC</div>
+ <div class="nByline"><h2>Which reader returns the exact answer?</h2><button class="quiet" id="a3Scores">Per-seed results ↓</button></div>
+ <p>Each of the three Energy-Based Reasoners (EBR) trained from scratch on 1,000 original mazes for 50,000 updates. Each learned scorer trained for 9,600 updates on predictions from ten saved solver checkpoints. <a class="text" href="#program/reader">Inspect training and diagnostic results →</a> We freeze the final moving average. On each test maze it starts eight times and offers a complete answer after 42, 84 and 168 steps of each attempt. We seal all 24 answers and all decisions before scoring. Each row selects one of the same answers.</p>
+ <p><b>Multiscale</b> sees several neighborhood sizes and three spatial blocks. <b>Local patches</b> retains one 3 × 3 patch per position, global summaries and the same projection work. <b>Counts only</b> uses input–output symbol counts without position. All three also receive energy and time and use the exact same training schedule. The last two rules need no training. Voting counts repeated complete answers and resolves ties by lower energy.</p>
+ <div class="callout"><b>Multiscale minus local · ${ppA(primary.change_pp)} · ${primary.gains} gains and ${primary.losses} losses</b>
+ <p>${badge} The 95% paired interval is ${edge(primary)} percentage points. For seeds 17, 53 and 107 the changes are ${primary.by_seed_pp.map(ppA).join(', ')}. We required a positive lower bound and a gain for each seed.</p></div>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Rule</th><th>Exact ± SD</th><th>Strict</th><th>Any shortest</th><th>Exact missed</th><th>Scoring ms</th><th>Total ms</th></tr></thead>
+ <tbody>${s.rows.map(r=>`<tr><th>${armLabel[r.id]}</th><td>${pct(r.mean.exact)} ± ${val(r.sample_sd.exact,2)}</td><td>${pct(r.mean.strict)}</td><td>${pct(r.mean.shortest)}</td><td>${num(primary.rates[r.id].overlooked)}</td><td>${val(meanA(d.map(f=>f.timing.scoring[r.id].ms)),3)}</td><td>${val(meanA(d.map((_,i)=>cost(r.id,i))),2)}${r.id==='full'?'':'*'}</td></tr>`).join('')}</tbody></table></div>
+ <p><b>Exact</b> requires matching all 900 reference cells. <b>Any shortest</b> accepts another shortest route under the published grader. <b>Strict</b> also requires preserving every cell outside the route. Exact answers were available in ${num(primary.available)} of 3,000 fit–maze decisions (${pct(primary.available_pct)}). The missed column counts how often a rule failed to choose one of those answers. On the other ${num(primary.absent)} decisions selection alone cannot recover the reference.</p>
+ <p class="sub">Means over three fits. SD is the sample standard deviation in percentage points across fits. All methods use depth 168 and 1,344 solver steps. Times are synchronized milliseconds per maze on one GH200 at batch 16 including final padding. Scoring uses saved device candidates. Multiscale is timed end to end. * Other totals add measured generation to separately measured scoring. The published five-start setup below uses a different horizon and batch size.</p>
+ <h3>What did the comparison establish?</h3>
+ <p>The local rule made <b>108 gains and 10 losses</b> against energy, a net 3.27 points. It improved on energy for each solver. This comparison is exploratory. The simple counts model reached 88.40%, so much of the benefit is possible without inspecting the arrangement of cells. The local rule led on average. Whether that advantage persists across training runs remains open.</p>
+ <p>Seed 17 alone favored multiscale by 0.5 points. Seed 107 favored local by 1.6 points. The 95% interval describes uncertainty over mazes for <b>these three fixed fits</b>. With only three training seeds we have limited information about variability across new runs. Multiscale had six strict gains and 22 strict losses against local. Choosing between two valid paths accounts for only one net exact gain.</p>
+ <details><summary>When was a correct answer available?</summary>
+ <p>We replayed the recorded outcomes without making new model calls. Each cell below counts the 3,000 fit–maze decisions where any of the eight starts met the criterion at that step. The final column allows all three times. This is the best possible result if we already knew the correct choice.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Criterion</th><th>42 only</th><th>84 only</th><th>168 only</th><th>All readings</th></tr></thead><tbody>
+ ${['exact','strict'].map(k=>{const o=N.opportunity.opportunity[k];return `<tr><th>${k==='exact'?'Reference':'Strict shortest'}</th>${[...o.at_time,o.by_time[2]].map(n=>`<td>${num(n)}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+ <p>Only five additional decisions gained a strict solution after step 42. A reader might still need later evidence to recognize the best grid. A separately timed early-only evaluation is needed before claiming speed savings. The local reader missed 37 available strict solutions. In 114 further cases the bank contained none, so even a perfect selector would need a solver that generates new options.</p>
+ ${href('experiments/normalized/evidence/opportunity.json','Independent replay')} · ${href('experiments/normalized/verify_selection.py','Verification code')}</details>
+ <details><summary>What changed against each baseline?</summary>
+ <p>Compare the multiscale reader to each named rule. Gains and losses count the 3,000 paired decisions. Intervals use 50,000 resamples of the 1,000 mazes with all three fits held together. Only exact match against local is the registered primary comparison. A route switch changes the grid while both answers are strict successes.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Baseline</th><th>Exact gains / losses</th><th>Exact Δ</th><th>95% interval, pp</th><th>Strict Δ</th><th>Route switches</th></tr></thead>
+ <tbody>${Object.values(s.comparisons).map(c=>`<tr><th>${armLabel[c.baseline]}</th><td>+${c.metrics.exact.gains} / −${c.metrics.exact.losses}</td><td>${ppA(c.metrics.exact.change_pp)}</td><td>${edge(c.metrics.exact)}</td><td>${ppA(c.metrics.strict.change_pp)}</td><td>${num(s.details.reduce((sum,o)=>sum+o.changes[c.baseline].both_strict,0))}</td></tr>`).join('')}</tbody></table></div></details>
+ <details><summary>All 15 results, timing and memory</summary>
+ <p>Each score below is a count out of 1,000. The same seeds identify the solver and its own reader training examples. Peak memory is the maximum allocated for the full deployment, with all three scoring networks resident. Other methods show the larger peak from generation or their own cached scoring.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Seed · rule</th><th>Exact</th><th>Strict</th><th>Any shortest</th><th>Depth / total</th><th>ms</th><th>GiB</th></tr></thead><tbody>
+ ${s.rows.flatMap(r=>r.by_seed.map((v,i)=>{const t=d[i].timing;return `<tr><th>${v.seed} · ${armLabel[r.id]}</th><td>${v.counts.exact}</td><td>${v.counts.strict}</td><td>${v.counts.shortest}</td><td>168 / 1,344</td><td>${val(cost(r.id,i),2)}${r.id==='full'?'':'*'}</td><td>${val((r.id==='full'?t.full_end_to_end.peak_bytes:Math.max(t.generation.peak_bytes,t.scoring[r.id].peak_bytes))/2**30,2)}</td></tr>`})).join('')}</tbody></table></div>
+ <p>Job ${N.score_job.id}, ${val(N.score_job.seconds/60,1)} minutes. First-batch predictions replayed exactly for all seeds. The public file has been examined before. The findings still need independent replication. The container warned that persistent kernel caching was unavailable. Timings follow a warmup. ${href('experiments/normalized/evidence/score.json','Full benchmark record')} · ${href('experiments/normalized/selector_eval.py','Evaluator')}</p></details></section>`
+}
+
 function program(id){
- content.innerHTML=breadcrumb('main','Main results','Original-data study')+intro('Research protocol · '+N.checked+' UTC','Can the reader help on the original 1,000 mazes?','The benchmark has 1,000 training mazes and a separate public test of 1,000. We train three solvers from random weights to measure what selection adds without generating extra training layouts.',`<a href="#papers/ebr-maze-exact-5x16" class="action">Published setup →</a>`)+
- `<div class="nByline"><h2>A1 · Train three independent solvers</h2><button class="quiet" id="nCSV">Training records ↓</button></div>
+ content.innerHTML=breadcrumb('main','Main results','Original-data study')+intro('Research protocol · '+a3time()+' UTC','Can the reader help on the original 1,000 mazes?','The benchmark has 1,000 training mazes and a separate public test of 1,000. We train three solvers from random weights to measure what selection adds without generating extra training layouts.',`<a href="#papers/ebr-maze-exact-5x16" class="action">Published setup →</a>`)+
+ `${selectorScore()}<div class="nByline"><h2>A1 · Train three independent solvers</h2><button class="quiet" id="nCSV">Training records ↓</button></div>
  <p class="nIntro">Each run trains a 1.77 million parameter Energy-Based Reasoner (EBR) for 50,000 optimizer updates at batch 64. One update processes one reasoning segment per batch row. A puzzle can span up to six segments. The solver receives only the original training file.</p>
  <div class="nSeeds">${N.jobs.map(nJob).join('')}</div>
  ${N.restore.length?`<div class="callout"><b>First checkpoints verified · ${N.restore.length} seeds</b><p>At step 5,000 we verified the file digests and loaded the model, moving average, optimizer state, clipping history and data sampler on CPU. The saved files include the reasoning state and random generators. Training continued uninterrupted. Exact replay after a GPU restart remains untested. ${href('experiments/normalized/evidence/restore.json','Checkpoint checks')}</p></div>`:''}
@@ -302,24 +388,28 @@ function program(id){
  ${nAudit()}
  <p class="sub">Both follow-up jobs require successful completion of all three solvers and matching final weight records. Each processes the three seeds in turn. No selector is trained during this audit.</p>
  ${href('experiments/normalized/contrast.py','Training audit')} · ${href('experiments/normalized/benchmark.py','Benchmark evaluator')}</section>
- <div class="nGrid wide"><article class="card nCard"><div class="kicker">A3 · Selector prototypes · untrained</div>
+ <div class="nGrid wide"><article class="card nCard"><div class="kicker">A3 · Selector design</div>
  <h3>Give each selector the same 24 answers</h3><p>Each of eight starts yields a grid after 42, 84 and 168 steps. Maximum depth is 168 and total work is 1,344 solver steps. Each rule receives the identical ordered candidates. Voting and lowest energy need no additional training.</p>
  <p>Our reader combines several neighborhood sizes with three spatial processing layers. Its closest control sees a single 3 × 3 patch at each position and processes it independently before whole-grid pooling. A cheaper control sees only symbol statistics, time and energy. All receive identical proposals, training draws, update budgets and exact labels.</p>
- <p><b>How close is the control?</b> The reader has 44,260 parameters and the local scorer has 44,644. Each uses 37.86 million multiply-accumulates in its learned projections per grid. Pooling, memory traffic and timing can still differ. The final training recipe will be fixed before fitting either method.</p>${href('experiments/normalized/SELECTION.md','Selector definitions')}</article>
+ <p><b>How close is the control?</b> The reader has 44,260 parameters and the local scorer has 44,644. Each uses 37.86 million multiply-accumulates in its learned projections per grid. Pooling, memory traffic and timing can still differ. The training recipe was fixed before fitting any reader.</p>${href('experiments/normalized/SELECTION.md','Selector definitions')}</article>
  <article class="card nCard"><div class="kicker">A3 · Decision rule</div><h3>Separate better ranking from extra training</h3>
  <p>Use whole-grid exact match first. Pair methods by puzzle, average within each puzzle across the three fits, then resample whole puzzles 50,000 times. Require a positive lower bound of a two-sided 95% interval and improvement in every fit. Show strict and any-shortest outcomes alongside it.</p>
  <p>Also give the baseline solver the extra GPU time spent generating reader examples and training the reader. Measure end-to-end execution with selection. Compare selective depth with full depth and count both wins and losses.</p>
  <p>The test set has been examined before. A generalization claim needs an independent replication on fresh layouts. ${href('experiments/normalized/paired.py','Paired analysis')}</p>
  ${href('experiments/normalized/CRITIQUE.md','Independent review')}</article></div>
- <section class="card nCard wide"><div class="kicker">B · Generality · planned</div><h2>Change the solver and keep the maze</h2>
+ ${selectorTraining()}<section class="card nCard wide"><div class="kicker">B · Generality · planned</div><h2>Change the solver and keep the maze</h2>
  <p>Give each reader the input grid, a proposed answer and the fraction of reasoning completed. Remove solver-specific energy. Apply the same frozen EBR reader to FPRM and TRM on Maze-Hard. Then separately fit a reader per solver. Compare against confidence and voting within each candidate set. Report ordinary input orientation separately from the eight rotations and reflections. Equal step counts across solvers can have different runtimes.</p>${linkStudy('transfer','What the first FPRM result showed')}</section>
  ${c3link()}<section class="card nCard wide" id="n-revision"><div class="kicker">C2 · Answer editor · untrained prototype</div><h2>Can two failed attempts yield a new solution?</h2>
  <p>Suppose two attempts agree at one cell and disagree elsewhere. A local vote loses track of which distant predictions came together. The new editor keeps four learned summaries per attempt and symbol. Each location can ask which summaries matter, then update its own symbol probabilities twice. It can propose a symbol missing from all final guesses. No maze moves or Sudoku deductions are coded into this operation.</p>
  <p>Keep all original grids. Append one revision per attempt and let a separate frozen reader choose. Compare a private editor, one that sees local evidence averaged across attempts and one that keeps each attempt intact. Shuffle which cells came from the same attempt as a further test. Match training and compare with spending the same time on ordinary additional reasoning.</p>
  <p><b>What would count?</b> Record newly available correct grids when none of the originals worked. Separately count how often the reader returns those solutions and how many old successes it loses. A benefit over private and averaged evidence is essential before crediting access to coherent alternatives. Only synthetic implementation checks have run.</p>
  ${href('experiments/normalized/REVISION.md','Design and controls')} · ${href('experiments/normalized/revision.py','Prototype')} · <a href="#study/budget" class="text">Earlier paired editor →</a></section>`;
+ if(N.selector){$('#a3Seed').onchange=showA3Seed;showA3Seed()}
+ if(N.selector)$('#a3CSV').onclick=()=>csv('a3-reader-training',N.selector.fits.flatMap(f=>f.points.map(p=>({seed:f.seed,kind:f.kind,...p}))));
+ if(N.score)$('#a3Scores').onclick=()=>csv('maze-reader-public',N.score.rows.flatMap(r=>r.by_seed.map((v,i)=>{const t=N.score.deployment.fits[i].timing;return {seed:v.seed,method:r.id,n:v.n,exact_pct:v.exact,strict_pct:v.strict,shortest_pct:v.shortest,depth:168,total_steps:1344,scoring_ms:t.scoring[r.id].ms,additive_ms:t.additive_ms[r.id],direct_ms:r.id==='full'?t.full_end_to_end.ms:''}})));
  $('#nCSV').onclick=()=>csv('maze-original-training',N.jobs.flatMap(j=>(j.points.length?j.points:[[]]).map(p=>({checked:N.checked,id:j.id,seed:j.seed,state:j.state,elapsed:j.seconds,...Object.fromEntries(N.columns.map((key,i)=>[key,p[i]??'']))}))));
- if(id==='revision')$('#n-revision').scrollIntoView()
+ if(id==='revision')$('#n-revision').scrollIntoView();
+ if(id==='reader')$('#a3train')?.scrollIntoView()
 }
 function archive(){
  const core=['frontier','mixed','budget','hints','editor','baseline','reader','transfer','sudoku'];
@@ -1095,7 +1185,7 @@ $('#find').onclick=search;
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}});
 $('#print').onclick=()=>window.print();
 $('#alljson').onclick=()=>download('parallel-hypotheses-'+D.stamp.slice(0,10)+'.json',JSON.stringify(D,null,2),'application/json');
-$('#stamp').textContent='Maze training · '+N.checked.slice(0,16)+' UTC · Static snapshot';
+$('#stamp').textContent='Maze study · '+a3time().slice(0,16)+' UTC · Static snapshot';
 for(const [id,path] of [['paper','experiments/submission/paper.pdf'],['book','docs/parallel_hypotheses/notebook.pdf']]){
  const el=$('#'+id);el.href=D.base+path;el.target='_blank';el.rel='noopener'
 }

@@ -1,5 +1,15 @@
 # Status
 
+## 21 December 2026 · Original-data readers and C4 design
+
+The [ten-checkpoint reader comparison](../experiments/normalized/A3_RESULTS.md) is complete. Job 9787808 trained all nine readers in 798 seconds and job 9789165 evaluated five rules in 594 seconds. These two one-GPU allocations used 0.387 GPU hours. The [paired replay](../experiments/normalized/evidence/opportunity.json) independently verifies the registered result. Exact reference rates were 89.00% for local patches, 88.53% for multiscale, 88.40% for counts, 86.63% for voting and 85.73% for minimum energy. Multiscale minus local was −0.467 points with 15 gains and 29 losses. Seed 17 alone favored multiscale. Analyze the three fits together. The early availability result motivates a timed step-42 reader comparison.
+
+The [C3 training ledger](../experiments/cooperative/evidence/jobs.json) shows all three first fits complete and their second fits running. On the deliberately difficult development subset all three rescued 114 of 128 at the first fit's final update. The [C4 draft](../experiments/cooperative/C4.md) proposes one exploratory seed with six same-state alternatives per worker and a held-out test of whether advice helps under fresh noise. The [offline C3 diagnostic](../experiments/cooperative/flow.py) keeps changes in individual answers, availability and returned solutions separate.
+
+All five requests remain inside the single-job limits. Training jobs 9781371, 9781423 and 9781438 have used 6.58 GPU hours in total as of 21:57 UTC, with up to 20.42 hours left on those reservations. Jobs 9787148 and 9789609 each reserve up to nine GPU hours and wait for all three parents. Reservation 9787180 was released at zero runtime to make space. Job 9789609 restores the same seed 53 evaluation, with the original code and dependencies. No cumulative cap applies.
+
+The research regression suite passed 900 tests. The HTML notebook includes per-seed decisions, training plots, computation, interpretation and the two independent C4 reviews.
+
 ## 21 December 2026 · Three-seed Maze benchmark and reader supervision
 
 The [standardized benchmark](../experiments/normalized/evidence/evaluate.json) finished all three seeds. First attempt versus minimum energy among five produced 85.50% versus 85.70% exact and 91.30% versus 91.77% strict shortest success. In the [paired replay](../experiments/normalized/evidence/availability.json), exact gains and losses were 80 and 74. The descriptive 95% interval was −0.63 to +1.03 points. Five attempts contained the reference on 91.40% of decisions. The reduced retention window used the same batch, draws and depth as specified. GPU equivalence to the two out-of-memory attempts remains untested.
