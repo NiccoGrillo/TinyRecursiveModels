@@ -74,7 +74,7 @@ def glossary():
         "EBR starts with random numbers for each cell. At every step a neural network scores the state given the maze. "
         "The solver follows a direction that lowers this energy and injects noise. A decoder turns the resulting state into symbols.", "alternative_descent/backbone.py")
     add("released", "Released EBR", "The publicly distributed Maze solver weights.",
-        "These weights serve as the starting point for our additional training. In the matched replay, running the release for 168 steps "
+        "The public model trained on 1,000 Maze-Hard mazes for 50,000 updates. These weights initialize our two further-trained copies. On the internal replay of 8,192 generated mazes, running the public model for 168 steps "
         "and choosing the lowest energy among eight final grids gave 96.191% strict success.", comparison)
     add("continued", "Continued EBR", "The released solver after 12,000 additional training updates.",
         "Two runs started from the same public weights and used a pool of 32,768 additional mazes. Seeds 17 and 53 produced two saved sets of weights. "
@@ -84,7 +84,7 @@ def glossary():
         "The main test used step 400, with a separate reading at 100. This tests how a reader transfers to another solver at these budgets.", transfer)
     add("trm", "TRM · Tiny Recursive Model", "A small neural network reused many times to refine its prediction.",
         "The Sudoku solver carries two internal states between updates. Copying both lets a child try a temporary digit while the parent can continue unchanged. "
-        "One counted step is a complete outer update, which contains several internal computations.", "grid_reader/panel.py")
+        "For our frozen third-party TRM-MLP at step 16,275, one round makes three cycles of seven network calls. The normal 16 rounds therefore cost 336 calls to a shared two-layer module.", "grid_reader/panel.py")
     add("checkpoint", "Checkpoint", "A saved version of a trained model.",
         "Training changes millions of numbers called weights. Reloading one snapshot fixes which version answers the puzzles. "
         "Running the same weights twice with different random starts tests a different source of variation from changing the weights.", mixture)
@@ -153,8 +153,8 @@ def glossary():
     add("oneslot", "One-slot replay", "Ask what would happen if only one maze in each batch could continue.",
         "Give the maze with highest priority its stored full-depth result. Keep the early answers for the other fifteen. "
         "That allocation implies 399 updates per maze on average. Its runtime and the effects of using a smaller batch remain unmeasured.", "allocation_frontier/SLOTS.md")
-    add("mixed", "Mixed · continued plus released", "Run four starts with each of two generations of EBR weights.",
-        "Keep the first four continued starts and give the last four to the original release. Each runs for 42 steps. "
+    add("mixed", "Mixing checkpoints", "Use the public EBR for four attempts and a further-trained copy for the other four.",
+        "The baseline uses two separate EBR copies, each trained for 12,000 updates beyond the same 50,000-update public checkpoint. Each makes four attempts. Replace the second copy with the public weights, keeping the eight random starting states and 42 steps per attempt. "
         "Remove duplicate answers within each group and let one reader choose across both. The attempts solve independently.", mixture)
     add("two", "Two continued fits", "Give four starts to each of the two continued checkpoints.",
         "Use weights from seed 17 for one group and seed 53 for the other. Reverse the roles and repeat. "
@@ -271,11 +271,11 @@ def glossary():
     add("paired", "Paired editor or worker", "A worker receives records from two different attempts.",
         "The paired editor sees its own history and the next attempt in a random cycle. Where they disagree, the other answer supplies a candidate alternative. "
         "The earlier generators give each fresh worker two prior histories. Separate training makes the one-source control a fair competitor.", repair)
-    add("shortfit", "Short editor fit · 8,000 updates", "The original training schedule for both editors.",
-        "Each update uses eight mazes with extra weight on failed searches. The learning rate rises for 400 updates and then falls smoothly. "
+    add("shortfit", "Short editor fit · 8,000 updates", "Train a new 137,768-parameter network from random weights. The solver and reader stay frozen.",
+        "Draw eight mazes per update from a pool of 40,960. Failed searches receive extra weight. The 8,000 updates use 64,000 draws. The learning rate rises for 400 updates and then falls smoothly. "
         "The final averaged weights produce four revision rounds per worker at evaluation.", repair)
-    add("longfit", "Long editor fit · 16,000 updates", "Double the training schedule while keeping the same editor.",
-        "Start afresh with the same initialization and first 8,000 training draws. Stretch the learning-rate schedule over 16,000 updates. "
+    add("longfit", "Long editor fit · 16,000 updates", "Compare 16,000 updates against 8,000 with the same editor architecture.",
+        "Start again from the same random weights as the short run. Keep EBR frozen. The first 8,000 batches of eight mazes are identical, then another 8,000 batches bring the total to 128,000 draws. Stretch the learning-rate schedule over 16,000 updates. "
         "This tests the whole training recipe. The number of revision rounds per answer stays at four.", schedule)
     add("targets", "Editor training targets", "Teach each draft to approach one complete verified solution.",
         "Compare the anchor grid with the reference and the correct candidates from both solver fits. Choose the grid differing in the fewest cells. "
@@ -429,6 +429,27 @@ def plans():
              decision="Use fresh held-out puzzles and require a positive paired lower limit, consistent gains across new fits, and more available solutions. "
                       "Report speed, exact agreement and regressions. Credit source information only if it also beats the equally trained private rule.",
              terms=["hints", "single", "privatehints", "hintfit", "simultaneous", "communication"]),
+        dict(id="forkcontrol", priority="Planned", study="sudoku",
+             title="Which part of the 26-round Sudoku method earns its gain?",
+             why="On the full public test, two views with branching reached 90.050% versus 89.220% with two longer views. The two procedures allocate their rounds differently. Branching in one view also beat serial depth by 1.526 points.",
+             design="Freeze a new set of puzzles before comparing methods. Repeat with independent transformation seeds. Give each view nine rounds, then spend four more on two continuations of two rounds each. Change only how the temporary digit and position are selected. Score every digit and log selection errors separately from missing solutions.",
+             rival="Compare against unmodified continuations, random blanks, the highest-confidence guess, two 13-round views, a 26-round serial run and the highest-confidence choice among all 26 serial readings. Keep the same confidence rule for every multi-answer search. Time the entire implementation and disclose where Sudoku symmetries enter.",
+             decision="Credit the choice of uncertain blanks only if it beats the same branching procedure with randomly chosen sites on fresh puzzles across seeds. Evaluate the learned version separately from procedures that use Sudoku-specific transformations.",
+             terms=["sudoku", "trm", "exact"]),
+        dict(id="matchmaze", priority="Planned", study="baseline",
+             title="How much survives the official Maze-Hard protocol?",
+             why="Our full-depth score measures valid routes on generated mazes with extra training. Most published rows score exact agreement on 1,000 Maze-Hard tests. Several routes can be equally short.",
+             design="Freeze the policy before the comparison. Reproduce the released EBR with one and five starts, 16 segments of 21 steps each and lowest-energy selection. Report exact match, any shortest route and the stricter grid-preserving score on identical predictions. Document prior access to the public test set and keep an independent generated replication.",
+             rival="At fixed starts, weights and compute, change only how we choose a grid. Separate results for the original 1,000 training mazes from runs using extra generated examples or checker labels. Include an energy baseline with the same extra solver training.",
+             decision="Report all three endpoints, extra labels, training cost, reader cost and paired intervals. Limit benchmark claims to the setting actually matched. Use a fresh cohort to test small effects that 1,000 puzzles cannot resolve.",
+             terms=["maze", "ebr", "exact", "reader"]),
+        dict(id="matchsudoku", priority="Planned", study="sudokureader",
+             title="Does selection still help on the full Sudoku-Extreme test?",
+             why="The current cohorts contain generated boards or rows from a training file. A frozen solver could have seen some of those rows. The benchmark contains 422,786 test puzzles.",
+             design="Lock the solver checkpoint, training IDs, reader, maximum depth, starts and stopping rule before scoring. Use all 422,786 test boards with exact agreement on every digit. Disclose any earlier use of the test split and report a fixed subset separately if needed for diagnostics.",
+             rival="Start with the unmodified TRM-MLP at 16 rounds. Compare against confidence selection with the same attempts, solver calls and training labels as the learned reader. Separate runs using a Sudoku verifier or extra fitting data from the small-data comparison.",
+             decision="Report paired gains and losses, training examples, latency, network calls and score on the full split. Require an improvement over the best matched selector before claiming transfer.",
+             terms=["sudoku", "trm", "exact", "scalar"]),
         dict(id="combine", priority="Planned", study="mixed",
              title="Can editing still help after mixing checkpoints?",
              why="Both approaches recovered many failures with four different guesses. They may be solving the same puzzles.",

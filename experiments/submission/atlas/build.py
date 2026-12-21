@@ -12,6 +12,7 @@ from .current import current
 from .earlier import earlier
 from .terms import glossary, plans
 from .training import training
+from .official import results, validate_groups
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
@@ -62,7 +63,7 @@ def validate(data,root=ROOT):
     terms={t["id"] for t in data["terms"]}
     assert len(terms)==len(data["terms"])
     assert len({p["id"] for p in data["plans"]})==len(data["plans"])
-    paths=set()
+    paths=validate_groups(data["official"])
     for t in data["terms"]:
         paths.add(t["source"])
     for s in data["studies"]:
@@ -71,6 +72,13 @@ def validate(data,root=ROOT):
         datetime.fromisoformat(s["date"])
         assert set(s["terms"])<=terms, (s["id"],set(s["terms"])-terms)
         paths.update(s["sources"].values())
+        assert all(s[k] for k in ("guide","data_note","score_note","model","backbone","stages"))
+        assert all(s["guide"][k] for k in ("test","reference","ask","baseline","treatment","fixed",
+                                           "inference","takeaway","population","learned"))
+        for part in s["stages"]:
+            entry=data["stages"][part]
+            assert all(entry[k] for k in ("name","origin","data","schedule","link"))
+            assert entry["link"] in s["sources"].values()
         rows={r["id"]:r for r in s["rows"]}
         assert len(rows)==len(s["rows"])
         if not rows:
@@ -147,6 +155,11 @@ def collect(root=ROOT):
         s["sources"]=dict(s["sources"])
     data=dict(studies=studies,training=training(root),terms=glossary(),plans=plans(),
               jobs=jobs,prior=prior,totals=total,base=BASE)
+    from .guide import annotate
+    from .papers import registry
+    annotate(data,root)
+    data["published"]=registry()
+    data["official"]=results(root)
     paths=validate(data,root)
     data["hashes"]={p:hashlib.sha256((root/p.split("#")[0]).read_bytes()).hexdigest() for p in paths}
     return data

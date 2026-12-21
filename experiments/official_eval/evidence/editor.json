@@ -1,0 +1,1062 @@
+{
+  "job": "9761388",
+  "task": "Maze",
+  "dataset": "Maze-Hard",
+  "dataset_id": "sapientinc/maze-30x30-hard-1k@549754de3d67eebe57b6b22c7d226b9412d55b07",
+  "n": 1000,
+  "seeds": [
+    17,
+    53
+  ],
+  "streams": {
+    "17": 212000017,
+    "53": 212000053
+  },
+  "batch": 16,
+  "padded": 8,
+  "table": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+  "fits": {
+    "17": {
+      "paired_8000": {
+        "job": "9722100",
+        "config": "4c6daca154b7a6d384e07ad882d9df1a0765fb875fb2ca3b0e607ee714907bc4",
+        "checkpoint": "571046cffb911e6eb05d4f5e05062bd2940cace59bb26769109c06e5b0012a65",
+        "schedule": "34de31626a1500df68c752870850c0d64ad9ffbb076d38eacace0444acf91b48",
+        "done": "b2959f5316c769352bcf7448d786c8ebab1c7937bc04d8302bc8515b9dc50a7a",
+        "prefix": "34de31626a1500df68c752870850c0d64ad9ffbb076d38eacace0444acf91b48"
+      },
+      "private_8000": {
+        "job": "9722645",
+        "config": "9c8424b96bb2f587addc15dcb969a63756e53fda5e9d5c824239ade1e430df9e",
+        "checkpoint": "e73a1e88fd36ac70f8c40c26802b5ff98c9f30d469efb9cb29380a967dcb53e9",
+        "schedule": "34de31626a1500df68c752870850c0d64ad9ffbb076d38eacace0444acf91b48",
+        "done": "eb28a261af6c5bf692e84b1bc6b36c05551fb6be58bfff90ef77418674c8e0ad",
+        "prefix": "34de31626a1500df68c752870850c0d64ad9ffbb076d38eacace0444acf91b48"
+      },
+      "paired_16000": {
+        "job": "9732044",
+        "config": "9e7735fa44640a604e4d4248aca69c3a821128850768653465c418af4c46461d",
+        "checkpoint": "689f47ea3ea4cebd950748af12bea451802e980b71bdcff38c2a7f6115408e6d",
+        "schedule": "29515b9202136c38f347f9fcd028a5471663742939281015f727bf400a7dc1e1",
+        "done": "25074eedd6682079f119b77c02a057a6fcb5706ec0a30c9770146f86a3e7989e",
+        "prefix": "34de31626a1500df68c752870850c0d64ad9ffbb076d38eacace0444acf91b48"
+      },
+      "private_16000": {
+        "job": "9732044",
+        "config": "7caecc3a1c0f071136074f41cc28b1e02cc5e1939d6016632a1dafcd819c773f",
+        "checkpoint": "c4edfd8f900593b564dfb483f47b352be8ea6119cba35d438d21d1007b7defac",
+        "schedule": "29515b9202136c38f347f9fcd028a5471663742939281015f727bf400a7dc1e1",
+        "done": "bfe994246b62f51647035bf630d2240841ac02ce935c7114dcf86ad551e56b5c",
+        "prefix": "34de31626a1500df68c752870850c0d64ad9ffbb076d38eacace0444acf91b48"
+      }
+    },
+    "53": {
+      "paired_8000": {
+        "job": "9722946",
+        "config": "4c819ffb657524e7e5af843d0d8d794d13b592d38cbfd956f81f82f7c21dcc08",
+        "checkpoint": "9d470daa7c08f23cdb729f445bc2481299b117fb10cf78af138427fd1d31f6ce",
+        "schedule": "26d1171541f06eadeb9fe98c81addf8badcfbcb57ccbe978ac6efb4fe589c08a",
+        "done": "2b4cd412e2da039507d3fd75d7ffe58151b459a929e4943bc870c0d822530d78",
+        "prefix": "26d1171541f06eadeb9fe98c81addf8badcfbcb57ccbe978ac6efb4fe589c08a"
+      },
+      "private_8000": {
+        "job": "9723224",
+        "config": "30de88dd59a0eeeb95c011a64905202860ce826f25bd87bf00ba557c031b2cee",
+        "checkpoint": "ad9341a2772a0a862eb89d00c0cb67a836921bf60f5200e0ade0c36dd7ba345e",
+        "schedule": "26d1171541f06eadeb9fe98c81addf8badcfbcb57ccbe978ac6efb4fe589c08a",
+        "done": "d6f4b264a1afea539fc05de66ac0ee4219d088828aa0877162cc7b65618cad3b",
+        "prefix": "26d1171541f06eadeb9fe98c81addf8badcfbcb57ccbe978ac6efb4fe589c08a"
+      },
+      "paired_16000": {
+        "job": "9732732",
+        "config": "dda12aafcb202ac221e089f6b67bb1fe96a61b293b5a5bc97feb627c521fe5e6",
+        "checkpoint": "9c88690a23c3e25320c2322c1304b9a9c4377a25494942f3a0e6a66ae7ed3f6f",
+        "schedule": "09131bd647e7b826f30b57efbfecc89a8118b7f28a84a5b127b5435016003eda",
+        "done": "e21b0a92dbf3b3fad17e82f7e5a70cb9d95912cd74728521eaf1bf84bbd098e5",
+        "prefix": "26d1171541f06eadeb9fe98c81addf8badcfbcb57ccbe978ac6efb4fe589c08a"
+      },
+      "private_16000": {
+        "job": "9732732",
+        "config": "8f0ddd01f0c43df62477b06d6719fdc39cb2952b2519006691321f4e00627ff5",
+        "checkpoint": "003cde92b3337116d3d437d1c98af7637ac41c1e023c1b241beb61a8d8bb1c9d",
+        "schedule": "09131bd647e7b826f30b57efbfecc89a8118b7f28a84a5b127b5435016003eda",
+        "done": "afe95e538fc1bdeaad0d1e7666611de76482ef42030f213fb4a0c782a304ff95",
+        "prefix": "26d1171541f06eadeb9fe98c81addf8badcfbcb57ccbe978ac6efb4fe589c08a"
+      }
+    }
+  },
+  "reader_sha": {
+    "17": "6d50cd2bb9d838ed5db44090833cd6a0ca373a6d14cca9f71bc64b3e3701fc38",
+    "53": "2d580d3e946c0bed65dd1620a2168204468a3df4082b6b8ad9d72a15c38eadcc"
+  },
+  "public_sha": "812d1092870f30a7becc169a3526ec43b0c48a532107f69cd3cca2c8feb87cde",
+  "continued_sha": {
+    "17": "d9ed5b1bd6d9008b6b66fff7660fd11a3716da3739f0b92f071d0b68de16ff09",
+    "53": "f241d33f07ce3deb8256c4548a0ab273223844fbabcbe6c438c2de189225d577"
+  },
+  "solver_source": "63d7f2de8575afed4aec7babb31867fbfe2759da62a58375cec1ea9a9e284db3",
+  "scorer": "4692a13c8df179f04ed85babfae00a78a20856d10713d7217f0ecd351c0bf585",
+  "code": {
+    "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+    "budget.py": "157b70f7a59a07c187effcb69a7c9d7cde629347418e41971b5018f24e4d9ca5",
+    "maze.py": "115446aafacc74ca3a6991457366999afc593ed359a8553e70e4abc880d7e609",
+    "paths.py": "24b115efdbb5b48eda653a3ace9697f66bb7dcfac78edc0e710eaee77f25499c",
+    "pg.py": "5626c9010738c10b16f44cda97f9d32247c321385e577407f8e04ad81cb9fc60",
+    "revision_eval.py": "dcced00aa50c3305737f26e3783d7d1b2c5ae658d722b29cd933f0a3315433b8",
+    "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+    "revision.py": "231a3f88df8017d9eda9d6530db905faf7fa295ad33d6d1a8e6edd86159bdd61",
+    "pg_cache.py": "ea6ef8faf52c38f81c9f6c75863ad7daf1eaf999f3978b2ed15454073efa74c0",
+    "evaluate.py": "133574d4c98b6ed6d875d4f157c62f478ca19b73a29ead1a8e39fec89d313c40",
+    "reader.py": "e5b5c48956f4dd7fe3f28959dc1ffb176f58edd80fed1204a2eeae91e0048d96",
+    "metrics.py": "faa87422533d902ab38ec75cf6509f9d61e209e40a5a03d60e594fb553b3192d",
+    "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+    "editor.py": "40621003c97726d22be045d6ce2b5589d8396193d6a50c9ab1b07940d833bfc0",
+    "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9",
+    "editor_fits.json": "7755320e1c70779cf0f644605699e3f44d66af982195f779121a85b1e64bcaaf",
+    "engine.py": "c948e3e3ef42009c6833232a7ba17cb185648ae8c5f6990d7181991922de8f1d",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "revise.py": "5747c629fd011b0dfe9f9827be9b77c25e6a3058eb74d40cc50da33911809264",
+    "challengers.py": "525e6d02e20e32039af45ef21351ad9c1b07bb56a2a3498ad9a5aa04d8ce2d42",
+    "confidence.py": "2cdb5420cd7352015047c7fb267f33dc0fc5e1e33fd2d2b46ef90a511868db3c",
+    "rivals.py": "9e7f85d045a1be42bcaf29ec93f7a51c02c4523be420d788aac1f57598f09c9b",
+    "priority.py": "6efb9dbecd15addb552e12ddec82dd23cdde46f70dae0689ab402cd0ec9e5a2f",
+    "expected.json": "05f7cc8350e01521df28c1c87d6923f4d0c12255f3f702b2953ca792184a32aa",
+    "evaluate.slurm": "5384653753ff66e4bdadce902bf54c416753b16b25987d10a4da2681b16dce81",
+    "adaptive.py": "1a451dc0ef35f923db29c2cac4f2521c871801ec7aef1d91f5c7d448002b2845",
+    "report.py": "c2b2c961931254693d733da9555852c909380d22ffec857343225b3b1fc81d91",
+    "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+    "queue.sh": "48070a7f633510df0bd32b66f19b2de91956f64e24e044ce16f973b596b8ad68"
+  },
+  "columns": [
+    "width8",
+    "private_8000",
+    "paired_8000",
+    "private_16000",
+    "paired_16000"
+  ],
+  "config": {
+    "seq_len": 900,
+    "vocab_size": 6,
+    "num_layers": 2,
+    "hidden_size": 256,
+    "expansion": 4.0,
+    "num_heads": 4,
+    "board_height": 30,
+    "board_width": 30,
+    "forward_dtype": "bfloat16",
+    "energy_cell_activation": "softplus",
+    "attn_backend": "fused",
+    "attn_nograd_backend": "fused",
+    "cycles": 21,
+    "grad_cycles": 7,
+    "randomize_min_cycles": 15,
+    "reset_cycles_low": 7,
+    "reset_cycles_high": 15,
+    "halt_max_steps": 6,
+    "halt_exploration_prob": 0.1,
+    "step_size": 250.0,
+    "step_size_low": 200.0,
+    "step_size_high": 250.0,
+    "init_std": 1.0,
+    "noise_scale": 0.05,
+    "noise_cosine": true,
+    "noise_settle_hot": 0.4,
+    "training_noise_scale": 0.4,
+    "microstep_ce": 0.5,
+    "microstep_ce_ramp": 1.0,
+    "convergence_threshold": 0.75,
+    "convergence_temperature": 0.05,
+    "convergence_window": 2,
+    "explore_k": 1,
+    "noisy_solution_init": false,
+    "late_nearest_ce_steps": 0,
+    "late_nearest_pool_coverage": 0.75,
+    "explore_rank_max_completions": 64,
+    "energy_compile": false,
+    "descent_wrapper_compile": false,
+    "rope_impl": "fused",
+    "explore_reuse_prefix": false,
+    "avoid_host_syncs": false
+  },
+  "environment": {
+    "torch": "2.8.0a0+5228986c39.nv25.05",
+    "triton": "3.3.0",
+    "python": "3.12.3",
+    "cuda": "12.9",
+    "gpu": "NVIDIA GH200 120GB",
+    "pydantic": "2.11.4",
+    "numpy": "1.26.4",
+    "seed": 612218
+  },
+  "private_sha": "e4c6c7eb47efb06d7566a3041f6ce838352363020585d0cb29fd9b4f46fba39b",
+  "timing_sha": "0a749b8f4750e8ecb2c4e1c2446c748ebf1e0796170c50de353a3f617b665adc",
+  "rules": [
+    {
+      "id": "width8",
+      "name": "Continued EBR · reader without energy",
+      "training": "Public EBR plus 12,000 updates on additional generated training mazes. A separate reader trained without energy for 9,600 updates on 16,384 extra mazes.",
+      "rule": "Choose among the eight original grids.",
+      "starts": 8,
+      "depth": 42,
+      "candidates": 8,
+      "mean_depth": 42,
+      "total_steps": 336,
+      "max_steps": 336,
+      "mean_candidates": 8,
+      "extended": null,
+      "editor_rounds": 0,
+      "editor_drafts": 0,
+      "editor_worker_rounds": 0
+    },
+    {
+      "id": "private_8000",
+      "name": "Private editor · 8,000 updates",
+      "training": "Public EBR plus 12,000 updates on additional generated training mazes. A separate reader trained without energy for 9,600 updates on 16,384 extra mazes. A 137,768-parameter editor trained from scratch for 8,000 updates with eight examples per update, drawn from 40,960 eligible mazes.",
+      "rule": "Each of four workers reads its own predictions at steps 18, 30 and 42. Four revision rounds add one draft per worker. The reader chooses from eight originals and four drafts.",
+      "starts": 8,
+      "depth": 42,
+      "candidates": 12,
+      "mean_depth": 42,
+      "total_steps": 336,
+      "max_steps": 336,
+      "mean_candidates": 12,
+      "extended": null,
+      "editor_rounds": 4,
+      "editor_drafts": 4,
+      "editor_worker_rounds": 16
+    },
+    {
+      "id": "paired_8000",
+      "name": "Paired editor · 8,000 updates",
+      "training": "Public EBR plus 12,000 updates on additional generated training mazes. A separate reader trained without energy for 9,600 updates on 16,384 extra mazes. A 137,768-parameter editor trained from scratch for 8,000 updates with eight examples per update, drawn from 40,960 eligible mazes.",
+      "rule": "Each of four workers reads its own predictions and those of a neighboring attempt at steps 18, 30 and 42. Four revision rounds add one draft per worker. The reader chooses from eight originals and four drafts.",
+      "starts": 8,
+      "depth": 42,
+      "candidates": 12,
+      "mean_depth": 42,
+      "total_steps": 336,
+      "max_steps": 336,
+      "mean_candidates": 12,
+      "extended": null,
+      "editor_rounds": 4,
+      "editor_drafts": 4,
+      "editor_worker_rounds": 16
+    },
+    {
+      "id": "private_16000",
+      "name": "Private editor · 16,000 updates",
+      "training": "Public EBR plus 12,000 updates on additional generated training mazes. A separate reader trained without energy for 9,600 updates on 16,384 extra mazes. A 137,768-parameter editor trained from scratch for 16,000 updates with eight examples per update, drawn from 40,960 eligible mazes.",
+      "rule": "Each of four workers reads its own predictions at steps 18, 30 and 42. Four revision rounds add one draft per worker. The reader chooses from eight originals and four drafts.",
+      "starts": 8,
+      "depth": 42,
+      "candidates": 12,
+      "mean_depth": 42,
+      "total_steps": 336,
+      "max_steps": 336,
+      "mean_candidates": 12,
+      "extended": null,
+      "editor_rounds": 4,
+      "editor_drafts": 4,
+      "editor_worker_rounds": 16
+    },
+    {
+      "id": "paired_16000",
+      "name": "Paired editor · 16,000 updates",
+      "training": "Public EBR plus 12,000 updates on additional generated training mazes. A separate reader trained without energy for 9,600 updates on 16,384 extra mazes. A 137,768-parameter editor trained from scratch for 16,000 updates with eight examples per update, drawn from 40,960 eligible mazes.",
+      "rule": "Each of four workers reads its own predictions and those of a neighboring attempt at steps 18, 30 and 42. Four revision rounds add one draft per worker. The reader chooses from eight originals and four drafts.",
+      "starts": 8,
+      "depth": 42,
+      "candidates": 12,
+      "mean_depth": 42,
+      "total_steps": 336,
+      "max_steps": 336,
+      "mean_candidates": 12,
+      "extended": null,
+      "editor_rounds": 4,
+      "editor_drafts": 4,
+      "editor_worker_rounds": 16
+    }
+  ],
+  "warmup": "one generated batch per method and fit",
+  "paired_methods": [
+    [
+      "private_16000",
+      "width8"
+    ],
+    [
+      "paired_16000",
+      "width8"
+    ],
+    [
+      "private_8000",
+      "width8"
+    ],
+    [
+      "paired_8000",
+      "width8"
+    ],
+    [
+      "private_16000",
+      "private_8000"
+    ],
+    [
+      "paired_16000",
+      "paired_8000"
+    ],
+    [
+      "paired_8000",
+      "private_8000"
+    ],
+    [
+      "paired_16000",
+      "private_16000"
+    ]
+  ],
+  "primary": "exact",
+  "test_split_reused": true,
+  "parity": "first eight original answers identical across all methods on all rows",
+  "rows": [
+    {
+      "id": "width8",
+      "name": "Continued EBR · reader without energy",
+      "training": "Public EBR plus 12,000 updates on additional generated training mazes. A separate reader trained without energy for 9,600 updates on 16,384 extra mazes.",
+      "rule": "Choose among the eight original grids.",
+      "starts": 8,
+      "depth": 42,
+      "candidates": 8,
+      "mean_depth": 42,
+      "total_steps": 336,
+      "max_steps": 336,
+      "mean_candidates": 8,
+      "extended": null,
+      "editor_rounds": 0,
+      "editor_drafts": 0,
+      "editor_worker_rounds": 0,
+      "exact": 91.8,
+      "shortest": 97.0,
+      "strict": 97.0,
+      "counts": {
+        "exact": 1836,
+        "shortest": 1940,
+        "strict": 1940
+      },
+      "total": 2000,
+      "by_seed": [
+        {
+          "seed": 17,
+          "stream": 212000017,
+          "seconds": 43.69698460563086,
+          "ms": 43.69698460563086,
+          "full_batch_ms": 43.34735819629127,
+          "exact": 91.5,
+          "shortest": 96.5,
+          "strict": 96.5
+        },
+        {
+          "seed": 53,
+          "stream": 212000053,
+          "seconds": 43.79420838225633,
+          "ms": 43.79420838225633,
+          "full_batch_ms": 43.44721429973311,
+          "exact": 92.10000000000001,
+          "shortest": 97.5,
+          "strict": 97.5
+        }
+      ],
+      "seconds": 43.745596493943594,
+      "ms": 43.745596493943594,
+      "full_batch_ms": 43.39728624801219
+    },
+    {
+      "id": "private_8000",
+      "name": "Private editor · 8,000 updates",
+      "training": "Public EBR plus 12,000 updates on additional generated training mazes. A separate reader trained without energy for 9,600 updates on 16,384 extra mazes. A 137,768-parameter editor trained from scratch for 8,000 updates with eight examples per update, drawn from 40,960 eligible mazes.",
+      "rule": "Each of four workers reads its own predictions at steps 18, 30 and 42. Four revision rounds add one draft per worker. The reader chooses from eight originals and four drafts.",
+      "starts": 8,
+      "depth": 42,
+      "candidates": 12,
+      "mean_depth": 42,
+      "total_steps": 336,
+      "max_steps": 336,
+      "mean_candidates": 12,
+      "extended": null,
+      "editor_rounds": 4,
+      "editor_drafts": 4,
+      "editor_worker_rounds": 16,
+      "exact": 92.0,
+      "shortest": 97.7,
+      "strict": 97.7,
+      "counts": {
+        "exact": 1840,
+        "shortest": 1954,
+        "strict": 1954
+      },
+      "total": 2000,
+      "by_seed": [
+        {
+          "seed": 17,
+          "stream": 212000017,
+          "seconds": 44.281939850072376,
+          "ms": 44.281939850072376,
+          "full_batch_ms": 43.93162150001679,
+          "exact": 91.60000000000001,
+          "shortest": 97.2,
+          "strict": 97.2
+        },
+        {
+          "seed": 53,
+          "stream": 212000053,
+          "seconds": 44.38121462543495,
+          "ms": 44.38121462543495,
+          "full_batch_ms": 44.030163015474585,
+          "exact": 92.4,
+          "shortest": 98.2,
+          "strict": 98.2
+        }
+      ],
+      "seconds": 44.33157723775366,
+      "ms": 44.33157723775366,
+      "full_batch_ms": 43.98089225774569
+    },
+    {
+      "id": "paired_8000",
+      "name": "Paired editor · 8,000 updates",
+      "training": "Public EBR plus 12,000 updates on additional generated training mazes. A separate reader trained without energy for 9,600 updates on 16,384 extra mazes. A 137,768-parameter editor trained from scratch for 8,000 updates with eight examples per update, drawn from 40,960 eligible mazes.",
+      "rule": "Each of four workers reads its own predictions and those of a neighboring attempt at steps 18, 30 and 42. Four revision rounds add one draft per worker. The reader chooses from eight originals and four drafts.",
+      "starts": 8,
+      "depth": 42,
+      "candidates": 12,
+      "mean_depth": 42,
+      "total_steps": 336,
+      "max_steps": 336,
+      "mean_candidates": 12,
+      "extended": null,
+      "editor_rounds": 4,
+      "editor_drafts": 4,
+      "editor_worker_rounds": 16,
+      "exact": 92.0,
+      "shortest": 97.5,
+      "strict": 97.5,
+      "counts": {
+        "exact": 1840,
+        "shortest": 1950,
+        "strict": 1950
+      },
+      "total": 2000,
+      "by_seed": [
+        {
+          "seed": 17,
+          "stream": 212000017,
+          "seconds": 44.206262546707876,
+          "ms": 44.206262546707876,
+          "full_batch_ms": 43.8508510298796,
+          "exact": 91.60000000000001,
+          "shortest": 96.89999999999999,
+          "strict": 96.89999999999999
+        },
+        {
+          "seed": 53,
+          "stream": 212000053,
+          "seconds": 44.31802024843637,
+          "ms": 44.31802024843637,
+          "full_batch_ms": 43.966682676851164,
+          "exact": 92.4,
+          "shortest": 98.1,
+          "strict": 98.1
+        }
+      ],
+      "seconds": 44.26214139757212,
+      "ms": 44.26214139757212,
+      "full_batch_ms": 43.90876685336538
+    },
+    {
+      "id": "private_16000",
+      "name": "Private editor · 16,000 updates",
+      "training": "Public EBR plus 12,000 updates on additional generated training mazes. A separate reader trained without energy for 9,600 updates on 16,384 extra mazes. A 137,768-parameter editor trained from scratch for 16,000 updates with eight examples per update, drawn from 40,960 eligible mazes.",
+      "rule": "Each of four workers reads its own predictions at steps 18, 30 and 42. Four revision rounds add one draft per worker. The reader chooses from eight originals and four drafts.",
+      "starts": 8,
+      "depth": 42,
+      "candidates": 12,
+      "mean_depth": 42,
+      "total_steps": 336,
+      "max_steps": 336,
+      "mean_candidates": 12,
+      "extended": null,
+      "editor_rounds": 4,
+      "editor_drafts": 4,
+      "editor_worker_rounds": 16,
+      "exact": 92.35,
+      "shortest": 98.0,
+      "strict": 98.0,
+      "counts": {
+        "exact": 1847,
+        "shortest": 1960,
+        "strict": 1960
+      },
+      "total": 2000,
+      "by_seed": [
+        {
+          "seed": 17,
+          "stream": 212000017,
+          "seconds": 44.180782228009775,
+          "ms": 44.180782228009775,
+          "full_batch_ms": 43.8274817993994,
+          "exact": 92.10000000000001,
+          "shortest": 97.7,
+          "strict": 97.7
+        },
+        {
+          "seed": 53,
+          "stream": 212000053,
+          "seconds": 44.296671190531924,
+          "ms": 44.296671190531924,
+          "full_batch_ms": 43.94692165477599,
+          "exact": 92.60000000000001,
+          "shortest": 98.3,
+          "strict": 98.3
+        }
+      ],
+      "seconds": 44.23872670927085,
+      "ms": 44.23872670927085,
+      "full_batch_ms": 43.8872017270877
+    },
+    {
+      "id": "paired_16000",
+      "name": "Paired editor · 16,000 updates",
+      "training": "Public EBR plus 12,000 updates on additional generated training mazes. A separate reader trained without energy for 9,600 updates on 16,384 extra mazes. A 137,768-parameter editor trained from scratch for 16,000 updates with eight examples per update, drawn from 40,960 eligible mazes.",
+      "rule": "Each of four workers reads its own predictions and those of a neighboring attempt at steps 18, 30 and 42. Four revision rounds add one draft per worker. The reader chooses from eight originals and four drafts.",
+      "starts": 8,
+      "depth": 42,
+      "candidates": 12,
+      "mean_depth": 42,
+      "total_steps": 336,
+      "max_steps": 336,
+      "mean_candidates": 12,
+      "extended": null,
+      "editor_rounds": 4,
+      "editor_drafts": 4,
+      "editor_worker_rounds": 16,
+      "exact": 92.2,
+      "shortest": 98.0,
+      "strict": 98.0,
+      "counts": {
+        "exact": 1844,
+        "shortest": 1960,
+        "strict": 1960
+      },
+      "total": 2000,
+      "by_seed": [
+        {
+          "seed": 17,
+          "stream": 212000017,
+          "seconds": 44.19654304522555,
+          "ms": 44.19654304522555,
+          "full_batch_ms": 43.84570261918857,
+          "exact": 91.9,
+          "shortest": 97.7,
+          "strict": 97.7
+        },
+        {
+          "seed": 53,
+          "stream": 212000053,
+          "seconds": 44.322921637794934,
+          "ms": 44.322921637794934,
+          "full_batch_ms": 43.969930676182905,
+          "exact": 92.5,
+          "shortest": 98.3,
+          "strict": 98.3
+        }
+      ],
+      "seconds": 44.259732341510244,
+      "ms": 44.259732341510244,
+      "full_batch_ms": 43.907816647685735
+    }
+  ],
+  "pairs": [
+    {
+      "a": "private_16000",
+      "b": "width8",
+      "metric": "exact",
+      "delta_pp": 0.55,
+      "gains": 13,
+      "losses": 2,
+      "by_fit_pp": [
+        0.6,
+        0.5
+      ],
+      "low": 0.2,
+      "high": 0.95,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "private_16000",
+      "b": "width8",
+      "metric": "shortest",
+      "delta_pp": 1.0,
+      "gains": 20,
+      "losses": 0,
+      "by_fit_pp": [
+        1.2,
+        0.8
+      ],
+      "low": 0.55,
+      "high": 1.5,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "private_16000",
+      "b": "width8",
+      "metric": "strict",
+      "delta_pp": 1.0,
+      "gains": 20,
+      "losses": 0,
+      "by_fit_pp": [
+        1.2,
+        0.8
+      ],
+      "low": 0.55,
+      "high": 1.5,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_16000",
+      "b": "width8",
+      "metric": "exact",
+      "delta_pp": 0.4,
+      "gains": 11,
+      "losses": 3,
+      "by_fit_pp": [
+        0.4,
+        0.4
+      ],
+      "low": 0.05,
+      "high": 0.8,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_16000",
+      "b": "width8",
+      "metric": "shortest",
+      "delta_pp": 1.0,
+      "gains": 20,
+      "losses": 0,
+      "by_fit_pp": [
+        1.2,
+        0.8
+      ],
+      "low": 0.55,
+      "high": 1.5,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_16000",
+      "b": "width8",
+      "metric": "strict",
+      "delta_pp": 1.0,
+      "gains": 20,
+      "losses": 0,
+      "by_fit_pp": [
+        1.2,
+        0.8
+      ],
+      "low": 0.55,
+      "high": 1.5,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "private_8000",
+      "b": "width8",
+      "metric": "exact",
+      "delta_pp": 0.2,
+      "gains": 7,
+      "losses": 3,
+      "by_fit_pp": [
+        0.1,
+        0.3
+      ],
+      "low": -0.1,
+      "high": 0.5,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "private_8000",
+      "b": "width8",
+      "metric": "shortest",
+      "delta_pp": 0.7,
+      "gains": 14,
+      "losses": 0,
+      "by_fit_pp": [
+        0.7000000000000001,
+        0.7000000000000001
+      ],
+      "low": 0.35,
+      "high": 1.1,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "private_8000",
+      "b": "width8",
+      "metric": "strict",
+      "delta_pp": 0.7,
+      "gains": 14,
+      "losses": 0,
+      "by_fit_pp": [
+        0.7000000000000001,
+        0.7000000000000001
+      ],
+      "low": 0.35,
+      "high": 1.1,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_8000",
+      "b": "width8",
+      "metric": "exact",
+      "delta_pp": 0.2,
+      "gains": 5,
+      "losses": 1,
+      "by_fit_pp": [
+        0.1,
+        0.3
+      ],
+      "low": 0.0,
+      "high": 0.45,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_8000",
+      "b": "width8",
+      "metric": "shortest",
+      "delta_pp": 0.5,
+      "gains": 10,
+      "losses": 0,
+      "by_fit_pp": [
+        0.4,
+        0.6
+      ],
+      "low": 0.2,
+      "high": 0.85,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_8000",
+      "b": "width8",
+      "metric": "strict",
+      "delta_pp": 0.5,
+      "gains": 10,
+      "losses": 0,
+      "by_fit_pp": [
+        0.4,
+        0.6
+      ],
+      "low": 0.2,
+      "high": 0.85,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "private_16000",
+      "b": "private_8000",
+      "metric": "exact",
+      "delta_pp": 0.35,
+      "gains": 8,
+      "losses": 1,
+      "by_fit_pp": [
+        0.5,
+        0.2
+      ],
+      "low": 0.05,
+      "high": 0.65,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "private_16000",
+      "b": "private_8000",
+      "metric": "shortest",
+      "delta_pp": 0.3,
+      "gains": 6,
+      "losses": 0,
+      "by_fit_pp": [
+        0.5,
+        0.1
+      ],
+      "low": 0.05,
+      "high": 0.6,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "private_16000",
+      "b": "private_8000",
+      "metric": "strict",
+      "delta_pp": 0.3,
+      "gains": 6,
+      "losses": 0,
+      "by_fit_pp": [
+        0.5,
+        0.1
+      ],
+      "low": 0.05,
+      "high": 0.6,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_16000",
+      "b": "paired_8000",
+      "metric": "exact",
+      "delta_pp": 0.2,
+      "gains": 7,
+      "losses": 3,
+      "by_fit_pp": [
+        0.3,
+        0.1
+      ],
+      "low": -0.1,
+      "high": 0.5,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_16000",
+      "b": "paired_8000",
+      "metric": "shortest",
+      "delta_pp": 0.5,
+      "gains": 10,
+      "losses": 0,
+      "by_fit_pp": [
+        0.8,
+        0.2
+      ],
+      "low": 0.2,
+      "high": 0.85,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_16000",
+      "b": "paired_8000",
+      "metric": "strict",
+      "delta_pp": 0.5,
+      "gains": 10,
+      "losses": 0,
+      "by_fit_pp": [
+        0.8,
+        0.2
+      ],
+      "low": 0.2,
+      "high": 0.85,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_8000",
+      "b": "private_8000",
+      "metric": "exact",
+      "delta_pp": 0.0,
+      "gains": 3,
+      "losses": 3,
+      "by_fit_pp": [
+        0.0,
+        0.0
+      ],
+      "low": -0.25,
+      "high": 0.25,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_8000",
+      "b": "private_8000",
+      "metric": "shortest",
+      "delta_pp": -0.2,
+      "gains": 1,
+      "losses": 5,
+      "by_fit_pp": [
+        -0.3,
+        -0.1
+      ],
+      "low": -0.45,
+      "high": 0.0,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_8000",
+      "b": "private_8000",
+      "metric": "strict",
+      "delta_pp": -0.2,
+      "gains": 1,
+      "losses": 5,
+      "by_fit_pp": [
+        -0.3,
+        -0.1
+      ],
+      "low": -0.45,
+      "high": 0.0,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_16000",
+      "b": "private_16000",
+      "metric": "exact",
+      "delta_pp": -0.15,
+      "gains": 1,
+      "losses": 4,
+      "by_fit_pp": [
+        -0.2,
+        -0.1
+      ],
+      "low": -0.4,
+      "high": 0.05,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_16000",
+      "b": "private_16000",
+      "metric": "shortest",
+      "delta_pp": 0.0,
+      "gains": 1,
+      "losses": 1,
+      "by_fit_pp": [
+        0.0,
+        0.0
+      ],
+      "low": -0.15,
+      "high": 0.15,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_16000",
+      "b": "private_16000",
+      "metric": "strict",
+      "delta_pp": 0.0,
+      "gains": 1,
+      "losses": 1,
+      "by_fit_pp": [
+        0.0,
+        0.0
+      ],
+      "low": -0.15,
+      "high": 0.15,
+      "level": 95,
+      "resampling_unit": "maze"
+    }
+  ],
+  "sealed_sha": "26152cb186ba7f24dab045f9fb5ecf1c3ed1f1ef5319587f8a790ef0e664aaf0",
+  "outcomes_sha": "2cb8dadf4222cba9b818c64349929a6c9d4828541bcea9465abadd55578d9a90",
+  "elapsed_s": 465.08435739192646,
+  "uncertainty": {
+    "seed": 27611,
+    "draws": 20000,
+    "level": 95,
+    "fixed_fits": true,
+    "exploratory": true,
+    "multiple_comparison_correction": false
+  },
+  "extra_pairs": [
+    {
+      "a": "paired_16000",
+      "b": "private_8000",
+      "metric": "exact",
+      "exploratory": true,
+      "delta_pp": 0.2,
+      "gains": 5,
+      "losses": 1,
+      "low": 0.0,
+      "high": 0.45,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_16000",
+      "b": "private_8000",
+      "metric": "shortest",
+      "exploratory": true,
+      "delta_pp": 0.3,
+      "gains": 6,
+      "losses": 0,
+      "low": 0.05,
+      "high": 0.6,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "paired_16000",
+      "b": "private_8000",
+      "metric": "strict",
+      "exploratory": true,
+      "delta_pp": 0.3,
+      "gains": 6,
+      "losses": 0,
+      "low": 0.05,
+      "high": 0.6,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "private_16000",
+      "b": "paired_8000",
+      "metric": "exact",
+      "exploratory": true,
+      "delta_pp": 0.35000000000000003,
+      "gains": 9,
+      "losses": 2,
+      "low": 0.05,
+      "high": 0.65,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "private_16000",
+      "b": "paired_8000",
+      "metric": "shortest",
+      "exploratory": true,
+      "delta_pp": 0.5,
+      "gains": 10,
+      "losses": 0,
+      "low": 0.2,
+      "high": 0.85,
+      "level": 95,
+      "resampling_unit": "maze"
+    },
+    {
+      "a": "private_16000",
+      "b": "paired_8000",
+      "metric": "strict",
+      "exploratory": true,
+      "delta_pp": 0.5,
+      "gains": 10,
+      "losses": 0,
+      "low": 0.2,
+      "high": 0.85,
+      "level": 95,
+      "resampling_unit": "maze"
+    }
+  ],
+  "receipts": {
+    "9761388": {
+      "score.json": "816f0e5845e6c06b73e4cd5d18d484f70f18e8818a2546ac3b070055483e2c33",
+      "timing.json": "0a749b8f4750e8ecb2c4e1c2446c748ebf1e0796170c50de353a3f617b665adc",
+      "sealed.json": "26152cb186ba7f24dab045f9fb5ecf1c3ed1f1ef5319587f8a790ef0e664aaf0",
+      "environment.json": "ba1f77c5f4aa3c8bafdcfc1d0bf54614c5cea943bd6ea2d7389df08f71e8616b",
+      "code.txt": "6d4648106491318810ea0623a8177671516ba6cefb1df22990a1b09e8a3fe33b",
+      "actual.slurm": "5384653753ff66e4bdadce902bf54c416753b16b25987d10a4da2681b16dce81"
+    }
+  }
+}

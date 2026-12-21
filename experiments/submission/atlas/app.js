@@ -38,11 +38,25 @@ function csv(file,rows){
  download(file+'.csv',[keys,...rows.map(r=>keys.map(k=>typeof r[k]==='object'&&r[k]!=null?JSON.stringify(r[k]):r[k]))].map(row=>row.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8')
 }
 function tabset(vs,now,key){return `<div class="pills" aria-label="${key} filter">${vs.map(([v,name])=>`<button data-${key}="${v}" class="${v===now?'active':''}" aria-pressed="${v===now}">${name}</button>`).join('')}</div>`}
-function item(s){return `<a class="item" href="#study/${s.id}">${mark(s.task)}<div><span class="sub">${shortDate(s.date)} · ${s.task}</span><h4>${esc(s.title)}</h4></div><span class="arrow">→</span></a>`}
-const names={mixed:['Mixing checkpoints','Released + continued vs two continued'],budget:['Longer editor training','16,000 vs 8,000 updates'],baseline:['Full-depth reader','Learned score vs most frequent grid'],reader:['Early verification','42-step reader vs 168-step energy'],transfer:['Transfer to FPRM','Transferred reader vs consensus'],sudoku:['Targeted Sudoku guesses','Uncertain vs random blank'],editor:['Peer information','Paired vs private editor at 8k'],allocation:['Compute allocation','Predicted gain vs risk'],hints:['Temporary hints','Two histories vs own history'],initial:['Initial-state edits','Two histories vs one'],frontier:['Selective depth','Continue 5 of 16 vs full depth']};
-let focus=S.frontier?.rows.length?'frontier':'mixed',homeTab='core';
+function item(s){return `<a class="item" href="#study/${s.id}">${mark(s.task)}<div><span class="sub">${shortDate(s.date)} · ${s.task} · ${s.model}</span><h4>${esc(s.guide.title)}</h4></div><span class="arrow">→</span></a>`}
+let focus='frontier',homeTab='core';
+const taskMeasure=s=>s.task==='Maze'?'Valid shortest route':'Exact board';
+const group=s=>num(s.n)+(s.task==='Maze'?' mazes':' puzzles');
+const namePair=(s,c)=>`${esc(s.guide.reference)} · ${pct(named(s,c.b)[s.metric])} → ${esc(s.guide.test)} · ${pct(named(s,c.a)[s.metric])}`;
+const contrastTitle={mixed:'Which solver weights?',budget:'Editor training length',editor:'Sharing predictions',baseline:'Full-depth selection',reader:'Early selection',frontier:'Selective depth',allocation:'Allocating extra steps',depth:'Low-score priority',ablations:'Spatial information',transfer:'Transferring the reader',initial:'Starting states',hints:'Temporary input hints',sudoku:'Choosing a blank',sudokureader:'Choosing a board'};
+function officialLinks(){
+ const results=D.official.groups.filter(g=>g.id!=='history'&&g.rows[0].exact!=null);
+ if(!results.length)return '';
+ return `<section class="officialLinks"><h3>Full test sets · ${shortDate(D.official.checked)}</h3>
+ <p class="sub">Highest exact score in each evaluation. The scoreboard gives the training setup, all baselines and costs. Public test data have been examined in earlier research.</p>
+ <div>${results.map(g=>{
+  const best=g.rows.reduce((x,y)=>x.exact>=y.exact?x:y);
+  const base=named(g,g.reference);
+  return `<a class="compactLink" href="#scoreboard/${best.id}"><span class="kicker">${esc(g.dataset)} · ${num(g.n)} puzzles</span><strong>${esc(best.name)} →</strong><span>${pct(best.exact)} exact · ${val(best.ms,2)} ms / puzzle</span><small>Baseline · ${esc(base.name)} · ${pct(base.exact)}</small></a>`
+ }).join('')}</div></section>`
+}
 function home(){
- const core=['frontier','hints','mixed','budget','editor','baseline','reader','transfer','sudoku'];
+ const core=['frontier','mixed','budget','hints','editor','baseline','reader','transfer','sudoku'];
  const other=sorted.filter(s=>!core.includes(s.id)).map(s=>s.id);
  const keys=(homeTab==='core'?core:other).filter(k=>S[k]&&mainpair(S[k]));
  if(!keys.includes(focus))focus=keys[0];
@@ -50,59 +64,67 @@ function home(){
  const xmin=Math.min(-.4,...cards.map(([,c])=>c.low??c.delta))-.10, xmax=Math.max(.2,...cards.map(([,c])=>c.high??c.delta))+.1;
  const pos=x=>100*(x-xmin)/(xmax-xmin);
  const forest=cards.map(([s,c])=>{
-   const a=named(s,c.a),b=named(s,c.b),label=names[s.id]||[s.title,a.name+' vs '+b.name];
-   return `<button type="button" class="forestRow ${s.id===focus?'selected':''}" data-pick="${s.id}" aria-pressed="${s.id===focus}" aria-controls="focus" title="${esc(ci(c)+' · '+s.task)}">
-   <span><b>${esc(label[0])}</b><small>${esc(label[1])}</small></span><span class="score">${pct(a[s.metric])}</span>
-   <span class="track ${effect(c)}"><span class="zero" style="left:${pos(0)}%"></span>${c.low==null?'':`<span class="ci" style="left:${pos(c.low)}%;width:${pos(c.high)-pos(c.low)}%"></span>`}<i style="left:${pos(c.delta)}%"></i></span>
-   <span class="score ${effect(c)}">${signed(c.delta)}</span><span class="go">›</span></button>`
+   const a=named(s,c.a),b=named(s,c.b),g=s.guide;
+   const cell=(label,score,name)=>`<span class="rate"><em>${label}</em><b>${pct(score)}</b><small>${esc(name)}</small></span>`;
+   return `<button type="button" class="forestRow ${s.id===focus?'selected':''}" data-pick="${s.id}" aria-pressed="${s.id===focus}" aria-controls="focus" title="${esc(g.ask+' · '+ci(c)+' pp')}">
+   <span class="lhs"><small>${s.task} · ${s.model}</small><b>${esc(contrastTitle[s.id]||g.title)}</b><small>${taskMeasure(s)} · ${num(s.n)}</small></span>
+   ${cell('Baseline',b[s.metric],g.reference)}${cell('Tested',a[s.metric],g.test)}
+   <span class="score ${effect(c)}"><em>Change</em>${signed(c.delta)} pp
+   <span class="track"><span class="zero" style="left:${pos(0)}%"></span>${c.low==null?'':`<span class="ci" style="left:${pos(c.low)}%;width:${pos(c.high)-pos(c.low)}%"></span>`}<i style="left:${pos(c.delta)}%"></i></span></span></button>`
  }).join('');
  const pending=sorted.filter(s=>s.status==='Running');
  const activePlan=D.plans[0];
- content.innerHTML=intro('Paper tracker   /   '+shortDate(D.stamp),'Main results','Do parallel attempts help a model find, choose and repair a solution?',statusLink())+
- `<div class="feature"><section class="card">
-   <div class="charthead spread"><div><h2>Change in solve rate</h2><p class="sub">Select a comparison to see the evidence.</p></div>
-   ${tabset([['core','Main'],['controls','Controls']],homeTab,'home')}</div>
-   <div class="forest"><div class="axis"><span>Experiment</span><span class="right">Solved</span><span class="scale"><span>${xmin.toFixed(1)}</span><span>Effect in pp</span><span>+${xmax.toFixed(1)}</span></span><span class="right">Δ pp</span></div>${forest}</div>
-   <div class="chartfoot">Points show change from each study’s own control. Lines show confidence intervals. The dashed line marks zero. Maze uses valid shortest routes. Sudoku uses exact boards. <button class="text" data-term="pp">What is pp?</button></div></section>
+ content.innerHTML=intro('Internal experiments   /   '+shortDate(D.stamp),'Main results','We test how a solver generates several answers, chooses one and revises mistakes. Maze rewards a valid shortest route. Sudoku requires every digit to match the solution.',`<a href="#scoreboard" class="action">Official scoreboard →</a>`)+
+ `<div class="scope"><div><strong>Which models?</strong> Most Maze tests use the Energy-Based Reasoner (EBR) after 12,000 extra training updates. We also test the Fixed-Point Reasoning Model (FPRM) on Maze and the Tiny Recursive Model (TRM-MLP) on Sudoku. These are our own evaluation sets.</div><a class="text" href="#papers">Published baselines →</a></div>
+ <details class="primer"><summary>How do the solver, reader and editor work together?</summary>
+ <div class="primerFlow"><div><h4>1 · Make candidate answers</h4><p>The solver repeatedly updates an internal state. One attempt starts from a particular initial state or view of a puzzle. A step is one update during that attempt. We can read a proposed board at several steps.</p></div>
+ <div><h4>2 · Optionally revise a draft</h4><p>In the editor experiments only, a separate network reads an attempt’s earlier predictions and proposes a new answer. The paired editor also sees another attempt. The originals remain eligible.</p></div>
+ <div><h4>3 · Choose one answer</h4><p>The reader is a trained scoring network. It ranks the candidates and returns one. Simpler methods choose the most frequent answer or the lowest energy, EBR’s own score. The evaluation then checks the chosen grid.</p></div></div>
+ <p class="sub">A checkpoint stores trained weights. A fit is one training run. A deployment uses one particular combination of weights. For example, two solver fits evaluated with four readers each give eight separate decisions per maze. Only one reader runs in each deployment.</p></details>
+ <div class="feature"><section class="card">
+   <div class="charthead"><div class="spread"><h2>Matched experiments</h2>${tabset([['core','Main comparisons'],['controls','Control studies']],homeTab,'home')}</div>
+   <p class="sub">${homeTab==='core'?'Both methods in a row see the same puzzles. The baseline is the reference for that comparison. Select a row for its design, training and interpretation. Control studies test simpler explanations for the main results.':'These additional experiments test simpler explanations for a result. For example, is a low confidence score enough to decide which mazes need more steps? Each row has its own baseline.'}</p>
+   <p class="sub"><b>Change = tested score − baseline score</b> in percentage points (pp). For example, 97% to 98% is +1 pp. Compare scores within a row.</p></div>
+   <div class="forest"><div class="axis"><span>Task · solver · sample</span><span>Baseline</span><span>Tested</span><span class="right">Change (pp)</span></div>${forest}</div>
+   <div class="chartfoot">A dot shows the difference. Its line shows the confidence interval. The dashed line marks zero. The same scale applies to every row in this tab (${xmin.toFixed(2)} to +${xmax.toFixed(2)} pp). Changes use unrounded scores. <button class="text" data-term="pp">About percentage points</button></div></section>
    <aside id="focus" class="card focus" aria-live="polite"></aside></div>
-   ${highlights()}
+   ${officialLinks()}${highlights()}
    <div class="dual"><section>${head('Latest results','Verified comparisons by date','<a class="text" href="#log" data-latest>All experiments →</a>')}<div class="card">${sorted.filter(s=>s.rows.length).slice(0,4).map(item).join('')}</div></section>
    <section>${head('Next decision','Research plan','<a class="text" href="#plan">Future tests →</a>')}
    <div class="card pad"><h3>${esc(activePlan.title)}</h3><p class="muted">${esc(activePlan.why)}</p><p><a class="text" href="#plan/${activePlan.id}">See the comparison →</a></p></div>
-   ${pending.length?`<div class="wide">${head('Awaiting results','All evaluations must finish before scoring.')}<div class="card">${pending.map(item).join('')}</div></div>`:`<div class="callout wide"><b>Reading the evidence</b><p class="sub">Results come from separate generated cohorts. A gain in one study cannot be added to a gain in another. <a class="text" href="#reference">Browse definitions →</a></p></div>`}</section></div>`;
+   ${pending.length?`<div class="wide">${head('Awaiting results','All evaluations must finish before scoring.')}<div class="card">${pending.map(item).join('')}</div></div>`:`<div class="callout wide"><b>Reading the evidence</b><p class="sub">Some studies reuse puzzles. Others draw new ones. Gains from different rows cannot be added together. <a class="text" href="#reference">Browse definitions →</a></p></div>`}</section></div>`;
  updateFocus()
 }
 function updateFocus(){
- const s=S[focus],c=mainpair(s),a=named(s,c.a),b=named(s,c.b), label=names[focus]?.[0]||s.title;
+ const s=S[focus],c=mainpair(s),a=named(s,c.a),b=named(s,c.b),g=s.guide;
  $$('.forestRow').forEach(n=>{n.classList.toggle('selected',n.dataset.pick===focus);n.setAttribute('aria-pressed',String(n.dataset.pick===focus))});
- const w=c.wins,l=c.losses;
- $('#focus').innerHTML=`<div class="kicker">${s.task} · ${shortDate(s.date)}</div><h2>${esc(label)}</h2>
- <p>${esc(s.id==='frontier'?'Continuing five mazes per batch met the accuracy target with 48.4% of the updates. Throughput rose 1.71× and 1.76×.':s.finding)}</p><div class="focusbox">
+ $('#focus').innerHTML=`<div class="kicker">${s.task} · ${s.model} · ${shortDate(s.date)}</div><h2>${esc(g.title)}</h2>
+ <div class="sub">${taskMeasure(s)} · ${group(s)}<br>${esc(g.population)}</div>
+ <div class="focusbox">
  <div class="metric">${signed(c.delta)} <small>pp</small></div>
- <div class="sub">${ci(c)}${s.id==='frontier'?'<br>Required lower limit above −0.10 pp':''}</div>
- <div class="micro"><span>${esc(a.name)}</span><strong>${pct(a[s.metric])}</strong></div>
- <div class="micro"><span>${esc(b.name)}</span><strong>${pct(b[s.metric])}</strong></div>
- ${w+l>0?`<div style="margin-top:19px" class="balance"><i style="width:${100*w/(w+l)}%"></i></div><div class="micro"><span>${num(w)} gains</span><span>${num(l)} losses</span></div>`:''}
- </div><div class="sub" style="margin-bottom:20px">${num(s.n)} generated ${s.task==='Maze'?'mazes':'puzzles'} · ${s.status}<br>${w+l>0?'Gains and losses count paired decisions.':''}</div>
- ${a.ms!=null&&b.ms!=null?`<div class="sub" style="margin:-6px 0 19px">${val(a.ms,2)} vs ${val(b.ms,2)} ms per puzzle</div>`:''}
- ${linkStudy(s.id,'Inspect results')}`
+ <div class="sub">${ci(c)}${c.low!=null?' pp':''}${s.id==='frontier'?'<br>Required lower limit above −0.10 pp':''}</div>
+ <div class="micro"><span>Baseline · ${esc(g.reference)}</span><strong>${pct(b[s.metric])}</strong></div>
+ <div class="micro"><span>Tested · ${esc(g.test)}</span><strong>${pct(a[s.metric])}</strong></div>
+ ${a.ms!=null&&b.ms!=null?`<div class="micro"><span>Milliseconds per puzzle</span><strong>${val(b.ms,2)} → ${val(a.ms,2)}</strong></div>`:''}</div>
+ ${linkStudy(s.id,'Open protocol, training & results')}<p class="verdict">${esc(g.takeaway)}</p>
+ ${[['Baseline',g.baseline],['What changed',g.treatment],['Training',g.learned]].map(([k,v])=>`<div class="brief"><b>${k}</b><p>${esc(v)}</p></div>`).join('')}`
 }
 const filter={date:'',task:'',status:'',q:''};
-const indexText=s=>[s.title,s.question,s.finding,s.change,s.training,s.id,...s.terms,...s.terms.map(k=>T[k]?.name),...s.rows.map(r=>r.name),...s.jobs].join(' ').toLowerCase();
+const indexText=s=>[s.model,s.backbone,...Object.values(s.guide),s.title,s.question,s.finding,s.change,s.training,s.id,...s.terms,...s.terms.map(k=>T[k]?.name),...s.rows.map(r=>r.name),...s.jobs].join(' ').toLowerCase();
 function log(){
  content.innerHTML=intro('Experiment journal','Results by date','Browse experiments by their evaluation date in UTC. Select a study for the protocol, plots and individual outcomes.',statusLink())+
- `<div class="filter"><input type="search" id="query" placeholder="Find an experiment or job…" aria-label="Search experiments" value="${esc(filter.q)}">
+ officialLinks()+`<h2 class="wide">Internal comparisons</h2><div class="filter"><input type="search" id="query" placeholder="Find an experiment or job…" aria-label="Search experiments" value="${esc(filter.q)}">
  ${[['date','All dates',dates],['task','Both tasks',['Maze','Sudoku']],['status','All outcomes',[...new Set(D.studies.map(s=>s.status))]]].map(([key,title,values])=>`<select aria-label="Filter by ${key}" data-filter="${key}">${options([['',title],...values.map(v=>[v,key==='date'?shortDate(v):v])],filter[key])}</select>`).join('')}
  <button data-reset="log" class="text reset">Clear filters</button></div><div class="sub" id="matches" aria-live="polite"></div><div id="results"></div>`;
  const refilter=()=>{
  const rows=sorted.filter(s=>['date','task','status'].every(k=>!filter[k]||filter[k]===s[k])&&indexText(s).includes(filter.q.toLowerCase().trim()));
- $('#matches').textContent=rows.length+' of '+sorted.length+' studies · Outcome describes the registered question. Secondary findings can differ.';
+ $('#matches').textContent=rows.length+' of '+sorted.length+' studies · Each row shows baseline → tested. Maze counts valid shortest routes and Sudoku counts exact boards. Changes use percentage points. The outcome describes the original question.';
  $('#results').innerHTML=dates.map(d=>{
  const batch=rows.filter(s=>s.date===d);
  return !batch.length?'':`<section><div class="dategroup"><h2>${shortDate(d)}</h2><span class="meta">${batch.length} ${batch.length===1?'study':'studies'}${d===D.stamp.slice(0,10)?' · Latest snapshot':''}</span></div><div class="card">
  ${batch.map(s=>{
  const c=mainpair(s);
- return `<a class="rowlink" href="#study/${s.id}"><span class="meta">${s.task}<br>${num(s.n)}</span><div class="desc"><h3>${esc(s.title)}</h3><p class="sub">${esc(s.finding)}</p></div>${tag(s.status)}<span class="result right ${effect(c)}">${c?signed(c.delta):'—'}<small>${c?'Δ pp':'Pending'}</small></span><span class="go">→</span></a>`}).join('')}</div></section>`
+ return `<a class="rowlink" href="#study/${s.id}"><span class="meta">${s.task} · ${s.model}<br>${group(s)}</span><div class="desc"><h3>${esc(s.guide.title)}</h3><p class="labelpair">${c?namePair(s,c):esc(s.guide.ask)}</p><p class="sub">${esc(s.guide.takeaway)}</p></div>${tag(s.status)}<span class="result right ${effect(c)}">${c?signed(c.delta):'—'}<small>${c?'Δ pp':'Pending'}</small></span><span class="go">→</span></a>`}).join('')}</div></section>`
  }).join('')||'<p class="empty">No experiment matches these filters.</p>'
  };
  $('#query').oninput=e=>{filter.q=e.target.value;refilter()};$$('[data-filter]').forEach(n=>n.onchange=()=>{filter[n.dataset.filter]=n.value;refilter()});refilter()
@@ -110,7 +132,7 @@ function log(){
 function plan(id){
  content.innerHTML=intro('Research queue','Future tests','Proposed experiments and the decisions they would change. These proposals are separate from submitted jobs.',statusLink())+
  D.plans.map((p,i)=>`<article class="card pad plan" id="plan-${p.id}"><div class="index">${String(i+1).padStart(2,'0')}</div>
- <div><div class="spread"><h2>${esc(p.title)}</h2>${tag(p.priority)}</div><p>${esc(p.why)}</p><div class="bodycols">
+ <div><div class="spread"><h2>${esc(p.title)}</h2>${tag(['matchmaze','matchsudoku'].includes(p.id)?'Started':p.priority)}</div>${['matchmaze','matchsudoku'].includes(p.id)?`<p><a class="text" href="#scoreboard/${p.id==='matchmaze'?'release_five':'serial16'}">First benchmark runs and settings →</a> · The design below also includes follow-up controls.</p>`:''}<p>${esc(p.why)}</p><div class="bodycols">
  <div><h4>Test design</h4><p>${esc(p.design)}</p></div><div><h4>Strongest control</h4><p>${esc(p.rival)}</p></div></div>
  <div class="callout"><b>Decision rule</b><p>${esc(p.decision)}</p></div><div class="spread flex">${chips(p.terms)}${linkStudy(p.study,'Motivating result')}</div></div></article>`).join('');
  if(id)document.getElementById('plan-'+id)?.scrollIntoView()
@@ -139,7 +161,9 @@ function search(){
  dialog('Search notebook','<input id="searchBox" type="search" placeholder="Experiment, job ID, definition or test…" aria-label="Find anything"><div id="hits"></div>');
  const box=$('#searchBox');
  const fill=()=>{
- const q=box.value.toLowerCase().trim(), rows=[...sorted.map(s=>[s.title,'Experiment · '+shortDate(s.date),indexText(s),'href="#study/'+s.id+'"']),
+ const q=box.value.toLowerCase().trim(), rows=[...sorted.map(s=>[s.guide.title+' · '+s.title,'Experiment · '+s.task+' · '+s.model+' · '+shortDate(s.date),indexText(s),'href="#study/'+s.id+'"']),
+ ...D.official.groups.flatMap(g=>g.rows.map(r=>[r.name,'Official · '+g.dataset,r.rule+' '+r.training+' '+g.jobs.map(j=>j.id).join(' '),'href="#scoreboard/'+r.id+'"'])),
+ ...D.published.map(r=>[r.model+' · '+r.dataset+' · '+r.score,'Published · '+r.setting,paperIndex(r),'href="#papers/'+r.id+'"']),
  ...D.plans.map(p=>[p.title,'Future test',p.why+' '+p.rival,'href="#plan/'+p.id+'"']),
  ...D.terms.map(t=>[t.name,'Definition · '+t.category,t.summary+' '+t.body,'data-term="'+t.id+'"'])];
  const found=rows.filter(r=>r.slice(0,3).join(' ').toLowerCase().includes(q)).sort((a,b)=>Number(b[0].toLowerCase().includes(q))-Number(a[0].toLowerCase().includes(q)));
@@ -150,9 +174,9 @@ function search(){
  box.oninput=fill;box.onkeydown=e=>{if(e.key==='Enter')$('#hits .item')?.click()};box.focus();fill()
 }
 
-const measures={strict:'Valid route',exact:'Exact match',available:'Available',ms:'ms / puzzle'};
+const measures={strict:'Valid route',shortest:'Any shortest route',exact:'Exact match',available:'Available',ms:'ms / puzzle'};
 const metricValue=(k,v)=>k==='ms'?val(v,2):pct(v);
-const expRows=(s,rows)=>rows.map(r=>({study:s.id,date:s.date,metric:s.metric,...r}));
+const expRows=(s,rows)=>rows.map(r=>({study:s.id,date:s.date,task:s.task,solver:s.model,puzzles:s.n,metric:s.metric,baseline_id:r.b||s.primary[1],baseline_score:named(s,r.b||s.primary[1])[s.metric],change_pp:r.delta??(r[s.metric]==null?null:r[s.metric]-named(s,s.primary[1])[s.metric]),...r}));
 function results(s){
  const columns=Object.keys(measures).filter(k=>s.rows.some(r=>r[k]!=null));
  const state={key:'',direction:-1,metric:s.metric,open:null};
@@ -166,14 +190,15 @@ function results(s){
   const min=Math.max(0,Math.floor(Math.min(...vs(metric))-.1)),max=metric==='ms'?Math.ceil(Math.max(...vs(metric))+.1):100;
   const pos=x=>100*(x-min)/(max-min);
   const bar=r=>r[metric]==null?'—':`<div class="bar" title="${measures[metric]} · ${metricValue(metric,r[metric])}"><b style="width:${pos(r[metric])}%"></b>${rival[metric]==null?'':`<i style="left:${pos(rival[metric])}%"></i>`}</div>`;
-  $('#evalTable').innerHTML=`<div class="scroll"><table aria-label="Evaluation by method"><thead><tr>${header('name','Method')}${columns.map(k=>header(k,measures[k])).join('')}<th>${measures[metric]}<div class="barlabel"><span>${min}</span><span>${max}${metric==='ms'?' ms':'%'}</span></div></th></tr></thead>
+  $('#evalTable').innerHTML=`<div class="scroll"><table aria-label="Evaluation by method"><thead><tr>${header('name','Method')}<th>Change (pp)<br>vs baseline</th>${columns.map(k=>header(k,measures[k])).join('')}<th>${measures[metric]}<div class="barlabel"><span>${min}</span><span>${max}${metric==='ms'?' ms':'%'}</span></div></th></tr></thead>
   <tbody>${rows.map(r=>{
    const expanded=open===r.id;
-   const body=`<tr class="pick ${expanded?'picked':''}" data-row="${r.id}"><td><button class="method" aria-expanded="${expanded}"><span>${expanded?'−':'+'}</span><span>${esc(r.name)}</span></button></td>
+   const body=`<tr class="pick ${expanded?'picked':''}" data-row="${r.id}"><td><button class="method" aria-expanded="${expanded}"><span>${expanded?'−':'+'}</span><span>${esc(r.name)}<small class="rowrole">${r.id===rival.id?'Baseline':r.id===s.primary[0]?'Tested method':'Additional comparison'}</small></span></button></td>
+   <td class="num">${r.id===rival.id?'Ref.':r[s.metric]==null?'—':signed(r[s.metric]-rival[s.metric])}</td>
    ${columns.map(k=>`<td class="num ${r[k]===(k==='ms'?Math.min:Math.max)(...vs(k))?'best':''}">${metricValue(k,r[k])}</td>`).join('')}<td>${bar(r)}</td></tr>`;
    if(!expanded)return body;
    const pairs=s.comparisons.filter(c=>c.a===r.id||c.b===r.id);
-   return body+`<tr class="more"><td colspan="${columns.length+2}"><div class="bodycols"><div><h4>${esc(r.name)}</h4><p>${esc(r.detail)}</p></div><div><h4>${measures[s.metric]}</h4><p>${r.count!=null&&r.total?num(r.count)+' / '+num(r.total)+' · ':''}${pct(r[s.metric])}${r.seeds?.length?'<br>Individual results · '+r.seeds.map(pct).join(' · '):''}</p></div></div>
+   return body+`<tr class="more"><td colspan="${columns.length+3}"><div class="bodycols"><div><h4>${esc(r.name)}</h4><p>${esc(r.detail)}</p><p>${esc(r.id===rival.id?s.guide.baseline:r.id===s.primary[0]?s.guide.treatment:'')}</p><button class="text" data-jump="training">Model origins and schedules ↑</button></div><div><h4>${measures[s.metric]}</h4><p>${r.count!=null&&r.total?num(r.count)+' / '+num(r.total)+' correct decisions · ':''}${pct(r[s.metric])}${r.seeds?.length?'<br>Individual results · '+r.seeds.map(pct).join(' · '):''}</p></div></div>
    ${kv(r.extra||{})}<div class="subrow"><a class="text" href="#study/${s.id}/row/${r.id}">Link to this method ↗</a></div>${pairs.length?`<div class="subrow">Paired results ${pairs.map(c=>`<button class="chip" data-pair="${s.comparisons.indexOf(c)}">${signed(c.a===r.id?c.delta:-c.delta)} pp vs ${esc(named(s,c.a===r.id?c.b:c.a).name)} ↓</button>`).join('')}</div>`:''}</td></tr>`
   }).join('')}</tbody></table></div>
   <div class="tabfoot">Bars span ${min}–${max}${metric==='ms'?' ms':'%'}. ${rival[metric]==null?'':'The orange line marks '+esc(rival.name)+'. '}Green numbers mark the best observed value in each column. A dash means no comparable measurement.</div>`;
@@ -185,9 +210,9 @@ function results(s){
  $('#evalCsv').onclick=()=>csv(s.id+'-evaluation',expRows(s,s.rows));draw();
  const pairbox=$('#pairs');
  pairbox.innerHTML=`<div class="scroll"><table aria-label="Matched comparisons"><thead><tr><th>Method / comparator</th><th>Δ pp</th><th>Interval in pp</th><th>Gains</th><th>Losses</th></tr></thead><tbody>
- ${s.comparisons.map((c,i)=>`<tr class="pick" data-contrast="${i}"><td><button class="method" aria-expanded="false"><span>+</span><span>${esc(named(s,c.a).name)}<small class="sub" style="display:block">vs ${esc(named(s,c.b).name)}${c.exploratory?' · Exploratory':''}</small></span></button></td>
+ ${s.comparisons.map((c,i)=>`<tr class="pick" data-contrast="${i}"><td><button class="method" aria-expanded="false"><span>+</span><span>${esc(named(s,c.a).name)} · ${pct(named(s,c.a)[s.metric])}<small class="sub" style="display:block">vs ${esc(named(s,c.b).name)} · ${pct(named(s,c.b)[s.metric])}${c.exploratory?' · Exploratory':''}</small></span></button></td>
  <td class="num ${effect(c)}">${signed(c.delta)}</td><td class="num">${c.low==null?'—':ci(c)}</td><td class="num">${num(c.wins)}</td><td class="num">${num(c.losses)}</td></tr>
- <tr class="more" hidden><td colspan="5"><p>${esc(c.detail)}${c.conditional?` Among cases where the first four attempts failed, the difference was ${signed(c.conditional.change_pp)} pp, ${ci({low:c.conditional.low_pp,high:c.conditional.high_pp})}.`:''} <a class="text" href="#study/${s.id}/pair/${i}">Link to this comparison ↗</a>${c.seeds?.length?'<br>Changes by fit in pp · '+c.seeds.map(signed).join(' · '):''}</p></td></tr>`).join('')}</tbody></table></div>
+ <tr class="more" hidden><td colspan="5"><div class="bodycols">${[c.a,c.b].map(k=>`<div><h4>${esc(named(s,k).name)}</h4><p>${esc(named(s,k).detail)}</p><a class="text" href="#study/${s.id}/row/${k}">Method settings ↑</a></div>`).join('')}</div><p>${esc(c.detail)}${c.conditional?` Among cases where the first four attempts failed, the difference was ${signed(c.conditional.change_pp)} pp, ${ci({low:c.conditional.low_pp,high:c.conditional.high_pp})}.`:''} <a class="text" href="#study/${s.id}/pair/${i}">Link to this comparison ↗</a>${c.seeds?.length?'<br>Changes by fit in pp · '+c.seeds.map(signed).join(' · '):''}</p></td></tr>`).join('')}</tbody></table></div>
  <div class="tabfoot">Gains and losses are paired decisions. Several fits can see the same puzzle. Intervals describe uncertainty for the recorded comparison. A dash means the report provides no interval or count.</div>`;
  const openPair=(i,always)=>{
   const el=$('[data-contrast="'+i+'"]'),expanded=always||el.nextElementSibling.hidden;
@@ -276,8 +301,9 @@ function runs(jobs){
 }
 function jobs(){
  const t=D.totals;
- content.innerHTML=breadcrumb('main','Main results','Isambard')+intro('Compute ledger','Isambard runs','Decision campaign from 20 December. Snapshot taken '+timeLabel+'. Each job uses one GPU. Times come from Slurm. For active jobs the end time may be a reservation limit.',`<button class="quiet" id="jobsCsv">Export CSV ↓</button>`)+
- `<div class="card pad">${kv({'Recorded jobs':t.job_count,'Completed':t.completed,'Active at snapshot':t.active.length,'Failed':t.failed.length,'Peak simultaneous':t.peak_running,'Elapsed GPU hours':val(t.elapsed_gpu_seconds/3600,2)})}</div>
+ content.innerHTML=breadcrumb('main','Main results','Isambard')+intro('Compute ledger','Isambard runs','Internal campaign that began on 20 December. Snapshot taken '+timeLabel+'. Each job uses one GPU. Times come from Slurm. For active jobs the end time may be a reservation limit.',`<button class="quiet" id="jobsCsv">Export CSV ↓</button>`)+
+ `<div class="callout" style="margin-bottom:18px"><b>Official evaluations · separate accounting</b><p>${D.official.jobs.length} benchmark jobs at the ${D.official.checked} UTC check. These are separate from the earlier campaign totals. <a class="text" href="#scoreboard">Benchmark scores and jobs →</a></p></div>
+ <div class="card pad">${kv({'Recorded jobs':t.job_count,'Completed':t.completed,'Active at snapshot':t.active.length,'Failed':t.failed.length,'Peak simultaneous':t.peak_running,'Elapsed GPU hours':val(t.elapsed_gpu_seconds/3600,2)})}</div>
  <div class="filter wide" style="margin-top:24px"><input id="jobquery" type="search" aria-label="Search jobs" placeholder="Job ID, experiment or state…"><select id="jobstate" aria-label="Run state">${options([['','All states'],...[...new Set(D.jobs.map(j=>j.state))].map(k=>[k,k])],'')}</select></div>
  <div id="runs" class="card"></div>
  <details class="panel"><summary>Earlier reader study · ${D.prior.length} jobs outside the totals above</summary>${runs(D.prior)}</details>`;
@@ -291,30 +317,60 @@ function jobs(){
 }
 
 
+const relatedPaper=s=>s.task==='Sudoku'?'trm-mlp-sudoku':s.model==='FPRM'?'fprm-maze-main':'ebr-maze-path-5x16';
+function countNote(s,a,b){
+ if(!a||!b)return s.guide.population;
+ const extra={
+ mixed:'For each maze, the first four attempts come from copy A or B in turn. Four independently trained readers each make a choice for each ordering. That gives eight decisions per maze.',
+ budget:'One maze gives four decisions at each budget, one per combination of solver and editor type. The two budgets are compared on the same mazes.',
+ editor:'One maze gives a decision from each of two separately trained solver and editor combinations. Each combination uses its own reader.',
+ baseline:'Two solver copies each run with four readers. A fixed rule needs only one decision per solver and maze. When comparing the methods we average over readers within the same maze and solver.',
+ transfer:'After generating eight views, each of four readers independently picks one answer. A fixed rule produces just one decision per maze.',
+ sudoku:'Each puzzle has three random choices of where to branch. We compare the targeted choice to their average on that puzzle.',
+ sudokureader:'The two training seeds produced identical success counts. Each puzzle counts once in the main comparison.',
+ initial:'The two solver fits each produce one decision per layout. A history is the record of probabilities assigned to each symbol at successive steps.',
+ hints:'The two solver fits each produce one decision per layout. A history is the record of probabilities assigned to each symbol at successive steps.'
+ };
+ const counts=a.total&&b.total?` The baseline was correct on ${num(b.count)} of ${num(b.total)} decisions. The tested method was correct on ${num(a.count)} of ${num(a.total)}. Each score is the correct fraction of decisions, with ${group(s)} in the comparison.`:'';
+ return (extra[s.id]||'A fit is a separately trained set of weights. Each maze is evaluated with two solver fits and four reader fits per solver. Each combination produces one decision. A rule independent of the reader can repeat the same choice.')+counts
+}
+const stageCards=s=>`<div class="card stagebook">${s.stages.map((k,i)=>{
+ const v=D.stages[k];
+ return `<article class="stage"><div class="spread"><h3><span class="meta">${String(i+1).padStart(2,'0')}</span> ${esc(v.name)}</h3>${href(v.link,'Source')}</div>
+ <p>${esc(v.origin)}</p><div class="bodycols"><div><h4>Training data</h4><p>${esc(v.data)}</p></div><div><h4>Schedule and cost</h4><p>${esc(v.schedule)}</p></div></div></article>`
+ }).join('')}</div>`;
 function study(id){
  const s=S[id];if(!s){log();return}
- const c=mainpair(s),hasData=!!c,curves=D.training[id]||[];
+ const c=mainpair(s),hasData=!!c,curves=D.training[id]||[],g=s.guide;
  const card=(label,x,small,colour='')=>`<div><div class="caption">${esc(label)}</div><div class="val ${colour}">${x}</div><div class="sub">${esc(small)}</div></div>`;
  const a=c&&named(s,c.a),b=c&&named(s,c.b);
  const terms=s.terms;
  const studyJobs=[...D.jobs,...D.prior].filter(j=>s.jobs.includes(j.id));
- const nav=[['design','Design'],...(hasData?[['eval','Evaluation'],['comparisons','Paired results']]:[]),['training','Training'],['evidence','Sources & runs']];
+ const nav=[['design','Experiment'],['training','Models & training'],...(hasData?[['eval','Evaluation'],['comparisons','Paired results']]:[]),['curves','Learning curves'],['evidence','Sources & runs']];
  content.innerHTML=breadcrumb('log','By date',shortDate(s.date))+
- `<div class="study"><div class="intro"><div class="studyTitle"><div class="flex"><div class="kicker">${s.task} · ${shortDate(s.date)}</div>${tag(s.status)}</div>
- <h1>${esc(s.title)}</h1><p class="question">${esc(s.question)}</p></div><a href="#main" class="quiet">Main results ↗</a></div>
- <section class="card pad"><p class="finding">${esc(s.finding)}</p>
- ${hasData?`<div class="scoreboard">${card(a.name,pct(a[s.metric]),measures[s.metric])}${card(b.name,pct(b[s.metric]),'Control')}${card('Change',signed(c.delta)+' pp',ci(c),effect(c))}${card('Generated '+(s.task==='Maze'?'mazes':'puzzles'),num(s.n),c.wins!=null&&c.losses!=null?num(c.wins)+' gains · '+num(c.losses)+' losses':'Paired evaluation')}</div>`:''}</section>
+ `<div class="study"><div class="intro"><div class="studyTitle"><div class="flex"><div class="kicker">${s.task} · ${esc(s.backbone)} · ${shortDate(s.date)}</div>${tag(s.status)}</div>
+ <h1>${esc(g.title)}</h1><p class="question">${esc(g.ask)}</p><p class="sub framing">${esc(g.learned)}</p></div><a href="#main" class="quiet">Main results ↗</a></div>
+ <section class="card pad"><p class="finding">${esc(g.takeaway)}</p>
+ ${hasData?`<div class="scoreboard">${card('Baseline',pct(b[s.metric]),g.reference)}${card('Tested',pct(a[s.metric]),g.test)}${card('Tested − baseline',signed(c.delta)+' pp',ci(c),effect(c))}${card(s.task==='Maze'?'Distinct mazes':'Distinct boards',num(s.n),taskMeasure(s))}</div>`:''}</section>
+ <div class="sectionnav">${nav.map(([key,name])=>`<button data-jump="${key}">${name} ↓</button>`).join('')}</div>
+ <section id="design"><div class="card pad protocol">
+ <div class="bodycols"><div><h3>Baseline · ${esc(g.reference)}</h3><p>${esc(g.baseline)}</p></div><div><h3>Tested · ${esc(g.test)}</h3><p>${esc(g.treatment)}</p></div></div>
+ <div class="bodycols"><div><h3>What stays the same</h3><p>${esc(g.fixed)}</p></div><div><h3>How one answer is produced</h3><p>${esc(g.inference)}</p></div></div>
+ <div class="bodycols"><div><h3>Evaluation set · ${group(s)}</h3><p>${esc(s.data_note)}</p></div><div><h3>What counts as solved?</h3><p>${esc(s.score_note)}</p></div></div>
+ <div class="callout"><b>How we ran the comparison</b><p>${esc(s.protocol)}</p><p>${esc(countNote(s,a,b))}</p></div>
+ <div class="wide sub" style="margin-bottom:8px">Definitions for this experiment</div>${chips(terms.slice(0,8))}<details class="otherTerms"><summary>More definitions and metrics</summary>${chips(terms.slice(8))}</details></div></section>
+ <section id="training">${head('Which weights and how much training?',g.learned,`<a class="text" href="#papers/${relatedPaper(s)}">Published protocol →</a>`)}
+ ${stageCards(s)}<p class="sub gap">Each training update changes model weights. A solver step at test time changes the proposed solution while the weights stay fixed. A training pool can be larger than the number of examples actually sampled.</p></section>
  ${s.id==='frontier'&&hasData?efficiencyCriteria(s,c):''}
  ${s.id==='hints'&&hasData?hintSummary(s):''}
- <div class="sectionnav">${nav.map(([key,name])=>`<button data-jump="${key}">${name} ↓</button>`).join('')}</div>
- <section id="design"><div class="card pad"><div class="bodycols">
- <div><h3>What changed</h3><p>${esc(s.change)}</p></div><div><h3>How we tested it</h3><p>${esc(s.protocol)}</p></div></div>
- <div class="wide sub" style="margin-bottom:8px">Open a definition or training schedule</div>${chips(terms.slice(0,8))}<details class="otherTerms"><summary>More definitions and metrics</summary>${chips(terms.slice(8))}</details></div></section>
- ${hasData?`<section id="eval">${head('Evaluation','Select a row for its settings, measurements and comparisons.',`<div class="flex"><label class="sub">Bars <select id="metric"></select></label><button class="quiet" id="evalCsv">CSV ↓</button></div>`)}
+ ${hasData?`<section id="eval">${head(s.task+' evaluation · '+s.model,group(s)+' · '+taskMeasure(s)+'. Select any row for its settings, counts and comparisons.',`<div class="flex"><label class="sub">Bars <select id="metric"></select></label><button class="quiet" id="evalCsv">CSV ↓</button></div>`)}
+ <div class="callout readtable"><b>How to read this table</b><p>${esc(g.learned)} ${esc(g.inference)}</p>
+ <p>${esc(s.score_note)} The baseline is <strong>${esc(b.name)} (${pct(b[s.metric])})</strong>. The change column subtracts that score from every row in percentage points. Other comparisons below can use a different baseline.</p>
+ <p>${s.rows.some(r=>r.available!=null)?'“Available” counts puzzles for which at least one candidate is correct, even if the system chooses a wrong answer. ':''}${s.rows.some(r=>r.ms!=null)?'Time is measured in milliseconds per puzzle. Lower is faster. ':''}A dash means no comparable measurement. <button class="text" data-jump="training">Review the training data ↑</button></p></div>
  <div class="card" id="evalTable"></div><div id="timing"></div>${failureBreakdown(s)}<div class="dual wide"><div class="callout"><h4>What we learned</h4><p>${esc(s.analysis)}</p></div><div class="callout warn"><h4>Limits of this result</h4><p>${esc(s.caveat)}</p></div></div></section>
- <section id="comparisons">${head('Paired comparisons',measures[s.metric]+' · First method minus the comparator. Select a row for details.',`<button class="quiet" id="pairsCsv">CSV ↓</button>`)}
+ <section id="comparisons">${head('Paired comparisons',taskMeasure(s)+' · Each row names its own comparator. Subtract the second rate from the first. A gain means only the first method solved it. A loss means only the comparator did. The confidence interval (CI) measures uncertainty in that change in percentage points. An interval spanning zero leaves the direction uncertain.',`<button class="quiet" id="pairsCsv">CSV ↓</button>`)}
  <div class="card" id="pairs"></div></section>`:`<div class="callout warn wide">${esc(s.caveat)}</div>`}
- <section id="training">${head('Training',curves.length?'Recorded curves and development checks':'Training setup',curves.length?`<button class="quiet" id="curveCsv">Curve CSV ↓</button>`:'')}
+ <section id="curves">${head('Learning curves · '+s.model,curves.length?'Recorded curves and development checks':'Training setup',curves.length?`<button class="quiet" id="curveCsv">Curve CSV ↓</button>`:'')}
  <div class="card pad"><p>${esc(s.training)}</p>${trainingNotes[s.id]?`<div class="callout gap"><b>Reading the curves</b><p>${esc(trainingNotes[s.id])}</p></div>`:''}
  ${curves.length?`<div class="gap"><select class="chartselect" id="curve" aria-label="Training chart"></select></div><div id="chartContainer"></div>`:''}</div></section>
  <section id="evidence">${head('Evidence & runs','Links open the research branch. The short code identifies the source file at build time.',`<a class="text" href="#jobs">Run ledger →</a>`)}
@@ -323,17 +379,230 @@ function study(id){
  <div class="spread gap"><a class="text" href="#log">← All experiments</a><button class="text" data-jump="content">Back to top ↑</button></div></div>`;
  if(hasData){results(s);timingChart(s)}if(curves.length)chartsFor(s)
 }
+const paperIndex=r=>Object.values(r).filter(x=>typeof x==='string').join(' ').toLowerCase();
+const external=(url,name)=>`<a class="text" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(name)} ↗</a>`;
+const publication=r=>`<div class="citation">${external(r.url,r.source)}<p>${esc(r.locator)}</p><div class="tags">${Object.entries(r.links||{}).map(([k,v])=>external(v,k)).join('')}</div></div>`;
+const paperFields=[['train','Training examples'],['schedule','Training duration and hardware'],['test','Held-out data and aggregation'],['inference','Inference and stopping rule'],['caveat','Limits of this comparison']];
+function paperDetails(r){
+ return `<div class="profile">
+ <div class="spread"><h3>${esc(r.model)} · ${r.score} on ${esc(r.dataset)}</h3><a class="text" href="#papers/${r.id}">Link to this result ↗</a></div>
+ <div class="bodycols">${paperFields.slice(0,4).map(([key,title])=>`<div><h4>${title}</h4><p>${esc(r[key])}</p></div>`).join('')}</div>
+ <div class="callout warn"><b>${paperFields[4][1]}</b><p>${esc(r.caveat)}</p></div>
+ ${publication(r)}</div>`
+}
+const compareSet=new Set();
+function comparisonMatrix(){
+ const picks=[...compareSet].map(id=>D.published.find(r=>r.id===id));
+ const rows=[['score','Reported score'],['metric','Scoring rule'],['params','Parameters'],...paperFields,['source','Evidence']];
+ dialog('Published protocols',`<p class="sub">Compare data and inference before interpreting scores. An epoch, a weight update and an inference step measure different things.</p>
+ <div class="scroll"><table class="matrix"><thead><tr><th>Protocol</th>${picks.map(r=>`<th>${esc(r.model)} · ${esc(r.dataset)}<br>${esc(r.setting)}</th>`).join('')}</tr></thead>
+ <tbody>${rows.map(([k,t])=>`<tr><th scope="row">${t}</th>${picks.map(r=>`<td>${k==='source'?publication(r):esc(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+}
+function papers(id){
+ const list=D.published;
+ const names=[...new Set(list.map(r=>r.model))].sort();
+ content.innerHTML=intro('Literature   /   '+new Set(list.map(r=>r.source)).size+' papers','Published baselines','These are scores reported by the authors. Open any row for training examples, optimizer steps or epochs, held-out data, inference loops and the original source. Check two or more rows to compare protocols.',`<button class="quiet" id="papersCsv">Export visible rows ↓</button>`)+
+ `<div class="sub paperCross">Looking for our measurements on those files? <a class="text" href="#scoreboard">Official scoreboard →</a></div><div class="dual scopeCards"><article class="card pad"><div class="kicker">Maze · How our tests differ</div><h3>Which shortest route counts?</h3>
+ <p>Maze-Hard uses 1,000 training and 1,000 test mazes. EBR’s five attempts score <a class="text" href="#papers/ebr-maze-exact-5x16">88.27% exact</a> or <a class="text" href="#papers/ebr-maze-path-5x16">94.77% for any shortest path</a> on the same outputs. Maze-Unique is a separate dataset.</p>
+ <p>Our <a class="text" href="#study/baseline">98.625% result</a> uses 8,192 generated mazes, two separately evaluated EBR copies trained on extra layouts, a learned reader and a check that the rest of the grid is preserved.</p>
+ <a class="text" href="#plan/matchmaze">How to match Maze-Hard →</a></article>
+ <article class="card pad"><div class="kicker">Sudoku · How our tests differ</div><h3>Which boards and how many tries?</h3>
+ <p>Sudoku-Extreme has 422,786 test boards. The common small-data setup starts with 1,000 training boards and transforms them. Some papers test a subset. <a class="text" href="#papers/infiloop-sdk">InfiLoop</a> can use a Sudoku checker to choose among runs at different depths.</p>
+ <p>We used <a class="text" href="#study/sudoku">16,384 generated boards</a> or <a class="text" href="#study/sudokureader">32,768 training-file boards</a> held out from reader fitting. These internal cohorts have different difficulty and the solver’s exposure to the latter is unknown. The <a class="text" href="#scoreboard/serial16">official replay</a> now covers the entire test split.</p>
+ <a class="text" href="#plan/matchsudoku">How to match Sudoku-Extreme →</a></article></div>
+ <div class="filter wide"><input type="search" id="paperquery" aria-label="Search publications" placeholder="Find model, metric, schedule…">
+ <select aria-label="Publication task" id="paperTask">${options([['','Both tasks'],['Maze','Maze'],['Sudoku','Sudoku']],'')}</select>
+ <select aria-label="Publication model" id="paperModel">${options([['','All models'],...names.map(n=>[n,n])],'')}</select>
+ <button id="resetPapers" class="text reset">Clear filters</button></div>
+ <div class="spread paperTools"><p id="paperCount" aria-live="polite"></p><div class="flex"><button id="clearPicks" class="text">Clear selection</button><button class="action" id="compare">Compare selected</button></div></div>
+ <div id="literature"></div>
+ <div class="callout wide"><b>Reading the units</b><p>One epoch follows a paper’s sampling convention. A training update changes weights. A test-time loop reuses those weights and may call a block several times. A start is a new attempt on the same input. A seed usually denotes a separate training run. M means million parameters. Missing details are marked where the authors did not report them.</p></div>`;
+ let visible=[];
+ const refreshPicks=()=>{
+  $('#compare').textContent='Compare selected ('+compareSet.size+')';
+  $('#compare').disabled=compareSet.size<2;$('#clearPicks').hidden=!compareSet.size;
+ };
+ function draw(){
+  const q=$('#paperquery').value.trim().toLowerCase(), task=$('#paperTask').value, model=$('#paperModel').value;
+  visible=list.filter(r=>(!task||r.task===task)&&(!model||r.model===model)&&paperIndex(r).includes(q));
+  $('#paperCount').textContent=visible.length+' of '+list.length+' published results · grouped by task';
+  $('#papersCsv').disabled=!visible.length;
+  $('#literature').innerHTML=['Maze','Sudoku'].map(t=>{
+   const subset=visible.filter(r=>r.task===t);
+   if(!subset.length)return '';
+   return `<section>${head(t+' · '+subset.length+' results',t==='Maze'?'Check the dataset and path criterion. Several different routes can be equally short.':'Check the number of test boards and whether a verifier can use Sudoku rules.')}
+   <div class="card catalog"><div class="paperRow paperLabels"><span>Pick</span><span>Model · size</span><span>Test setting</span><span>Scoring rule</span><span class="right">Reported</span></div>
+   ${subset.map(r=>`<article data-paper="${r.id}" class="paperItem"><div class="paperRow">
+   <label><input aria-label="Compare ${esc([r.model,r.dataset,r.setting,r.score].join(' '))}" type="checkbox" data-compare="${r.id}" ${compareSet.has(r.id)?'checked':''}></label>
+   <button id="pub-${r.id}" aria-expanded="false" aria-controls="details-${r.id}" data-pub="${r.id}"><span class="pubName"><b>${esc(r.model)}</b><small>${esc(r.params)}</small></span>
+   <span class="setting"><b>${esc(r.dataset)}</b><small>${esc(r.setting)}</small></span>
+   <span class="pubMetric">${esc(r.metric)}</span><strong>${esc(r.score)} <span class="openIcon">+</span></strong></button></div>
+   <div hidden id="details-${r.id}">${paperDetails(r)}</div></article>`).join('')}</div></section>`
+  }).join('')||'<p class="empty">No published results match these filters.</p>';
+  refreshPicks()
+ }
+ $('#paperquery').oninput=draw;$('#paperTask').onchange=draw;$('#paperModel').onchange=draw;
+ $('#resetPapers').onclick=()=>{$('#paperTask').value=$('#paperModel').value=$('#paperquery').value='';draw()};
+ $('#clearPicks').onclick=()=>{compareSet.clear();$$('[data-compare]').forEach(x=>x.checked=false);refreshPicks()};
+ $('#papersCsv').onclick=()=>csv('published-baselines',visible);$('#compare').onclick=comparisonMatrix;
+ $('#literature').onchange=e=>{const el=e.target;if(el.dataset.compare){compareSet[el.checked?'add':'delete'](el.dataset.compare);refreshPicks()}};
+ $('#literature').onclick=e=>{
+  const btn=e.target.closest('[data-pub]');if(!btn)return;
+  const pane=document.getElementById(btn.getAttribute('aria-controls'));
+  pane.hidden=!pane.hidden;btn.setAttribute('aria-expanded',String(!pane.hidden));
+  btn.querySelector('.openIcon').textContent=pane.hidden?'+':'−'
+ };
+ draw();
+ const target=id&&document.getElementById('pub-'+id);
+ if(target){target.click();target.closest('article').scrollIntoView({block:'start'})}
+}
+
+const work=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:3});
+const statusOf=g=>g.rows[0].exact!=null?'Verified':!g.jobs.length?'Planned':g.jobs.every(j=>j.state==='COMPLETED')?'Checking results':g.jobs.every(j=>j.state==='PENDING')?'Queued at snapshot':g.jobs.every(j=>j.state==='RUNNING')?'Running at snapshot':g.jobs.some(j=>['FAILED','CANCELLED','TIMEOUT'].includes(j.state))?'Incomplete':'Awaiting verification';
+const protocolStudy=(g,r)=>g.id==='sudoku'?'sudoku':g.id==='editor'?'budget':r.id==='continued_gain'?'frontier':['mixed','two'].includes(r.id)?'mixed':'baseline';
+const ledgers={};
+function officialRowDetails(g,r,metric,rival){
+ const sdk=g.id==='sudoku',h=g.id==='history';
+ const jobs=(r.jobs||g.jobs.map(j=>j.id)).join(' · ');
+ const extra=sdk?`${r.total_steps} TRM rounds × 21 calls to the shared network = ${num(r.module_calls)} calls (${num(r.block_calls)} layer evaluations). Longest chain · ${r.depth} rounds, ${num(r.module_depth)} calls.`:
+ r.extended?`Continue ${r.extended} of 1,000 mazes. Mean depth ${work(r.mean_depth)}. Mean total ${work(r.total_steps)} and maximum ${num(r.max_steps)}. Time includes padding the final batch.`:
+ g.id==='editor'?`8 starts × 42 solver steps. ${r.id==='width8'?'The reader chooses among the eight original grids.':'Four workers each run four editor rounds. Their sixteen revision updates are additional to the 336 solver steps. The reader chooses among twelve grids.'}`:
+ `${r.starts} starts. Maximum chain ${work(r.depth)} solver steps. All branches together use ${work(r.total_steps)} solver steps.${r.candidates?' Up to '+num(r.candidates)+' candidate grids.':''}`;
+ const pt=g.pairs.find(p=>(p.metric||'exact')===metric&&((p.a===r.id&&p.b===rival.id)||(p.b===r.id&&p.a===rival.id)));
+ const forward=pt?.a===r.id;
+ const paired=pt?`<p>Against ${esc(rival.name)} this method gains ${num(forward?pt.gains??pt.wins:pt.losses)} decisions and loses ${num(forward?pt.losses:pt.gains??pt.wins)}. ${pt.exploratory?'This additional pairing was calculated after scoring. ':''}${pt.low==null?'':ci(forward?pt:{...pt,low:-pt.high,high:-pt.low})+' pp.'}</p>`:'';
+ return `<div class="profile">
+ <div class="spread"><h3>${esc(r.name)}</h3><a class="text" href="#scoreboard/${r.id}/${metric}/${rival.id}">Link to this comparison ↗</a></div>
+ <div class="bodycols">
+ <div><h4>Training and weights</h4><p>${esc(r.training)}</p></div>
+ <div><h4>How it chooses one answer</h4><p>${esc(r.rule)}</p></div>
+ <div><h4>Inference work per puzzle</h4><p>${extra}</p></div>
+ <div><h4>${esc(g.dataset)} · ${num(g.n)} puzzles</h4><p>${r[metric]!=null?`${num(r.counts?.[metric]??r.count)} of ${num(r.total)} decisions correct. ${r.by_seed?.length?'Individual runs · '+r.by_seed.map(x=>'seed '+x.seed+' at '+pct(x[metric])+' and '+val(x.ms,2)+' ms').join(' / ')+'.':''} Mean time ${val(r.ms,3)} ms per puzzle, or ${work(r.ms*g.n/1000)} GPU seconds for one pass.`:'No verified full-split measurement yet. Partial scores and development timings are excluded.'}</p>${paired}</div>
+ </div>
+ ${h?`<p>${esc(r.caveat)}</p>`:''}<p class="sub">GH200 · batch ${g.batch}${jobs?' · Isambard '+jobs:''}</p>
+ <div class="tags">${h?'':`<a href="#study/${protocolStudy(g,r)}" class="text">Related internal study →</a>`}
+ ${href(g.protocol,'Protocol')} ${href(g.source,r.ms==null?'Planned settings':'Evidence')} <a class="text" href="#papers/${sdk?'trm-mlp-sudoku':'ebr-maze-exact-5x16'}">Original paper →</a></div></div>`
+}
+function benchmarkHighlights(){
+ const groups=Object.fromEntries(D.official.groups.map(g=>[g.id,g]));
+ if(!groups.maze?.rows[0].exact||!groups.sudoku?.rows[0].exact)return '';
+ const m=k=>named(groups.maze,k),s=k=>named(groups.sudoku,k);
+ const row=r=>`<a href="#scoreboard/${r.id}" class="stepRow benchmarkStep"><span>${esc(r.name)}<small class="rowrole">Depth ${r.depth} · ${work(r.total_steps)} total${r.extended?' on average':''}</small></span><b>${pct(r.exact)}</b><span>${val(r.ms,2)} ms</span></a>`;
+ return `<div class="dual overview">
+ <article class="card pad"><div class="kicker">Maze-Hard · 1,000 mazes · exact match</div><h3>What does the learned reader add?</h3>
+ <p>We trained each public EBR copy for 12,000 extra updates. The first two rows use the same seeds and procedure to generate 24 grids from eight 168-step attempts. The third spends fewer steps on easier mazes. The fourth uses four starts from each of two checkpoints at 42 steps.</p>
+ ${['continued_mode','continued_full','continued_gain','mixed'].map(k=>row(m(k))).join('')}
+ <p>The reader gains <b>${signed(m('continued_full').exact-m('continued_mode').exact)} pp</b> over the frequency rule. Selective depth gets one fewer exact answer in 2,000 decisions and uses ${val(100*(1-m('continued_gain').ms/m('continued_full').ms),1)}% less time. The paired 95% interval [−0.205, +0.101] pp leaves open a loss greater than 0.10 pp.</p>
+ <p class="sub">Mixing public and further-trained weights reaches ${pct(m('mixed').shortest)} for any shortest route. Compared with two further-trained copies, it gains 0.950 pp on routes but loses 0.050 pp on exact match.</p></article>
+ <article class="card pad"><div class="kicker">Sudoku-Extreme · 422,786 boards · exact match</div><h3>Do branching and selection beat serial depth?</h3>
+ <p>Use the same frozen TRM-MLP for 26 total rounds. The serial solver returns its last board. Forks try two digits at an uncertain blank. Views change grid coordinates and digit names. Each search picks one board by confidence.</p>
+ ${['serial26','uncertainty','views','hybrid'].map(k=>row(s(k))).join('')}
+ <p>Without transformations, forks and confidence selection gain <b>${signed(s('uncertainty').exact-s('serial26').exact)} pp</b> over serial inference. With two views, adding forks and reallocating depth gains <b>${signed(s('hybrid').exact-s('views').exact)} pp</b> over views alone.</p>
+ <p class="sub">The two-view methods use Sudoku symmetries. No rule checker selects a board. We still need a serial run that selects among all 26 readings and a random-blank control to isolate why forking helps.</p></article>
+ </div>`
+}
+function speedChoice(g,metric){
+ const rows=g.rows;
+ const low=Math.floor(Math.min(...rows.map(r=>r.ms))*100)/100;
+ const high=Math.ceil(Math.max(...rows.map(r=>r.ms))*100)/100;
+ if(!Number.isFinite(high)||!(high>low))return '';
+ return `<div class="speed"><div><label for="cap-${g.id}">Time budget per puzzle</label> <b data-cap-label></b><input type="range" min="${low}" max="${high}" value="${high}" step=".01" id="cap-${g.id}"></div><div data-best aria-live="polite"></div></div>`
+}
+function pickSpeed(section,g,metric){
+ const range=section.querySelector('input[type=range]');
+ if(!range)return;
+ const state=ledgers[g.id];
+ function show(){
+  const cap=Number(range.value);state.cap=cap;
+  const best=g.rows.filter(r=>r.ms<=cap).sort((a,b)=>b[metric]-a[metric]||a.ms-b.ms)[0];
+  section.querySelector('[data-cap-label]').textContent=val(cap,2)+' ms';
+  section.querySelector('[data-best]').innerHTML=best?`<span class="sub">Highest observed score within budget</span><br><a class="text" href="#scoreboard/${best.id}/${metric}/${state.reference}">${esc(best.name)} · ${pct(best[metric])} at ${val(best.ms,3)} ms →</a>`:'No measured method fits this budget.';
+ }
+ if(state.cap!=null)range.value=state.cap;
+ range.oninput=show;show()
+}
+function pairedBoard(g,metric){
+ const pairs=g.pairs.filter(p=>!p.exploratory&&(p.metric||'exact')===metric);
+ if(!pairs.length)return '';
+ const rows=Object.fromEntries(g.rows.map(r=>[r.id,r]));
+ const sdk=g.id==='sudoku';
+ return `<details class="panel boardpairs"><summary>Matched comparisons · ${pairs.length} tests with paired outcomes</summary>
+ <div class="pad"><p>This table lists the planned comparisons. Selecting a different baseline above also shows additional pairings inside the expanded method rows. Each row gives the first method minus the second. Gains count decisions only the first got right. Losses count the reverse. Confidence intervals use 20,000 paired resamples of ${sdk?'whole boards':'whole mazes with both runs kept together. For selective depth, we resample intact batches because the mazes compete for extra steps'}. These descriptive 95% intervals hold the trained weights fixed and do not adjust for multiple comparisons. A dash means no interval is estimated.</p></div>
+ <div class="scroll"><table><thead><tr><th>Method and baseline</th><th>Change (pp)</th><th>95% interval (pp)</th><th>Gains</th><th>Losses</th></tr></thead><tbody>
+ ${pairs.map(p=>`<tr><td>${esc(rows[p.a].name)} · ${pct(rows[p.a][metric])}<small class="rowrole">vs ${esc(rows[p.b].name)} · ${pct(rows[p.b][metric])}</small></td>
+ <td class="num">${signed(p.delta_pp??p.delta)}</td><td class="num">${p.low==null?'—':'['+signed(p.low)+', '+signed(p.high)+']'}</td>
+ <td class="num">${num(p.gains??p.wins)}</td><td class="num">${num(p.losses)}</td></tr>`).join('')}</tbody></table></div></details>`
+}
+function drawBoard(g){
+ const sdk=g.id==='sudoku',history=g.id==='history';
+ const state=ledgers[g.id]??={metric:'exact',order:'score',reference:g.reference,open:''};
+ const {order,metric,reference,open}=state;
+ const scores=g.rows[0].exact!=null;
+ const rival=g.rows.find(r=>r.id===reference);
+ const labels={exact:'Exact match',shortest:'Any shortest route',strict:'Grid-preserving shortest route'};
+ const orderBy={score:'Highest score',ms:'Fastest',total_steps:'Least work',depth:'Shortest depth'};
+ const rows=g.rows.slice().sort((a,b)=>order==='score'?(b[metric]??0)-(a[metric]??0)||(a.ms??0)-(b.ms??0):(a[order]??0)-(b[order]??0));
+ const section=document.getElementById('board-'+g.id);
+ const menus=(key,title,values)=>`<label>${title}<select data-choice="${key}">${options(values,state[key])}</select></label>`;
+ section.innerHTML=head(g.dataset+' · '+g.title,num(g.n)+' test puzzles · '+(history?'Archived measurements':'Fixed methods')+' · GH200 · batch '+g.batch,`<div class="flex"><span class="tag">${statusOf(g)}</span><button class="quiet" data-export="${g.id}">CSV ↓</button></div>`)+
+ `<div class="card boardcard"><div class="boardTop">
+ <p>${esc(g.intro)}</p>
+ ${g.id==='editor'&&scores?`<div class="callout editorResult"><strong>Does a second attempt help?</strong><p>After 8,000 updates, the editor using its own predictions and the one also seeing a peer both scored 92.000% exact. After 16,000 updates, the first scored 92.350% and the second 92.200%. Both found valid shortest routes on 98.000% of decisions.</p>
+ <p>The longer-trained private editor gained 13 exact decisions and lost 2 against the no-editor baseline. It added 0.493 ms per maze. The peer comparison remains uncertain (−0.150 pp, 95% interval [−0.400, +0.050]). <a href="#scoreboard/paired_16000/exact/private_16000" class="text">Inspect sharing at 16,000 updates →</a></p></div>`:''}
+ <p class="sub paperCrosslink">${sdk?external('https://huggingface.co/datasets/sapientinc/sudoku-extreme/tree/58942f96baeb572ca3127e2a9e9c70f330783d6b','Official test split')+' · '+external('https://huggingface.co/gaoxin492/TinyRecursiveModels-Sudoku-Extreme-mlp/tree/256f32fcbe7123e8bf8c449410773a5ad311dbc5','Reproduction weights'):external('https://huggingface.co/datasets/sapientinc/maze-30x30-hard-1k/tree/549754de3d67eebe57b6b22c7d226b9412d55b07','Official test split')+' · '+external('https://huggingface.co/wxingxu/ebr/blob/da0172a51409281079094bb5f6d19b5bdc1c44bb/maze-hard/maze.pth','EBR weights')} · ${href(g.protocol,'Protocol')}</p>
+ ${g.jobs.length?`<details class="runinfo"><summary>Isambard runs · ${g.jobs.map(j=>j.id).join(' · ')} · checked ${D.official.checked} UTC</summary>${g.jobs.map(j=>`<p>Job ${j.id} · ${esc(j.state)} · elapsed ${j.elapsed} · time limit ${j.limit}</p>`).join('')}</details>`:''}
+ <div class="filter">
+ ${!sdk&&!history?menus('metric','Score by',Object.entries(labels)):''}
+ ${menus('order','Order by',Object.entries(orderBy))}${menus('reference','Baseline',g.rows.map(r=>[r.id,r.name]))}
+ </div>
+ ${scores?speedChoice(g,metric):''}<p class="sub">${scores?`<strong>Best observed ${labels[metric].toLowerCase()} · ${pct(Math.max(...rows.map(r=>r[metric])))}</strong>. Each change is the method’s score minus the baseline, ${esc(rival.name)} (${pct(rival[metric])}). Differences are in percentage points. Rankings are descriptive.`:'The table shows the fixed inference schedule. Dashes remain until every run in this group has passed verification.'} Select a method for details.</p></div>
+ <div class="scroll"><table class="scoreTable" aria-label="${esc(g.title)}"><thead><tr><th>Method</th><th>${labels[metric]}</th><th>Change (pp)</th><th>Depth</th><th>Total steps</th><th>ms / puzzle</th></tr></thead>
+ <tbody>${rows.map(r=>`<tr class="pick ${r.id===open?'picked':''}" data-official="${r.id}"><td><button class="method" aria-expanded="${r.id===open}"><span>${r.id===open?'−':'+'}</span><span>${esc(r.name)}<small class="rowrole">${r.id===reference?'Baseline · ':''}${sdk?(r.uses_symmetry?'Uses Sudoku symmetries':'Original orientation'):g.id==='editor'?(r.id==='width8'?'Originals only':'Four edited drafts'):history?'Original 1,000 training mazes':r.training.includes('additional')||r.training.includes('extra')?'Extra training data':'Public weights only'}</small></span></button></td>
+ <td class="num ${scores&&r[metric]===Math.max(...rows.map(x=>x[metric]))?'best':''}">${pct(r[metric])}</td><td class="num">${!scores?'—':r.id===reference?'Ref.':signed(r[metric]-rival[metric])}</td><td class="num">${work(r.depth)}</td><td class="num">${work(r.total_steps)}${r.extended?' avg':''}</td><td class="num">${val(r.ms,3)}</td></tr>
+ ${r.id===open?`<tr class="more"><td colspan="6">${officialRowDetails(g,r,metric,rival)}</td></tr>`:''}`).join('')}</tbody></table></div>
+ <div class="tabfoot">${sdk?'A TRM step is one round of 21 shared network calls. The table counts rounds. We sum time over all three shards and divide by 422,786 boards.':history?'The two branching models also execute 80 learned merges. These are timed and listed separately from solver steps.':'Each step is one EBR descent update. Two separate runs give 2,000 decisions on the same 1,000 mazes. Timing includes the partially filled final batch.'} ${g.id==='editor'?'The four editing rounds per draft add work beyond the solver steps and are included in measured time.':''}</div></div><div class="officialPlot"></div>${pairedBoard(g,metric)}`;
+ if(scores)timingChart({id:g.id,metric,rows:g.rows,primary:[g.rows.reduce((x,y)=>x[metric]>=y[metric]?x:y).id]},section.querySelector('.officialPlot'),true);
+ pickSpeed(section,g,metric);
+ section.querySelectorAll('select').forEach(el=>el.onchange=()=>{state[el.dataset.choice]=el.value;drawBoard(g);section.querySelector('[data-choice="'+el.dataset.choice+'"]').focus({preventScroll:true})});
+ section.querySelectorAll('[data-official]').forEach(el=>el.onclick=()=>{
+  const id=el.dataset.official;state.open=state.open===id?'':id;drawBoard(g);
+  section.querySelector('[data-official="'+id+'"] button').focus({preventScroll:true})
+ });
+ section.querySelector('[data-export]').onclick=()=>csv('official-'+g.id,rows.map(r=>({dataset:g.dataset,n_puzzles:g.n,group:g.id,batch:g.batch,status:statusOf(g),metric,reference,delta_pp:scores?r[metric]-rival[metric]:null,...r})))
+}
+function scoreboard(id){
+ const [, ,metric,reference]=location.hash.slice(1).split('/');
+ const all=D.official.groups.slice().sort((a,b)=>Number(b.rows[0].exact!=null)-Number(a.rows[0].exact!=null));
+ content.innerHTML=intro('Official test sets   /   '+D.official.checked+' UTC','Benchmark scoreboard','Our runs on the full public Maze-Hard and Sudoku-Extreme test files. Each method returns one grid per puzzle. Scores default to exact agreement with every cell in the stored answer.',`<a class="quiet" href="#papers">Published baselines →</a>`)+
+ `<div class="scope"><div><strong>What can we compare?</strong> Rank methods within a table. Prior studies examined all 1,000 Maze-Hard mazes and a subset of Sudoku-Extreme. We fixed the new methods before scoring. These results describe performance on the public benchmarks. They cannot establish generalization to untouched puzzles.</div></div>
+ ${benchmarkHighlights()}<div class="dual"><div class="callout"><h4>Depth and total steps</h4><p>Depth counts the longest chain of dependent solver updates. Total steps add up all attempts and branches, counting a shared prefix once. Five independent runs of 336 steps have depth 336 and cost 1,680 steps. EBR and TRM use different units.</p></div>
+ <div class="callout"><h4>Execution time</h4><p>We synchronize a GH200 before and after each method and divide elapsed time by the number of puzzles. This measures batched throughput, including selection. The implementation executes Sudoku branches sequentially, so a shorter dependency chain can take as long as a deeper one. Loading, warm-up and grading are excluded. Lower milliseconds per puzzle is faster.</p></div></div>
+ <p class="sub wide">The scoreboard is an offline snapshot. For the new Maze runs, switch the scoring rule to count any shortest route, or require the rest of the input grid to stay unchanged as well. Only full test sets receive a score. <a class="text" href="#papers">Compare the authors’ protocols →</a></p>
+ <div class="sectionnav">${all.map(g=>`<button data-jump="board-${g.id}">${esc(g.title)} ↓</button>`).join('')}</div>
+ ${all.map(g=>`<section class="bench" id="board-${g.id}"></section>`).join('')}`;
+ for(const g of all){
+  drawBoard(g);
+  if(g.rows.some(r=>r.id===id)){
+   const state=ledgers[g.id];
+   state.metric=['exact','strict','shortest'].includes(metric)&&g.rows[0][metric]!=null?metric:'exact';
+   state.reference=g.rows.some(r=>r.id===reference)?reference:g.reference;
+   state.open=id;drawBoard(g);
+   document.querySelector('[data-official="'+id+'"]').scrollIntoView({block:'start'})
+  }
+ }
+}
+
 function render(){
  modal.close();chartResize?.disconnect();
  const [route,id,section,ref]=location.hash.slice(1).split('/');
- const routes={main:home,log,study,reference,plan,jobs};
+ const routes={main:home,log,study,reference,plan,jobs,papers,scoreboard};
  const page=Object.hasOwn(routes,route)?route:'main',tab=page==='study'?'log':page;
  $$('nav a').forEach(n=>{const active=n.hash==='#'+tab;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
  window.scrollTo(0,0);routes[page](id);
  if(page==='study'&&S[id]&&section){
   const node=section==='row'?$$('[data-row]').find(n=>n.dataset.row===ref):section==='pair'?$$('[data-contrast]').find(n=>n.dataset.contrast===ref):null;
   if(node){node.querySelector('button').click();node.scrollIntoView({block:'start'})}
-  else if(['eval','design','training','comparisons','evidence'].includes(section))document.getElementById(section)?.scrollIntoView()
+  else if(['eval','design','training','curves','comparisons','evidence'].includes(section))document.getElementById(section)?.scrollIntoView()
  }
  document.title=($('h1')?.textContent||'Results')+' · Parallel Hypotheses';
  content.focus({preventScroll:true})
@@ -350,7 +619,7 @@ document.addEventListener('click',e=>{
  if(d.jump)document.getElementById(d.jump)?.scrollIntoView();
  if(d.pick){
   focus=d.pick;updateFocus();
-  if(innerWidth<=850)$('#focus').scrollIntoView({block:'nearest'})
+  if(innerWidth<=850)$('#focus').scrollIntoView({block:'start'});else if($('#focus').getBoundingClientRect().top<0)$('#focus').scrollIntoView({block:'start'})
  }
  if(d.home){homeTab=d.home;home();$('[data-home="'+d.home+'"]').focus({preventScroll:true})}
  if(d.reset==='log'){Object.keys(filter).forEach(k=>filter[k]='');log()}
@@ -408,20 +677,20 @@ function highlights(){
  const s=S.baseline,t=S.budget;
  const rows=['released_terminal','continued_terminal','continued_archive','continued_mode','continued_full'];
  const r=named(t,'private_16000'),ctrl=named(t,'width8'),pair=t.comparisons.find(c=>c.a===r.id&&c.b===ctrl.id);
- const comparison=`<div class="card pad"><div class="kicker">Maze · Secondary comparison</div><h3 class="gap">What does the editor add?</h3>
- <p>After eight ordinary attempts, four workers each revise one answer using their own earlier predictions. All eight originals remain eligible.</p>
+ const comparison=`<div class="card pad"><div class="kicker">Maze · EBR · Secondary comparison</div><h3 class="gap">What does the editor add?</h3>
+ <p>On 16,384 new mazes, the same fixed EBR makes eight 42-step attempts. In the baseline a trained reader picks one. In the second system, a separate editor adds four revised candidates using each attempt’s own earlier predictions. The same reader can choose any of the twelve.</p>
  <div class="mini"><div><b>${pct(ctrl.strict)}</b><span>Eight originals</span></div><b>→</b><div><b>${pct(r.strict)}</b><span>With revision</span></div></div>
  <p class="sub">${num(pair.wins)} gains, ${num(pair.losses)} losses · ${signed(pair.delta)} pp<br>${ci(pair)}</p>
- <p class="gap">The private and paired editors tied. The extra drafts helped. We still need evidence that exchanging histories adds value.</p>
+ <p class="gap">We trained each editor from scratch for 16,000 updates with EBR frozen. The version that saw a second attempt tied the one shown here. The main table asks a different question about doubling editor training from 8,000 to 16,000 updates.</p>
  <a href="#study/budget/pair/${t.comparisons.indexOf(pair)}" class="text">Inspect the matched comparison →</a></div>`;
  return head('Two results to keep in view','These experiments use different mazes. Interpret each result against its own controls.')+
- `<div class="dual"><section class="card pad"><div class="kicker">Maze · Retrospective comparison</div><h3 class="gap">Where does 98.625% come from?</h3>
- <p>That is our full-depth system. Here are five ways to solve the same 8,192 mazes with eight attempts of 168 steps each.</p>
+ `<div class="dual"><section class="card pad"><div class="kicker">Maze · EBR · Retrospective comparison</div><h3 class="gap">Where does 98.625% come from?</h3>
+ <p>This is our system’s valid shortest-route rate on 8,192 generated mazes. EBR makes eight attempts of 168 steps. The public solver trained for 50,000 updates. We trained two copies for 12,000 more each on new mazes. A separate reader learned for 9,600 updates to choose a grid.</p>
  <div class="gap">${rows.map((key,i)=>{
   const v=named(s,key),description=['Released EBR · final answers','Continued EBR · final answers','Continued · energy on 24 grids','Continued · most frequent grid','Continued · our trained reader'][i];
   return `<a class="stepRow" href="#study/baseline/row/${key}"><span>${description}</span><b>${pct(v.strict)}</b><span class="text">›</span></a>`
  }).join('')}</div>
- <p class="sub">The last three methods choose from identical grids. The original full-depth run averaged 171.64 ms per maze. The replay measured ${val(named(s,'continued_full').ms,2)} ms.</p></section>${comparison}</div>`
+ <p class="sub">The first two select the final grid with lowest energy, the solver’s own score. The last three choose among the same 24 grids saved at steps 42, 84 and 168. The original full-depth run averaged 171.64 ms per maze. The replay measured ${val(named(s,'continued_full').ms,2)} ms.</p></section>${comparison}</div>`
 }
 function failureBreakdown(s){
  const rows=s.rows.filter(r=>Number.isFinite(r.available)&&r.total&&r.count!=null);
@@ -441,7 +710,8 @@ function failureBreakdown(s){
 }
 
 
-function timingChart(s){
+function timingChart(s,mount=$('#timing'),official=false){
+ const ID=official?'time-'+s.id:'timeread';
  const rows=s.rows.filter(r=>Number.isFinite(r.ms)&&Number.isFinite(r[s.metric]));
  if(rows.length<2)return;
  const x=rows.map(r=>r.ms),y=rows.map(r=>r[s.metric]);
@@ -449,7 +719,7 @@ function timingChart(s){
  const pos=(v,min,max)=>5+90*(v-min)/(max-min||1);
  const point=(r,i)=>`<button class="point" data-point="${i}" style="left:${pos(x[i],x0,x1)}%;bottom:${pos(y[i],y0,y1)}%" title="${esc(r.name)} · ${val(r.ms,2)} ms · ${pct(r[s.metric])}" aria-label="${esc(r.name)}">${i+1}</button>`;
  const ref=rows.findIndex(r=>r.id===s.primary[0]);
- $('#timing').innerHTML=`<details class="panel"><summary>How does solve rate change with runtime?</summary><div class="pad"><p>Higher points solve more puzzles. Points toward the left are faster. Select a method from the chart or its key.</p>
+ mount.innerHTML=`<details class="panel"><summary>Accuracy and runtime · ${measures[s.metric]}</summary><div class="pad"><p>Higher points solve more puzzles. Points toward the left are faster. Select a method from the chart or its key.</p>
  <div class="trade"><div>
  <div class="sub">${measures[s.metric]} ↑</div>
  <div class="plane">${[0,.25,.5,.75,1].map(f=>`<span class="gridline" style="bottom:${5+90*f}%"><span>${val(y0+(y1-y0)*f,2)}%</span></span>`).join('')}
@@ -457,12 +727,13 @@ function timingChart(s){
  ${rows.map(point).join('')}</div>
  <div class="sub right">Milliseconds per puzzle →</div></div>
  <div class="key">${rows.map((r,i)=>`<button data-point="${i}"><b>${i+1}</b> ${esc(r.name)}</button>`).join('')}</div></div>
- <div class="readout" id="timeread" aria-live="polite"></div><p class="sub gap">Only methods with comparable end-to-end measurements appear here. The axes zoom in on observed values. Some points overlap. Small timing differences may reflect run-to-run variation.</p></div></details>`;
+ <div class="readout" id="${ID}" aria-live="polite"></div><p class="sub gap">Only methods with comparable end-to-end measurements appear here. The axes zoom in on observed values. Some points overlap. Small timing differences may reflect run-to-run variation.</p></div></details>`;
  const pick=i=>{
   const r=rows[i];
-  $$('[data-point]').forEach(n=>{const on=+n.dataset.point===i;n.classList.toggle('chosen',on);n.setAttribute('aria-pressed',String(on))});
-  $('#timeread').innerHTML=`<b>${esc(r.name)}</b> <span>${pct(r[s.metric])} · ${val(r.ms,3)} ms per puzzle</span><a class="text" href="#study/${s.id}/row/${r.id}">Inspect method ↑</a>`
+  mount.querySelectorAll('[data-point]').forEach(n=>{const on=+n.dataset.point===i;n.classList.toggle('chosen',on);n.setAttribute('aria-pressed',String(on))});
+  const link=official?'#scoreboard/'+r.id+'/'+s.metric+'/'+ledgers[s.id].reference:'#study/'+s.id+'/row/'+r.id;
+  document.getElementById(ID).innerHTML=`<b>${esc(r.name)}</b> <span>${pct(r[s.metric])} · ${val(r.ms,3)} ms per puzzle</span><a class="text" href="${link}">Inspect method ↑</a>`
  };
- $$('[data-point]').forEach(n=>n.onclick=()=>pick(+n.dataset.point));pick(Math.max(ref,0))
+ mount.querySelectorAll('[data-point]').forEach(n=>n.onclick=()=>pick(+n.dataset.point));pick(Math.max(ref,0))
 }
 render();
