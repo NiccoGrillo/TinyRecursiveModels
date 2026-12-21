@@ -57,9 +57,9 @@ def test_packages(tmp_path, mode, tag):
 def test_native_replay_package(tmp_path):
     from experiments.native_comparison.stage import stage as stage_replay
 
-    dest = tmp_path / "native1"
+    dest = tmp_path / "native2"
     stage_replay(dest)
-    assert (dest / "hashes.txt").read_bytes() == (HERE / "packages/native1.txt").read_bytes()
+    assert (dest / "hashes.txt").read_bytes() == (HERE / "packages/native2.txt").read_bytes()
     for path in ("native.slurm", "queue_native.sh"):
         subprocess.run(["bash", "-n", str(dest / path)], check=True)
 

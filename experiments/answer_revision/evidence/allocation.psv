@@ -1,3 +1,5 @@
 JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
 9719603|ph-revise1-audit-17-9702898|COMPLETED|0:0|41|30|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T00:08:15|2026-12-21T00:08:56
 9719632|ph-revise1-audit-53-9702899|COMPLETED|0:0|31|30|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T00:09:12|2026-12-21T00:09:43
+9722100|ph-revise1-train-17-9702898-9719603-paired|COMPLETED|0:0|232|30|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T00:51:52|2026-12-21T00:55:44
+9722645|ph-revise1-train-17-9702898-9719603-private|PENDING|0:0|0|30||Unknown|Unknown

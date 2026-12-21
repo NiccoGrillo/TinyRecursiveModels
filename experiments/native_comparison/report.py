@@ -6,6 +6,7 @@ from the full-depth counterfactual.
 """
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from ..prefix_memory.metrics import paired
 HERE = Path(__file__).resolve().parent
 EVIDENCE = HERE/"evidence"
 PREVIOUS = "9707276"
+NATIVE2_SHA = "c7f20d307d8e17316722fe884688c4ac67c277f9061cdac579d53bbedc4697ee"
 REFERENCE_SHA = {
     17: "13abb734288b300ed4c744234849c08e878b370c43e54ac5ec049980d224e620",
     53: "9e025941a8401bef3e36c1c97eefb92d6b002e56d64362d9ace5b02a1022d762",
@@ -293,7 +295,6 @@ def ledger(folder):
 
 
 def raw_sha(a):
-    import hashlib
     return hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
 
 
@@ -309,7 +310,163 @@ def verify_match(proof, seed, a, historical, prior):
 
 def source_digests():
     from .stage import sources
-    return {name: sha(path) for name, path in sources().items()}
+    staged = sources()
+    require({"confidence.py", "CONFIDENCE.md", "native.py", "native.slurm", "README.md"} <= set(staged),
+            "missing native2 source or protocol")
+    mapping = {name: sha(path) for name, path in staged.items()}
+    manifest = "".join(f"{digest}  {name}\n" for name, digest in sorted(mapping.items()))
+    require(hashlib.sha256(manifest.encode()).hexdigest() == NATIVE2_SHA, "native2 source manifest changed")
+    return mapping
+
+
+# Supplement only. The original methods and their score/choice arrays stay
+# untouched, including the 42-step reader evaluated in its own call.
+CONTROLS = ("mean", "logmean", "weakest", "entropy", "mode", "medoid", "consensus")
+WINDOWS = ("early", "middle", "terminal", "archive")
+ENERGY_FOR = ("energy42", "energy84", "terminal", "archive")
+
+
+def decoder_pick(scores):
+    """Max score, then max mean confidence, then earliest local index."""
+    top = scores == scores.max(2, keepdims=True)
+    return np.where(top, scores[:, :1], -np.inf).argmax(2)
+
+
+def confidence_window(records, window):
+    return records["pooled" if window == "archive" else "ranks"][:, :, POOLS[window]]
+
+
+def validate_confidence(records, a):
+    """Audit the secondary decisions separately from the pre-existing methods."""
+    n = len(a["first"])
+    require(set(records) == {"ranks", "pooled", "choice"}, "missing confidence arrays")
+    for field in ("ranks", "pooled"):
+        z = records[field]
+        require(z.shape == (n, len(CONTROLS), 24) and z.dtype == np.float64 and np.isfinite(z).all(),
+                "invalid confidence summaries "+field)
+    winners = records["choice"]
+    require(winners.shape == (n, len(WINDOWS), len(CONTROLS)) and winners.dtype == np.uint8
+            and np.array_equal(records["ranks"][:, :4].view(np.uint64),
+                               records["pooled"][:, :4].view(np.uint64)),
+            "local decoder statistics changed under pooling")
+    tol = 1.e-9
+    for j, name in enumerate(WINDOWS):
+        sl = POOLS[name]
+        ids = a["first"][:, sl]
+        length = ids.shape[1]
+        q = confidence_window(records, name)
+        mu, logmean, weakest, entropy, mode, medoid, consensus = q.transpose(1, 0, 2)
+        require((weakest >= 1/6-tol).all() and (mu <= 1.+tol).all() and (weakest <= mu+tol).all()
+                and (logmean >= -np.log(6)-tol).all() and (logmean <= tol).all()
+                and (weakest <= np.exp(logmean)+tol).all() and (np.exp(logmean) <= mu+tol).all()
+                and (entropy >= -np.log(6)-tol).all() and (entropy <= logmean+tol).all(),
+                "impossible probability or entropy")
+        require((consensus >= -np.log(6*length)-tol).all() and (consensus <= tol).all(),
+                "invalid mixture log probability")
+        same = ids[:, :, None] == ids[:, None, :]
+        require(np.array_equal(mode, same.sum(2)), "grid frequency differs from duplicate groups")
+        # Each nonidentical pair contributes 1..900 to each endpoint, counting
+        # each unordered pair twice. Equal grids also share the same mixture.
+        require(np.equal(medoid, np.rint(medoid)).all()
+                and (-medoid >= length-mode).all() and (-medoid <= 900*(length-mode)).all()
+                and (medoid.sum(1) % 2 == 0).all(), "impossible medoid distances")
+        first_local = same.argmax(2)
+        require(np.array_equal(medoid, np.take_along_axis(medoid, first_local, 1))
+                and np.allclose(consensus, np.take_along_axis(consensus, first_local, 1),
+                                atol=tol, rtol=0.), "duplicates have conflicting fixed scores")
+        require(np.array_equal(decoder_pick(q)+sl.start, winners[:, j]),
+                "wrong confidence winner or tie break "+name)
+    require((records["pooled"][:, 5] <= records["ranks"][:, 5]).all(),
+            "Hamming distance decreased after adding candidates")
+
+
+def confidence_indices(a, records, name):
+    """Local identity comparisons must never drop an off-clock first copy."""
+    i, sl = WINDOWS.index(name), POOLS[name]
+    if name in ("early", "archive"):
+        learn = a["choice"][:, 0 if name == "early" else 1]
+    else:
+        # The reader is pointwise. Clock tags and candidate scores come from
+        # the sealed 24-wide call. Restrict its representative mask afresh.
+        learn = choice(a["full_score"][:, :, sl].transpose(0, 2, 1), a["first"][:, sl],
+                       a["e"][:, sl])+sl.start
+    fixed = {m: records["choice"][:, i, j:j+1] for j, m in enumerate(CONTROLS)}
+    j = NATIVE.index(ENERGY_FOR[i])
+    return dict(energy=a["native"][:, j:j+1], reader=learn, **fixed)
+
+
+def confidence_ties(a, records, name):
+    """Count ambiguities between distinct grids, excluding duplicate-only ties."""
+    scores = confidence_window(records, name)
+    tied = scores == scores.max(2, keepdims=True)
+    sl = POOLS[name]
+    ids = a["first"][:, sl]
+    earliest = np.take_along_axis(ids, tied.argmax(2), 1)
+    final = np.take_along_axis(a["first"], records["choice"][:, WINDOWS.index(name)], 1)
+    undecided = (tied & (ids[:, None] != earliest[..., None])).any(2)
+    return dict(top_score_tied=(tied.sum(2) > 1).sum(0), different_grids_tied=undecided.sum(0),
+                mean_tiebreak_changed_grid=(earliest != final).sum(0))
+
+
+def mixed_rates(mixed, hit):
+    """Report only panels where selection can affect this specific metric."""
+    use = np.broadcast_to(mixed, hit.shape)
+    actual = (hit & use).sum()
+    return dict(decisions=int(use.sum()), successes=int(actual),
+                pct=float(100*actual/use.sum()) if use.any() else None,
+                by_stream=(hit & use).sum(1).tolist())
+
+
+def confidence_summary(panels, records):
+    result = {}
+    for family_name in FAMILIES:
+        result[family_name] = {}
+        for name in WINDOWS:
+            indices, ties = [], []
+            for s in SEEDS:
+                a, z = panels[family_name][s], records[family_name][s]
+                indices.append(confidence_indices(a, z, name))
+                ties.append(confidence_ties(a, z, name))
+            row = {"ties": {k: np.stack([t[k] for t in ties]).tolist() for k in ties[0]}}
+            for key in METRICS:
+                y = np.stack([panels[family_name][s][key] for s in SEEDS])
+                eligible = y[:, :, POOLS[name]]
+                possible = eligible.any(2, keepdims=True)
+                mixed = possible & ~eligible.all(2, keepdims=True)
+                def choose(m):
+                    return np.take_along_axis(y, np.stack([a[m] for a in indices]), axis=2)
+                hit = {m: choose(m) for m in indices[0]}
+                require(all(not (v & ~possible).any() for v in hit.values()), "off-clock selection")
+                row[key] = dict(available=summary(possible),
+                                rates={m: summary(v) for m, v in hit.items()},
+                                mixed_panels=int(mixed.sum()), mixed_by_stream=mixed.sum((1, 2)).tolist(),
+                                mixed_rates={m: mixed_rates(mixed, v) for m, v in hit.items()},
+                                missed_available={m: int((possible & ~v).sum()) for m, v in hit.items()},
+                                reader_minus={m: contrast(hit["reader"], hit[m]) for m in ("energy", *CONTROLS)},
+                                fixed_minus_energy={m: contrast(hit[m], hit["energy"]) for m in CONTROLS})
+            result[family_name][name] = row
+    return dict(**result, controls=CONTROLS, windows=WINDOWS, notes=[
+        "Secondary analyses use the same intact panels. No confidence result changes a primary choice or test.",
+        "The probability summaries and mixture use initially blank cells. Mode and medoid use complete grids.",
+        "The largest raw score wins, then highest mean confidence, then earliest eligible candidate.",
+        "At steps 84 and 168 the individual reader is restricted retrospectively to that clock, with local deduplication.",
+        "The early and archive readers are the original separately executed policies. No supplementary latency claim is made.",
+        "Mixed panels contain both a successful and a failed candidate for the stated metric. Reader rates count four deployments.",
+        "Tie counts have rows by stream and columns by control. Different-grid ties exclude repeated copies alone.",
+        "Reader-minus-control effects use the same eligible candidates and 512-batch resampling as the main analysis."
+    ])
+
+
+def load_confidence(path, main, a):
+    meta = read(path/"confidence.json")
+    require(all(meta[k] == main[k] for k in ("job", "seed", "root", "clocks", "table", "grids_sha",
+                                             "selections_sha", "code", "n", "batch"))
+            and meta["controls"] == list(CONTROLS), "confidence provenance differs from main")
+    require(meta["confidence_sha"] == sha(path/"confidence.npz"), "changed confidence records")
+    with np.load(path/"confidence.npz", allow_pickle=False) as rec:
+        records = dict(rec)
+    validate_confidence(records, a)
+    return records, meta["confidence_sha"]
 
 
 def load(folder, record, family_name, seed, source, historical, prior):
@@ -332,6 +489,7 @@ def load(folder, record, family_name, seed, source, historical, prior):
     audit = read(path/"audit.json")
     require(obj["audit"] == audit and audit["seed"] == value.ROOTS[seed]+100000
             and audit["native"] is True and audit["terminal"] is True
+            and audit["observer"] is True and audit["stablemax"] is True
             and audit["standalone"] == list(TIMED) and audit["full_choices"] == 4, "failed preflight")
     require(obj["timing"] == read(path/"timing.json") and 0 < obj["seconds"] <= record["seconds"]+2
             and obj["peak_bytes"] > 0, "execution timing")
@@ -357,7 +515,8 @@ def load(folder, record, family_name, seed, source, historical, prior):
                 seconds=obj["seconds"], peak_bytes=obj["peak_bytes"], parity=obj["parity"],
                 selections_sha=obj["selections_sha"], groups_sha=obj["groups_sha"],
                 timing=timing(obj["timing"]))
-    return data, info
+    controls, info["confidence_sha"] = load_confidence(path, obj, data)
+    return data, info, controls
 
 
 def report(folder=EVIDENCE):
@@ -368,19 +527,30 @@ def report(folder=EVIDENCE):
     keys = [str(s) for s in SEEDS]+[f"released{s}" for s in SEEDS]
     require(read(root/"seals.json") == {k: sha(root/k/"sealed.json") for k in keys},
             "four-way pre-scoring seal mismatch")
-    panels, jobs = {}, {}
+    require(read(root/"confidence_seals.json") == {k: sha(root/k/"confidence.json") for k in keys},
+            "four-way confidence seal mismatch")
+    panels, jobs, controls = {}, {}, {}
     for f in FAMILIES:
-        panels[f], jobs[f] = {}, {}
+        panels[f], jobs[f], controls[f] = {}, {}, {}
         for seed in SEEDS:
-            panels[f][seed], jobs[f][str(seed)] = load(folder, record, f, seed, source,
-                                                        previous[seed], meta[seed])
+            panels[f][seed], jobs[f][str(seed)], controls[f][seed] = load(
+                folder, record, f, seed, source, previous[seed], meta[seed])
     require(sum(job["seconds"] for group in jobs.values() for job in group.values()) <= record["seconds"]+2,
             "collection duration exceeds allocation")
     metrics = {k: compare(panels, previous, k) for k in METRICS}
+    supplement = confidence_summary(panels, controls)
+    for f in FAMILIES:
+        for key in METRICS:
+            for m, k in (("early", "short-energy42"), ("archive", "full-archive")):
+                require(supplement[f][m][key]["reader_minus"]["energy"] == metrics[key][f]["contrasts"][k],
+                        "supplement changed a main comparison")
     old_timing = {str(s): {m: value.timing(meta[s]["timing"])[m] for m in ("short", "full", "gain", "risk")}
                   for s in SEEDS}
-    return dict(metrics=metrics, clocks=clocks(panels), deployments=jobs, accounting=record,
+    return dict(metrics=metrics, confidence=supplement,
+                clocks=clocks(panels), deployments=jobs, accounting=record,
                 layouts=N, batch=BATCH, batches=N//BATCH, test_sha=TEST, prior_job=PREVIOUS,
+                code=source, manifest_sha=NATIVE2_SHA, main_seal_sha=sha(root/"seals.json"),
+                confidence_seal_sha=sha(root/"confidence_seals.json"),
                 streams=[value.ROOTS[s] for s in SEEDS], readers=READER_SEEDS, descents=WORK,
                 historical_timing=old_timing, notes=[
                     "Descriptive replay on previously scored generated Maze layouts. It is not a new held-out or official benchmark.",

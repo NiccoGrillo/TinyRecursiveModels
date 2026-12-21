@@ -11,6 +11,12 @@ It adds no training, tuning, outcome-based choices or new test examples.
 The results describe a generated Maze distribution and these frozen models.
 They do not estimate public benchmark performance.
 
+**Before launch, native2 adds a separate [confidence comparison](CONFIDENCE.md).**
+It records seven inexpensive selectors on the same grids. The primary
+comparisons, solver draws, reader decisions, timing blocks and analysis
+above and below remain fixed. All auxiliary decisions receive separate
+receipts before any grades are opened.
+
 ## What changes in each comparison
 
 Run the [same 8,192 layouts](../marginal_value/evidence/fresh.json), in the
@@ -96,6 +102,7 @@ including wrong guesses. The old run did not archive every unused grid.
 A mismatch invalidates the historical bridge.
 
 - [native.py](native.py) runs the frozen solver, records choices, seals and grades.
+- [confidence.py](confidence.py) reads logits already produced by the decoder.
 - [stage.py](stage.py) copies the original frozen dependencies and prelock into a new flat directory.
 - [report.py](report.py) audits the returned records independently on CPU.
 - In selections.npz, e has shape (8192,24). early_score and full_score
@@ -118,22 +125,23 @@ private.npz, groups.npz and selections.npz, with their original hashes.
 The training bank and fitted allocator are unnecessary.
 
 From the checkout run the tests and stage into a new directory. Transfer
-the directory unchanged to ROOT/src/native1. Only a single foreground
+the directory unchanged to ROOT/src/native2. Only a single foreground
 issuer should request the allocation using the existing PH_SIF.
 
 ~~~bash
 OMP_NUM_THREADS=1 python -m pytest -q experiments/native_comparison
 python -m experiments.native_comparison.stage "$OUT"
 cd "$ROOT"
-bash src/native1/queue_native.sh native1 240
+bash src/native2/queue_native.sh native2 240
 ~~~
 
 For analysis, preserve src/requests.txt as jobs.txt, including failures.
 Save allocation.psv with the same header as the
 [accounting example](../replication/evidence/allocation.psv). Save
-jobs/JOB/seals.json and jobs/JOB/{17,53,released17,released53} with
+jobs/JOB/{seals.json,confidence_seals.json} and jobs/JOB/{17,53,released17,released53} with
 environment.json, audit.json, timing.json, sealed.json, score.json,
-selections.npz and groups.npz. Keep all raw grids, checkpoint files and
+selections.npz, groups.npz, confidence.json and confidence.npz.
+Keep all raw grids, checkpoint files and
 input tables private. Run the independent audit from the checkout.
 
 ~~~bash

@@ -1,17 +1,17 @@
 {
   "total": {
-    "job_count": 21,
-    "completed": 16,
+    "job_count": 23,
+    "completed": 18,
     "active": [
       "9703861",
       "9703863",
       "9707339",
       "9717038",
-      "9719749"
+      "9722645"
     ],
     "failed": [],
-    "elapsed_gpu_seconds": 77799,
-    "open_reservation_seconds": 67888,
+    "elapsed_gpu_seconds": 91448,
+    "open_reservation_seconds": 52628,
     "peak_running": 5
   },
   "groups": {
@@ -51,8 +51,8 @@
         "9707339"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 44056,
-      "open_reservation_seconds": 44712,
+      "elapsed_gpu_seconds": 52351,
+      "open_reservation_seconds": 36417,
       "peak_running": 3
     },
     "replication/evidence": {
@@ -71,28 +71,28 @@
         "9717038"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 2716,
-      "open_reservation_seconds": 17176,
+      "elapsed_gpu_seconds": 5481,
+      "open_reservation_seconds": 14411,
       "peak_running": 1
     },
     "family_transfer/evidence": {
       "job_count": 3,
-      "completed": 2,
-      "active": [
-        "9719749"
-      ],
+      "completed": 3,
+      "active": [],
       "failed": [],
-      "elapsed_gpu_seconds": 2456,
-      "open_reservation_seconds": 6000,
+      "elapsed_gpu_seconds": 4813,
+      "open_reservation_seconds": 0,
       "peak_running": 1
     },
     "answer_revision/evidence": {
-      "job_count": 2,
-      "completed": 2,
-      "active": [],
+      "job_count": 4,
+      "completed": 3,
+      "active": [
+        "9722645"
+      ],
       "failed": [],
-      "elapsed_gpu_seconds": 72,
-      "open_reservation_seconds": 0,
+      "elapsed_gpu_seconds": 304,
+      "open_reservation_seconds": 1800,
       "peak_running": 1
     }
   },

@@ -1,4 +1,4 @@
 JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
 9716956|ph-family-preflight|COMPLETED|0:0|71|35|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T23:24:45|2026-12-20T23:25:56
 9717122|ph-family-evaluate|COMPLETED|0:0|2385|100|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T23:27:51|2026-12-21T00:07:36
-9719749|ph-family-evaluate|RUNNING|0:0|0|100|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T00:10:00|Unknown
+9719749|ph-family-evaluate|COMPLETED|0:0|2357|100|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T00:10:00|2026-12-21T00:49:17

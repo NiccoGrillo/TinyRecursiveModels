@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 def sources():
     files = {"value.json": HERE.parent/"marginal_value"/"evidence"/"fresh.json"}
     for package, names in (
-        ("native_comparison", "native.py native.slurm queue_native.sh README.md"),
+        ("native_comparison", "native.py native.slurm queue_native.sh README.md confidence.py CONFIDENCE.md"),
         ("live_budget", "live.py adaptive.py"),
         ("answer_archive", "reader.py budget.py collect.py"),
         ("history_control", "history.py"),

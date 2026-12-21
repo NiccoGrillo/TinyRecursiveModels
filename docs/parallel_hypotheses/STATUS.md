@@ -1,5 +1,11 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · A reader trained on EBR can rank FPRM proposals
+
+The [test of solver transfer](../../experiments/family_transfer/OUTCOMES.md) passed for strict shortest routes, +2.390 points [2.072, 2.716] over consensus at 400 steps. None of the eight fixed rules matched the learned reader. Of 20,774 exact matches lost to the original view over four fits, 20,770 were replaced by other valid shortest routes. The reader selects an existing answer. These results do not tell us whether two failed attempts can help generate a new solution.
+
+The critic asked whether solver confidence could replace a reader even on EBR. Before the [baseline replay](../../experiments/native_comparison/README.md), we specified seven [additional fixed controls](../../experiments/native_comparison/CONFIDENCE.md) using the same attempts. The original energy comparisons and replay requirements stay unchanged.
+
 ## 21 December 2026 · Which maze deserves more time?
 
 At 00:10 UTC the [campaign ledger](../../experiments/replication/evidence/budget.json) records 16 completed jobs and five active. The first FPRM half finished in 39 minutes 45 seconds. Interpret both halves together. Both [revision preflights](../../experiments/answer_revision/evidence/training.json) passed. Their measured update costs imply 3–4 minutes per fit before initialization and diagnostics. Fit paired and private at each of seeds 17 and 53. Use the amended [scoring protocol](../../experiments/answer_revision/EVALUATION.md) to preserve all eight original histories and measure the effect of batching separately. The [matched baseline protocol](../../experiments/native_comparison/README.md) includes the released weights on both continued solvers' random streams.

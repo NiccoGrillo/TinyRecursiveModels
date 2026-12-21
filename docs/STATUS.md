@@ -1,5 +1,9 @@
 # Status
 
+## 21 December 2026 · A reader trained on EBR can rank FPRM proposals
+
+On [8,192 new generated mazes](../experiments/family_transfer/OUTCOMES.md), the frozen reader selected a shortest path in 99.838% of decisions. The strongest of eight fixed alternatives reached 97.449%. Each maze admits at least 48 shortest routes. Matching the single supplied reference fell to 24.673% from 86.475% for the original view. The [notebook](parallel_hypotheses/notebook.pdf) and [paper](../experiments/submission/paper.pdf) now distinguish these goals.
+
 ## 21 December 2026 · Which maze deserves more time?
 
 The [updated notebook](parallel_hypotheses/notebook.pdf) now distinguishes the original 96.12% final-energy baseline from our learned reader. On a different set, 98.625% at full depth also includes our reader. A [replay](../experiments/allocation_frontier/SLOTS.md) suggests predicting recovery may help most when only one maze in sixteen can continue. A second sample will test that separately from the five-slot result.

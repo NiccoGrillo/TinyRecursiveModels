@@ -53,12 +53,13 @@ mazes it solves 97.586\% from eight attempts at step 42. Choosing by lowest
 energy from those attempts at 42, 84 and 168 solves 96.786\%. The paired gain
 is 0.800 percentage points (95\% interval $[0.661,0.943]$) with $3.98\times$
 the batch throughput on one GH200. In a follow-up on the same grids, a
-reader retrained without energy misses four of 127,924 decisions with a
-correct option. The original readers also improve selection on the released
-EBR checkpoint. On 8,192 new mazes, using the winning score to decide
-which mazes receive more steps misses its accuracy target on the fine-tuned
-solvers. On another 8,192 mazes, learned allocation retains nearly all the
-benefit of full depth at $1.72\times$ throughput. Predicting improvement
+reader trained without energy misses four of 127,924 available solutions.
+Without further fitting, this reader ranks eight transformed views from a
+Fixed-Point Reasoning Model on 8,192 new mazes. It selects a valid shortest
+path on 99.838\% against 97.449\% for the best of eight fixed controls,
+but matches the single reference path only 24.673\% of the time.
+On other generated mazes, learned allocation retains nearly all the
+benefit of full EBR depth at $1.72\times$ throughput. Predicting improvement
 does not clearly outperform predicting error.
 On 16,384 independently generated Sudoku puzzles, branching on an uncertain
 cell beats a random cell by 0.116 points and equal-work serial reasoning by
@@ -374,7 +375,7 @@ All to 168 & 1,344 & 98.625 & 94.350 & 171.64 & 588 / 7\\
 \endgroup
 \par}
 \sidenote{\textbf{Table 5.} \current{marginal_value/evidence/report.json}{Live allocation}
-on 8,192 new layouts with both fine-tuned solvers and four readers.
+on 8,192 new layouts. Every policy uses a fine-tuned solver and a learned reader.
 Timing uses 24 synchronized development batches per solver on a GH200.
 Intervals use the batch bootstrap of study 2.}
 
@@ -392,6 +393,69 @@ recovery reduces squared error by 4.2\% versus constant rates. Yet the rules
 The 1,146 swaps yield six net successes. A
 \current{allocation_frontier/PLAN.md}{fresh comparison} against 16 and
 18 short starts remains open.
+
+\clearpage
+\kicker{Maze study 4 \enspace / \enspace Transfer without fitting on the target solver}
+\section{Can an EBR reader select FPRM solutions?}
+We \current{family_transfer/PLAN.md}{fixed} the four energy-free spatial readers of
+Table 2 after training only on EBR candidates. Each sees the original puzzle and
+a single decoded grid, with the early clock fixed. The reader receives
+neither FPRM logits nor hidden states. No task rule enters its score.
+At each horizon it selects one of eight intact proposals.
+
+\runin{Where the proposals come from}
+Run the \href{https://huggingface.co/fixed-point-reasoners/fprm}{released FPRM}
+from independent initial states on four rotations with and without reflection.
+Undo each transform, including on the logits. Each batch contains all eight
+views of sixteen mazes. No batch met the native stopping criterion before our
+400-step cap, so the two readings cost 800 and 3,200 recurrent updates per
+maze respectively. Each panel contains only its own horizon's proposals.
+
+{\centering\begingroup\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Strict success (\%)} & \multicolumn{2}{c}{At 400 steps}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Selection & 100 & 400 & Overlooked & Gain of reader [95\% interval]\\
+\midrule
+Available & 99.841 & 99.866 & --- & ---\\
+Mean confidence & 96.289 & 96.216 & 299 & 3.622 [3.220, 4.037]\\
+Mean log confidence & 96.277 & 96.216 & 299 & 3.622 [3.220, 4.037]\\
+Weakest confidence & 95.898 & 95.813 & 332 & 4.025 [3.607, 4.453]\\
+Q halt logit & 95.813 & 95.801 & 333 & 4.037 [3.607, 4.486]\\
+Smallest residual & 94.482 & 93.787 & 498 & 6.052 [5.554, 6.552]\\
+Most frequent grid & 97.144 & 97.070 & 229 & 2.768 [2.411, 3.131]\\
+Hamming medoid & 96.802 & 97.180 & 220 & 2.658 [2.325, 3.009]\\
+Probability consensus & 97.144 & 97.449 & 198 & 2.390 [2.072, 2.716]\\
+\midrule
+Learned counts & 94.043 & 95.349 & 370 & 4.489 [4.034, 4.956]\\
+Spatial without counts & 98.108 & 98.141 & 141.25 & 1.697 [1.483, 1.917]\\
+\textbf{Spatial with counts} & \textbf{99.817} & \textbf{99.838} & \textbf{2.25} & ---\\
+\bottomrule
+\end{tabular}
+\endgroup\par}
+\sidenote{\textbf{Table 6.} \current{family_transfer/OUTCOMES.md}{8,192 new generated mazes}.
+Overlooked solutions are means per deployment. Gains are percentage points.
+We resample 512 complete batches jointly over the four fits 20,000 times.
+Generation and overhead took 4,610 seconds on GH200s. All selectors together
+took 24 seconds across both readings. We did not time individual deployments.}
+
+\runin{Same candidates, different choices}
+The reader beats all eight fixed controls at 400 with positive lower bounds and
+positive differences for each fit. Eleven layouts have no correct answer.
+All four fits recover all 198 solutions missed by consensus, the strongest
+fixed control, but lose 4, 4, 0 and 1 other solutions. At 100 the reader already
+beats 400-step consensus by 2.368 points $[2.054,2.692]$ in a secondary comparison.
+
+\runin{A different answer can be correct}
+Every maze has at least 48 shortest routes. The untransformed view at 400
+solves 92.261\% and matches the supplied route on 86.475\%. The reader raises
+strict success but matches that route only 24.673\% of the time. The
+\current{family_transfer/evidence/report.json}{eight individual views}
+range from 7,509 to 7,558 valid shortest paths and from 0 to 7,084 exact matches.
+The reader transfers across solvers on one distribution. This result cannot
+establish an improvement on FPRM's exact-match benchmark or a benefit of
+communication during generation.
 
 \clearpage
 \kicker{Sudoku study 1 \enspace / \enspace Transfer of the selection approach with a new fit}
@@ -435,7 +499,7 @@ Correct board available & 26 & 29,526 & 90.106 & ---\\
 \bottomrule
 \end{tabular}
 \end{center}
-\sidenote{\textbf{Table 6.} \current{grid_reader/evidence/report.json}{Whole-board results}
+\sidenote{\textbf{Table 7.} \current{grid_reader/evidence/report.json}{Whole-board results}
 on 32,768 puzzles. Times average 12 synchronized calls on the same batch of 64
 development puzzles on one GH200. Children run sequentially. Branch timing
 includes the seed 17 spatial reader. Other selectors were not timed separately.}
@@ -501,7 +565,7 @@ Hybrid & 26 & 16,338 & 99.719 & 99.927 & 99.512 & 8.572\\
 \end{tabular}
 \endgroup
 \end{center}
-\sidenote{\textbf{Table 7.} \current{branch_controls/evidence/report.json}{Whole-board accuracy (\%)}
+\sidenote{\textbf{Table 8.} \current{branch_controls/evidence/report.json}{Whole-board accuracy (\%)}
 and time per puzzle on one GH200. Average 12 synchronized development batches
 of 64, timing one random trial. Branches run sequentially. Intervals use
 20,000 paired resamples within groups, keeping repeats together.}
@@ -540,8 +604,8 @@ matching one annotated route from finding any shortest route~\cite{ebr}.
 Probabilistic Tiny Recursive Model (PTRM)~\cite{ptrm} directly reports a Maze-Hard
 gap at 100 attempts, with 95.63\% pass@100, 85.17\% using the best Q score and
 86.73\% by mode. We measure how much solver work a learned selector can save.
-The original reader transferred within one family. Retraining without energy
-removes a barrier to testing other solvers. Counts alone work poorly.
+The same learned rule without energy transfers to another solver family.
+Counts alone work poorly. The transfer used additional correctness labels on EBR.
 Spatial models can still count implicitly. Their greater capacity also
 prevents attributing the full gain to geometry.
 
@@ -563,16 +627,15 @@ In \record{history_control/history.py}{study 1}, linking other attempts' histori
 at full depth gains $0.041$ points $[0.027,0.056]$ over own history plus votes,
 but fails the seed test. Against the individual reader it wins 17 and loses 16.
 
-\runin{Prospective tests}
-A \current{family_transfer/PLAN.md}{transfer test} ranks eight
-\href{https://huggingface.co/fixed-point-reasoners/fprm}{FPRM} views on 8,192
-new mazes with frozen energy-free readers, keeping the EBR clock at 42.
-Compare with confidence, Q and six other rules after at most 400 updates.
+\runin{What can be changed by verification?}
+In Figure 1 deeper search makes a solution available 1,164 more times.
+But energy at depth overlooks 2,212 more successes than the early reader.
+The balance is 1,048 additional correct decisions for early verification.
 A \current{paired_generation/LOCK.md}{separate generator} conditions four
 restarts on pairs of earlier attempts. Compare against a trained one-source
 model. When all earlier attempts fail, replay each restart at fixed noise with
 two different records, a duplicated record or neither. Measure success before
-selection. Both experiments await results.
+selection. This experiment awaits results.
 
 \sidenote{\textbf{Reproducibility.} Study 1 links to
 \record{history_control/README.md}{snapshot \texttt{54b78e0}}. The

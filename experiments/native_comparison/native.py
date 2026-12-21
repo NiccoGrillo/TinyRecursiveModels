@@ -9,9 +9,11 @@ import numpy as np
 import torch
 
 if __package__:
+    from . import confidence
     from ..live_budget.adaptive import (BATCH, advance, answer, begin, deploy as reader_deploy,
                                        finish, observe, prefix, read)
 else:
+    import confidence
     from adaptive import (BATCH, advance, answer, begin, deploy as reader_deploy,
                           finish, observe, prefix, read)
 
@@ -30,6 +32,8 @@ METHODS = ("short", "full")
 NATIVE = ("first42", "first84", "first168", "energy42", "energy84", "terminal", "archive")
 TIMED = ("energy42", "terminal", "archive", "full")
 VARIANTS = ((17, 17), ("released", 17), ("released", 53), (53, 53))
+PACKAGE = ("native.py", "native.slurm", "queue_native.sh", "README.md",
+           "confidence.py", "CONFIDENCE.md")
 
 
 def require(test, message):
@@ -62,6 +66,15 @@ def collect(ops, base, readers, x, draw):
 
 
 @torch.no_grad()
+def observed(ops, base, readers, x, draw, check_native=None):
+    """Keep the original rollout intact. Additional controls run after final selection."""
+    watch = confidence.ObserveDecoder(base)
+    batch = collect(ops, watch, readers, x, draw)
+    diagnostics = confidence.summarize(x, batch["grids"], watch.logits(len(x)), check_native)
+    return batch, diagnostics
+
+
+@torch.no_grad()
 def deploy(ops, base, reader, x, draw, method):
     """Actual standalone work. Terminal EBR never computes the earlier readouts."""
     if method == "full":
@@ -81,7 +94,10 @@ def deploy(ops, base, reader, x, draw, method):
 
 def preflight(ops, base, readers, x, draw):
     from collect import simulate
+    from models.losses import log_stablemax
     a = collect(ops, base, readers, x, draw)
+    watched, _ = observed(ops, base, readers, x, draw, log_stablemax)
+    require(all(torch.equal(a[key], watched[key]) for key in a), "observer changed replay")
     e, y, _ = simulate(base, x, draw)
     require(torch.equal(y, a["grids"]) and torch.equal(e, a["e"]), "original archive mismatch")
     last_e, last_y, _ = simulate(base, x, draw, archive=False)
@@ -97,7 +113,8 @@ def preflight(ops, base, readers, x, draw):
         result = deploy(ops, base, readers[j], x, draw, name)
         choice = a["choice"][:, 1, j] if name == "full" else a["native"][:, NATIVE.index(name)]
         require(torch.equal(result, y[rows, choice.long()]), "standalone parity "+name)
-    return dict(seed=draw, native=True, terminal=True, standalone=TIMED, full_choices=len(readers))
+    return dict(seed=draw, native=True, terminal=True, standalone=TIMED, full_choices=len(readers),
+                observer=True, stablemax=True)
 
 
 def benchmark(ops, base, readers, dev, stream):
@@ -162,7 +179,7 @@ def check_inputs(root, code):
                 and ref["table"] == TEST and ref["n"] == N and ref["batch"] == BATCH
                 and ref["methods"][:2] == list(METHODS), "prior run differs")
         for name, value in code.items():
-            if name not in ("native.py", "native.slurm", "queue_native.sh", "README.md"):
+            if name not in PACKAGE:
                 require(ref["code"][name] == value, "drift in frozen dependency "+name)
         # Only byte hashes here. All semantic reads of prior choices wait for the four seals.
         for file, key in (("private", "grids"), ("selections", "selections"), ("groups", "groups")):
@@ -190,23 +207,37 @@ def generate(ops, base, readers, tokens, stream):
     torch.cuda.synchronize()
     torch.cuda.reset_peak_memory_stats()
     tick = time.monotonic()
-    arr = {}
+    arr, extra = {}, {}
     for i in range(0, N, BATCH):
         draw = stream+100*(i//BATCH)
-        batch = collect(ops, base, readers, tokens[i:i+BATCH], draw)
-        for key, tensor in batch.items():
-            raw = tensor.cpu().numpy()
-            if key not in arr:
-                arr[key] = np.empty((N, *raw.shape[1:]), dtype=raw.dtype)
-            arr[key][i:i+BATCH] = raw
-        del batch
+        batch, diagnostics = observed(ops, base, readers, tokens[i:i+BATCH], draw)
+        for target, values in ((arr, batch), (extra, diagnostics)):
+            for key, tensor in values.items():
+                raw = tensor.cpu().numpy()
+                if key not in target:
+                    target[key] = np.empty((N, *raw.shape[1:]), dtype=raw.dtype)
+                target[key][i:i+BATCH] = raw
+        del batch, diagnostics, values, tensor
         if not i or not (i+BATCH) % 512:
             print("recorded", i+BATCH, round(time.monotonic()-tick, 2), flush=True)
     seconds = time.monotonic()-tick
     peak = torch.cuda.max_memory_allocated()
     require(all(np.isfinite(arr[key]).all() for key in ("e", "early_score", "full_score")),
             "invalid energy or reader scores")
-    return arr, seconds, peak
+    require(np.isfinite(extra["ranks"]).all() and np.isfinite(extra["pooled"]).all()
+            and np.array_equal(extra["ranks"][:, :4], extra["pooled"][:, :4]),
+            "invalid decoder confidence scores")
+    return arr, extra, seconds, peak
+
+
+def supplement(run, info, extra, digest, save_json):
+    """Bind the auxiliary decisions to the primary grid file before scoring."""
+    np.savez_compressed(run/"confidence.npz", **extra)
+    keys = ("job", "seed", "root", "clocks", "table", "grids_sha", "selections_sha", "code", "n", "batch")
+    receipt = {key: info[key] for key in keys}
+    receipt.update(controls=confidence.CONTROLS, confidence_sha=digest(run/"confidence.npz"))
+    save_json(run/"confidence.json", receipt)
+    return digest(run/"confidence.json")
 
 
 def seal(root, run, seed, draw_seed, code, readers, hashes, dev, tokens):
@@ -235,7 +266,7 @@ def seal(root, run, seed, draw_seed, code, readers, hashes, dev, tokens):
     save_json(run/"audit.json", audit)
     timing = benchmark(backbone, base, readers, dev, stream+110000)
     save_json(run/"timing.json", timing)
-    arr, seconds, peak = generate(backbone, base, readers, tokens, stream)
+    arr, extra, seconds, peak = generate(backbone, base, readers, tokens, stream)
     pred = arr.pop("grids")
     np.savez_compressed(run/"selections.npz", **arr)
     np.savez_compressed(run/"private.npz", grids=pred)
@@ -245,8 +276,9 @@ def seal(root, run, seed, draw_seed, code, readers, hashes, dev, tokens):
                 seconds=seconds, peak_bytes=peak, methods=METHODS, native=NATIVE, clocks=CLOCKS,
                 selections_sha=digest(run/"selections.npz"), grids_sha=digest(run/"private.npz"))
     save_json(run/"sealed.json", info)
-    print("sealed", run.name, info["selections_sha"], info["grids_sha"], flush=True)
-    return digest(run/"sealed.json")
+    extra_sha = supplement(run, info, extra, digest, save_json)
+    print("sealed", run.name, info["selections_sha"], info["grids_sha"], extra_sha, flush=True)
+    return digest(run/"sealed.json"), extra_sha
 
 
 def grade(root, run, receipt, x, y):
@@ -289,11 +321,17 @@ def main(root, top):
     dev = table(data, "dev", "question")
     x = live.field(path, "question")
     tokens = torch.as_tensor(x.copy(), dtype=torch.int64, device="cuda")
-    seals = {}
+    seals, extra_seals = {}, {}
     for seed, draw_seed in VARIANTS:
         name = f"released{draw_seed}" if seed == "released" else str(seed)
-        seals[name] = seal(root, top/name, seed, draw_seed, code, readers, hashes, dev, tokens)
+        seals[name], extra_seals[name] = seal(root, top/name, seed, draw_seed, code, readers, hashes,
+                                               dev, tokens)
     save_json(top/"seals.json", seals)
+    save_json(top/"confidence_seals.json", extra_seals)
+    for name, sha in extra_seals.items():
+        file = top/name/"confidence.json"
+        require(digest(file) == sha and digest(top/name/"confidence.npz")
+                == live.config(file)["confidence_sha"], "supplement changed")
     # First semantic access to a held-out answer or old returned prediction.
     target = live.field(path, "answer")
     for name, sha in seals.items():

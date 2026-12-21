@@ -22,6 +22,9 @@ export APPTAINERENV_SLURM_JOB_ID="$SLURM_JOB_ID" APPTAINERENV_TRITON_CACHE_DIR="
 unset DBUS_SESSION_BUS_ADDRESS XDG_RUNTIME_DIR
 srun apptainer exec --nv --bind "$ROOT:$ROOT:ro" --bind "$run:$run" --pwd "$DEST" \
     "$PH_SIF" python -u native.py "$ROOT" "$run"
+test -s "$run/confidence_seals.json"
 for key in 17 53 released17 released53; do
     test -s "$run/$key/score.json"
+    test -s "$run/$key/confidence.json"
+    test -s "$run/$key/confidence.npz"
 done
