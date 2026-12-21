@@ -37,3 +37,4 @@ main{min-height:75vh;outline:none;padding-bottom:24px}h1,h2,h3,p,h4{margin:0}h1,
 .key{display:grid;gap:2px}.key button{display:flex;align-items:center;gap:10px;padding:4px 8px;border-radius:8px;font-size:13px}
 .key .chosen,.key button:hover{background:#edf5ee}.key .chosen{font-weight:550}
 @media(max-width:850px){.trade{grid-template-columns:1fr;gap:15px}.key{display:flex;flex-wrap:wrap}.plane{height:210px;margin-left:53px}.gridline span,.axislabel{font-size:10px}}
+@media(max-width:750px){.criteria{display:grid;grid-template-columns:1fr;gap:12px}}

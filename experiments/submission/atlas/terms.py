@@ -427,6 +427,15 @@ def plans():
              decision="Require higher returned strict accuracy than either ingredient alone on both solver fits, with positive paired lower bounds. "
                       "Report overlapping rescues, displaced choices and measured time. Claim a practical gain only if it survives the time-matched comparison.",
              terms=["mixed", "private", "longfit", "noenergy", "rescue"]),
+        dict(id="adaptive", priority="Planned", study="frontier",
+             title="Which mazes still need extra steps after editing?",
+             why="On the fresh sample, selective depth corrected 681 decisions at nearly full accuracy. Stronger short proposals may already solve some of these mazes.",
+             design="Freeze an eight-start solver and editor. Save the early answers, the edited drafts and the later answers on development data. "
+                    "Train a new forecast of when the deeper answer will improve on the edited choice. Evaluate the complete policy on new batches of sixteen.",
+             rival="Measure editing alone, depth alone, the original risk rule, and full continuation after editing. Charge the real cost of all short passes, scoring and gathering.",
+             decision="Report how many depth rescues overlap the editing rescues. Retain the joint design only if its efficiency advantage survives the best separate policy at comparable time. "
+                      "Choose the accuracy margin and work budget before drawing the new evaluation.",
+             terms=["gain", "risk", "efficiency", "compact", "private", "rescue"]),
         dict(id="historytest", priority="Planned", study="budget",
              title="Does an editor need the earlier predictions?",
              why="Successful edits often introduce a symbol missing from all four final guesses. The editor could infer it from the puzzle and final probabilities alone.",

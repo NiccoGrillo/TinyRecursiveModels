@@ -1,5 +1,9 @@
 # Status
 
+## 21 December 2026 · Extra depth for five of sixteen passes the fresh efficiency test
+
+On [8,192 new generated mazes](../experiments/allocation_frontier/OUTCOMES.md), selective depth reached 98.370% versus 98.372% at full depth. Throughput rose by 1.707× and 1.759× with 48.44% of the solver work. Accuracy beat both wider controls. The adjusted test against error risk remains inconclusive. The [interactive notebook](parallel_hypotheses/results.html) shows those comparisons together.
+
 ## 21 December 2026 · An interactive record for the paper
 
 The [results notebook](parallel_hypotheses/results.html) separates the main comparisons, dated studies, planned tests and a technical appendix. Download it and open it in a browser. All analysis is embedded. The time shown is the most recent accounting snapshot.

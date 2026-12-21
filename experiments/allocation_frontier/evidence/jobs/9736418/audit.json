@@ -1,0 +1,21 @@
+{
+  "seed": 111100017,
+  "native": true,
+  "standalone": [
+    "short",
+    "full",
+    "gain",
+    "risk",
+    "wide16",
+    "wide18"
+  ],
+  "reader_checks": 4,
+  "previous": [
+    "gain",
+    "risk",
+    "wide16"
+  ],
+  "compact_drift": 0,
+  "wide16_drift": 0,
+  "wide18_drift": 0
+}

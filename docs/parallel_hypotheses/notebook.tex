@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{Where we stand.}{On Sudoku, targeted guesses beat random guesses at equal cost. On new mazes, a learned editor recovered 335 of 833 searches where all eight attempts failed. Longer training helped. Sharing another attempt's history gave no net gain. Pages 13--14 ask what to do when everyone agrees on the same wrong answer.}
+\note{Where we stand.}{On Sudoku, targeted guesses beat random guesses at equal cost. On new mazes, choosing five of sixteen to continue preserved accuracy within 0.10 points at 48.4\% of the work. A separate editor repaired 335 of 833 failed searches. Giving it another attempt's history brought no net gain. See pages 13--14.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}\quad\textbullet\quad\recordfile{family_transfer/OUTCOMES.md}{Reader transfer}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -391,12 +391,12 @@ Any correct grid among all 24, in hindsight & 97.327\% & 98.651\%\\\bottomrule
 The reader beat the strongest fixed rule on the continued solver by \ok{1.219 percentage points} $[1.035,1.411]$. It recovered 807 decisions and spoiled eight. Of its remaining 901 mistakes, 884 had no correct grid to choose. That is why we are trying to generate better answers.
 
 \sub{How much work can we save?}
-Stop everyone at 42 steps and our reader still scores 97.739\%. Continue only the five mazes in each batch of sixteen predicted to improve most. We get \ok{98.619\% in 100 ms} per maze versus 98.625\% in 172 ms at full depth. Predicting errors gives 98.610\%. These times measure throughput on one GH200. We recovered the baselines above in a separate replay on the same mazes.
+At step 42, give extra steps to the five mazes in each batch of sixteen predicted to improve most. On the mazes above this scored 98.619\% in 100 ms versus 98.625\% in 172 ms at full depth. We repeated the test on \textbf{8,192 new mazes}. Selective depth scored \ok{98.370\% in 101 ms} versus 98.372\% in 176 ms using 48.4\% of the updates. Timing measures batch throughput on one GH200.
 
 \textbf{Why keep the weaker solver?} Try four starts from each version at step 42. On 8,192 new mazes we get \ok{98.590\%} versus 97.948\% for two continued models, both about 48 ms. The release found routes the other model missed. Exact reference agreement fell from 93.764\% to 92.668\%.
 
 \note{Can it choose for FPRM too?}{We removed energy from the reader and retrained it on EBR answers alone. On 8,192 new mazes, it chose among eight rotated or reflected FPRM proposals. It reached \ok{99.84\%} versus 97.45\% for consensus. When only one view worked, each reader found it in all 29 cases. Consensus found it once. Each maze admitted at least 48 shortest routes. Exact reference agreement fell from 86.47\% for the original view to 24.67\%.}
-\pagefoot{\recordfile{native_comparison/OUTCOMES.md}{Matched scores}\quad\textbullet\quad\recordfile{source_diversity/OUTCOMES.md}{Mixing solvers}\quad\textbullet\quad\recordfile{family_transfer/OUTCOMES.md}{FPRM}\quad\textbullet\quad\recordfile{marginal_value/OUTCOMES.md}{Timing}}
+\pagefoot{\recordfile{native_comparison/OUTCOMES.md}{Matched scores}\quad\textbullet\quad\recordfile{source_diversity/OUTCOMES.md}{Mixing solvers}\quad\textbullet\quad\recordfile{family_transfer/OUTCOMES.md}{FPRM}\quad\textbullet\quad\recordfile{allocation_frontier/OUTCOMES.md}{Fresh timing}}
 \newpage
 \startpage{GENERATING BETTER GUESSES}{Can a wrong answer repair itself?}
 All eight EBR attempts failed after 42 steps in 806 searches. Could we fix them? Let the first four write one more draft each, keeping all eight originals.

@@ -1,5 +1,9 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · Extra depth for five of sixteen passes the fresh efficiency test
+
+The [fresh selective-depth evaluation](../../experiments/allocation_frontier/OUTCOMES.md) used 512 complete batches per solver and reader pairing. The interval for the difference from full depth was [−0.0198, +0.0168] points, above the −0.10 margin. Strict accuracy beat 16 and 18 short starts under the adjusted tests, although those were faster. The risk model shared 19,272 of 20,480 continuation choices with the gain model. The [one-slot replay](../../experiments/allocation_frontier/evidence/slots.json) was inconclusive. See the [interactive results](results.html), [paper](../../experiments/submission/paper.pdf) page 9 and [notebook](notebook.pdf) page 13.
+
 ## 21 December 2026 · An interactive record for the paper
 
 The [results notebook](results.html) is built from recorded reports and traces. See the [rebuild guide](../../experiments/submission/atlas/README.md). Each study gives the question, changes, controls, fit settings, scores, uncertainty and links to the evidence. The readout separates unique puzzles from repeated decisions and timing from saved replays. The six [temporary-hint fits](../../experiments/recovery_generator/evidence/training.json) finished. Their evaluation, the starting-state comparison and the new depth comparison remain open at this revision.

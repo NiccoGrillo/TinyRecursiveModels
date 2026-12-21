@@ -1,0 +1,616 @@
+{
+  "study": "frontier",
+  "base_pct": 97.34039306640625,
+  "full_pct": 98.37188720703125,
+  "recoveries_per_batch": [
+    3464,
+    582,
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "possible_recoveries": 682,
+  "possible_harms": 6,
+  "layouts": 8192,
+  "paired_batches": 512,
+  "slots": {
+    "0": {
+      "descents": 336,
+      "gain": {
+        "strict_pct": 97.34039306640625,
+        "rescued": 0,
+        "harmed": 0
+      },
+      "risk": {
+        "strict_pct": 97.34039306640625,
+        "rescued": 0,
+        "harmed": 0
+      },
+      "shared": 0,
+      "oracle_rescues": 0
+    },
+    "1": {
+      "descents": 399,
+      "gain": {
+        "strict_pct": 98.126220703125,
+        "rescued": 518,
+        "harmed": 3
+      },
+      "risk": {
+        "strict_pct": 98.1048583984375,
+        "rescued": 503,
+        "harmed": 2
+      },
+      "shared": 3462,
+      "oracle_rescues": 632,
+      "gain_minus_risk": {
+        "change_pp": 0.0213623046875,
+        "low_pp": -0.02288818359375,
+        "high_pp": 0.067138671875,
+        "solver_pp": [
+          0.0396728515625,
+          0.0030517578125
+        ],
+        "reader_pp": [
+          0.03662109375,
+          0.0244140625,
+          0.01220703125,
+          0.01220703125
+        ],
+        "by_fit_pp": [
+          0.048828125,
+          0.06103515625,
+          0.0244140625,
+          0.0244140625,
+          0.0244140625,
+          -0.01220703125,
+          0.0,
+          0.0
+        ],
+        "gains": 61,
+        "losses": 47,
+        "gains_by_fit": [
+          [
+            11,
+            13,
+            9,
+            10
+          ],
+          [
+            7,
+            3,
+            4,
+            4
+          ]
+        ],
+        "losses_by_fit": [
+          [
+            7,
+            8,
+            7,
+            8
+          ],
+          [
+            5,
+            4,
+            4,
+            4
+          ]
+        ]
+      },
+      "gain_minus_full": {
+        "change_pp": -0.24566650390625,
+        "low_pp": -0.3265380859375,
+        "high_pp": -0.16937255859375,
+        "solver_pp": [
+          -0.347900390625,
+          -0.1434326171875
+        ],
+        "reader_pp": [
+          -0.244140625,
+          -0.238037109375,
+          -0.238037109375,
+          -0.262451171875
+        ],
+        "by_fit_pp": [
+          -0.35400390625,
+          -0.32958984375,
+          -0.341796875,
+          -0.3662109375,
+          -0.13427734375,
+          -0.146484375,
+          -0.13427734375,
+          -0.15869140625
+        ],
+        "gains": 3,
+        "losses": 164,
+        "gains_by_fit": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "losses_by_fit": [
+          [
+            29,
+            28,
+            28,
+            30
+          ],
+          [
+            11,
+            14,
+            11,
+            13
+          ]
+        ]
+      }
+    },
+    "2": {
+      "descents": 462,
+      "gain": {
+        "strict_pct": 98.3123779296875,
+        "rescued": 642,
+        "harmed": 5
+      },
+      "risk": {
+        "strict_pct": 98.30474853515625,
+        "rescued": 636,
+        "harmed": 4
+      },
+      "shared": 7170,
+      "oracle_rescues": 682,
+      "gain_minus_risk": {
+        "change_pp": 0.00762939453125,
+        "low_pp": -0.01678466796875,
+        "high_pp": 0.030517578125,
+        "solver_pp": [
+          0.0213623046875,
+          -0.006103515625
+        ],
+        "reader_pp": [
+          -0.006103515625,
+          0.018310546875,
+          0.01220703125,
+          0.006103515625
+        ],
+        "by_fit_pp": [
+          0.0,
+          0.048828125,
+          0.03662109375,
+          0.0,
+          -0.01220703125,
+          -0.01220703125,
+          -0.01220703125,
+          0.01220703125
+        ],
+        "gains": 15,
+        "losses": 10,
+        "gains_by_fit": [
+          [
+            2,
+            5,
+            3,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            2
+          ]
+        ],
+        "losses_by_fit": [
+          [
+            2,
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ]
+      },
+      "gain_minus_full": {
+        "change_pp": -0.05950927734375,
+        "low_pp": -0.09613037109375,
+        "high_pp": -0.0274658203125,
+        "solver_pp": [
+          -0.08544921875,
+          -0.0335693359375
+        ],
+        "reader_pp": [
+          -0.067138671875,
+          -0.054931640625,
+          -0.06103515625,
+          -0.054931640625
+        ],
+        "by_fit_pp": [
+          -0.09765625,
+          -0.0732421875,
+          -0.08544921875,
+          -0.08544921875,
+          -0.03662109375,
+          -0.03662109375,
+          -0.03662109375,
+          -0.0244140625
+        ],
+        "gains": 1,
+        "losses": 40,
+        "gains_by_fit": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "losses_by_fit": [
+          [
+            8,
+            7,
+            7,
+            7
+          ],
+          [
+            3,
+            3,
+            3,
+            2
+          ]
+        ]
+      }
+    },
+    "3": {
+      "descents": 525,
+      "gain": {
+        "strict_pct": 98.35662841796875,
+        "rescued": 671,
+        "harmed": 5
+      },
+      "risk": {
+        "strict_pct": 98.34136962890625,
+        "rescued": 661,
+        "harmed": 5
+      },
+      "shared": 11094,
+      "oracle_rescues": 682
+    },
+    "4": {
+      "descents": 588,
+      "gain": {
+        "strict_pct": 98.3673095703125,
+        "rescued": 678,
+        "harmed": 5
+      },
+      "risk": {
+        "strict_pct": 98.35357666015625,
+        "rescued": 669,
+        "harmed": 5
+      },
+      "shared": 15175,
+      "oracle_rescues": 682
+    },
+    "5": {
+      "descents": 651,
+      "gain": {
+        "strict_pct": 98.370361328125,
+        "rescued": 681,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.3612060546875,
+        "rescued": 675,
+        "harmed": 6
+      },
+      "shared": 19272,
+      "oracle_rescues": 682,
+      "gain_minus_risk": {
+        "change_pp": 0.0091552734375,
+        "low_pp": 0.00152587890625,
+        "high_pp": 0.01983642578125,
+        "solver_pp": [
+          0.01220703125,
+          0.006103515625
+        ],
+        "reader_pp": [
+          0.0244140625,
+          0.01220703125,
+          0.0,
+          0.0
+        ],
+        "by_fit_pp": [
+          0.03662109375,
+          0.01220703125,
+          0.0,
+          0.0,
+          0.01220703125,
+          0.01220703125,
+          0.0,
+          0.0
+        ],
+        "gains": 6,
+        "losses": 0,
+        "gains_by_fit": [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "losses_by_fit": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "gain_minus_full": {
+        "change_pp": -0.00152587890625,
+        "low_pp": -0.00457763671875,
+        "high_pp": 0.0,
+        "solver_pp": [
+          -0.0030517578125,
+          0.0
+        ],
+        "reader_pp": [
+          0.0,
+          0.0,
+          0.0,
+          -0.006103515625
+        ],
+        "by_fit_pp": [
+          0.0,
+          0.0,
+          0.0,
+          -0.01220703125,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 1,
+        "gains_by_fit": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "losses_by_fit": [
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "6": {
+      "descents": 714,
+      "gain": {
+        "strict_pct": 98.370361328125,
+        "rescued": 681,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.3673095703125,
+        "rescued": 679,
+        "harmed": 6
+      },
+      "shared": 23426,
+      "oracle_rescues": 682
+    },
+    "7": {
+      "descents": 777,
+      "gain": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.36883544921875,
+        "rescued": 680,
+        "harmed": 6
+      },
+      "shared": 27612,
+      "oracle_rescues": 682
+    },
+    "8": {
+      "descents": 840,
+      "gain": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "shared": 31795,
+      "oracle_rescues": 682
+    },
+    "9": {
+      "descents": 903,
+      "gain": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "shared": 36041,
+      "oracle_rescues": 682
+    },
+    "10": {
+      "descents": 966,
+      "gain": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "shared": 40290,
+      "oracle_rescues": 682
+    },
+    "11": {
+      "descents": 1029,
+      "gain": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "shared": 44483,
+      "oracle_rescues": 682
+    },
+    "12": {
+      "descents": 1092,
+      "gain": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "shared": 48652,
+      "oracle_rescues": 682
+    },
+    "13": {
+      "descents": 1155,
+      "gain": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "shared": 52881,
+      "oracle_rescues": 682
+    },
+    "14": {
+      "descents": 1218,
+      "gain": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "shared": 57078,
+      "oracle_rescues": 682
+    },
+    "15": {
+      "descents": 1281,
+      "gain": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "shared": 61279,
+      "oracle_rescues": 682
+    },
+    "16": {
+      "descents": 1344,
+      "gain": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "risk": {
+        "strict_pct": 98.37188720703125,
+        "rescued": 682,
+        "harmed": 6
+      },
+      "shared": 65536,
+      "oracle_rescues": 682
+    }
+  },
+  "note": "Early vs full-size endings only. No compact replay, actual time or new training."
+}

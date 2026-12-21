@@ -1,17 +1,15 @@
 {
   "total": {
-    "job_count": 45,
-    "completed": 40,
+    "job_count": 48,
+    "completed": 45,
     "active": [
-      "9736767",
-      "9736909",
-      "9737405",
-      "9736418",
-      "9736578"
+      "9737924",
+      "9738205",
+      "9737683"
     ],
     "failed": [],
-    "elapsed_gpu_seconds": 197388,
-    "open_reservation_seconds": 52869,
+    "elapsed_gpu_seconds": 207936,
+    "open_reservation_seconds": 30655,
     "peak_running": 5
   },
   "groups": {
@@ -52,15 +50,15 @@
       "peak_running": 3
     },
     "paired_generation/evidence/eval": {
-      "job_count": 2,
-      "completed": 0,
+      "job_count": 4,
+      "completed": 2,
       "active": [
-        "9736767",
-        "9736909"
+        "9737924",
+        "9738205"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 3950,
-      "open_reservation_seconds": 14050,
+      "elapsed_gpu_seconds": 7366,
+      "open_reservation_seconds": 15585,
       "peak_running": 2
     },
     "replication/evidence": {
@@ -82,14 +80,14 @@
       "peak_running": 4
     },
     "recovery_generator/evidence/eval": {
-      "job_count": 3,
-      "completed": 2,
+      "job_count": 4,
+      "completed": 3,
       "active": [
-        "9737405"
+        "9737683"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 5539,
-      "open_reservation_seconds": 16330,
+      "elapsed_gpu_seconds": 9383,
+      "open_reservation_seconds": 15070,
       "peak_running": 2
     },
     "family_transfer/evidence": {
@@ -103,14 +101,11 @@
     },
     "allocation_frontier/evidence": {
       "job_count": 2,
-      "completed": 0,
-      "active": [
-        "9736418",
-        "9736578"
-      ],
+      "completed": 2,
+      "active": [],
       "failed": [],
-      "elapsed_gpu_seconds": 6311,
-      "open_reservation_seconds": 22489,
+      "elapsed_gpu_seconds": 9599,
+      "open_reservation_seconds": 0,
       "peak_running": 2
     },
     "answer_revision/evidence": {

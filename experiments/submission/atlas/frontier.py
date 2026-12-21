@@ -112,14 +112,18 @@ def _comparisons(b):
                 raise ValueError(f"Inconsistent frontier secondary decision for {pair}")
             decision = ("Descriptive only because the primary test failed." if not b["efficiency_pass"] else
                         "Superiority established." if passed else "Superiority unresolved.")
-            detail = (f"Secondary. {decision} The table shows nominal 95% limits. "
-                      f"Bonferroni 98⅓% interval for this comparison {_interval(c, 'adjusted_')}. "
+            detail = (f"Secondary. {decision} The table shows adjusted limits. "
+                      f"Nominal 95% interval {_interval(c)}. Bonferroni 98⅓% interval {_interval(c, 'adjusted_')}. "
                       "Require a positive adjusted lower limit and positive means for each solver and each reader. "
                       "Reader means in seed order 17, 53, 79, 107 are "
                       + ", ".join(f"{x:+.4f}" for x in c["reader_pp"]) + " pp.")
         else:
             detail = "Descriptive comparison of the returned grids under the two live policies."
-        yield comp(a, rival, dict(c, by_seed_pp=c["solver_pp"]), detail)
+        row = comp(a, rival, dict(c, by_seed_pp=c["solver_pp"]), detail)
+        if a == "gain" and rival in FAMILY:
+            row.update(nominal_low=row["low"], nominal_high=row["high"], nominal_level=95,
+                       low=c["adjusted_low_pp"], high=c["adjusted_high_pp"], level=100-5/3)
+        yield row
 
 
 def _replay(root, b):
@@ -157,8 +161,10 @@ def frontier(root: Path = ROOT):
     result = "met all three efficiency criteria" if not failed else "missed the " + " and ".join(failed)
     wins = [METHODS[m][0].lower() for m in FAMILY if b["secondary"][m]["superiority"]]
     secondary = ("The three secondary comparisons remain descriptive." if failed else
-                 "Adjusted tests established higher strict accuracy against " + ", ".join(wins) + "." if wins else
+                 "Adjusted tests established higher strict accuracy against " + " and ".join(wins) + "." if wins else
                  "None of the three adjusted comparisons established superiority.")
+    if not b["secondary"]["risk"]["superiority"]:
+        secondary += " The advantage over estimated error risk remains uncertain."
     shared = sum(d["routing_overlap"]["both"]["n"] for d in b["diagnostics"])
     slots = b["batches"] * b["continued"] * len(b["readers"]) * len(b["solvers"])
     width = ", ".join(f"{r['ms']:.1f} ms for {r['name'].lower()}" for r in rows[3:5])

@@ -13,7 +13,7 @@ const href=(p,text,cls='text')=>`<a class="${cls}" href="${esc(D.base+p)}" rel="
 const chip=id=>T[id]?`<button class="chip" data-term="${id}">${esc(T[id].name)} ↗</button>`:'';
 const chips=ids=>`<div class="tags">${[...new Set(ids)].map(chip).join('')}</div>`;
 const named=(s,k)=>s.rows.find(r=>r.id===k), mainpair=s=>s.comparisons.find(c=>c.a===s.primary[0]&&c.b===s.primary[1]);
-const ci=c=>c?.low==null?'No estimated interval':`${c.level||95}% CI  [${signed(c.low)}, ${signed(c.high)}]`;
+const ci=c=>c?.low==null?'No estimated interval':`${c.level>98.32&&c.level<98.34?'98⅓':(c.level||95)}% CI  [${signed(c.low)}, ${signed(c.high)}]`;
 const effect=c=>c?.low>0?'positive':c?.high<0?'negative':'';
 const arr=x=>Array.isArray(x)?x.join(' · '):x, fx=x=>typeof x==='number'?num(x):esc(arr(x));
 const kv=obj=>`<div class="kv">${Object.entries(obj).filter(([k,v])=>v!=null&&v!=='').map(([k,v])=>`<div><span>${esc(k)}</span><b>${fx(v)}</b></div>`).join('')}</div>`;
@@ -39,11 +39,11 @@ function csv(file,rows){
 }
 function tabset(vs,now,key){return `<div class="pills" aria-label="${key} filter">${vs.map(([v,name])=>`<button data-${key}="${v}" class="${v===now?'active':''}" aria-pressed="${v===now}">${name}</button>`).join('')}</div>`}
 function item(s){return `<a class="item" href="#study/${s.id}">${mark(s.task)}<div><span class="sub">${shortDate(s.date)} · ${s.task}</span><h4>${esc(s.title)}</h4></div><span class="arrow">→</span></a>`}
-const names={mixed:['Mixing checkpoints','Released + continued vs two continued'],budget:['Longer editor training','16,000 vs 8,000 updates'],baseline:['Full-depth reader','Learned score vs most frequent grid'],reader:['Early verification','42-step reader vs 168-step energy'],transfer:['Transfer to FPRM','Transferred reader vs consensus'],sudoku:['Targeted Sudoku guesses','Uncertain vs random blank'],editor:['Peer information','Paired vs private editor at 8k'],allocation:['Compute allocation','Predicted gain vs risk'],hints:['Temporary hints','Two histories vs own history'],initial:['Initial-state edits','Two histories vs one'],frontier:['Selective depth','Five of sixteen vs full depth']};
-let focus='mixed',homeTab='core';
+const names={mixed:['Mixing checkpoints','Released + continued vs two continued'],budget:['Longer editor training','16,000 vs 8,000 updates'],baseline:['Full-depth reader','Learned score vs most frequent grid'],reader:['Early verification','42-step reader vs 168-step energy'],transfer:['Transfer to FPRM','Transferred reader vs consensus'],sudoku:['Targeted Sudoku guesses','Uncertain vs random blank'],editor:['Peer information','Paired vs private editor at 8k'],allocation:['Compute allocation','Predicted gain vs risk'],hints:['Temporary hints','Two histories vs own history'],initial:['Initial-state edits','Two histories vs one'],frontier:['Selective depth','Continue 5 of 16 vs full depth']};
+let focus=S.frontier?.rows.length?'frontier':'mixed',homeTab='core';
 function home(){
- const core=['mixed','budget','editor','baseline','reader','transfer','sudoku'];
- const other=['frontier','hints','initial','allocation','depth','ablations','sudokureader'];
+ const core=['frontier','mixed','budget','editor','baseline','reader','transfer','sudoku'];
+ const other=sorted.filter(s=>!core.includes(s.id)).map(s=>s.id);
  const keys=(homeTab==='core'?core:other).filter(k=>S[k]&&mainpair(S[k]));
  if(!keys.includes(focus))focus=keys[0];
  const cards=keys.map(k=>[S[k],mainpair(S[k])]);
@@ -77,9 +77,9 @@ function updateFocus(){
  $$('.forestRow').forEach(n=>{n.classList.toggle('selected',n.dataset.pick===focus);n.setAttribute('aria-pressed',String(n.dataset.pick===focus))});
  const w=c.wins,l=c.losses;
  $('#focus').innerHTML=`<div class="kicker">${s.task} · ${shortDate(s.date)}</div><h2>${esc(label)}</h2>
- <p>${esc(s.finding)}</p><div class="focusbox">
+ <p>${esc(s.id==='frontier'?'Continuing five mazes per batch met the accuracy target with 48.4% of the updates. Throughput rose 1.71× and 1.76×.':s.finding)}</p><div class="focusbox">
  <div class="metric">${signed(c.delta)} <small>pp</small></div>
- <div class="sub">${ci(c)}</div>
+ <div class="sub">${ci(c)}${s.id==='frontier'?'<br>Required lower limit above −0.10 pp':''}</div>
  <div class="micro"><span>${esc(a.name)}</span><strong>${pct(a[s.metric])}</strong></div>
  <div class="micro"><span>${esc(b.name)}</span><strong>${pct(b[s.metric])}</strong></div>
  ${w+l>0?`<div style="margin-top:19px" class="balance"><i style="width:${100*w/(w+l)}%"></i></div><div class="micro"><span>${num(w)} gains</span><span>${num(l)} losses</span></div>`:''}
@@ -304,6 +304,7 @@ function study(id){
  <h1>${esc(s.title)}</h1><p class="question">${esc(s.question)}</p></div><a href="#main" class="quiet">Main results ↗</a></div>
  <section class="card pad"><p class="finding">${esc(s.finding)}</p>
  ${hasData?`<div class="scoreboard">${card(a.name,pct(a[s.metric]),measures[s.metric])}${card(b.name,pct(b[s.metric]),'Control')}${card('Change',signed(c.delta)+' pp',ci(c),effect(c))}${card('Generated '+(s.task==='Maze'?'mazes':'puzzles'),num(s.n),c.wins!=null&&c.losses!=null?num(c.wins)+' gains · '+num(c.losses)+' losses':'Paired evaluation')}</div>`:''}</section>
+ ${s.id==='frontier'&&hasData?efficiencyCriteria(s,c):''}
  <div class="sectionnav">${nav.map(([key,name])=>`<button data-jump="${key}">${name} ↓</button>`).join('')}</div>
  <section id="design"><div class="card pad"><div class="bodycols">
  <div><h3>What changed</h3><p>${esc(s.change)}</p></div><div><h3>How we tested it</h3><p>${esc(s.protocol)}</p></div></div>
@@ -375,6 +376,16 @@ const trainingNotes={
  ablations:'The energy-free reader ended with zero missed solutions in all four development fits. The patch reader missed four, zero, one and one. These counts measure selection only, conditional on a correct candidate being available.',
  allocation:'Each point is a separate regularization setting. The two charts ask how well the forecasts predict errors and rescues on held-out folds. Only the live evaluation measures success after allocating the extra steps.'
 };
+function efficiencyCriteria(s,c){
+ const method=named(s,c.a),full=named(s,c.b);
+ const work=method.extra['Solver updates per maze']/full.extra['Solver updates per maze'];
+ return `<details open class="panel"><summary>How the efficiency test works</summary>
+ <div class="pad"><p>For 11 mazes we stop after 42 steps. The other five continue to 168 steps. Three conditions were fixed before testing.</p>
+ <div class="mini criteria"><div><b>${signed(c.low)} pp</b><span>Lower 95% limit · must exceed −0.10 pp</span></div>
+ <div><b>${val(100*work,2)}%</b><span>Share of full solver work · at most 50%</span></div><div><b>1.707× &amp; 1.759×</b><span>Throughput · at least 1.5× for each fit</span></div></div>
+ <p>${val(method.ms,2)} vs ${val(full.ms,2)} milliseconds per maze. Relative to stopping everyone early, extra depth repaired 681 decisions and spoiled six. The difference from running every maze to full depth was one fewer correct decision in 65,536.</p>
+ <p class="gap sub">Higher accuracy than 16 or 18 short attempts survived adjustment for the three secondary comparisons. The comparison with a simpler error predictor did not. The table shows adjusted intervals for these three tests. Select a row to see its unadjusted interval.</p></div></details>`
+}
 function highlights(){
  const s=S.baseline,t=S.budget;
  const rows=['released_terminal','continued_terminal','continued_archive','continued_mode','continued_full'];

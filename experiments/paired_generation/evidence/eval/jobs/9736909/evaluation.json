@@ -1,0 +1,115 @@
+{
+  "seed": 17,
+  "part": "last",
+  "start": 8192,
+  "n": 8192,
+  "methods": [
+    "paired",
+    "single",
+    "none",
+    "left",
+    "right",
+    "without",
+    "displace",
+    "fixed_0",
+    "fixed_1",
+    "fixed_2",
+    "fixed_3",
+    "fixed_4"
+  ],
+  "source": {
+    "seed": 8052631,
+    "excludes": 193560,
+    "sha256": "578f34eb377de62e910ae9b33197ed7fdec24cb539b7715043fe557e23e98ef9",
+    "rows": 16384,
+    "vertices": {
+      "mean": 115.05109,
+      "sd": 5.24854,
+      "min": 110,
+      "median": 114.0,
+      "max": 157
+    },
+    "walls": {
+      "mean": 335.57385,
+      "sd": 22.73478,
+      "min": 254,
+      "median": 335.0,
+      "max": 428
+    },
+    "manhattan": {
+      "mean": 19.6756,
+      "sd": 9.62147,
+      "min": 2,
+      "median": 19.0,
+      "max": 57
+    },
+    "turns": {
+      "mean": 48.84595,
+      "sd": 5.62079,
+      "min": 29,
+      "median": 49.0,
+      "max": 75
+    },
+    "log2_shortest_paths": {
+      "mean": 22.16875,
+      "sd": 5.35869,
+      "min": 1.0,
+      "median": 21.95202722315061,
+      "max": 45.20843742558544
+    },
+    "wall_fraction": 0.37286,
+    "unique_shortest": 0,
+    "multiple_shortest": 16384,
+    "all_tied": true,
+    "min_shortest_paths": 2,
+    "max_shortest_paths": 40653292260672
+  },
+  "fits": {
+    "paired": {
+      "job": "9703861",
+      "checkpoint": "4218a7a6705b4edeb413db9485b330c88b0454a3677715bafbdfab3f45f38210",
+      "schedule": "a8642348c2643094a347722d1ca7e681035177e1f86aef1769d6393f543e45ba",
+      "cache": "068dceacc997f94e6cf1d55ed49d5080b561d1d9302188e33accfb9d5068211c",
+      "config": "9d7b21bf3f9faa57b83b8a79078b94338000eb295bca539220e8b3d7d1bb0182"
+    },
+    "single": {
+      "job": "9703863",
+      "checkpoint": "2b79c1239d3652d6df9a81c2a2ee3a13b9c88df5617169b53f869f3bcab111df",
+      "schedule": "a8642348c2643094a347722d1ca7e681035177e1f86aef1769d6393f543e45ba",
+      "cache": "068dceacc997f94e6cf1d55ed49d5080b561d1d9302188e33accfb9d5068211c",
+      "config": "0a2fa2e1aeeb8ec1ee8ed3056d459bdaf9a3e06b5c0488ef83e78e83544c06bb"
+    },
+    "none": {
+      "job": "9707339",
+      "checkpoint": "7ea86bb5da5adc9463d950e8c96fa431599610d978219944ff216eb77c13bdd4",
+      "schedule": "a8642348c2643094a347722d1ca7e681035177e1f86aef1769d6393f543e45ba",
+      "cache": "068dceacc997f94e6cf1d55ed49d5080b561d1d9302188e33accfb9d5068211c",
+      "config": "bb2f8eafc80f2b5a62203f38bba814dfbf619bb51a8ae008fca74583e320154c"
+    }
+  },
+  "batch": 16,
+  "timing": null,
+  "seconds": 2439.0048620209564,
+  "choice_sha": "4ccf39eeff75190742a4601488e27d4196fff5f4337b0b796b2c526da3719990",
+  "private_sha": "a98e69e18c1e2f77889cba20ad35183c259931781c8918b10b51f22ab96c64bd",
+  "groups_sha": "335d905edb74ef6819033c717d928791a567982b4b1cb26815c85ffba3955d90",
+  "code": {
+    "LOCK.md": "a637677f7437f6b5fbc88ff7e2b9af2b6bd311a2789a918242028c8ef59ef03f",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+    "budget.py": "157b70f7a59a07c187effcb69a7c9d7cde629347418e41971b5018f24e4d9ca5",
+    "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+    "fresh.json": "d81878e2cbc47731b05c6a9dfe2063cdae9a127f4853c42e78bc0e2ce8bd9562",
+    "history.py": "517b6287381c11c5becc0a9c2dd5ebf2d3a403c017f0c950ba0235e36b777d53",
+    "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+    "metrics.py": "faa87422533d902ab38ec75cf6509f9d61e209e40a5a03d60e594fb553b3192d",
+    "pg.py": "5626c9010738c10b16f44cda97f9d32247c321385e577407f8e04ad81cb9fc60",
+    "pg_cache.py": "ea6ef8faf52c38f81c9f6c75863ad7daf1eaf999f3978b2ed15454073efa74c0",
+    "pg_eval.py": "c0a694d0489f3e627c3f2e3e2a6c5df9026e0d37f50b7a3bd0dc6179a9b03e5e",
+    "pg_model.py": "5563922a65e63be827c4601aa55cad2863678505a0378c79f167b30f967eba7a",
+    "pg_rollout.py": "d5fd8999383d9099f0ce788f66ca2644e3202b7eabe5079921820053bac1dc0e",
+    "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+    "reader.py": "e5b5c48956f4dd7fe3f28959dc1ffb176f58edd80fed1204a2eeae91e0048d96",
+    "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9"
+  }
+}
