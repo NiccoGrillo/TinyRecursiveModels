@@ -2,6 +2,8 @@
 
 ## 21 December 2026 · Which maze deserves more time?
 
+At 00:10 UTC the [campaign ledger](../../experiments/replication/evidence/budget.json) records 16 completed jobs and five active. The first FPRM half finished in 39 minutes 45 seconds. Interpret both halves together. Both [revision preflights](../../experiments/answer_revision/evidence/training.json) passed. Their measured update costs imply 3–4 minutes per fit before initialization and diagnostics. Fit paired and private at each of seeds 17 and 53. Use the amended [scoring protocol](../../experiments/answer_revision/EVALUATION.md) to preserve all eight original histories and measure the effect of batching separately. The [matched baseline protocol](../../experiments/native_comparison/README.md) includes the released weights on both continued solvers' random streams.
+
 On the [first allocation sample](../../experiments/allocation_frontier/SLOTS.md), full readings improved at most two mazes in any deployment batch of 16. Forecasting improvement beat forecasting error by 0.043 points in a one-slot replay. We saw the outcomes before choosing that contrast. Freeze a secondary one-slot comparison for the upcoming allocation sample without changing any primary test. Full-size replays do not measure the speed or accuracy of executing smaller GPU batches. The same-sample baseline replay for the 98.625% result is in preparation.
 
 ## 20 December 2026 · What can we reuse after a failed solve?

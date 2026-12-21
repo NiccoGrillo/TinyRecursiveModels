@@ -1,0 +1,106 @@
+{
+  "accounting": {
+    "completed_seconds": {
+      "9719603": 41,
+      "9719632": 31
+    },
+    "elapsed_gpu_seconds": 72,
+    "failed": [],
+    "pending": []
+  },
+  "audits": {
+    "9719603": {
+      "gradients": {
+        "paired": {
+          "attention": 0.25577840209007263,
+          "feedback": 0.042461737990379333,
+          "gate": 0.49285784363746643,
+          "history": 0.23605142533779144,
+          "local": 0.2292598932981491,
+          "new": 5.4404212278313935e-05,
+          "output": 0.5157251954078674,
+          "pointer": 0.15186703205108643
+        },
+        "private": {
+          "attention": 0.25823017954826355,
+          "feedback": 0.04287685081362724,
+          "gate": 0.49086397886276245,
+          "history": 0.23912441730499268,
+          "local": 0.23028266429901123,
+          "new": 5.453826815937646e-05,
+          "output": 0.5139711499214172,
+          "pointer": 0.15237736701965332
+        }
+      },
+      "groups": [
+        1519,
+        3367,
+        40960
+      ],
+      "parameters": 137768,
+      "parity": {
+        "changed_targets": 496,
+        "correct_anchors": 14,
+        "disagreement": 78,
+        "displace": 261.3588562011719,
+        "own": 12.912099838256836,
+        "unlinked": 8.881138801574707
+      },
+      "peak_bytes": 8491704832,
+      "seconds_per_update": 0.026204693640465848,
+      "seed": 17
+    },
+    "9719632": {
+      "gradients": {
+        "paired": {
+          "attention": 0.22159183025360107,
+          "feedback": 0.04158413037657738,
+          "gate": 0.5025005340576172,
+          "history": 0.21314051747322083,
+          "local": 0.2007989138364792,
+          "new": 3.531133188516833e-05,
+          "output": 0.5576171278953552,
+          "pointer": 0.24172315001487732
+        },
+        "private": {
+          "attention": 0.22613459825515747,
+          "feedback": 0.04212026670575142,
+          "gate": 0.49586546421051025,
+          "history": 0.21113748848438263,
+          "local": 0.20281022787094116,
+          "new": 3.5806093364953995e-05,
+          "output": 0.5553702116012573,
+          "pointer": 0.2501070201396942
+        }
+      },
+      "groups": [
+        1358,
+        3064,
+        40960
+      ],
+      "parameters": 137768,
+      "parity": {
+        "changed_targets": 498,
+        "correct_anchors": 12,
+        "disagreement": 132,
+        "displace": 193.53976440429688,
+        "own": 12.930496215820312,
+        "unlinked": 8.958263397216797
+      },
+      "peak_bytes": 8491704832,
+      "seconds_per_update": 0.024328592990059406,
+      "seed": 53
+    }
+  },
+  "complete": false,
+  "fits": {},
+  "notes": [
+    "Only final step 8000 EMAs are eligible. Paired fits must match schedule and target-rate histories within seed.",
+    "The reserved and development panels use four originals and four revisions. They are diagnostic only.",
+    "Each split contains 256 panels, 1,024 workers and 921,600 cells. Reserved contains 128 all-failed and 128 mixed.",
+    "unique_revised counts worker outputs differing from every original, including repeated drafts.",
+    "unsupported_cells and novel_repairs refer to the observed A/B pair. Private uses B equal to A.",
+    "requires_new counts failed-source panels with a successful draft using a symbol absent from all four originals.",
+    "Training windows average the preceding logged updates. No checkpoint is selected by these diagnostics."
+  ]
+}

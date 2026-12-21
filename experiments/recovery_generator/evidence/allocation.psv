@@ -1,4 +1,4 @@
 JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
 9716625|ph-recover1-audit-17-9702898|COMPLETED|0:0|48|30|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T23:22:11|2026-12-20T23:22:59
 9716921|ph-recover1-audit-53-9702899|COMPLETED|0:0|44|30|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T23:23:27|2026-12-20T23:24:11
-9717038|ph-recover1-train-17-9702898-9716625-paired|RUNNING|0:0|1273|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T23:26:16|Unknown
+9717038|ph-recover1-train-17-9702898-9716625-paired|RUNNING|0:0|2624|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T23:26:16|Unknown

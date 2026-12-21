@@ -1,0 +1,14 @@
+{
+  "cuda": "12.9",
+  "cudnn": 91001,
+  "deterministic_cudnn": false,
+  "device": "NVIDIA GH200 120GB",
+  "einops": "0.8.1",
+  "numpy": "1.26.4",
+  "precision": "bf16 autocast, high FP32 matmul",
+  "pydantic": "2.11.4",
+  "python": "3.12.3",
+  "scipy": "1.15.2",
+  "torch": "2.8.0a0+5228986c39.nv25.05",
+  "yaml": "6.0.2"
+}

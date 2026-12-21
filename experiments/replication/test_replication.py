@@ -43,7 +43,7 @@ def test_common_block_comparison():
 
 @pytest.mark.parametrize("mode, tag", [("replication", "repeat1"), ("recovery", "recover1"),
                                           ("measure", "measure1"), ("frontier", "front1"),
-                                          ("revision", "revise1")])
+                                          ("revision", "revise1"), ("repair", "repair2")])
 def test_packages(tmp_path, mode, tag):
     dest = tmp_path / tag
     stage(dest, mode)
@@ -52,6 +52,16 @@ def test_packages(tmp_path, mode, tag):
         subprocess.run(["bash", "-n", str(path)], check=True)
     with pytest.raises(FileExistsError):
         stage(dest, mode)
+
+
+def test_native_replay_package(tmp_path):
+    from experiments.native_comparison.stage import stage as stage_replay
+
+    dest = tmp_path / "native1"
+    stage_replay(dest)
+    assert (dest / "hashes.txt").read_bytes() == (HERE / "packages/native1.txt").read_bytes()
+    for path in ("native.slurm", "queue_native.sh"):
+        subprocess.run(["bash", "-n", str(dest / path)], check=True)
 
 
 def test_cohort_sources():
