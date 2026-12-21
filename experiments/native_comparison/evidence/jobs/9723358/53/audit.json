@@ -1,0 +1,14 @@
+{
+  "seed": 15200053,
+  "native": true,
+  "terminal": true,
+  "standalone": [
+    "energy42",
+    "terminal",
+    "archive",
+    "full"
+  ],
+  "full_choices": 4,
+  "observer": true,
+  "stablemax": true
+}

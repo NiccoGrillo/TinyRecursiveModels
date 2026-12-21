@@ -454,14 +454,100 @@
         "shadow_hits": 958,
         "new_from_failed_sources": 4
       }
+    },
+    {
+      "job": "9707339",
+      "seed": 53,
+      "arm": "none",
+      "schedule": "cea55751c51363d413e5c32a96a00e03ec4c066c374d3a72334ae2ee99cf78ce",
+      "checkpoint": "ef81da6df8a92f60520f525e0d72f197be5d1fb1aaaa1ff199a595f8da8d8375",
+      "log": "9bc7f83911c4eebdf7ed0a3f711d43c3991820015e0abc7e2b70f3aefb540fcf",
+      "seconds": 9631.756,
+      "peak_bytes": 43306705920,
+      "per_stream_descents": 5376000,
+      "all_updates": {
+        "events": {
+          "layouts": 32000,
+          "source_available": 15770,
+          "base_available": 20140,
+          "available": 20341,
+          "base_selected": 20109,
+          "selected": 20308,
+          "rescued": 1041,
+          "harmed": 842,
+          "added": 1039,
+          "lost": 838,
+          "changed_challengers": 39621,
+          "challenger_wins": 4724,
+          "challenger_losses": 4288,
+          "challenger_hits": 55827,
+          "shadow_hits": 55391,
+          "new_from_failed_sources": 4571
+        },
+        "updates": 8000,
+        "actions": [
+          35545,
+          36413,
+          22556,
+          33486
+        ],
+        "entropy_nats": 1.2374468357264996,
+        "mean_credit_fraction": 0.07050781089958036,
+        "endpoint": 0.04196216440014541,
+        "rms": 0.6000015270859003
+      },
+      "final_quarter": {
+        "events": {
+          "layouts": 8000,
+          "source_available": 3946,
+          "base_available": 5054,
+          "available": 5093,
+          "base_selected": 5046,
+          "selected": 5084,
+          "rescued": 248,
+          "harmed": 210,
+          "added": 248,
+          "lost": 209,
+          "changed_challengers": 9687,
+          "challenger_wins": 1154,
+          "challenger_losses": 1000,
+          "challenger_hits": 14063,
+          "shadow_hits": 13909,
+          "new_from_failed_sources": 1147
+        },
+        "updates": 2000,
+        "actions": [
+          10756,
+          7007,
+          5748,
+          8489
+        ],
+        "entropy_nats": 1.348739469051361,
+        "mean_credit_fraction": 0.06734374836087227,
+        "endpoint": 0.041362802311778066,
+        "rms": 0.6000014990568161
+      },
+      "dev": {
+        "layouts": 256,
+        "source_available": 248,
+        "base_available": 251,
+        "available": 252,
+        "base_selected": 251,
+        "selected": 252,
+        "rescued": 2,
+        "harmed": 1,
+        "added": 2,
+        "lost": 1,
+        "changed_challengers": 52,
+        "challenger_wins": 12,
+        "challenger_losses": 12,
+        "challenger_hits": 958,
+        "shadow_hits": 958,
+        "new_from_failed_sources": 4
+      }
     }
   ],
-  "missing": [
-    [
-      53,
-      "none"
-    ]
-  ],
+  "missing": [],
   "notes": [
     "Training events include sampled actions and repeated, oversampled failures. No generalization inference.",
     "Final EMA development comparisons each reuse the same 256 layouts and matched ordinary attempts.",

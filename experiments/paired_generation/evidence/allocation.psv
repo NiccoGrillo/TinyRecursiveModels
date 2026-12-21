@@ -5,4 +5,4 @@ JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
 9703277|ph-audit-53-9702899|COMPLETED|0:0|45|30|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T19:43:06|2026-12-20T19:43:51
 9703861|ph-pg-paired|COMPLETED|0:0|18884|480|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T19:55:30|2026-12-21T01:10:14
 9703863|ph-pg-single|COMPLETED|0:0|19027|480|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T19:55:30|2026-12-21T01:12:37
-9707339|ph-pg-none|RUNNING|0:0|15441|480|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T21:04:12|Unknown
+9707339|ph-pg-none|COMPLETED|0:0|19168|480|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-20T21:04:12|2026-12-21T02:23:40

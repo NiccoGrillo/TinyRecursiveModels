@@ -1,5 +1,13 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · The matched Maze baseline
+
+The [matched replay](../../experiments/native_comparison/OUTCOMES.md) reproduced every archived short and full decision. On the continued solver our reader beat mode by 1.219 points [1.035, 1.411]. Of 901 remaining errors, 884 had no correct option among any of the 24 candidates. Keep verification and generation claims separate. The original 171.64 ms timing is a batch throughput measure. The replay measured 177.76 ms for the full reader and 177.65 ms for archive energy.
+
+Two independent checks of [checkpoint diversity](../../experiments/native_comparison/MIXTURES.md) found a strong rival to communication. On the same stored guesses at 42 steps, replacing four of eight continued attempts with four from the release gave 98.983% versus 97.739%. The first reviewer reproduced all four hit counts with a scalar implementation. The second emphasized that running four lanes twice with the same seed could silently reuse half the noise. Test real split execution with distinct, matched draws and compare to using two different continued checkpoints. Treat these numbers as exploratory.
+
+The [six initial-state fits](../../experiments/paired_generation/evidence/training.json) are complete. At development the paired model solved 250/256 for both seeds versus 252 and 251 ordinary. On the first [temporary hint fit](../../experiments/recovery_generator/evidence/training.json), the selected answer was correct for 77/128 four-failure diagnostic cases versus 38 after ordinary restarts. Choosing the first hint everywhere also reached 77. We need the private model and fresh scoring to test whether communication helps. The [ledger](../../experiments/replication/evidence/budget.json) records 27 completed allocations and five active at 03:07 UTC.
+
 ## 21 December 2026 · How much can a revision add?
 
 The [new FPRM breakdown](../../experiments/family_transfer/evidence/selector_union.json) shows that each reader found the only valid answer on all 29 layouts with just one. Switching among the eight fixed rules with hindsight falls short on 45 layouts. The reader misses other solutions and this diagnostic cannot rule out simpler checks on decoded grids.

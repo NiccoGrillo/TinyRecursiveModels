@@ -1,0 +1,5817 @@
+{
+  "analysis_sha": "3291aadf3e4cd64d602451cf709c0a703cfc23b4b732cfcc01286bf7ba8ef1c3",
+  "batches": 512,
+  "exploratory": true,
+  "layouts": 8192,
+  "notes": [
+    "Retrospective descriptive replay of the previously evaluated native2 Maze cohort. No new fits or acceptance rules.",
+    "Eight retained starts per comparison. Early uses step 42, archive reads steps 42, 84 and 168.",
+    "Strict availability is an oracle diagnostic. Selected uses one of four frozen private readers per decision.",
+    "C is continued and R released. At each anchor, A uses its stream. B uses the same stream or the other stream.",
+    "Joint uses the original full-panel deduplication. Split deduplicates independently inside each lane subset.",
+    "Rank the lowest-energy copy per grid in each subset by its saved private score. Ties use earliest clock then lane.",
+    "The 4+4 analysis swaps halves. The 6+2 and 2+6 sensitivities rotate the smaller block through four positions.",
+    "Average over anchors, orientations and separate readers before resampling 512 intact batches of 16 together.",
+    "Intervals are descriptive 95% percentiles over 20000 draws at seed 27611, conditional on weights and draws.",
+    "Trials count repeated deployments. The two orientations of C_C_other at 4+4 recur on swapping anchor streams.",
+    "After seeing the fixed-depth results, we compared the same-stream 4+4 early mix with the original continued archive.",
+    "Descent counts are equivalent lane work. Solver packing and runtime of a real two-weight implementation are unverified."
+  ],
+  "posthoc_early_mixture_minus_continued_archive": {
+    "available": {
+      "by_anchor_pp": [
+        0.347900390625,
+        0.421142578125
+      ],
+      "by_partition_pp": [
+        0.360107421875,
+        0.408935546875
+      ],
+      "by_reader_pp": null,
+      "change_pp": 0.384521484375,
+      "gains": 247,
+      "high_pp": 0.567626953125,
+      "layouts_net_negative": 73,
+      "layouts_net_positive": 105,
+      "losses": 121,
+      "low_pp": 0.2044677734375,
+      "trials": 32768
+    },
+    "selected": {
+      "by_anchor_pp": [
+        0.30517578125,
+        0.41046142578125
+      ],
+      "by_partition_pp": [
+        0.347900390625,
+        0.36773681640625
+      ],
+      "by_reader_pp": [
+        0.384521484375,
+        0.3814697265625,
+        0.384521484375,
+        0.28076171875
+      ],
+      "change_pp": 0.357818603515625,
+      "gains": 1006,
+      "high_pp": 0.543212890625,
+      "layouts_net_negative": 99,
+      "layouts_net_positive": 113,
+      "losses": 537,
+      "low_pp": 0.177001953125,
+      "trials": 131072
+    },
+    "selected_gains_from_new_coverage": 988,
+    "selected_gains_with_both_available": 18,
+    "selected_losses_from_lost_coverage": 476,
+    "selected_losses_with_both_available": 61
+  },
+  "readers": [
+    17,
+    53,
+    79,
+    107
+  ],
+  "seeds": [
+    17,
+    53
+  ],
+  "sources": {
+    "code": "c7f20d307d8e17316722fe884688c4ac67c277f9061cdac579d53bbedc4697ee",
+    "files": {
+      "continued": {
+        "17": {
+          "confidence_sha": "3e1f5255aea9e6ce075e96b5026c5f7047888894d2a980866ffdd49ec281a11c",
+          "groups_sha": "664e9bf3f853141fdc60922b65ed01ea8b03427bc34dcbcc3d320d5bf9cfa45f",
+          "key": "17",
+          "solver_sha": "d9ed5b1bd6d9008b6b66fff7660fd11a3716da3739f0b92f071d0b68de16ff09"
+        },
+        "53": {
+          "confidence_sha": "ebdec16893f8d8806c05b49e062b1a0bed28fdedea13bd34500c8f4610313b0c",
+          "groups_sha": "37d068f052ed834e1d7c3e1d4aa2559c7c5a100fa3f14adb2aa55b7e9a86b714",
+          "key": "53",
+          "solver_sha": "f241d33f07ce3deb8256c4548a0ab273223844fbabcbe6c438c2de189225d577"
+        }
+      },
+      "released": {
+        "17": {
+          "confidence_sha": "ae939c3d36350248c6152997f4150042081302cf993535a2ba2a5faf0c27861f",
+          "groups_sha": "923b5c21c878d9bb7e766e733ab2929b038f565c381566a92c7e978b8ad1f287",
+          "key": "released17",
+          "solver_sha": "812d1092870f30a7becc169a3526ec43b0c48a532107f69cd3cca2c8feb87cde"
+        },
+        "53": {
+          "confidence_sha": "ca7b5bb3d17b87e6098b64ee1fb93431f8ab0db10a6773aaa7b5fddf543596f4",
+          "groups_sha": "34e587cb971e5bb81ba72c6323785abe48d0b27d682f89abc5e6c40b03a804ca",
+          "key": "released53",
+          "solver_sha": "812d1092870f30a7becc169a3526ec43b0c48a532107f69cd3cca2c8feb87cde"
+        }
+      }
+    },
+    "job": "9723358",
+    "report_sha": "9ba39ab5d41af16547a010793e3dd2272cef5a437e6f2d9d4351d3b3a7e254b7",
+    "test_sha": "92db265f3cae4edfa0a431a35ff0efe8875aad52ff02cb0cb70c821e91076af6"
+  },
+  "windows": {
+    "archive": {
+      "2+6": {
+        "a_lanes": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "differences": {
+          "C_C_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.3448486328125,
+                0.3936767578125
+              ],
+              "by_partition_pp": [
+                0.347900390625,
+                0.360107421875,
+                0.3662109375,
+                0.40283203125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.3692626953125,
+              "gains": 411,
+              "high_pp": 0.4608154296875,
+              "layouts_net_negative": 17,
+              "layouts_net_positive": 84,
+              "losses": 169,
+              "low_pp": 0.28228759765625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.333404541015625,
+                0.39825439453125
+              ],
+              "by_partition_pp": [
+                0.3448486328125,
+                0.360107421875,
+                0.35858154296875,
+                0.3997802734375
+              ],
+              "by_reader_pp": [
+                0.3692626953125,
+                0.36468505859375,
+                0.3662109375,
+                0.3631591796875
+              ],
+              "change_pp": 0.3658294677734375,
+              "gains": 1671,
+              "high_pp": 0.4573822021484375,
+              "layouts_net_negative": 19,
+              "layouts_net_positive": 88,
+              "losses": 712,
+              "low_pp": 0.279998779296875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1628,
+            "selected_gains_with_both_available": 43,
+            "selected_losses_from_lost_coverage": 669,
+            "selected_losses_with_both_available": 43
+          },
+          "C_C_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.3448486328125,
+                0.3936767578125
+              ],
+              "by_partition_pp": [
+                0.347900390625,
+                0.360107421875,
+                0.3662109375,
+                0.40283203125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.3692626953125,
+              "gains": 411,
+              "high_pp": 0.4608154296875,
+              "layouts_net_negative": 17,
+              "layouts_net_positive": 84,
+              "losses": 169,
+              "low_pp": 0.28228759765625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.333404541015625,
+                0.39825439453125
+              ],
+              "by_partition_pp": [
+                0.3448486328125,
+                0.360107421875,
+                0.35858154296875,
+                0.3997802734375
+              ],
+              "by_reader_pp": [
+                0.3692626953125,
+                0.36468505859375,
+                0.3662109375,
+                0.3631591796875
+              ],
+              "change_pp": 0.3658294677734375,
+              "gains": 1671,
+              "high_pp": 0.4573822021484375,
+              "layouts_net_negative": 19,
+              "layouts_net_positive": 88,
+              "losses": 712,
+              "low_pp": 0.279998779296875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1628,
+            "selected_gains_with_both_available": 43,
+            "selected_losses_from_lost_coverage": 669,
+            "selected_losses_with_both_available": 43
+          },
+          "C_R_other-C_C_other": {
+            "available": {
+              "by_anchor_pp": [
+                0.18310546875,
+                0.20751953125
+              ],
+              "by_partition_pp": [
+                0.189208984375,
+                0.20751953125,
+                0.225830078125,
+                0.15869140625
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.1953125,
+              "gains": 371,
+              "high_pp": 0.3662109375,
+              "layouts_net_negative": 99,
+              "layouts_net_positive": 94,
+              "losses": 243,
+              "low_pp": 0.0335693359375,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.17547607421875,
+                0.21209716796875
+              ],
+              "by_partition_pp": [
+                0.18157958984375,
+                0.20599365234375,
+                0.23193359375,
+                0.1556396484375
+              ],
+              "by_reader_pp": [
+                0.1953125,
+                0.2044677734375,
+                0.1983642578125,
+                0.177001953125
+              ],
+              "change_pp": 0.19378662109375,
+              "gains": 1534,
+              "high_pp": 0.3665924072265625,
+              "layouts_net_negative": 110,
+              "layouts_net_positive": 104,
+              "losses": 1026,
+              "low_pp": 0.035858154296875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1484,
+            "selected_gains_with_both_available": 50,
+            "selected_losses_from_lost_coverage": 958,
+            "selected_losses_with_both_available": 68
+          },
+          "C_R_other-C_R_same": {
+            "available": {
+              "by_anchor_pp": [
+                -0.0152587890625,
+                0.0030517578125
+              ],
+              "by_partition_pp": [
+                0.01220703125,
+                -0.0244140625,
+                -0.01220703125,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": -0.006103515625,
+              "gains": 72,
+              "high_pp": 0.0274658203125,
+              "layouts_net_negative": 23,
+              "layouts_net_positive": 16,
+              "losses": 76,
+              "low_pp": -0.0396728515625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                -0.019073486328125,
+                0.00457763671875
+              ],
+              "by_partition_pp": [
+                0.00457763671875,
+                -0.0213623046875,
+                -0.0152587890625,
+                0.0030517578125
+              ],
+              "by_reader_pp": [
+                -0.006103515625,
+                -0.00457763671875,
+                -0.006103515625,
+                -0.01220703125
+              ],
+              "change_pp": -0.0072479248046875,
+              "gains": 311,
+              "high_pp": 0.02593994140625,
+              "layouts_net_negative": 31,
+              "layouts_net_positive": 21,
+              "losses": 330,
+              "low_pp": -0.0396728515625,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 288,
+            "selected_gains_with_both_available": 23,
+            "selected_losses_from_lost_coverage": 304,
+            "selected_losses_with_both_available": 26
+          },
+          "C_R_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.5279541015625,
+                0.6011962890625
+              ],
+              "by_partition_pp": [
+                0.537109375,
+                0.567626953125,
+                0.592041015625,
+                0.5615234375
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.5645751953125,
+              "gains": 547,
+              "high_pp": 0.74462890625,
+              "layouts_net_negative": 83,
+              "layouts_net_positive": 114,
+              "losses": 177,
+              "low_pp": 0.39520263671875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.508880615234375,
+                0.6103515625
+              ],
+              "by_partition_pp": [
+                0.52642822265625,
+                0.56610107421875,
+                0.59051513671875,
+                0.555419921875
+              ],
+              "by_reader_pp": [
+                0.5645751953125,
+                0.56915283203125,
+                0.5645751953125,
+                0.5401611328125
+              ],
+              "change_pp": 0.5596160888671875,
+              "gains": 2229,
+              "high_pp": 0.739288330078125,
+              "layouts_net_negative": 96,
+              "layouts_net_positive": 123,
+              "losses": 762,
+              "low_pp": 0.3902435302734375,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 2188,
+            "selected_gains_with_both_available": 41,
+            "selected_losses_from_lost_coverage": 694,
+            "selected_losses_with_both_available": 68
+          },
+          "C_R_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.5279541015625,
+                0.6011962890625
+              ],
+              "by_partition_pp": [
+                0.537109375,
+                0.567626953125,
+                0.592041015625,
+                0.5615234375
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.5645751953125,
+              "gains": 547,
+              "high_pp": 0.74462890625,
+              "layouts_net_negative": 83,
+              "layouts_net_positive": 114,
+              "losses": 177,
+              "low_pp": 0.39520263671875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.508880615234375,
+                0.6103515625
+              ],
+              "by_partition_pp": [
+                0.52642822265625,
+                0.56610107421875,
+                0.59051513671875,
+                0.555419921875
+              ],
+              "by_reader_pp": [
+                0.5645751953125,
+                0.56915283203125,
+                0.5645751953125,
+                0.5401611328125
+              ],
+              "change_pp": 0.5596160888671875,
+              "gains": 2229,
+              "high_pp": 0.739288330078125,
+              "layouts_net_negative": 96,
+              "layouts_net_positive": 123,
+              "losses": 762,
+              "low_pp": 0.3902435302734375,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 2188,
+            "selected_gains_with_both_available": 41,
+            "selected_losses_from_lost_coverage": 694,
+            "selected_losses_with_both_available": 68
+          },
+          "C_R_same-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.543212890625,
+                0.59814453125
+              ],
+              "by_partition_pp": [
+                0.52490234375,
+                0.592041015625,
+                0.604248046875,
+                0.5615234375
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.5706787109375,
+              "gains": 532,
+              "high_pp": 0.74615478515625,
+              "layouts_net_negative": 74,
+              "layouts_net_positive": 108,
+              "losses": 158,
+              "low_pp": 0.40283203125,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.5279541015625,
+                0.60577392578125
+              ],
+              "by_partition_pp": [
+                0.5218505859375,
+                0.58746337890625,
+                0.60577392578125,
+                0.5523681640625
+              ],
+              "by_reader_pp": [
+                0.5706787109375,
+                0.57373046875,
+                0.5706787109375,
+                0.5523681640625
+              ],
+              "change_pp": 0.566864013671875,
+              "gains": 2169,
+              "high_pp": 0.7457828521728507,
+              "layouts_net_negative": 89,
+              "layouts_net_positive": 118,
+              "losses": 683,
+              "low_pp": 0.3963470458984375,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 2128,
+            "selected_gains_with_both_available": 41,
+            "selected_losses_from_lost_coverage": 619,
+            "selected_losses_with_both_available": 64
+          },
+          "C_R_same-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.543212890625,
+                0.59814453125
+              ],
+              "by_partition_pp": [
+                0.52490234375,
+                0.592041015625,
+                0.604248046875,
+                0.5615234375
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.5706787109375,
+              "gains": 532,
+              "high_pp": 0.74615478515625,
+              "layouts_net_negative": 74,
+              "layouts_net_positive": 108,
+              "losses": 158,
+              "low_pp": 0.40283203125,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.5279541015625,
+                0.60577392578125
+              ],
+              "by_partition_pp": [
+                0.5218505859375,
+                0.58746337890625,
+                0.60577392578125,
+                0.5523681640625
+              ],
+              "by_reader_pp": [
+                0.5706787109375,
+                0.57373046875,
+                0.5706787109375,
+                0.5523681640625
+              ],
+              "change_pp": 0.566864013671875,
+              "gains": 2169,
+              "high_pp": 0.7457828521728507,
+              "layouts_net_negative": 89,
+              "layouts_net_positive": 118,
+              "losses": 683,
+              "low_pp": 0.3963470458984375,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 2128,
+            "selected_gains_with_both_available": 41,
+            "selected_losses_from_lost_coverage": 619,
+            "selected_losses_with_both_available": 64
+          },
+          "C_R_same-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.751708984375,
+                2.03857421875
+              ],
+              "by_partition_pp": [
+                1.849365234375,
+                1.91650390625,
+                1.9287109375,
+                1.885986328125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.8951416015625,
+              "gains": 1271,
+              "high_pp": 2.14385986328125,
+              "layouts_net_negative": 20,
+              "layouts_net_positive": 230,
+              "losses": 29,
+              "low_pp": 1.6510009765625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.7181396484375,
+                2.01873779296875
+              ],
+              "by_partition_pp": [
+                1.82342529296875,
+                1.8890380859375,
+                1.9073486328125,
+                1.85394287109375
+              ],
+              "by_reader_pp": [
+                1.8951416015625,
+                1.885986328125,
+                1.8890380859375,
+                1.8035888671875
+              ],
+              "change_pp": 1.868438720703125,
+              "gains": 5027,
+              "high_pp": 2.1160125732421875,
+              "layouts_net_negative": 31,
+              "layouts_net_positive": 231,
+              "losses": 129,
+              "low_pp": 1.6281032562255862,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 5025,
+            "selected_gains_with_both_available": 2,
+            "selected_losses_from_lost_coverage": 116,
+            "selected_losses_with_both_available": 13
+          },
+          "C_split-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          },
+          "R_R_other-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                -0.1373291015625,
+                0.20751953125
+              ],
+              "by_partition_pp": [
+                0.054931640625,
+                0.042724609375,
+                0.01220703125,
+                0.030517578125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.03509521484375,
+              "gains": 324,
+              "high_pp": 0.08544921875,
+              "layouts_net_negative": 39,
+              "layouts_net_positive": 36,
+              "losses": 301,
+              "low_pp": -0.01373291015625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                -0.1373291015625,
+                0.20751953125
+              ],
+              "by_partition_pp": [
+                0.054931640625,
+                0.042724609375,
+                0.01220703125,
+                0.030517578125
+              ],
+              "by_reader_pp": [
+                0.03509521484375,
+                0.03509521484375,
+                0.03509521484375,
+                0.03509521484375
+              ],
+              "change_pp": 0.03509521484375,
+              "gains": 1302,
+              "high_pp": 0.08544921875,
+              "layouts_net_negative": 39,
+              "layouts_net_positive": 36,
+              "losses": 1210,
+              "low_pp": -0.01373291015625,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1296,
+            "selected_gains_with_both_available": 6,
+            "selected_losses_from_lost_coverage": 1204,
+            "selected_losses_with_both_available": 6
+          },
+          "R_split-R_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          }
+        },
+        "rates": {
+          "C_C_other": {
+            "available": {
+              "by_anchor_pct": [
+                98.9898681640625,
+                99.0509033203125
+              ],
+              "by_partition_pct": [
+                98.9990234375,
+                99.01123046875,
+                99.017333984375,
+                99.053955078125
+              ],
+              "by_reader_pct": null,
+              "pct": 99.0203857421875,
+              "positives": 64894,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.95706176757812,
+                99.02496337890625
+              ],
+              "by_partition_pct": [
+                98.97003173828125,
+                98.98529052734375,
+                98.9837646484375,
+                99.02496337890625
+              ],
+              "by_reader_pct": [
+                99.0203857421875,
+                98.99139404296875,
+                99.01123046875,
+                98.9410400390625
+              ],
+              "pct": 98.99101257324219,
+              "positives": 259499,
+              "trials": 262144
+            }
+          },
+          "C_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                99.1729736328125,
+                99.2584228515625
+              ],
+              "by_partition_pct": [
+                99.188232421875,
+                99.21875,
+                99.2431640625,
+                99.212646484375
+              ],
+              "by_reader_pct": null,
+              "pct": 99.2156982421875,
+              "positives": 65022,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                99.13253784179688,
+                99.237060546875
+              ],
+              "by_partition_pct": [
+                99.151611328125,
+                99.1912841796875,
+                99.2156982421875,
+                99.18060302734375
+              ],
+              "by_reader_pct": [
+                99.2156982421875,
+                99.19586181640625,
+                99.2095947265625,
+                99.1180419921875
+              ],
+              "pct": 99.18479919433594,
+              "positives": 260007,
+              "trials": 262144
+            }
+          },
+          "C_R_same": {
+            "available": {
+              "by_anchor_pct": [
+                99.188232421875,
+                99.25537109375
+              ],
+              "by_partition_pct": [
+                99.176025390625,
+                99.2431640625,
+                99.25537109375,
+                99.212646484375
+              ],
+              "by_reader_pct": null,
+              "pct": 99.2218017578125,
+              "positives": 65026,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                99.151611328125,
+                99.23248291015625
+              ],
+              "by_partition_pct": [
+                99.14703369140625,
+                99.212646484375,
+                99.23095703125,
+                99.17755126953125
+              ],
+              "by_reader_pct": [
+                99.2218017578125,
+                99.200439453125,
+                99.2156982421875,
+                99.1302490234375
+              ],
+              "pct": 99.19204711914062,
+              "positives": 260026,
+              "trials": 262144
+            }
+          },
+          "C_joint": {
+            "available": {
+              "by_anchor_pct": [
+                98.64501953125,
+                98.6572265625
+              ],
+              "by_partition_pct": [
+                98.651123046875,
+                98.651123046875,
+                98.651123046875,
+                98.651123046875
+              ],
+              "by_reader_pct": null,
+              "pct": 98.651123046875,
+              "positives": 64652,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.6236572265625,
+                98.626708984375
+              ],
+              "by_partition_pct": [
+                98.62518310546875,
+                98.62518310546875,
+                98.62518310546875,
+                98.62518310546875
+              ],
+              "by_reader_pct": [
+                98.651123046875,
+                98.626708984375,
+                98.64501953125,
+                98.577880859375
+              ],
+              "pct": 98.62518310546875,
+              "positives": 258540,
+              "trials": 262144
+            }
+          },
+          "C_split": {
+            "available": {
+              "by_anchor_pct": [
+                98.64501953125,
+                98.6572265625
+              ],
+              "by_partition_pct": [
+                98.651123046875,
+                98.651123046875,
+                98.651123046875,
+                98.651123046875
+              ],
+              "by_reader_pct": null,
+              "pct": 98.651123046875,
+              "positives": 64652,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.6236572265625,
+                98.626708984375
+              ],
+              "by_partition_pct": [
+                98.62518310546875,
+                98.62518310546875,
+                98.62518310546875,
+                98.62518310546875
+              ],
+              "by_reader_pct": [
+                98.651123046875,
+                98.626708984375,
+                98.64501953125,
+                98.577880859375
+              ],
+              "pct": 98.62518310546875,
+              "positives": 258540,
+              "trials": 262144
+            }
+          },
+          "R_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                97.2991943359375,
+                97.42431640625
+              ],
+              "by_partition_pct": [
+                97.381591796875,
+                97.369384765625,
+                97.3388671875,
+                97.357177734375
+              ],
+              "by_reader_pct": null,
+              "pct": 97.36175537109375,
+              "positives": 63807,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.296142578125,
+                97.4212646484375
+              ],
+              "by_partition_pct": [
+                97.3785400390625,
+                97.3663330078125,
+                97.3358154296875,
+                97.3541259765625
+              ],
+              "by_reader_pct": [
+                97.36175537109375,
+                97.34954833984375,
+                97.36175537109375,
+                97.36175537109375
+              ],
+              "pct": 97.35870361328125,
+              "positives": 255220,
+              "trials": 262144
+            }
+          },
+          "R_joint": {
+            "available": {
+              "by_anchor_pct": [
+                97.4365234375,
+                97.216796875
+              ],
+              "by_partition_pct": [
+                97.32666015625,
+                97.32666015625,
+                97.32666015625,
+                97.32666015625
+              ],
+              "by_reader_pct": null,
+              "pct": 97.32666015625,
+              "positives": 63784,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.4334716796875,
+                97.2137451171875
+              ],
+              "by_partition_pct": [
+                97.3236083984375,
+                97.3236083984375,
+                97.3236083984375,
+                97.3236083984375
+              ],
+              "by_reader_pct": [
+                97.32666015625,
+                97.314453125,
+                97.32666015625,
+                97.32666015625
+              ],
+              "pct": 97.3236083984375,
+              "positives": 255128,
+              "trials": 262144
+            }
+          },
+          "R_split": {
+            "available": {
+              "by_anchor_pct": [
+                97.4365234375,
+                97.216796875
+              ],
+              "by_partition_pct": [
+                97.32666015625,
+                97.32666015625,
+                97.32666015625,
+                97.32666015625
+              ],
+              "by_reader_pct": null,
+              "pct": 97.32666015625,
+              "positives": 63784,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.4334716796875,
+                97.2137451171875
+              ],
+              "by_partition_pct": [
+                97.3236083984375,
+                97.3236083984375,
+                97.3236083984375,
+                97.3236083984375
+              ],
+              "by_reader_pct": [
+                97.32666015625,
+                97.314453125,
+                97.32666015625,
+                97.32666015625
+              ],
+              "pct": 97.3236083984375,
+              "positives": 255128,
+              "trials": 262144
+            }
+          }
+        }
+      },
+      "4+4": {
+        "a_lanes": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "differences": {
+          "C_C_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.4150390625,
+                0.40283203125
+              ],
+              "by_partition_pp": [
+                0.408935546875,
+                0.408935546875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.408935546875,
+              "gains": 182,
+              "high_pp": 0.518798828125,
+              "layouts_net_negative": 6,
+              "layouts_net_positive": 73,
+              "losses": 48,
+              "low_pp": 0.30517578125,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.40740966796875,
+                0.40435791015625
+              ],
+              "by_partition_pp": [
+                0.4058837890625,
+                0.4058837890625
+              ],
+              "by_reader_pp": [
+                0.408935546875,
+                0.40283203125,
+                0.408935546875,
+                0.40283203125
+              ],
+              "change_pp": 0.4058837890625,
+              "gains": 737,
+              "high_pp": 0.51422119140625,
+              "layouts_net_negative": 9,
+              "layouts_net_positive": 76,
+              "losses": 205,
+              "low_pp": 0.30364990234375,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 721,
+            "selected_gains_with_both_available": 16,
+            "selected_losses_from_lost_coverage": 188,
+            "selected_losses_with_both_available": 17
+          },
+          "C_C_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.4150390625,
+                0.40283203125
+              ],
+              "by_partition_pp": [
+                0.408935546875,
+                0.408935546875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.408935546875,
+              "gains": 182,
+              "high_pp": 0.518798828125,
+              "layouts_net_negative": 6,
+              "layouts_net_positive": 73,
+              "losses": 48,
+              "low_pp": 0.30517578125,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.40740966796875,
+                0.40435791015625
+              ],
+              "by_partition_pp": [
+                0.4058837890625,
+                0.4058837890625
+              ],
+              "by_reader_pp": [
+                0.408935546875,
+                0.40283203125,
+                0.408935546875,
+                0.40283203125
+              ],
+              "change_pp": 0.4058837890625,
+              "gains": 737,
+              "high_pp": 0.51422119140625,
+              "layouts_net_negative": 9,
+              "layouts_net_positive": 76,
+              "losses": 205,
+              "low_pp": 0.30364990234375,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 721,
+            "selected_gains_with_both_available": 16,
+            "selected_losses_from_lost_coverage": 188,
+            "selected_losses_with_both_available": 17
+          },
+          "C_R_other-C_C_other": {
+            "available": {
+              "by_anchor_pp": [
+                0.20751953125,
+                0.299072265625
+              ],
+              "by_partition_pp": [
+                0.25634765625,
+                0.250244140625
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.2532958984375,
+              "gains": 160,
+              "high_pp": 0.408935546875,
+              "layouts_net_negative": 54,
+              "layouts_net_positive": 60,
+              "losses": 77,
+              "low_pp": 0.1007080078125,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.19989013671875,
+                0.30059814453125
+              ],
+              "by_partition_pp": [
+                0.2532958984375,
+                0.2471923828125
+              ],
+              "by_reader_pp": [
+                0.2532958984375,
+                0.262451171875,
+                0.2532958984375,
+                0.23193359375
+              ],
+              "change_pp": 0.250244140625,
+              "gains": 662,
+              "high_pp": 0.408172607421875,
+              "layouts_net_negative": 68,
+              "layouts_net_positive": 70,
+              "losses": 334,
+              "low_pp": 0.101470947265625,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 640,
+            "selected_gains_with_both_available": 22,
+            "selected_losses_from_lost_coverage": 302,
+            "selected_losses_with_both_available": 32
+          },
+          "C_R_other-C_R_same": {
+            "available": {
+              "by_anchor_pp": [
+                0.01220703125,
+                0.01220703125
+              ],
+              "by_partition_pp": [
+                0.0244140625,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.01220703125,
+              "gains": 35,
+              "high_pp": 0.0457763671875,
+              "layouts_net_negative": 9,
+              "layouts_net_positive": 12,
+              "losses": 31,
+              "low_pp": -0.0213623046875,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0091552734375,
+                0.01678466796875
+              ],
+              "by_partition_pp": [
+                0.0213623046875,
+                0.00457763671875
+              ],
+              "by_reader_pp": [
+                0.01220703125,
+                0.018310546875,
+                0.01220703125,
+                0.0091552734375
+              ],
+              "change_pp": 0.012969970703125,
+              "gains": 152,
+              "high_pp": 0.046539306640625,
+              "layouts_net_negative": 16,
+              "layouts_net_positive": 18,
+              "losses": 135,
+              "low_pp": -0.019073486328125,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 140,
+            "selected_gains_with_both_available": 12,
+            "selected_losses_from_lost_coverage": 124,
+            "selected_losses_with_both_available": 11
+          },
+          "C_R_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.62255859375,
+                0.701904296875
+              ],
+              "by_partition_pp": [
+                0.665283203125,
+                0.6591796875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.6622314453125,
+              "gains": 260,
+              "high_pp": 0.8271026611328058,
+              "layouts_net_negative": 35,
+              "layouts_net_positive": 112,
+              "losses": 43,
+              "low_pp": 0.5035400390625,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.6072998046875,
+                0.7049560546875
+              ],
+              "by_partition_pp": [
+                0.6591796875,
+                0.653076171875
+              ],
+              "by_reader_pp": [
+                0.6622314453125,
+                0.665283203125,
+                0.6622314453125,
+                0.634765625
+              ],
+              "change_pp": 0.6561279296875,
+              "gains": 1055,
+              "high_pp": 0.8209228515625,
+              "layouts_net_negative": 50,
+              "layouts_net_positive": 121,
+              "losses": 195,
+              "low_pp": 0.4974365234375,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 1040,
+            "selected_gains_with_both_available": 15,
+            "selected_losses_from_lost_coverage": 166,
+            "selected_losses_with_both_available": 29
+          },
+          "C_R_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.62255859375,
+                0.701904296875
+              ],
+              "by_partition_pp": [
+                0.665283203125,
+                0.6591796875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.6622314453125,
+              "gains": 260,
+              "high_pp": 0.8271026611328058,
+              "layouts_net_negative": 35,
+              "layouts_net_positive": 112,
+              "losses": 43,
+              "low_pp": 0.5035400390625,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.6072998046875,
+                0.7049560546875
+              ],
+              "by_partition_pp": [
+                0.6591796875,
+                0.653076171875
+              ],
+              "by_reader_pp": [
+                0.6622314453125,
+                0.665283203125,
+                0.6622314453125,
+                0.634765625
+              ],
+              "change_pp": 0.6561279296875,
+              "gains": 1055,
+              "high_pp": 0.8209228515625,
+              "layouts_net_negative": 50,
+              "layouts_net_positive": 121,
+              "losses": 195,
+              "low_pp": 0.4974365234375,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 1040,
+            "selected_gains_with_both_available": 15,
+            "selected_losses_from_lost_coverage": 166,
+            "selected_losses_with_both_available": 29
+          },
+          "C_R_same-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.6103515625,
+                0.689697265625
+              ],
+              "by_partition_pp": [
+                0.640869140625,
+                0.6591796875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.6500244140625,
+              "gains": 253,
+              "high_pp": 0.8148193359375,
+              "layouts_net_negative": 32,
+              "layouts_net_positive": 107,
+              "losses": 40,
+              "low_pp": 0.4913330078125,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.59814453125,
+                0.68817138671875
+              ],
+              "by_partition_pp": [
+                0.6378173828125,
+                0.64849853515625
+              ],
+              "by_reader_pp": [
+                0.6500244140625,
+                0.64697265625,
+                0.6500244140625,
+                0.6256103515625
+              ],
+              "change_pp": 0.643157958984375,
+              "gains": 1025,
+              "high_pp": 0.8087158203125,
+              "layouts_net_negative": 47,
+              "layouts_net_positive": 116,
+              "losses": 182,
+              "low_pp": 0.48675537109375,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 1012,
+            "selected_gains_with_both_available": 13,
+            "selected_losses_from_lost_coverage": 156,
+            "selected_losses_with_both_available": 26
+          },
+          "C_R_same-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.6103515625,
+                0.689697265625
+              ],
+              "by_partition_pp": [
+                0.640869140625,
+                0.6591796875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.6500244140625,
+              "gains": 253,
+              "high_pp": 0.8148193359375,
+              "layouts_net_negative": 32,
+              "layouts_net_positive": 107,
+              "losses": 40,
+              "low_pp": 0.4913330078125,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.59814453125,
+                0.68817138671875
+              ],
+              "by_partition_pp": [
+                0.6378173828125,
+                0.64849853515625
+              ],
+              "by_reader_pp": [
+                0.6500244140625,
+                0.64697265625,
+                0.6500244140625,
+                0.6256103515625
+              ],
+              "change_pp": 0.643157958984375,
+              "gains": 1025,
+              "high_pp": 0.8087158203125,
+              "layouts_net_negative": 47,
+              "layouts_net_positive": 116,
+              "losses": 182,
+              "low_pp": 0.48675537109375,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 1012,
+            "selected_gains_with_both_available": 13,
+            "selected_losses_from_lost_coverage": 156,
+            "selected_losses_with_both_available": 26
+          },
+          "C_R_same-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.81884765625,
+                2.130126953125
+              ],
+              "by_partition_pp": [
+                1.96533203125,
+                1.983642578125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.9744873046875,
+              "gains": 676,
+              "high_pp": 2.2430419921875,
+              "layouts_net_negative": 21,
+              "layouts_net_positive": 230,
+              "losses": 29,
+              "low_pp": 1.715087890625,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.788330078125,
+                2.10113525390625
+              ],
+              "by_partition_pp": [
+                1.93939208984375,
+                1.9500732421875
+              ],
+              "by_reader_pp": [
+                1.9744873046875,
+                1.959228515625,
+                1.9683837890625,
+                1.8768310546875
+              ],
+              "change_pp": 1.944732666015625,
+              "gains": 2680,
+              "high_pp": 2.2064208984375,
+              "layouts_net_negative": 32,
+              "layouts_net_positive": 231,
+              "losses": 131,
+              "low_pp": 1.686859130859375,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 2678,
+            "selected_gains_with_both_available": 2,
+            "selected_losses_from_lost_coverage": 116,
+            "selected_losses_with_both_available": 15
+          },
+          "C_split-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          },
+          "R_R_other-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                -0.091552734375,
+                0.128173828125
+              ],
+              "by_partition_pp": [
+                0.018310546875,
+                0.018310546875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.018310546875,
+              "gains": 120,
+              "high_pp": 0.09765625,
+              "layouts_net_negative": 21,
+              "layouts_net_positive": 24,
+              "losses": 114,
+              "low_pp": -0.06103515625,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                -0.091552734375,
+                0.128173828125
+              ],
+              "by_partition_pp": [
+                0.018310546875,
+                0.018310546875
+              ],
+              "by_reader_pp": [
+                0.018310546875,
+                0.018310546875,
+                0.018310546875,
+                0.018310546875
+              ],
+              "change_pp": 0.018310546875,
+              "gains": 482,
+              "high_pp": 0.09765625,
+              "layouts_net_negative": 21,
+              "layouts_net_positive": 24,
+              "losses": 458,
+              "low_pp": -0.06103515625,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 480,
+            "selected_gains_with_both_available": 2,
+            "selected_losses_from_lost_coverage": 456,
+            "selected_losses_with_both_available": 2
+          },
+          "R_split-R_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          }
+        },
+        "rates": {
+          "C_C_other": {
+            "available": {
+              "by_anchor_pct": [
+                99.06005859375,
+                99.06005859375
+              ],
+              "by_partition_pct": [
+                99.06005859375,
+                99.06005859375
+              ],
+              "by_reader_pct": null,
+              "pct": 99.06005859375,
+              "positives": 32460,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                99.03106689453125,
+                99.03106689453125
+              ],
+              "by_partition_pct": [
+                99.03106689453125,
+                99.03106689453125
+              ],
+              "by_reader_pct": [
+                99.06005859375,
+                99.029541015625,
+                99.053955078125,
+                98.980712890625
+              ],
+              "pct": 99.03106689453125,
+              "positives": 129802,
+              "trials": 131072
+            }
+          },
+          "C_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                99.267578125,
+                99.359130859375
+              ],
+              "by_partition_pct": [
+                99.31640625,
+                99.310302734375
+              ],
+              "by_reader_pct": null,
+              "pct": 99.3133544921875,
+              "positives": 32543,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                99.23095703125,
+                99.3316650390625
+              ],
+              "by_partition_pct": [
+                99.28436279296875,
+                99.27825927734375
+              ],
+              "by_reader_pct": [
+                99.3133544921875,
+                99.2919921875,
+                99.3072509765625,
+                99.212646484375
+              ],
+              "pct": 99.28131103515625,
+              "positives": 130130,
+              "trials": 131072
+            }
+          },
+          "C_R_same": {
+            "available": {
+              "by_anchor_pct": [
+                99.25537109375,
+                99.346923828125
+              ],
+              "by_partition_pct": [
+                99.2919921875,
+                99.310302734375
+              ],
+              "by_reader_pct": null,
+              "pct": 99.3011474609375,
+              "positives": 32539,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                99.2218017578125,
+                99.31488037109375
+              ],
+              "by_partition_pct": [
+                99.26300048828125,
+                99.273681640625
+              ],
+              "by_reader_pct": [
+                99.3011474609375,
+                99.273681640625,
+                99.2950439453125,
+                99.2034912109375
+              ],
+              "pct": 99.26834106445312,
+              "positives": 130113,
+              "trials": 131072
+            }
+          },
+          "C_joint": {
+            "available": {
+              "by_anchor_pct": [
+                98.64501953125,
+                98.6572265625
+              ],
+              "by_partition_pct": [
+                98.651123046875,
+                98.651123046875
+              ],
+              "by_reader_pct": null,
+              "pct": 98.651123046875,
+              "positives": 32326,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.6236572265625,
+                98.626708984375
+              ],
+              "by_partition_pct": [
+                98.62518310546875,
+                98.62518310546875
+              ],
+              "by_reader_pct": [
+                98.651123046875,
+                98.626708984375,
+                98.64501953125,
+                98.577880859375
+              ],
+              "pct": 98.62518310546875,
+              "positives": 129270,
+              "trials": 131072
+            }
+          },
+          "C_split": {
+            "available": {
+              "by_anchor_pct": [
+                98.64501953125,
+                98.6572265625
+              ],
+              "by_partition_pct": [
+                98.651123046875,
+                98.651123046875
+              ],
+              "by_reader_pct": null,
+              "pct": 98.651123046875,
+              "positives": 32326,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.6236572265625,
+                98.626708984375
+              ],
+              "by_partition_pct": [
+                98.62518310546875,
+                98.62518310546875
+              ],
+              "by_reader_pct": [
+                98.651123046875,
+                98.626708984375,
+                98.64501953125,
+                98.577880859375
+              ],
+              "pct": 98.62518310546875,
+              "positives": 129270,
+              "trials": 131072
+            }
+          },
+          "R_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                97.344970703125,
+                97.344970703125
+              ],
+              "by_partition_pct": [
+                97.344970703125,
+                97.344970703125
+              ],
+              "by_reader_pct": null,
+              "pct": 97.344970703125,
+              "positives": 31898,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.3419189453125,
+                97.3419189453125
+              ],
+              "by_partition_pct": [
+                97.3419189453125,
+                97.3419189453125
+              ],
+              "by_reader_pct": [
+                97.344970703125,
+                97.332763671875,
+                97.344970703125,
+                97.344970703125
+              ],
+              "pct": 97.3419189453125,
+              "positives": 127588,
+              "trials": 131072
+            }
+          },
+          "R_joint": {
+            "available": {
+              "by_anchor_pct": [
+                97.4365234375,
+                97.216796875
+              ],
+              "by_partition_pct": [
+                97.32666015625,
+                97.32666015625
+              ],
+              "by_reader_pct": null,
+              "pct": 97.32666015625,
+              "positives": 31892,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.4334716796875,
+                97.2137451171875
+              ],
+              "by_partition_pct": [
+                97.3236083984375,
+                97.3236083984375
+              ],
+              "by_reader_pct": [
+                97.32666015625,
+                97.314453125,
+                97.32666015625,
+                97.32666015625
+              ],
+              "pct": 97.3236083984375,
+              "positives": 127564,
+              "trials": 131072
+            }
+          },
+          "R_split": {
+            "available": {
+              "by_anchor_pct": [
+                97.4365234375,
+                97.216796875
+              ],
+              "by_partition_pct": [
+                97.32666015625,
+                97.32666015625
+              ],
+              "by_reader_pct": null,
+              "pct": 97.32666015625,
+              "positives": 31892,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.4334716796875,
+                97.2137451171875
+              ],
+              "by_partition_pct": [
+                97.3236083984375,
+                97.3236083984375
+              ],
+              "by_reader_pct": [
+                97.32666015625,
+                97.314453125,
+                97.32666015625,
+                97.32666015625
+              ],
+              "pct": 97.3236083984375,
+              "positives": 127564,
+              "trials": 131072
+            }
+          }
+        }
+      },
+      "6+2": {
+        "a_lanes": [
+          [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "differences": {
+          "C_C_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.4058837890625,
+                0.3326416015625
+              ],
+              "by_partition_pp": [
+                0.347900390625,
+                0.360107421875,
+                0.3662109375,
+                0.40283203125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.3692626953125,
+              "gains": 288,
+              "high_pp": 0.4608154296875,
+              "layouts_net_negative": 17,
+              "layouts_net_positive": 84,
+              "losses": 46,
+              "low_pp": 0.28228759765625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.40130615234375,
+                0.330352783203125
+              ],
+              "by_partition_pp": [
+                0.3448486328125,
+                0.360107421875,
+                0.35858154296875,
+                0.3997802734375
+              ],
+              "by_reader_pp": [
+                0.3692626953125,
+                0.36468505859375,
+                0.3662109375,
+                0.3631591796875
+              ],
+              "change_pp": 0.3658294677734375,
+              "gains": 1158,
+              "high_pp": 0.4573822021484375,
+              "layouts_net_negative": 19,
+              "layouts_net_positive": 88,
+              "losses": 199,
+              "low_pp": 0.279998779296875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1138,
+            "selected_gains_with_both_available": 20,
+            "selected_losses_from_lost_coverage": 182,
+            "selected_losses_with_both_available": 17
+          },
+          "C_C_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.4058837890625,
+                0.3326416015625
+              ],
+              "by_partition_pp": [
+                0.347900390625,
+                0.360107421875,
+                0.3662109375,
+                0.40283203125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.3692626953125,
+              "gains": 288,
+              "high_pp": 0.4608154296875,
+              "layouts_net_negative": 17,
+              "layouts_net_positive": 84,
+              "losses": 46,
+              "low_pp": 0.28228759765625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.40130615234375,
+                0.330352783203125
+              ],
+              "by_partition_pp": [
+                0.3448486328125,
+                0.360107421875,
+                0.35858154296875,
+                0.3997802734375
+              ],
+              "by_reader_pp": [
+                0.3692626953125,
+                0.36468505859375,
+                0.3662109375,
+                0.3631591796875
+              ],
+              "change_pp": 0.3658294677734375,
+              "gains": 1158,
+              "high_pp": 0.4573822021484375,
+              "layouts_net_negative": 19,
+              "layouts_net_positive": 88,
+              "losses": 199,
+              "low_pp": 0.279998779296875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1138,
+            "selected_gains_with_both_available": 20,
+            "selected_losses_from_lost_coverage": 182,
+            "selected_losses_with_both_available": 17
+          },
+          "C_R_other-C_C_other": {
+            "available": {
+              "by_anchor_pp": [
+                0.2105712890625,
+                0.3570556640625
+              ],
+              "by_partition_pp": [
+                0.323486328125,
+                0.262451171875,
+                0.286865234375,
+                0.262451171875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.2838134765625,
+              "gains": 304,
+              "high_pp": 0.4241943359375,
+              "layouts_net_negative": 56,
+              "layouts_net_positive": 89,
+              "losses": 118,
+              "low_pp": 0.152587890625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.193023681640625,
+                0.36163330078125
+              ],
+              "by_partition_pp": [
+                0.3204345703125,
+                0.2471923828125,
+                0.2838134765625,
+                0.25787353515625
+              ],
+              "by_reader_pp": [
+                0.2838134765625,
+                0.2899169921875,
+                0.2838134765625,
+                0.25177001953125
+              ],
+              "change_pp": 0.2773284912109375,
+              "gains": 1242,
+              "high_pp": 0.4184722900390625,
+              "layouts_net_negative": 73,
+              "layouts_net_positive": 98,
+              "losses": 515,
+              "low_pp": 0.1468658447265625,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1215,
+            "selected_gains_with_both_available": 27,
+            "selected_losses_from_lost_coverage": 462,
+            "selected_losses_with_both_available": 53
+          },
+          "C_R_other-C_R_same": {
+            "available": {
+              "by_anchor_pp": [
+                -0.0030517578125,
+                0.01220703125
+              ],
+              "by_partition_pp": [
+                -0.006103515625,
+                0.0,
+                0.018310546875,
+                0.006103515625
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.00457763671875,
+              "gains": 55,
+              "high_pp": 0.0274658203125,
+              "layouts_net_negative": 16,
+              "layouts_net_positive": 18,
+              "losses": 52,
+              "low_pp": -0.01678466796875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                -0.005340576171875,
+                0.01678466796875
+              ],
+              "by_partition_pp": [
+                -0.0030517578125,
+                0.00152587890625,
+                0.018310546875,
+                0.006103515625
+              ],
+              "by_reader_pp": [
+                0.00457763671875,
+                0.0091552734375,
+                0.006103515625,
+                0.0030517578125
+              ],
+              "change_pp": 0.0057220458984375,
+              "gains": 245,
+              "high_pp": 0.028228759765625,
+              "layouts_net_negative": 23,
+              "layouts_net_positive": 27,
+              "losses": 230,
+              "low_pp": -0.01678466796875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 220,
+            "selected_gains_with_both_available": 25,
+            "selected_losses_from_lost_coverage": 208,
+            "selected_losses_with_both_available": 22
+          },
+          "C_R_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.616455078125,
+                0.689697265625
+              ],
+              "by_partition_pp": [
+                0.67138671875,
+                0.62255859375,
+                0.653076171875,
+                0.665283203125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.653076171875,
+              "gains": 462,
+              "high_pp": 0.8026123046875,
+              "layouts_net_negative": 29,
+              "layouts_net_positive": 113,
+              "losses": 34,
+              "low_pp": 0.5096435546875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.594329833984375,
+                0.691986083984375
+              ],
+              "by_partition_pp": [
+                0.665283203125,
+                0.6072998046875,
+                0.64239501953125,
+                0.65765380859375
+              ],
+              "by_reader_pp": [
+                0.653076171875,
+                0.65460205078125,
+                0.6500244140625,
+                0.61492919921875
+              ],
+              "change_pp": 0.643157958984375,
+              "gains": 1868,
+              "high_pp": 0.7961368560791007,
+              "layouts_net_negative": 44,
+              "layouts_net_positive": 121,
+              "losses": 182,
+              "low_pp": 0.5031585693359375,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1847,
+            "selected_gains_with_both_available": 21,
+            "selected_losses_from_lost_coverage": 132,
+            "selected_losses_with_both_available": 50
+          },
+          "C_R_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.616455078125,
+                0.689697265625
+              ],
+              "by_partition_pp": [
+                0.67138671875,
+                0.62255859375,
+                0.653076171875,
+                0.665283203125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.653076171875,
+              "gains": 462,
+              "high_pp": 0.8026123046875,
+              "layouts_net_negative": 29,
+              "layouts_net_positive": 113,
+              "losses": 34,
+              "low_pp": 0.5096435546875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.594329833984375,
+                0.691986083984375
+              ],
+              "by_partition_pp": [
+                0.665283203125,
+                0.6072998046875,
+                0.64239501953125,
+                0.65765380859375
+              ],
+              "by_reader_pp": [
+                0.653076171875,
+                0.65460205078125,
+                0.6500244140625,
+                0.61492919921875
+              ],
+              "change_pp": 0.643157958984375,
+              "gains": 1868,
+              "high_pp": 0.7961368560791007,
+              "layouts_net_negative": 44,
+              "layouts_net_positive": 121,
+              "losses": 182,
+              "low_pp": 0.5031585693359375,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1847,
+            "selected_gains_with_both_available": 21,
+            "selected_losses_from_lost_coverage": 132,
+            "selected_losses_with_both_available": 50
+          },
+          "C_R_same-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.6195068359375,
+                0.677490234375
+              ],
+              "by_partition_pp": [
+                0.677490234375,
+                0.62255859375,
+                0.634765625,
+                0.6591796875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.64849853515625,
+              "gains": 457,
+              "high_pp": 0.799560546875,
+              "layouts_net_negative": 26,
+              "layouts_net_positive": 107,
+              "losses": 32,
+              "low_pp": 0.50506591796875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.59967041015625,
+                0.675201416015625
+              ],
+              "by_partition_pp": [
+                0.6683349609375,
+                0.60577392578125,
+                0.62408447265625,
+                0.65155029296875
+              ],
+              "by_reader_pp": [
+                0.64849853515625,
+                0.64544677734375,
+                0.6439208984375,
+                0.61187744140625
+              ],
+              "change_pp": 0.6374359130859375,
+              "gains": 1844,
+              "high_pp": 0.7888889312744132,
+              "layouts_net_negative": 43,
+              "layouts_net_positive": 114,
+              "losses": 173,
+              "low_pp": 0.49591064453125,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1828,
+            "selected_gains_with_both_available": 16,
+            "selected_losses_from_lost_coverage": 124,
+            "selected_losses_with_both_available": 49
+          },
+          "C_R_same-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.6195068359375,
+                0.677490234375
+              ],
+              "by_partition_pp": [
+                0.677490234375,
+                0.62255859375,
+                0.634765625,
+                0.6591796875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.64849853515625,
+              "gains": 457,
+              "high_pp": 0.799560546875,
+              "layouts_net_negative": 26,
+              "layouts_net_positive": 107,
+              "losses": 32,
+              "low_pp": 0.50506591796875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.59967041015625,
+                0.675201416015625
+              ],
+              "by_partition_pp": [
+                0.6683349609375,
+                0.60577392578125,
+                0.62408447265625,
+                0.65155029296875
+              ],
+              "by_reader_pp": [
+                0.64849853515625,
+                0.64544677734375,
+                0.6439208984375,
+                0.61187744140625
+              ],
+              "change_pp": 0.6374359130859375,
+              "gains": 1844,
+              "high_pp": 0.7888889312744132,
+              "layouts_net_negative": 43,
+              "layouts_net_positive": 114,
+              "losses": 173,
+              "low_pp": 0.49591064453125,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1828,
+            "selected_gains_with_both_available": 16,
+            "selected_losses_from_lost_coverage": 124,
+            "selected_losses_with_both_available": 49
+          },
+          "C_R_same-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.8280029296875,
+                2.117919921875
+              ],
+              "by_partition_pp": [
+                2.001953125,
+                1.947021484375,
+                1.959228515625,
+                1.983642578125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.97296142578125,
+              "gains": 1393,
+              "high_pp": 2.24761962890625,
+              "layouts_net_negative": 35,
+              "layouts_net_positive": 230,
+              "losses": 100,
+              "low_pp": 1.70745849609375,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.78985595703125,
+                2.088165283203125
+              ],
+              "by_partition_pp": [
+                1.96990966796875,
+                1.9073486328125,
+                1.9256591796875,
+                1.953125
+              ],
+              "by_reader_pp": [
+                1.97296142578125,
+                1.95770263671875,
+                1.9622802734375,
+                1.86309814453125
+              ],
+              "change_pp": 1.9390106201171875,
+              "gains": 5535,
+              "high_pp": 2.213287353515625,
+              "layouts_net_negative": 51,
+              "layouts_net_positive": 231,
+              "losses": 452,
+              "low_pp": 1.6689300537109375,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 5529,
+            "selected_gains_with_both_available": 6,
+            "selected_losses_from_lost_coverage": 400,
+            "selected_losses_with_both_available": 52
+          },
+          "C_split-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          },
+          "R_R_other-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                -0.01220703125,
+                0.0823974609375
+              ],
+              "by_partition_pp": [
+                0.054931640625,
+                0.042724609375,
+                0.01220703125,
+                0.030517578125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.03509521484375,
+              "gains": 142,
+              "high_pp": 0.08544921875,
+              "layouts_net_negative": 39,
+              "layouts_net_positive": 36,
+              "losses": 119,
+              "low_pp": -0.01373291015625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                -0.01220703125,
+                0.0823974609375
+              ],
+              "by_partition_pp": [
+                0.054931640625,
+                0.042724609375,
+                0.01220703125,
+                0.030517578125
+              ],
+              "by_reader_pp": [
+                0.03509521484375,
+                0.03509521484375,
+                0.03509521484375,
+                0.03509521484375
+              ],
+              "change_pp": 0.03509521484375,
+              "gains": 570,
+              "high_pp": 0.08544921875,
+              "layouts_net_negative": 39,
+              "layouts_net_positive": 36,
+              "losses": 478,
+              "low_pp": -0.01373291015625,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 568,
+            "selected_gains_with_both_available": 2,
+            "selected_losses_from_lost_coverage": 476,
+            "selected_losses_with_both_available": 2
+          },
+          "R_split-R_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          }
+        },
+        "rates": {
+          "C_C_other": {
+            "available": {
+              "by_anchor_pct": [
+                99.0509033203125,
+                98.9898681640625
+              ],
+              "by_partition_pct": [
+                98.9990234375,
+                99.01123046875,
+                99.017333984375,
+                99.053955078125
+              ],
+              "by_reader_pct": null,
+              "pct": 99.0203857421875,
+              "positives": 64894,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                99.02496337890625,
+                98.95706176757812
+              ],
+              "by_partition_pct": [
+                98.97003173828125,
+                98.98529052734375,
+                98.9837646484375,
+                99.02496337890625
+              ],
+              "by_reader_pct": [
+                99.0203857421875,
+                98.99139404296875,
+                99.01123046875,
+                98.9410400390625
+              ],
+              "pct": 98.99101257324219,
+              "positives": 259499,
+              "trials": 262144
+            }
+          },
+          "C_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                99.261474609375,
+                99.346923828125
+              ],
+              "by_partition_pct": [
+                99.322509765625,
+                99.273681640625,
+                99.30419921875,
+                99.31640625
+              ],
+              "by_reader_pct": null,
+              "pct": 99.30419921875,
+              "positives": 65080,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                99.21798706054688,
+                99.31869506835938
+              ],
+              "by_partition_pct": [
+                99.29046630859375,
+                99.23248291015625,
+                99.267578125,
+                99.2828369140625
+              ],
+              "by_reader_pct": [
+                99.30419921875,
+                99.28131103515625,
+                99.2950439453125,
+                99.19281005859375
+              ],
+              "pct": 99.26834106445312,
+              "positives": 260226,
+              "trials": 262144
+            }
+          },
+          "C_R_same": {
+            "available": {
+              "by_anchor_pct": [
+                99.2645263671875,
+                99.334716796875
+              ],
+              "by_partition_pct": [
+                99.32861328125,
+                99.273681640625,
+                99.285888671875,
+                99.310302734375
+              ],
+              "by_reader_pct": null,
+              "pct": 99.29962158203125,
+              "positives": 65077,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                99.22332763671875,
+                99.30191040039062
+              ],
+              "by_partition_pct": [
+                99.29351806640625,
+                99.23095703125,
+                99.249267578125,
+                99.2767333984375
+              ],
+              "by_reader_pct": [
+                99.29962158203125,
+                99.27215576171875,
+                99.2889404296875,
+                99.18975830078125
+              ],
+              "pct": 99.26261901855469,
+              "positives": 260211,
+              "trials": 262144
+            }
+          },
+          "C_joint": {
+            "available": {
+              "by_anchor_pct": [
+                98.64501953125,
+                98.6572265625
+              ],
+              "by_partition_pct": [
+                98.651123046875,
+                98.651123046875,
+                98.651123046875,
+                98.651123046875
+              ],
+              "by_reader_pct": null,
+              "pct": 98.651123046875,
+              "positives": 64652,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.6236572265625,
+                98.626708984375
+              ],
+              "by_partition_pct": [
+                98.62518310546875,
+                98.62518310546875,
+                98.62518310546875,
+                98.62518310546875
+              ],
+              "by_reader_pct": [
+                98.651123046875,
+                98.626708984375,
+                98.64501953125,
+                98.577880859375
+              ],
+              "pct": 98.62518310546875,
+              "positives": 258540,
+              "trials": 262144
+            }
+          },
+          "C_split": {
+            "available": {
+              "by_anchor_pct": [
+                98.64501953125,
+                98.6572265625
+              ],
+              "by_partition_pct": [
+                98.651123046875,
+                98.651123046875,
+                98.651123046875,
+                98.651123046875
+              ],
+              "by_reader_pct": null,
+              "pct": 98.651123046875,
+              "positives": 64652,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.6236572265625,
+                98.626708984375
+              ],
+              "by_partition_pct": [
+                98.62518310546875,
+                98.62518310546875,
+                98.62518310546875,
+                98.62518310546875
+              ],
+              "by_reader_pct": [
+                98.651123046875,
+                98.626708984375,
+                98.64501953125,
+                98.577880859375
+              ],
+              "pct": 98.62518310546875,
+              "positives": 258540,
+              "trials": 262144
+            }
+          },
+          "R_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                97.42431640625,
+                97.2991943359375
+              ],
+              "by_partition_pct": [
+                97.381591796875,
+                97.369384765625,
+                97.3388671875,
+                97.357177734375
+              ],
+              "by_reader_pct": null,
+              "pct": 97.36175537109375,
+              "positives": 63807,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.4212646484375,
+                97.296142578125
+              ],
+              "by_partition_pct": [
+                97.3785400390625,
+                97.3663330078125,
+                97.3358154296875,
+                97.3541259765625
+              ],
+              "by_reader_pct": [
+                97.36175537109375,
+                97.34954833984375,
+                97.36175537109375,
+                97.36175537109375
+              ],
+              "pct": 97.35870361328125,
+              "positives": 255220,
+              "trials": 262144
+            }
+          },
+          "R_joint": {
+            "available": {
+              "by_anchor_pct": [
+                97.4365234375,
+                97.216796875
+              ],
+              "by_partition_pct": [
+                97.32666015625,
+                97.32666015625,
+                97.32666015625,
+                97.32666015625
+              ],
+              "by_reader_pct": null,
+              "pct": 97.32666015625,
+              "positives": 63784,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.4334716796875,
+                97.2137451171875
+              ],
+              "by_partition_pct": [
+                97.3236083984375,
+                97.3236083984375,
+                97.3236083984375,
+                97.3236083984375
+              ],
+              "by_reader_pct": [
+                97.32666015625,
+                97.314453125,
+                97.32666015625,
+                97.32666015625
+              ],
+              "pct": 97.3236083984375,
+              "positives": 255128,
+              "trials": 262144
+            }
+          },
+          "R_split": {
+            "available": {
+              "by_anchor_pct": [
+                97.4365234375,
+                97.216796875
+              ],
+              "by_partition_pct": [
+                97.32666015625,
+                97.32666015625,
+                97.32666015625,
+                97.32666015625
+              ],
+              "by_reader_pct": null,
+              "pct": 97.32666015625,
+              "positives": 63784,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.4334716796875,
+                97.2137451171875
+              ],
+              "by_partition_pct": [
+                97.3236083984375,
+                97.3236083984375,
+                97.3236083984375,
+                97.3236083984375
+              ],
+              "by_reader_pct": [
+                97.32666015625,
+                97.314453125,
+                97.32666015625,
+                97.32666015625
+              ],
+              "pct": 97.3236083984375,
+              "positives": 255128,
+              "trials": 262144
+            }
+          }
+        }
+      }
+    },
+    "early": {
+      "2+6": {
+        "a_lanes": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "differences": {
+          "C_C_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.50048828125,
+                0.4241943359375
+              ],
+              "by_partition_pp": [
+                0.439453125,
+                0.47607421875,
+                0.457763671875,
+                0.47607421875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.46234130859375,
+              "gains": 638,
+              "high_pp": 0.5691909790039029,
+              "layouts_net_negative": 45,
+              "layouts_net_positive": 119,
+              "losses": 335,
+              "low_pp": 0.35858154296875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.493621826171875,
+                0.417327880859375
+              ],
+              "by_partition_pp": [
+                0.43487548828125,
+                0.47149658203125,
+                0.4486083984375,
+                0.4669189453125
+              ],
+              "by_reader_pp": [
+                0.46234130859375,
+                0.45623779296875,
+                0.4608154296875,
+                0.4425048828125
+              ],
+              "change_pp": 0.455474853515625,
+              "gains": 2551,
+              "high_pp": 0.5645751953125,
+              "layouts_net_negative": 47,
+              "layouts_net_positive": 121,
+              "losses": 1357,
+              "low_pp": 0.353240966796875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 2540,
+            "selected_gains_with_both_available": 11,
+            "selected_losses_from_lost_coverage": 1334,
+            "selected_losses_with_both_available": 23
+          },
+          "C_C_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.50048828125,
+                0.4241943359375
+              ],
+              "by_partition_pp": [
+                0.439453125,
+                0.47607421875,
+                0.457763671875,
+                0.47607421875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.46234130859375,
+              "gains": 638,
+              "high_pp": 0.5691909790039029,
+              "layouts_net_negative": 45,
+              "layouts_net_positive": 119,
+              "losses": 335,
+              "low_pp": 0.35858154296875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.493621826171875,
+                0.417327880859375
+              ],
+              "by_partition_pp": [
+                0.43487548828125,
+                0.47149658203125,
+                0.4486083984375,
+                0.4669189453125
+              ],
+              "by_reader_pp": [
+                0.46234130859375,
+                0.45623779296875,
+                0.4608154296875,
+                0.4425048828125
+              ],
+              "change_pp": 0.455474853515625,
+              "gains": 2551,
+              "high_pp": 0.5645751953125,
+              "layouts_net_negative": 47,
+              "layouts_net_positive": 121,
+              "losses": 1357,
+              "low_pp": 0.353240966796875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 2540,
+            "selected_gains_with_both_available": 11,
+            "selected_losses_from_lost_coverage": 1334,
+            "selected_losses_with_both_available": 23
+          },
+          "C_R_other-C_C_other": {
+            "available": {
+              "by_anchor_pp": [
+                0.6561279296875,
+                0.69580078125
+              ],
+              "by_partition_pp": [
+                0.701904296875,
+                0.665283203125,
+                0.72021484375,
+                0.616455078125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.67596435546875,
+              "gains": 756,
+              "high_pp": 0.89111328125,
+              "layouts_net_negative": 120,
+              "layouts_net_positive": 194,
+              "losses": 313,
+              "low_pp": 0.46539306640625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.606536865234375,
+                0.68359375
+              ],
+              "by_partition_pp": [
+                0.68206787109375,
+                0.63018798828125,
+                0.6805419921875,
+                0.58746337890625
+              ],
+              "by_reader_pp": [
+                0.67596435546875,
+                0.67291259765625,
+                0.67138671875,
+                0.55999755859375
+              ],
+              "change_pp": 0.6450653076171875,
+              "gains": 3052,
+              "high_pp": 0.867462158203125,
+              "layouts_net_negative": 139,
+              "layouts_net_positive": 199,
+              "losses": 1361,
+              "low_pp": 0.43182373046875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 3024,
+            "selected_gains_with_both_available": 28,
+            "selected_losses_from_lost_coverage": 1246,
+            "selected_losses_with_both_available": 115
+          },
+          "C_R_other-C_R_same": {
+            "available": {
+              "by_anchor_pp": [
+                -0.0213623046875,
+                0.006103515625
+              ],
+              "by_partition_pp": [
+                0.01220703125,
+                -0.03662109375,
+                -0.006103515625,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": -0.00762939453125,
+              "gains": 116,
+              "high_pp": 0.03204345703125,
+              "layouts_net_negative": 31,
+              "layouts_net_positive": 29,
+              "losses": 121,
+              "low_pp": -0.04730224609375,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                -0.025177001953125,
+                0.01373291015625
+              ],
+              "by_partition_pp": [
+                0.01068115234375,
+                -0.03509521484375,
+                -0.00152587890625,
+                0.0030517578125
+              ],
+              "by_reader_pp": [
+                -0.00762939453125,
+                -0.00762939453125,
+                -0.00762939453125,
+                0.0
+              ],
+              "change_pp": -0.0057220458984375,
+              "gains": 499,
+              "high_pp": 0.0335693359375,
+              "layouts_net_negative": 43,
+              "layouts_net_positive": 40,
+              "losses": 514,
+              "low_pp": -0.0446319580078125,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 464,
+            "selected_gains_with_both_available": 35,
+            "selected_losses_from_lost_coverage": 484,
+            "selected_losses_with_both_available": 30
+          },
+          "C_R_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                1.1566162109375,
+                1.1199951171875
+              ],
+              "by_partition_pp": [
+                1.141357421875,
+                1.141357421875,
+                1.177978515625,
+                1.092529296875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.1383056640625,
+              "gains": 997,
+              "high_pp": 1.37939453125,
+              "layouts_net_negative": 108,
+              "layouts_net_positive": 199,
+              "losses": 251,
+              "low_pp": 0.9078598022460938,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.10015869140625,
+                1.100921630859375
+              ],
+              "by_partition_pp": [
+                1.116943359375,
+                1.1016845703125,
+                1.129150390625,
+                1.05438232421875
+              ],
+              "by_reader_pp": [
+                1.1383056640625,
+                1.129150390625,
+                1.1322021484375,
+                1.00250244140625
+              ],
+              "change_pp": 1.1005401611328125,
+              "gains": 3999,
+              "high_pp": 1.3416290283203125,
+              "layouts_net_negative": 128,
+              "layouts_net_positive": 201,
+              "losses": 1114,
+              "low_pp": 0.8708858489990234,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 3986,
+            "selected_gains_with_both_available": 13,
+            "selected_losses_from_lost_coverage": 997,
+            "selected_losses_with_both_available": 117
+          },
+          "C_R_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.1566162109375,
+                1.1199951171875
+              ],
+              "by_partition_pp": [
+                1.141357421875,
+                1.141357421875,
+                1.177978515625,
+                1.092529296875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.1383056640625,
+              "gains": 997,
+              "high_pp": 1.37939453125,
+              "layouts_net_negative": 108,
+              "layouts_net_positive": 199,
+              "losses": 251,
+              "low_pp": 0.9078598022460938,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.10015869140625,
+                1.100921630859375
+              ],
+              "by_partition_pp": [
+                1.116943359375,
+                1.1016845703125,
+                1.129150390625,
+                1.05438232421875
+              ],
+              "by_reader_pp": [
+                1.1383056640625,
+                1.129150390625,
+                1.1322021484375,
+                1.00250244140625
+              ],
+              "change_pp": 1.1005401611328125,
+              "gains": 3999,
+              "high_pp": 1.3416290283203125,
+              "layouts_net_negative": 128,
+              "layouts_net_positive": 201,
+              "losses": 1114,
+              "low_pp": 0.8708858489990234,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 3986,
+            "selected_gains_with_both_available": 13,
+            "selected_losses_from_lost_coverage": 997,
+            "selected_losses_with_both_available": 117
+          },
+          "C_R_same-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                1.177978515625,
+                1.1138916015625
+              ],
+              "by_partition_pp": [
+                1.129150390625,
+                1.177978515625,
+                1.18408203125,
+                1.092529296875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.14593505859375,
+              "gains": 985,
+              "high_pp": 1.3824462890625,
+              "layouts_net_negative": 104,
+              "layouts_net_positive": 196,
+              "losses": 234,
+              "low_pp": 0.9185791015625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.125335693359375,
+                1.087188720703125
+              ],
+              "by_partition_pp": [
+                1.10626220703125,
+                1.13677978515625,
+                1.13067626953125,
+                1.05133056640625
+              ],
+              "by_reader_pp": [
+                1.14593505859375,
+                1.13677978515625,
+                1.13983154296875,
+                1.00250244140625
+              ],
+              "change_pp": 1.10626220703125,
+              "gains": 3952,
+              "high_pp": 1.3469886779785138,
+              "layouts_net_negative": 124,
+              "layouts_net_positive": 199,
+              "losses": 1052,
+              "low_pp": 0.873565673828125,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 3938,
+            "selected_gains_with_both_available": 14,
+            "selected_losses_from_lost_coverage": 930,
+            "selected_losses_with_both_available": 122
+          },
+          "C_R_same-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.177978515625,
+                1.1138916015625
+              ],
+              "by_partition_pp": [
+                1.129150390625,
+                1.177978515625,
+                1.18408203125,
+                1.092529296875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.14593505859375,
+              "gains": 985,
+              "high_pp": 1.3824462890625,
+              "layouts_net_negative": 104,
+              "layouts_net_positive": 196,
+              "losses": 234,
+              "low_pp": 0.9185791015625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.125335693359375,
+                1.087188720703125
+              ],
+              "by_partition_pp": [
+                1.10626220703125,
+                1.13677978515625,
+                1.13067626953125,
+                1.05133056640625
+              ],
+              "by_reader_pp": [
+                1.14593505859375,
+                1.13677978515625,
+                1.13983154296875,
+                1.00250244140625
+              ],
+              "change_pp": 1.10626220703125,
+              "gains": 3952,
+              "high_pp": 1.3469886779785138,
+              "layouts_net_negative": 124,
+              "layouts_net_positive": 199,
+              "losses": 1052,
+              "low_pp": 0.873565673828125,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 3938,
+            "selected_gains_with_both_available": 14,
+            "selected_losses_from_lost_coverage": 930,
+            "selected_losses_with_both_available": 122
+          },
+          "C_R_same-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.519775390625,
+                1.7730712890625
+              ],
+              "by_partition_pp": [
+                1.629638671875,
+                1.678466796875,
+                1.6845703125,
+                1.593017578125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.64642333984375,
+              "gains": 1117,
+              "high_pp": 1.87530517578125,
+              "layouts_net_negative": 29,
+              "layouts_net_positive": 223,
+              "losses": 38,
+              "low_pp": 1.42822265625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.464080810546875,
+                1.737213134765625
+              ],
+              "by_partition_pp": [
+                1.60064697265625,
+                1.63116455078125,
+                1.62506103515625,
+                1.54571533203125
+              ],
+              "by_reader_pp": [
+                1.64642333984375,
+                1.63726806640625,
+                1.64031982421875,
+                1.47857666015625
+              ],
+              "change_pp": 1.60064697265625,
+              "gains": 4366,
+              "high_pp": 1.8245697021484375,
+              "layouts_net_negative": 42,
+              "layouts_net_positive": 225,
+              "losses": 170,
+              "low_pp": 1.3797760009765625,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 4364,
+            "selected_gains_with_both_available": 2,
+            "selected_losses_from_lost_coverage": 152,
+            "selected_losses_with_both_available": 18
+          },
+          "C_split-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          },
+          "R_R_other-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                -0.1007080078125,
+                0.201416015625
+              ],
+              "by_partition_pp": [
+                0.0732421875,
+                0.048828125,
+                0.0244140625,
+                0.054931640625
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.05035400390625,
+              "gains": 351,
+              "high_pp": 0.10528564453125,
+              "layouts_net_negative": 45,
+              "layouts_net_positive": 42,
+              "losses": 318,
+              "low_pp": -0.00152587890625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                -0.1007080078125,
+                0.201416015625
+              ],
+              "by_partition_pp": [
+                0.0732421875,
+                0.048828125,
+                0.0244140625,
+                0.054931640625
+              ],
+              "by_reader_pp": [
+                0.05035400390625,
+                0.05035400390625,
+                0.05035400390625,
+                0.05035400390625
+              ],
+              "change_pp": 0.05035400390625,
+              "gains": 1410,
+              "high_pp": 0.10528564453125,
+              "layouts_net_negative": 45,
+              "layouts_net_positive": 42,
+              "losses": 1278,
+              "low_pp": -0.00152587890625,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1404,
+            "selected_gains_with_both_available": 6,
+            "selected_losses_from_lost_coverage": 1272,
+            "selected_losses_with_both_available": 6
+          },
+          "R_split-R_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          }
+        },
+        "rates": {
+          "C_C_other": {
+            "available": {
+              "by_anchor_pct": [
+                98.18115234375,
+                98.2391357421875
+              ],
+              "by_partition_pct": [
+                98.187255859375,
+                98.223876953125,
+                98.20556640625,
+                98.223876953125
+              ],
+              "by_reader_pct": null,
+              "pct": 98.21014404296875,
+              "positives": 64363,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.16818237304688,
+                98.22006225585938
+              ],
+              "by_partition_pct": [
+                98.17352294921875,
+                98.21014404296875,
+                98.187255859375,
+                98.20556640625
+              ],
+              "by_reader_pct": [
+                98.21014404296875,
+                98.19183349609375,
+                98.2086181640625,
+                98.1658935546875
+              ],
+              "pct": 98.19412231445312,
+              "positives": 257410,
+              "trials": 262144
+            }
+          },
+          "C_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                98.8372802734375,
+                98.9349365234375
+              ],
+              "by_partition_pct": [
+                98.88916015625,
+                98.88916015625,
+                98.92578125,
+                98.84033203125
+              ],
+              "by_reader_pct": null,
+              "pct": 98.8861083984375,
+              "positives": 64806,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.77471923828125,
+                98.90365600585938
+              ],
+              "by_partition_pct": [
+                98.8555908203125,
+                98.84033203125,
+                98.8677978515625,
+                98.79302978515625
+              ],
+              "by_reader_pct": [
+                98.8861083984375,
+                98.86474609375,
+                98.8800048828125,
+                98.72589111328125
+              ],
+              "pct": 98.83918762207031,
+              "positives": 259101,
+              "trials": 262144
+            }
+          },
+          "C_R_same": {
+            "available": {
+              "by_anchor_pct": [
+                98.858642578125,
+                98.9288330078125
+              ],
+              "by_partition_pct": [
+                98.876953125,
+                98.92578125,
+                98.931884765625,
+                98.84033203125
+              ],
+              "by_reader_pct": null,
+              "pct": 98.89373779296875,
+              "positives": 64811,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.79989624023438,
+                98.88992309570312
+              ],
+              "by_partition_pct": [
+                98.84490966796875,
+                98.87542724609375,
+                98.86932373046875,
+                98.78997802734375
+              ],
+              "by_reader_pct": [
+                98.89373779296875,
+                98.87237548828125,
+                98.88763427734375,
+                98.72589111328125
+              ],
+              "pct": 98.84490966796875,
+              "positives": 259116,
+              "trials": 262144
+            }
+          },
+          "C_joint": {
+            "available": {
+              "by_anchor_pct": [
+                97.6806640625,
+                97.81494140625
+              ],
+              "by_partition_pct": [
+                97.747802734375,
+                97.747802734375,
+                97.747802734375,
+                97.747802734375
+              ],
+              "by_reader_pct": null,
+              "pct": 97.747802734375,
+              "positives": 64060,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.674560546875,
+                97.802734375
+              ],
+              "by_partition_pct": [
+                97.7386474609375,
+                97.7386474609375,
+                97.7386474609375,
+                97.7386474609375
+              ],
+              "by_reader_pct": [
+                97.747802734375,
+                97.735595703125,
+                97.747802734375,
+                97.723388671875
+              ],
+              "pct": 97.7386474609375,
+              "positives": 256216,
+              "trials": 262144
+            }
+          },
+          "C_split": {
+            "available": {
+              "by_anchor_pct": [
+                97.6806640625,
+                97.81494140625
+              ],
+              "by_partition_pct": [
+                97.747802734375,
+                97.747802734375,
+                97.747802734375,
+                97.747802734375
+              ],
+              "by_reader_pct": null,
+              "pct": 97.747802734375,
+              "positives": 64060,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.674560546875,
+                97.802734375
+              ],
+              "by_partition_pct": [
+                97.7386474609375,
+                97.7386474609375,
+                97.7386474609375,
+                97.7386474609375
+              ],
+              "by_reader_pct": [
+                97.747802734375,
+                97.735595703125,
+                97.747802734375,
+                97.723388671875
+              ],
+              "pct": 97.7386474609375,
+              "positives": 256216,
+              "trials": 262144
+            }
+          },
+          "R_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                97.2381591796875,
+                97.357177734375
+              ],
+              "by_partition_pct": [
+                97.320556640625,
+                97.296142578125,
+                97.271728515625,
+                97.30224609375
+              ],
+              "by_reader_pct": null,
+              "pct": 97.29766845703125,
+              "positives": 63765,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.235107421875,
+                97.3541259765625
+              ],
+              "by_partition_pct": [
+                97.3175048828125,
+                97.2930908203125,
+                97.2686767578125,
+                97.2991943359375
+              ],
+              "by_reader_pct": [
+                97.29766845703125,
+                97.28546142578125,
+                97.29766845703125,
+                97.29766845703125
+              ],
+              "pct": 97.29461669921875,
+              "positives": 255052,
+              "trials": 262144
+            }
+          },
+          "R_joint": {
+            "available": {
+              "by_anchor_pct": [
+                97.3388671875,
+                97.15576171875
+              ],
+              "by_partition_pct": [
+                97.247314453125,
+                97.247314453125,
+                97.247314453125,
+                97.247314453125
+              ],
+              "by_reader_pct": null,
+              "pct": 97.247314453125,
+              "positives": 63732,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.3358154296875,
+                97.1527099609375
+              ],
+              "by_partition_pct": [
+                97.2442626953125,
+                97.2442626953125,
+                97.2442626953125,
+                97.2442626953125
+              ],
+              "by_reader_pct": [
+                97.247314453125,
+                97.235107421875,
+                97.247314453125,
+                97.247314453125
+              ],
+              "pct": 97.2442626953125,
+              "positives": 254920,
+              "trials": 262144
+            }
+          },
+          "R_split": {
+            "available": {
+              "by_anchor_pct": [
+                97.3388671875,
+                97.15576171875
+              ],
+              "by_partition_pct": [
+                97.247314453125,
+                97.247314453125,
+                97.247314453125,
+                97.247314453125
+              ],
+              "by_reader_pct": null,
+              "pct": 97.247314453125,
+              "positives": 63732,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.3358154296875,
+                97.1527099609375
+              ],
+              "by_partition_pct": [
+                97.2442626953125,
+                97.2442626953125,
+                97.2442626953125,
+                97.2442626953125
+              ],
+              "by_reader_pct": [
+                97.247314453125,
+                97.235107421875,
+                97.247314453125,
+                97.247314453125
+              ],
+              "pct": 97.2442626953125,
+              "positives": 254920,
+              "trials": 262144
+            }
+          }
+        }
+      },
+      "4+4": {
+        "a_lanes": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "differences": {
+          "C_C_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.57373046875,
+                0.439453125
+              ],
+              "by_partition_pp": [
+                0.506591796875,
+                0.506591796875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.506591796875,
+              "gains": 278,
+              "high_pp": 0.64697265625,
+              "layouts_net_negative": 22,
+              "layouts_net_positive": 105,
+              "losses": 112,
+              "low_pp": 0.372314453125,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.5645751953125,
+                0.4364013671875
+              ],
+              "by_partition_pp": [
+                0.50048828125,
+                0.50048828125
+              ],
+              "by_reader_pp": [
+                0.506591796875,
+                0.50048828125,
+                0.506591796875,
+                0.48828125
+              ],
+              "change_pp": 0.50048828125,
+              "gains": 1110,
+              "high_pp": 0.63629150390625,
+              "layouts_net_negative": 26,
+              "layouts_net_positive": 107,
+              "losses": 454,
+              "low_pp": 0.3662109375,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 1106,
+            "selected_gains_with_both_available": 4,
+            "selected_losses_from_lost_coverage": 444,
+            "selected_losses_with_both_available": 10
+          },
+          "C_C_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.57373046875,
+                0.439453125
+              ],
+              "by_partition_pp": [
+                0.506591796875,
+                0.506591796875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.506591796875,
+              "gains": 278,
+              "high_pp": 0.64697265625,
+              "layouts_net_negative": 22,
+              "layouts_net_positive": 105,
+              "losses": 112,
+              "low_pp": 0.372314453125,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.5645751953125,
+                0.4364013671875
+              ],
+              "by_partition_pp": [
+                0.50048828125,
+                0.50048828125
+              ],
+              "by_reader_pp": [
+                0.506591796875,
+                0.50048828125,
+                0.506591796875,
+                0.48828125
+              ],
+              "change_pp": 0.50048828125,
+              "gains": 1110,
+              "high_pp": 0.63629150390625,
+              "layouts_net_negative": 26,
+              "layouts_net_positive": 107,
+              "losses": 454,
+              "low_pp": 0.3662109375,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 1106,
+            "selected_gains_with_both_available": 4,
+            "selected_losses_from_lost_coverage": 444,
+            "selected_losses_with_both_available": 10
+          },
+          "C_R_other-C_C_other": {
+            "available": {
+              "by_anchor_pp": [
+                0.726318359375,
+                0.830078125
+              ],
+              "by_partition_pp": [
+                0.7568359375,
+                0.799560546875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.7781982421875,
+              "gains": 353,
+              "high_pp": 0.98876953125,
+              "layouts_net_negative": 69,
+              "layouts_net_positive": 131,
+              "losses": 98,
+              "low_pp": 0.5767822265625,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.67596435546875,
+                0.811767578125
+              ],
+              "by_partition_pp": [
+                0.7293701171875,
+                0.75836181640625
+              ],
+              "by_reader_pp": [
+                0.7781982421875,
+                0.7720947265625,
+                0.775146484375,
+                0.6500244140625
+              ],
+              "change_pp": 0.743865966796875,
+              "gains": 1424,
+              "high_pp": 0.955963134765625,
+              "layouts_net_negative": 96,
+              "layouts_net_positive": 138,
+              "losses": 449,
+              "low_pp": 0.537872314453125,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 1412,
+            "selected_gains_with_both_available": 12,
+            "selected_losses_from_lost_coverage": 390,
+            "selected_losses_with_both_available": 59
+          },
+          "C_R_other-C_R_same": {
+            "available": {
+              "by_anchor_pp": [
+                -0.01220703125,
+                0.006103515625
+              ],
+              "by_partition_pp": [
+                0.0,
+                -0.006103515625
+              ],
+              "by_reader_pp": null,
+              "change_pp": -0.0030517578125,
+              "gains": 47,
+              "high_pp": 0.03662109375,
+              "layouts_net_negative": 18,
+              "layouts_net_positive": 16,
+              "losses": 48,
+              "low_pp": -0.042724609375,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                -0.01373291015625,
+                0.01373291015625
+              ],
+              "by_partition_pp": [
+                -0.00457763671875,
+                0.00457763671875
+              ],
+              "by_reader_pp": [
+                -0.0030517578125,
+                0.0,
+                0.0,
+                0.0030517578125
+              ],
+              "change_pp": 0.0,
+              "gains": 206,
+              "high_pp": 0.03814697265625,
+              "layouts_net_negative": 25,
+              "layouts_net_positive": 23,
+              "losses": 206,
+              "low_pp": -0.037384033203125,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 188,
+            "selected_gains_with_both_available": 18,
+            "selected_losses_from_lost_coverage": 192,
+            "selected_losses_with_both_available": 14
+          },
+          "C_R_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                1.300048828125,
+                1.26953125
+              ],
+              "by_partition_pp": [
+                1.263427734375,
+                1.30615234375
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.2847900390625,
+              "gains": 482,
+              "high_pp": 1.513671875,
+              "layouts_net_negative": 48,
+              "layouts_net_positive": 196,
+              "losses": 61,
+              "low_pp": 1.0680389404296875,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.24053955078125,
+                1.2481689453125
+              ],
+              "by_partition_pp": [
+                1.2298583984375,
+                1.25885009765625
+              ],
+              "by_reader_pp": [
+                1.2847900390625,
+                1.2725830078125,
+                1.28173828125,
+                1.1383056640625
+              ],
+              "change_pp": 1.244354248046875,
+              "gains": 1931,
+              "high_pp": 1.471710205078125,
+              "layouts_net_negative": 75,
+              "layouts_net_positive": 197,
+              "losses": 300,
+              "low_pp": 1.026153564453125,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 1926,
+            "selected_gains_with_both_available": 5,
+            "selected_losses_from_lost_coverage": 241,
+            "selected_losses_with_both_available": 59
+          },
+          "C_R_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.300048828125,
+                1.26953125
+              ],
+              "by_partition_pp": [
+                1.263427734375,
+                1.30615234375
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.2847900390625,
+              "gains": 482,
+              "high_pp": 1.513671875,
+              "layouts_net_negative": 48,
+              "layouts_net_positive": 196,
+              "losses": 61,
+              "low_pp": 1.0680389404296875,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.24053955078125,
+                1.2481689453125
+              ],
+              "by_partition_pp": [
+                1.2298583984375,
+                1.25885009765625
+              ],
+              "by_reader_pp": [
+                1.2847900390625,
+                1.2725830078125,
+                1.28173828125,
+                1.1383056640625
+              ],
+              "change_pp": 1.244354248046875,
+              "gains": 1931,
+              "high_pp": 1.471710205078125,
+              "layouts_net_negative": 75,
+              "layouts_net_positive": 197,
+              "losses": 300,
+              "low_pp": 1.026153564453125,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 1926,
+            "selected_gains_with_both_available": 5,
+            "selected_losses_from_lost_coverage": 241,
+            "selected_losses_with_both_available": 59
+          },
+          "C_R_same-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                1.312255859375,
+                1.263427734375
+              ],
+              "by_partition_pp": [
+                1.263427734375,
+                1.312255859375
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.287841796875,
+              "gains": 476,
+              "high_pp": 1.5167236328125,
+              "layouts_net_negative": 43,
+              "layouts_net_positive": 195,
+              "losses": 54,
+              "low_pp": 1.068115234375,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.2542724609375,
+                1.23443603515625
+              ],
+              "by_partition_pp": [
+                1.23443603515625,
+                1.2542724609375
+              ],
+              "by_reader_pp": [
+                1.287841796875,
+                1.2725830078125,
+                1.28173828125,
+                1.13525390625
+              ],
+              "change_pp": 1.244354248046875,
+              "gains": 1907,
+              "high_pp": 1.471710205078125,
+              "layouts_net_negative": 71,
+              "layouts_net_positive": 196,
+              "losses": 276,
+              "low_pp": 1.0261344909667969,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 1902,
+            "selected_gains_with_both_available": 5,
+            "selected_losses_from_lost_coverage": 214,
+            "selected_losses_with_both_available": 62
+          },
+          "C_R_same-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.312255859375,
+                1.263427734375
+              ],
+              "by_partition_pp": [
+                1.263427734375,
+                1.312255859375
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.287841796875,
+              "gains": 476,
+              "high_pp": 1.5167236328125,
+              "layouts_net_negative": 43,
+              "layouts_net_positive": 195,
+              "losses": 54,
+              "low_pp": 1.068115234375,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.2542724609375,
+                1.23443603515625
+              ],
+              "by_partition_pp": [
+                1.23443603515625,
+                1.2542724609375
+              ],
+              "by_reader_pp": [
+                1.287841796875,
+                1.2725830078125,
+                1.28173828125,
+                1.13525390625
+              ],
+              "change_pp": 1.244354248046875,
+              "gains": 1907,
+              "high_pp": 1.471710205078125,
+              "layouts_net_negative": 71,
+              "layouts_net_positive": 196,
+              "losses": 276,
+              "low_pp": 1.0261344909667969,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 1902,
+            "selected_gains_with_both_available": 5,
+            "selected_losses_from_lost_coverage": 214,
+            "selected_losses_with_both_available": 62
+          },
+          "C_R_same-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.654052734375,
+                1.922607421875
+              ],
+              "by_partition_pp": [
+                1.763916015625,
+                1.812744140625
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.788330078125,
+              "gains": 622,
+              "high_pp": 2.03857421875,
+              "layouts_net_negative": 25,
+              "layouts_net_positive": 222,
+              "losses": 36,
+              "low_pp": 1.5472412109375,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.593017578125,
+                1.88446044921875
+              ],
+              "by_partition_pp": [
+                1.72882080078125,
+                1.7486572265625
+              ],
+              "by_reader_pp": [
+                1.788330078125,
+                1.7730712890625,
+                1.7822265625,
+                1.611328125
+              ],
+              "change_pp": 1.738739013671875,
+              "gains": 2443,
+              "high_pp": 1.981353759765625,
+              "layouts_net_negative": 40,
+              "layouts_net_positive": 224,
+              "losses": 164,
+              "low_pp": 1.50299072265625,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 2441,
+            "selected_gains_with_both_available": 2,
+            "selected_losses_from_lost_coverage": 144,
+            "selected_losses_with_both_available": 20
+          },
+          "C_split-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          },
+          "R_R_other-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                -0.030517578125,
+                0.152587890625
+              ],
+              "by_partition_pp": [
+                0.06103515625,
+                0.06103515625
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.06103515625,
+              "gains": 132,
+              "high_pp": 0.146484375,
+              "layouts_net_negative": 19,
+              "layouts_net_positive": 29,
+              "losses": 112,
+              "low_pp": -0.0244140625,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                -0.030517578125,
+                0.152587890625
+              ],
+              "by_partition_pp": [
+                0.06103515625,
+                0.06103515625
+              ],
+              "by_reader_pp": [
+                0.06103515625,
+                0.06103515625,
+                0.06103515625,
+                0.06103515625
+              ],
+              "change_pp": 0.06103515625,
+              "gains": 530,
+              "high_pp": 0.146484375,
+              "layouts_net_negative": 19,
+              "layouts_net_positive": 29,
+              "losses": 450,
+              "low_pp": -0.0244140625,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 528,
+            "selected_gains_with_both_available": 2,
+            "selected_losses_from_lost_coverage": 448,
+            "selected_losses_with_both_available": 2
+          },
+          "R_split-R_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 131072
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          }
+        },
+        "rates": {
+          "C_C_other": {
+            "available": {
+              "by_anchor_pct": [
+                98.25439453125,
+                98.25439453125
+              ],
+              "by_partition_pct": [
+                98.25439453125,
+                98.25439453125
+              ],
+              "by_reader_pct": null,
+              "pct": 98.25439453125,
+              "positives": 32196,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.2391357421875,
+                98.2391357421875
+              ],
+              "by_partition_pct": [
+                98.2391357421875,
+                98.2391357421875
+              ],
+              "by_reader_pct": [
+                98.25439453125,
+                98.236083984375,
+                98.25439453125,
+                98.211669921875
+              ],
+              "pct": 98.2391357421875,
+              "positives": 128764,
+              "trials": 131072
+            }
+          },
+          "C_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                98.980712890625,
+                99.08447265625
+              ],
+              "by_partition_pct": [
+                99.01123046875,
+                99.053955078125
+              ],
+              "by_reader_pct": null,
+              "pct": 99.0325927734375,
+              "positives": 32451,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.91510009765625,
+                99.0509033203125
+              ],
+              "by_partition_pct": [
+                98.968505859375,
+                98.99749755859375
+              ],
+              "by_reader_pct": [
+                99.0325927734375,
+                99.0081787109375,
+                99.029541015625,
+                98.8616943359375
+              ],
+              "pct": 98.98300170898438,
+              "positives": 129739,
+              "trials": 131072
+            }
+          },
+          "C_R_same": {
+            "available": {
+              "by_anchor_pct": [
+                98.992919921875,
+                99.078369140625
+              ],
+              "by_partition_pct": [
+                99.01123046875,
+                99.06005859375
+              ],
+              "by_reader_pct": null,
+              "pct": 99.03564453125,
+              "positives": 32452,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.9288330078125,
+                99.03717041015625
+              ],
+              "by_partition_pct": [
+                98.97308349609375,
+                98.992919921875
+              ],
+              "by_reader_pct": [
+                99.03564453125,
+                99.0081787109375,
+                99.029541015625,
+                98.858642578125
+              ],
+              "pct": 98.98300170898438,
+              "positives": 129739,
+              "trials": 131072
+            }
+          },
+          "C_joint": {
+            "available": {
+              "by_anchor_pct": [
+                97.6806640625,
+                97.81494140625
+              ],
+              "by_partition_pct": [
+                97.747802734375,
+                97.747802734375
+              ],
+              "by_reader_pct": null,
+              "pct": 97.747802734375,
+              "positives": 32030,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.674560546875,
+                97.802734375
+              ],
+              "by_partition_pct": [
+                97.7386474609375,
+                97.7386474609375
+              ],
+              "by_reader_pct": [
+                97.747802734375,
+                97.735595703125,
+                97.747802734375,
+                97.723388671875
+              ],
+              "pct": 97.7386474609375,
+              "positives": 128108,
+              "trials": 131072
+            }
+          },
+          "C_split": {
+            "available": {
+              "by_anchor_pct": [
+                97.6806640625,
+                97.81494140625
+              ],
+              "by_partition_pct": [
+                97.747802734375,
+                97.747802734375
+              ],
+              "by_reader_pct": null,
+              "pct": 97.747802734375,
+              "positives": 32030,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.674560546875,
+                97.802734375
+              ],
+              "by_partition_pct": [
+                97.7386474609375,
+                97.7386474609375
+              ],
+              "by_reader_pct": [
+                97.747802734375,
+                97.735595703125,
+                97.747802734375,
+                97.723388671875
+              ],
+              "pct": 97.7386474609375,
+              "positives": 128108,
+              "trials": 131072
+            }
+          },
+          "R_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                97.308349609375,
+                97.308349609375
+              ],
+              "by_partition_pct": [
+                97.308349609375,
+                97.308349609375
+              ],
+              "by_reader_pct": null,
+              "pct": 97.308349609375,
+              "positives": 31886,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.3052978515625,
+                97.3052978515625
+              ],
+              "by_partition_pct": [
+                97.3052978515625,
+                97.3052978515625
+              ],
+              "by_reader_pct": [
+                97.308349609375,
+                97.296142578125,
+                97.308349609375,
+                97.308349609375
+              ],
+              "pct": 97.3052978515625,
+              "positives": 127540,
+              "trials": 131072
+            }
+          },
+          "R_joint": {
+            "available": {
+              "by_anchor_pct": [
+                97.3388671875,
+                97.15576171875
+              ],
+              "by_partition_pct": [
+                97.247314453125,
+                97.247314453125
+              ],
+              "by_reader_pct": null,
+              "pct": 97.247314453125,
+              "positives": 31866,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.3358154296875,
+                97.1527099609375
+              ],
+              "by_partition_pct": [
+                97.2442626953125,
+                97.2442626953125
+              ],
+              "by_reader_pct": [
+                97.247314453125,
+                97.235107421875,
+                97.247314453125,
+                97.247314453125
+              ],
+              "pct": 97.2442626953125,
+              "positives": 127460,
+              "trials": 131072
+            }
+          },
+          "R_split": {
+            "available": {
+              "by_anchor_pct": [
+                97.3388671875,
+                97.15576171875
+              ],
+              "by_partition_pct": [
+                97.247314453125,
+                97.247314453125
+              ],
+              "by_reader_pct": null,
+              "pct": 97.247314453125,
+              "positives": 31866,
+              "trials": 32768
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.3358154296875,
+                97.1527099609375
+              ],
+              "by_partition_pct": [
+                97.2442626953125,
+                97.2442626953125
+              ],
+              "by_reader_pct": [
+                97.247314453125,
+                97.235107421875,
+                97.247314453125,
+                97.247314453125
+              ],
+              "pct": 97.2442626953125,
+              "positives": 127460,
+              "trials": 131072
+            }
+          }
+        }
+      },
+      "6+2": {
+        "a_lanes": [
+          [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "differences": {
+          "C_C_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.5584716796875,
+                0.3662109375
+              ],
+              "by_partition_pp": [
+                0.439453125,
+                0.47607421875,
+                0.457763671875,
+                0.47607421875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.46234130859375,
+              "gains": 416,
+              "high_pp": 0.5691909790039029,
+              "layouts_net_negative": 45,
+              "layouts_net_positive": 119,
+              "losses": 113,
+              "low_pp": 0.35858154296875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.545501708984375,
+                0.365447998046875
+              ],
+              "by_partition_pp": [
+                0.43487548828125,
+                0.47149658203125,
+                0.4486083984375,
+                0.4669189453125
+              ],
+              "by_reader_pp": [
+                0.46234130859375,
+                0.45623779296875,
+                0.4608154296875,
+                0.4425048828125
+              ],
+              "change_pp": 0.455474853515625,
+              "gains": 1655,
+              "high_pp": 0.5645751953125,
+              "layouts_net_negative": 47,
+              "layouts_net_positive": 121,
+              "losses": 461,
+              "low_pp": 0.353240966796875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1650,
+            "selected_gains_with_both_available": 5,
+            "selected_losses_from_lost_coverage": 448,
+            "selected_losses_with_both_available": 13
+          },
+          "C_C_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.5584716796875,
+                0.3662109375
+              ],
+              "by_partition_pp": [
+                0.439453125,
+                0.47607421875,
+                0.457763671875,
+                0.47607421875
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.46234130859375,
+              "gains": 416,
+              "high_pp": 0.5691909790039029,
+              "layouts_net_negative": 45,
+              "layouts_net_positive": 119,
+              "losses": 113,
+              "low_pp": 0.35858154296875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.545501708984375,
+                0.365447998046875
+              ],
+              "by_partition_pp": [
+                0.43487548828125,
+                0.47149658203125,
+                0.4486083984375,
+                0.4669189453125
+              ],
+              "by_reader_pp": [
+                0.46234130859375,
+                0.45623779296875,
+                0.4608154296875,
+                0.4425048828125
+              ],
+              "change_pp": 0.455474853515625,
+              "gains": 1655,
+              "high_pp": 0.5645751953125,
+              "layouts_net_negative": 47,
+              "layouts_net_positive": 121,
+              "losses": 461,
+              "low_pp": 0.353240966796875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 1650,
+            "selected_gains_with_both_available": 5,
+            "selected_losses_from_lost_coverage": 448,
+            "selected_losses_with_both_available": 13
+          },
+          "C_R_other-C_C_other": {
+            "available": {
+              "by_anchor_pp": [
+                0.726318359375,
+                0.885009765625
+              ],
+              "by_partition_pp": [
+                0.86669921875,
+                0.7568359375,
+                0.775146484375,
+                0.823974609375
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.8056640625,
+              "gains": 663,
+              "high_pp": 0.9979248046875,
+              "layouts_net_negative": 70,
+              "layouts_net_positive": 189,
+              "losses": 135,
+              "low_pp": 0.6256103515625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.67596435546875,
+                0.865936279296875
+              ],
+              "by_partition_pp": [
+                0.823974609375,
+                0.71563720703125,
+                0.74462890625,
+                0.799560546875
+              ],
+              "by_reader_pp": [
+                0.8056640625,
+                0.799560546875,
+                0.80108642578125,
+                0.677490234375
+              ],
+              "change_pp": 0.7709503173828125,
+              "gains": 2668,
+              "high_pp": 0.9616851806640625,
+              "layouts_net_negative": 102,
+              "layouts_net_positive": 193,
+              "losses": 647,
+              "low_pp": 0.5878448486328125,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 2651,
+            "selected_gains_with_both_available": 17,
+            "selected_losses_from_lost_coverage": 536,
+            "selected_losses_with_both_available": 111
+          },
+          "C_R_other-C_R_same": {
+            "available": {
+              "by_anchor_pp": [
+                0.006103515625,
+                0.0030517578125
+              ],
+              "by_partition_pp": [
+                -0.01220703125,
+                0.018310546875,
+                0.006103515625,
+                0.006103515625
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.00457763671875,
+              "gains": 85,
+              "high_pp": 0.030517578125,
+              "layouts_net_negative": 26,
+              "layouts_net_positive": 27,
+              "losses": 82,
+              "low_pp": -0.0213623046875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.009918212890625,
+                0.01220703125
+              ],
+              "by_partition_pp": [
+                -0.00457763671875,
+                0.0244140625,
+                0.006103515625,
+                0.018310546875
+              ],
+              "by_reader_pp": [
+                0.00457763671875,
+                0.0091552734375,
+                0.00762939453125,
+                0.02288818359375
+              ],
+              "change_pp": 0.0110626220703125,
+              "gains": 393,
+              "high_pp": 0.03662109375,
+              "layouts_net_negative": 35,
+              "layouts_net_positive": 48,
+              "losses": 364,
+              "low_pp": -0.014495849609375,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 340,
+            "selected_gains_with_both_available": 53,
+            "selected_losses_from_lost_coverage": 328,
+            "selected_losses_with_both_available": 36
+          },
+          "C_R_other-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                1.2847900390625,
+                1.251220703125
+              ],
+              "by_partition_pp": [
+                1.30615234375,
+                1.23291015625,
+                1.23291015625,
+                1.300048828125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.26800537109375,
+              "gains": 881,
+              "high_pp": 1.483192443847653,
+              "layouts_net_negative": 41,
+              "layouts_net_positive": 197,
+              "losses": 50,
+              "low_pp": 1.06353759765625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.221466064453125,
+                1.23138427734375
+              ],
+              "by_partition_pp": [
+                1.25885009765625,
+                1.1871337890625,
+                1.1932373046875,
+                1.2664794921875
+              ],
+              "by_reader_pp": [
+                1.26800537109375,
+                1.25579833984375,
+                1.26190185546875,
+                1.1199951171875
+              ],
+              "change_pp": 1.2264251708984375,
+              "gains": 3526,
+              "high_pp": 1.4404392242431632,
+              "layouts_net_negative": 72,
+              "layouts_net_positive": 197,
+              "losses": 311,
+              "low_pp": 1.0250091552734375,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 3517,
+            "selected_gains_with_both_available": 9,
+            "selected_losses_from_lost_coverage": 197,
+            "selected_losses_with_both_available": 114
+          },
+          "C_R_other-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.2847900390625,
+                1.251220703125
+              ],
+              "by_partition_pp": [
+                1.30615234375,
+                1.23291015625,
+                1.23291015625,
+                1.300048828125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.26800537109375,
+              "gains": 881,
+              "high_pp": 1.483192443847653,
+              "layouts_net_negative": 41,
+              "layouts_net_positive": 197,
+              "losses": 50,
+              "low_pp": 1.06353759765625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.221466064453125,
+                1.23138427734375
+              ],
+              "by_partition_pp": [
+                1.25885009765625,
+                1.1871337890625,
+                1.1932373046875,
+                1.2664794921875
+              ],
+              "by_reader_pp": [
+                1.26800537109375,
+                1.25579833984375,
+                1.26190185546875,
+                1.1199951171875
+              ],
+              "change_pp": 1.2264251708984375,
+              "gains": 3526,
+              "high_pp": 1.4404392242431632,
+              "layouts_net_negative": 72,
+              "layouts_net_positive": 197,
+              "losses": 311,
+              "low_pp": 1.0250091552734375,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 3517,
+            "selected_gains_with_both_available": 9,
+            "selected_losses_from_lost_coverage": 197,
+            "selected_losses_with_both_available": 114
+          },
+          "C_R_same-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                1.2786865234375,
+                1.2481689453125
+              ],
+              "by_partition_pp": [
+                1.318359375,
+                1.214599609375,
+                1.226806640625,
+                1.2939453125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.263427734375,
+              "gains": 876,
+              "high_pp": 1.47705078125,
+              "layouts_net_negative": 38,
+              "layouts_net_positive": 195,
+              "losses": 48,
+              "low_pp": 1.06201171875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.2115478515625,
+                1.21917724609375
+              ],
+              "by_partition_pp": [
+                1.263427734375,
+                1.1627197265625,
+                1.1871337890625,
+                1.2481689453125
+              ],
+              "by_reader_pp": [
+                1.263427734375,
+                1.24664306640625,
+                1.2542724609375,
+                1.09710693359375
+              ],
+              "change_pp": 1.215362548828125,
+              "gains": 3504,
+              "high_pp": 1.4293670654296875,
+              "layouts_net_negative": 76,
+              "layouts_net_positive": 196,
+              "losses": 318,
+              "low_pp": 1.0112762451171875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 3497,
+            "selected_gains_with_both_available": 7,
+            "selected_losses_from_lost_coverage": 189,
+            "selected_losses_with_both_available": 129
+          },
+          "C_R_same-C_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.2786865234375,
+                1.2481689453125
+              ],
+              "by_partition_pp": [
+                1.318359375,
+                1.214599609375,
+                1.226806640625,
+                1.2939453125
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.263427734375,
+              "gains": 876,
+              "high_pp": 1.47705078125,
+              "layouts_net_negative": 38,
+              "layouts_net_positive": 195,
+              "losses": 48,
+              "low_pp": 1.06201171875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.2115478515625,
+                1.21917724609375
+              ],
+              "by_partition_pp": [
+                1.263427734375,
+                1.1627197265625,
+                1.1871337890625,
+                1.2481689453125
+              ],
+              "by_reader_pp": [
+                1.263427734375,
+                1.24664306640625,
+                1.2542724609375,
+                1.09710693359375
+              ],
+              "change_pp": 1.215362548828125,
+              "gains": 3504,
+              "high_pp": 1.4293670654296875,
+              "layouts_net_negative": 76,
+              "layouts_net_positive": 196,
+              "losses": 318,
+              "low_pp": 1.0112762451171875,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 3497,
+            "selected_gains_with_both_available": 7,
+            "selected_losses_from_lost_coverage": 189,
+            "selected_losses_with_both_available": 129
+          },
+          "C_R_same-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                1.6204833984375,
+                1.9073486328125
+              ],
+              "by_partition_pp": [
+                1.81884765625,
+                1.715087890625,
+                1.727294921875,
+                1.79443359375
+              ],
+              "by_reader_pp": null,
+              "change_pp": 1.763916015625,
+              "gains": 1303,
+              "high_pp": 2.0294189453125,
+              "layouts_net_negative": 59,
+              "layouts_net_positive": 223,
+              "losses": 147,
+              "low_pp": 1.5106201171875,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                1.55029296875,
+                1.86920166015625
+              ],
+              "by_partition_pp": [
+                1.7578125,
+                1.6571044921875,
+                1.6815185546875,
+                1.7425537109375
+              ],
+              "by_reader_pp": [
+                1.763916015625,
+                1.74713134765625,
+                1.7547607421875,
+                1.57318115234375
+              ],
+              "change_pp": 1.709747314453125,
+              "gains": 5133,
+              "high_pp": 1.971435546875,
+              "layouts_net_negative": 84,
+              "layouts_net_positive": 225,
+              "losses": 651,
+              "low_pp": 1.4553070068359375,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 5127,
+            "selected_gains_with_both_available": 6,
+            "selected_losses_from_lost_coverage": 588,
+            "selected_losses_with_both_available": 63
+          },
+          "C_split-C_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          },
+          "R_R_other-R_split": {
+            "available": {
+              "by_anchor_pp": [
+                0.018310546875,
+                0.0823974609375
+              ],
+              "by_partition_pp": [
+                0.0732421875,
+                0.048828125,
+                0.0244140625,
+                0.054931640625
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.05035400390625,
+              "gains": 157,
+              "high_pp": 0.10528564453125,
+              "layouts_net_negative": 45,
+              "layouts_net_positive": 42,
+              "losses": 124,
+              "low_pp": -0.00152587890625,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.018310546875,
+                0.0823974609375
+              ],
+              "by_partition_pp": [
+                0.0732421875,
+                0.048828125,
+                0.0244140625,
+                0.054931640625
+              ],
+              "by_reader_pp": [
+                0.05035400390625,
+                0.05035400390625,
+                0.05035400390625,
+                0.05035400390625
+              ],
+              "change_pp": 0.05035400390625,
+              "gains": 630,
+              "high_pp": 0.10528564453125,
+              "layouts_net_negative": 45,
+              "layouts_net_positive": 42,
+              "losses": 498,
+              "low_pp": -0.00152587890625,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 628,
+            "selected_gains_with_both_available": 2,
+            "selected_losses_from_lost_coverage": 496,
+            "selected_losses_with_both_available": 2
+          },
+          "R_split-R_joint": {
+            "available": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": null,
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pp": [
+                0.0,
+                0.0
+              ],
+              "by_partition_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "by_reader_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "change_pp": 0.0,
+              "gains": 0,
+              "high_pp": null,
+              "layouts_net_negative": 0,
+              "layouts_net_positive": 0,
+              "losses": 0,
+              "low_pp": null,
+              "trials": 262144
+            },
+            "selected_gains_from_new_coverage": 0,
+            "selected_gains_with_both_available": 0,
+            "selected_losses_from_lost_coverage": 0,
+            "selected_losses_with_both_available": 0
+          }
+        },
+        "rates": {
+          "C_C_other": {
+            "available": {
+              "by_anchor_pct": [
+                98.2391357421875,
+                98.18115234375
+              ],
+              "by_partition_pct": [
+                98.187255859375,
+                98.223876953125,
+                98.20556640625,
+                98.223876953125
+              ],
+              "by_reader_pct": null,
+              "pct": 98.21014404296875,
+              "positives": 64363,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.22006225585938,
+                98.16818237304688
+              ],
+              "by_partition_pct": [
+                98.17352294921875,
+                98.21014404296875,
+                98.187255859375,
+                98.20556640625
+              ],
+              "by_reader_pct": [
+                98.21014404296875,
+                98.19183349609375,
+                98.2086181640625,
+                98.1658935546875
+              ],
+              "pct": 98.19412231445312,
+              "positives": 257410,
+              "trials": 262144
+            }
+          },
+          "C_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                98.9654541015625,
+                99.066162109375
+              ],
+              "by_partition_pct": [
+                99.053955078125,
+                98.980712890625,
+                98.980712890625,
+                99.0478515625
+              ],
+              "by_reader_pct": null,
+              "pct": 99.01580810546875,
+              "positives": 64891,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.89602661132812,
+                99.03411865234375
+              ],
+              "by_partition_pct": [
+                98.99749755859375,
+                98.92578125,
+                98.931884765625,
+                99.005126953125
+              ],
+              "by_reader_pct": [
+                99.01580810546875,
+                98.99139404296875,
+                99.00970458984375,
+                98.8433837890625
+              ],
+              "pct": 98.96507263183594,
+              "positives": 259431,
+              "trials": 262144
+            }
+          },
+          "C_R_same": {
+            "available": {
+              "by_anchor_pct": [
+                98.9593505859375,
+                99.0631103515625
+              ],
+              "by_partition_pct": [
+                99.066162109375,
+                98.96240234375,
+                98.974609375,
+                99.041748046875
+              ],
+              "by_reader_pct": null,
+              "pct": 99.01123046875,
+              "positives": 64888,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                98.8861083984375,
+                99.02191162109375
+              ],
+              "by_partition_pct": [
+                99.0020751953125,
+                98.9013671875,
+                98.92578125,
+                98.98681640625
+              ],
+              "by_reader_pct": [
+                99.01123046875,
+                98.98223876953125,
+                99.0020751953125,
+                98.82049560546875
+              ],
+              "pct": 98.95401000976562,
+              "positives": 259402,
+              "trials": 262144
+            }
+          },
+          "C_joint": {
+            "available": {
+              "by_anchor_pct": [
+                97.6806640625,
+                97.81494140625
+              ],
+              "by_partition_pct": [
+                97.747802734375,
+                97.747802734375,
+                97.747802734375,
+                97.747802734375
+              ],
+              "by_reader_pct": null,
+              "pct": 97.747802734375,
+              "positives": 64060,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.674560546875,
+                97.802734375
+              ],
+              "by_partition_pct": [
+                97.7386474609375,
+                97.7386474609375,
+                97.7386474609375,
+                97.7386474609375
+              ],
+              "by_reader_pct": [
+                97.747802734375,
+                97.735595703125,
+                97.747802734375,
+                97.723388671875
+              ],
+              "pct": 97.7386474609375,
+              "positives": 256216,
+              "trials": 262144
+            }
+          },
+          "C_split": {
+            "available": {
+              "by_anchor_pct": [
+                97.6806640625,
+                97.81494140625
+              ],
+              "by_partition_pct": [
+                97.747802734375,
+                97.747802734375,
+                97.747802734375,
+                97.747802734375
+              ],
+              "by_reader_pct": null,
+              "pct": 97.747802734375,
+              "positives": 64060,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.674560546875,
+                97.802734375
+              ],
+              "by_partition_pct": [
+                97.7386474609375,
+                97.7386474609375,
+                97.7386474609375,
+                97.7386474609375
+              ],
+              "by_reader_pct": [
+                97.747802734375,
+                97.735595703125,
+                97.747802734375,
+                97.723388671875
+              ],
+              "pct": 97.7386474609375,
+              "positives": 256216,
+              "trials": 262144
+            }
+          },
+          "R_R_other": {
+            "available": {
+              "by_anchor_pct": [
+                97.357177734375,
+                97.2381591796875
+              ],
+              "by_partition_pct": [
+                97.320556640625,
+                97.296142578125,
+                97.271728515625,
+                97.30224609375
+              ],
+              "by_reader_pct": null,
+              "pct": 97.29766845703125,
+              "positives": 63765,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.3541259765625,
+                97.235107421875
+              ],
+              "by_partition_pct": [
+                97.3175048828125,
+                97.2930908203125,
+                97.2686767578125,
+                97.2991943359375
+              ],
+              "by_reader_pct": [
+                97.29766845703125,
+                97.28546142578125,
+                97.29766845703125,
+                97.29766845703125
+              ],
+              "pct": 97.29461669921875,
+              "positives": 255052,
+              "trials": 262144
+            }
+          },
+          "R_joint": {
+            "available": {
+              "by_anchor_pct": [
+                97.3388671875,
+                97.15576171875
+              ],
+              "by_partition_pct": [
+                97.247314453125,
+                97.247314453125,
+                97.247314453125,
+                97.247314453125
+              ],
+              "by_reader_pct": null,
+              "pct": 97.247314453125,
+              "positives": 63732,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.3358154296875,
+                97.1527099609375
+              ],
+              "by_partition_pct": [
+                97.2442626953125,
+                97.2442626953125,
+                97.2442626953125,
+                97.2442626953125
+              ],
+              "by_reader_pct": [
+                97.247314453125,
+                97.235107421875,
+                97.247314453125,
+                97.247314453125
+              ],
+              "pct": 97.2442626953125,
+              "positives": 254920,
+              "trials": 262144
+            }
+          },
+          "R_split": {
+            "available": {
+              "by_anchor_pct": [
+                97.3388671875,
+                97.15576171875
+              ],
+              "by_partition_pct": [
+                97.247314453125,
+                97.247314453125,
+                97.247314453125,
+                97.247314453125
+              ],
+              "by_reader_pct": null,
+              "pct": 97.247314453125,
+              "positives": 63732,
+              "trials": 65536
+            },
+            "selected": {
+              "by_anchor_pct": [
+                97.3358154296875,
+                97.1527099609375
+              ],
+              "by_partition_pct": [
+                97.2442626953125,
+                97.2442626953125,
+                97.2442626953125,
+                97.2442626953125
+              ],
+              "by_reader_pct": [
+                97.247314453125,
+                97.235107421875,
+                97.247314453125,
+                97.247314453125
+              ],
+              "pct": 97.2442626953125,
+              "positives": 254920,
+              "trials": 262144
+            }
+          }
+        }
+      }
+    }
+  }
+}

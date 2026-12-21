@@ -387,12 +387,13 @@ reader priority by $0.063$ points $[0.026,0.104]$ and energy priority by
 $0.142$ $[0.085,0.203]$. It loses four decisions on a single layout to full depth,
 $-0.006$ points $[-0.018,0.000]$, at $1.72\times$ throughput.
 
-Mean predicted gain is $+0.861$ points versus $+0.887$ realized. Learning
-recovery reduces squared error by 4.2\% versus constant rates. Yet the rules
-\current{marginal_value/OUTCOMES.md}{share 19,334 of 20,480 slots} (94.4\%).
-The 1,146 swaps yield six net successes. A
-\current{allocation_frontier/PLAN.md}{fresh comparison} against 16 and
-18 short starts remains open.
+\runin{Matched baselines}
+A \current{native_comparison/OUTCOMES.md}{retrospective replay} reproduces
+every short and full answer. Minimum energy over eight final grids solves
+96.191\% using the release and 96.802\% after continued training. On the latter's
+24 grids energy reaches 96.967\% and the most frequent grid reaches 97.406\%,
+best among eight fixed rules. The reader adds 1.219 points $[1.035,1.411]$
+over frequency. Only 17 of its 901 errors have a valid alternative.
 
 \clearpage
 \kicker{Maze study 4 \enspace / \enspace Transfer without fitting on the target solver}

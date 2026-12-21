@@ -373,35 +373,30 @@ Of 16,384 training sets, 2,150 mixed right and wrong answers. Each update draws 
 \note{After 3,200 updates.}{On page 11's test, the linked reader raised 96.78\% to \ok{98.34\%}. It rescued 533 decisions and spoiled 23. Of 571 mistakes with a correct alternative, 61 remained. But scrambling only the other attempts' histories changed \emph{zero} choices. Could an individual reader catch up with more training?}
 \pagefoot{\recordfile{answer_archive/reader.py}{Reader and losses}\quad\textbullet\quad\recordfile{answer_archive/OUTCOMES.md}{Evidence and speed}\quad\textbullet\quad\href{https://arxiv.org/html/2603.03417v1}{Related verification work}}
 \newpage
-\startpage{CHOOSING AN ANSWER}{When does more time help?}
-Train four individual readers for 9,600 updates. Pair each with two continued energy solvers on 16,384 new mazes. At full depth keep eight grids at each of steps 42, 84 and 168. \emph{Selected} accepts any shortest route. \emph{Exact} requires the reference.
+\startpage{CHOOSING AN ANSWER}{Where does 98.625\% come from?}
+Consider 8,192 generated mazes. EBR tries eight answers in parallel. Each attempt revises its own state for 168 steps. We can keep the eight final grids or also keep those from steps 42 and 84. Now there are 24 choices, for the same number of solver steps.
 
+\sub{Change one thing at a time}
+The left column uses the released solver weights. The right uses two copies trained for 12,000 more updates each. They face the same mazes and random starts. Scores count valid shortest routes. Each deployment uses one reader. We average across four trained readers and two random streams.
 \begin{center}\small
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
-Ranking rule & Steps each & Any valid & Selected & Exact\\\midrule
-Energy & 42 & 97.60\% & 96.15\% & 92.79\%\\
-Individual reader & 42 & 97.60\% & \ok{97.59\%} & 93.77\%\\
-Archive energy & 168 & 98.49\% & 96.79\% & 93.29\%\\
-Individual reader & 168 & 98.49\% & \ok{98.47\%} & 94.30\%\\\bottomrule
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Which answer comes back? & Released EBR & Continued EBR\\\midrule
+Lowest energy among eight final grids & 96.191\% & 96.802\%\\
+Lowest energy among all 24 & 96.228\% & 96.967\%\\
+Most frequent grid among all 24 & 94.043\% & 97.406\%\\
+Our reader on all 24 & 97.324\% & \ok{98.625\%}\\
+Any correct grid among all 24, in hindsight & 97.327\% & 98.651\%\\\bottomrule
 \end{tabular*}
 \end{center}
-The early reader beat full archive energy by \ok{0.80 points} $[0.66,0.94]$, in 43.8 versus 174.3 ms per maze. At full depth 99\% of its remaining errors had no correct alternative.
+The reader beat the strongest fixed rule on the continued solver by \ok{1.219 percentage points} $[1.035,1.411]$. It recovered 807 decisions and spoiled eight. Of its remaining 901 mistakes, 884 had no correct grid to choose. That is why we are trying to generate better answers.
 
-\sub{A second chance for eight failed guesses}
-On 8,192 other mazes the original released solver scored 96.12\% by minimum energy among eight final grids. Keeping earlier grids gave 96.18\%. Our reader gave \ok{97.28\%} at 42. For sets with eight failures at 42, count recoveries by 168 or after eight new starts of 42.
-\begin{center}\small
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
-Solver & All failed & Continue & Restart & Both helped\\\midrule
-Original release & 222 & 2 & 54 & 2\\
-Continued training, seed 17 & 201 & 79 & 65 & 40\\
-Continued training, seed 53 & 180 & 66 & 49 & 31\\\bottomrule
-\end{tabular*}
-\end{center}
-\sub{Can this reader choose for a different solver?}
-Retrain the reader on the same EBR examples without giving it energy. Freeze it. Ask FPRM for one answer in each of eight rotated or reflected views of 8,192 new mazes. Undo the transforms. After 400 steps, 8,181 mazes had a correct proposal. Consensus overlooked 198 of these. Our four reader fits missed 4, 4, 0 and 1, averaging \ok{99.84\%} success against 97.45\%. When only one view worked, each reader found it in all 29 cases. Consensus found it once. With at least 48 shortest routes per maze, exact agreement fell from 86.47\% for the original view to 24.67\%.
+\sub{How much work can we save?}
+Stop everyone at 42 steps and our reader still scores 97.739\%. Continue only the five mazes in each batch of sixteen predicted to improve most. We get \ok{98.619\% in 100 ms} per maze versus 98.625\% in 172 ms at full depth. Predicting errors gives 98.610\%. These times measure throughput on one GH200. We recovered the baselines above in a separate replay on the same mazes.
 
-\note{Who gets more time?}{On another sample, our reader with eight continued EBR attempts at full depth reached 98.625\% in 172 ms per maze. Extend only the five mazes in sixteen predicted to improve and we get \ok{98.619\% in 100 ms}. Predicting errors gave 98.610\%.}
-\pagefoot{\recordfile{history_control/OUTCOMES.md}{Selection}\quad\textbullet\quad\recordfile{live_budget/OUTCOMES.md}{Depth}\quad\textbullet\quad\recordfile{family_transfer/OUTCOMES.md}{FPRM}\quad\textbullet\quad\recordfile{allocation_frontier/SLOTS.md}{How many to continue?}}
+\textbf{Why keep the weaker solver?} The two versions fail on different mazes. In a retrospective replay, take four attempts from each at 42 steps. The reader scores \ok{98.983\%}. In 1,902 of 1,907 gains over eight continued attempts, the original eight had no valid route. We still need fresh layouts and a timed run with both models.
+
+\note{Can it choose for FPRM too?}{We removed energy from the reader and retrained it on EBR answers alone. On 8,192 new mazes, it chose among eight rotated or reflected FPRM proposals. It reached \ok{99.84\%} versus 97.45\% for consensus. When only one view worked, each reader found it in all 29 cases. Consensus found it once. Each maze admitted at least 48 shortest routes. Exact reference agreement fell from 86.47\% for the original view to 24.67\%.}
+\pagefoot{\recordfile{native_comparison/OUTCOMES.md}{Matched scores}\quad\textbullet\quad\recordfile{native_comparison/MIXTURES.md}{Mixing solvers}\quad\textbullet\quad\recordfile{family_transfer/OUTCOMES.md}{FPRM}\quad\textbullet\quad\recordfile{marginal_value/OUTCOMES.md}{Timing}}
 \newpage
 \startpage{GENERATING BETTER GUESSES}{What should a new attempt borrow?}
 Suppose A starts well but loses the route near the exit. B makes an early mistake and recovers near the exit. Neither is a correct answer. Can C use their histories to solve the maze? We never tell C which parts are right.

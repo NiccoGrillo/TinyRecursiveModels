@@ -1,0 +1,47 @@
+{
+  "job": "9723358",
+  "seed": 53,
+  "root": 15100053,
+  "clocks": [
+    42,
+    84,
+    168
+  ],
+  "table": "92db265f3cae4edfa0a431a35ff0efe8875aad52ff02cb0cb70c821e91076af6",
+  "grids_sha": "564090e58fb1e5cb30988553899515b679033bd1d85e4ffc3e9a2287c6df88d0",
+  "selections_sha": "9d0239252d9d0163b59f6b8844f8d924fe7f1678ab3185aa09fb39b618eaad6f",
+  "code": {
+    "CONFIDENCE.md": "8635d6059454f055cd239978e495e46853c5c74026a6c89bb9d23c70cc1894de",
+    "README.md": "85d78a4ef37a7a66c7ad77567452e2d7899edc8f5bb73f9cae31a2b3def54419",
+    "adaptive.py": "1a451dc0ef35f923db29c2cac4f2521c871801ec7aef1d91f5c7d448002b2845",
+    "backbone.py": "bc178ff6e2ceee0c83cc1a57f1db3c22e30d7b38c29f82e5ca05a879fb836cfc",
+    "branches.py": "fd74bd02a537de5d2497107d5471fbda49688b4019c7bfcdefef939b84da4fc4",
+    "budget.py": "157b70f7a59a07c187effcb69a7c9d7cde629347418e41971b5018f24e4d9ca5",
+    "collect.py": "1aa66cdac39e9345bdd16dc05bf3953ab37538e2682f2db381a773b1caea71db",
+    "confidence.py": "2cdb5420cd7352015047c7fb267f33dc0fc5e1e33fd2d2b46ef90a511868db3c",
+    "feedback.py": "d10356f1fd9661d68b52bf3cbeb8abfe2a9041633a1ab4373980d79f745cc632",
+    "history.py": "517b6287381c11c5becc0a9c2dd5ebf2d3a403c017f0c950ba0235e36b777d53",
+    "io_utils.py": "2fd7ed38105702fa7d0abd70454213aa259108a38652c8934a22f8d1f5baa27f",
+    "live.py": "a7586ebcabd3afe12748cd72479e24fbc8037b54e78f8737d94186dfdfe7921e",
+    "metrics.py": "faa87422533d902ab38ec75cf6509f9d61e209e40a5a03d60e594fb553b3192d",
+    "native.py": "932d459c2fa20a6c8409e99406f52d42e19c8384419c077f93ac4022e8d174da",
+    "native.slurm": "8c743b9cf45802dfbced9225c463d0e6b1a9ce2ad0c8e8677290c5aa6bef59e6",
+    "proposal.py": "0479d69cc3f2a8da33c030c61ae61271c26f20611b2d940dede7509f954abc63",
+    "queue_native.sh": "a7bf8efb33ffae8869ae968b20504dd5d47e268b27bffe4eb103c44bd8efc0d8",
+    "reader.py": "e5b5c48956f4dd7fe3f28959dc1ffb176f58edd80fed1204a2eeae91e0048d96",
+    "validation.json": "6b33209850ff689744eb089c987fb87a6c08c40d634758ab6a6e5ec7b13cdcb9",
+    "value.json": "fd455990c8a1fb1727ced9931191c11ffae4bb88161a8149e2780a0bde5cf42a"
+  },
+  "n": 8192,
+  "batch": 16,
+  "controls": [
+    "mean",
+    "logmean",
+    "weakest",
+    "entropy",
+    "mode",
+    "medoid",
+    "consensus"
+  ],
+  "confidence_sha": "ebdec16893f8d8806c05b49e062b1a0bed28fdedea13bd34500c8f4610313b0c"
+}

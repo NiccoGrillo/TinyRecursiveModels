@@ -1,17 +1,17 @@
 {
   "total": {
-    "job_count": 28,
-    "completed": 23,
+    "job_count": 32,
+    "completed": 27,
     "active": [
-      "9707339",
-      "9717038",
       "9723405",
-      "9723438",
-      "9723358"
+      "9727266",
+      "9727633",
+      "9728736",
+      "9727874"
     ],
     "failed": [],
-    "elapsed_gpu_seconds": 98711,
-    "open_reservation_seconds": 80400,
+    "elapsed_gpu_seconds": 125086,
+    "open_reservation_seconds": 92544,
     "peak_running": 5
   },
   "groups": {
@@ -44,13 +44,11 @@
     },
     "paired_generation/evidence": {
       "job_count": 7,
-      "completed": 6,
-      "active": [
-        "9707339"
-      ],
+      "completed": 7,
+      "active": [],
       "failed": [],
-      "elapsed_gpu_seconds": 55720,
-      "open_reservation_seconds": 13359,
+      "elapsed_gpu_seconds": 59447,
+      "open_reservation_seconds": 0,
       "peak_running": 3
     },
     "replication/evidence": {
@@ -63,16 +61,18 @@
       "peak_running": 1
     },
     "recovery_generator/evidence": {
-      "job_count": 4,
-      "completed": 2,
+      "job_count": 7,
+      "completed": 3,
       "active": [
-        "9717038",
-        "9723405"
+        "9723405",
+        "9727266",
+        "9727633",
+        "9728736"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 7515,
-      "open_reservation_seconds": 32177,
-      "peak_running": 2
+      "elapsed_gpu_seconds": 19139,
+      "open_reservation_seconds": 71055,
+      "peak_running": 3
     },
     "family_transfer/evidence": {
       "job_count": 3,
@@ -93,25 +93,23 @@
       "peak_running": 1
     },
     "answer_revision/evidence/eval": {
-      "job_count": 1,
-      "completed": 0,
+      "job_count": 2,
+      "completed": 1,
       "active": [
-        "9723438"
+        "9727874"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 477,
-      "open_reservation_seconds": 21123,
+      "elapsed_gpu_seconds": 5236,
+      "open_reservation_seconds": 21489,
       "peak_running": 1
     },
     "native_comparison/evidence": {
       "job_count": 1,
-      "completed": 0,
-      "active": [
-        "9723358"
-      ],
+      "completed": 1,
+      "active": [],
       "failed": [],
-      "elapsed_gpu_seconds": 659,
-      "open_reservation_seconds": 13741,
+      "elapsed_gpu_seconds": 6924,
+      "open_reservation_seconds": 0,
       "peak_running": 1
     }
   },

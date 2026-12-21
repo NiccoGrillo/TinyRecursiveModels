@@ -1,5 +1,9 @@
 # Status
 
+## 21 December 2026 · The matched Maze baseline
+
+On exactly the same 8,192 mazes as the 98.625% result, the [eight-start comparison](../experiments/native_comparison/OUTCOMES.md) gave 96.191% for the released EBR with terminal energy and 96.802% with continued training. Over the same 24 continued grids, energy returned 96.967%, the most frequent grid 97.406%, and the reader 98.625%. Page 13 of the [notebook](parallel_hypotheses/notebook.pdf) now walks through those comparisons.
+
 ## 21 December 2026 · How much can a revision add?
 
 In the [FPRM test](../experiments/family_transfer/OUTCOMES.md), all four readers recovered 45 layouts on which every fixed selector missed an available valid answer. This is exploratory. The [revision training](../experiments/answer_revision/evidence/training.json) shows progress in correcting failures with or without another worker's history. A [matched longer schedule](../experiments/revision_budget/PLAN.md) tests whether the improvement continues beyond 8,000 updates on different layouts. The original comparison remains separate.
