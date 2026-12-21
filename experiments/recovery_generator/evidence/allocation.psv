@@ -6,4 +6,4 @@ JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
 9727266|ph-recover1-train-17-9702898-9716625-single|COMPLETED|0:0|10750|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T02:52:59|2026-12-21T05:52:09
 9727633|ph-recover1-train-53-9702899-9716921-paired|COMPLETED|0:0|10821|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T03:00:46|2026-12-21T06:01:07
 9728736|ph-recover1-train-53-9702899-9716921-private|COMPLETED|0:0|10437|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T03:20:31|2026-12-21T06:14:28
-9731348|ph-recover1-train-53-9702899-9716921-single|RUNNING|0:0|7986|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T04:13:53|Unknown
+9731348|ph-recover1-train-53-9702899-9716921-single|COMPLETED|0:0|10197|330|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T04:13:53|2026-12-21T07:03:50

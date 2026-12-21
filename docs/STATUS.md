@@ -1,5 +1,9 @@
 # Status
 
+## 21 December 2026 · An interactive record for the paper
+
+The [results notebook](parallel_hypotheses/results.html) separates the main comparisons, dated studies, planned tests and a technical appendix. Download it and open it in a browser. All analysis is embedded. The time shown is the most recent accounting snapshot.
+
 ## 21 December 2026 · Different solver versions find different routes
 
 On [8,192 new generated mazes](../experiments/source_diversity/OUTCOMES.md), four starts from a continued EBR and four from its original release reached 98.590% versus 97.948% for two continued fits. Both took about 48 ms per maze on a GH200. The mixture found more valid routes and matched the reference less often. The [notebook](parallel_hypotheses/notebook.pdf) and [paper](../experiments/submission/paper.pdf) now use the live result.

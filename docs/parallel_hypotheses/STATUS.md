@@ -1,5 +1,9 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · An interactive record for the paper
+
+The [results notebook](results.html) is built from recorded reports and traces. See the [rebuild guide](../../experiments/submission/atlas/README.md). Each study gives the question, changes, controls, fit settings, scores, uncertainty and links to the evidence. The readout separates unique puzzles from repeated decisions and timing from saved replays. The six [temporary-hint fits](../../experiments/recovery_generator/evidence/training.json) finished. Their evaluation, the starting-state comparison and the new depth comparison remain open at this revision.
+
 ## 21 December 2026 · Different solver versions find different routes
 
 The [4+4 test](../../experiments/source_diversity/OUTCOMES.md) passed for strict success. The gain against two continued models was 0.642 points [0.427, 0.858]. The mixture also beat the one-model controls by 1.157 points, with about 10% more time than joint execution. It found solutions in 365 of 585 cases with no valid answer in the common first four. The other continued model covered 254 of those. Exact success fell 1.096 points. Of 1,806 lost exact matches, 1,529 returned a different valid route.

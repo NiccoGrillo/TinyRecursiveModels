@@ -1,17 +1,17 @@
 {
   "total": {
-    "job_count": 42,
-    "completed": 37,
+    "job_count": 45,
+    "completed": 40,
     "active": [
-      "9731348",
-      "9736116",
-      "9736215",
+      "9736767",
+      "9736909",
+      "9737405",
       "9736418",
       "9736578"
     ],
     "failed": [],
-    "elapsed_gpu_seconds": 183686,
-    "open_reservation_seconds": 69905,
+    "elapsed_gpu_seconds": 197388,
+    "open_reservation_seconds": 52869,
     "peak_running": 5
   },
   "groups": {
@@ -51,6 +51,18 @@
       "open_reservation_seconds": 0,
       "peak_running": 3
     },
+    "paired_generation/evidence/eval": {
+      "job_count": 2,
+      "completed": 0,
+      "active": [
+        "9736767",
+        "9736909"
+      ],
+      "failed": [],
+      "elapsed_gpu_seconds": 3950,
+      "open_reservation_seconds": 14050,
+      "peak_running": 2
+    },
     "replication/evidence": {
       "job_count": 1,
       "completed": 1,
@@ -62,25 +74,22 @@
     },
     "recovery_generator/evidence": {
       "job_count": 8,
-      "completed": 7,
-      "active": [
-        "9731348"
-      ],
+      "completed": 8,
+      "active": [],
       "failed": [],
-      "elapsed_gpu_seconds": 61769,
-      "open_reservation_seconds": 11814,
+      "elapsed_gpu_seconds": 63980,
+      "open_reservation_seconds": 0,
       "peak_running": 4
     },
     "recovery_generator/evidence/eval": {
-      "job_count": 2,
-      "completed": 0,
+      "job_count": 3,
+      "completed": 2,
       "active": [
-        "9736116",
-        "9736215"
+        "9737405"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 3550,
-      "open_reservation_seconds": 30050,
+      "elapsed_gpu_seconds": 5539,
+      "open_reservation_seconds": 16330,
       "peak_running": 2
     },
     "family_transfer/evidence": {
@@ -100,8 +109,8 @@
         "9736578"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 759,
-      "open_reservation_seconds": 28041,
+      "elapsed_gpu_seconds": 6311,
+      "open_reservation_seconds": 22489,
       "peak_running": 2
     },
     "answer_revision/evidence": {
