@@ -58,9 +58,9 @@ Without further fitting, this reader ranks eight transformed views from a
 Fixed-Point Reasoning Model on 8,192 new mazes. It selects a valid shortest
 path on 99.838\% against 97.449\% for the best of eight fixed controls,
 but matches the single reference path only 24.673\% of the time.
-On other generated mazes, learned allocation retains nearly all the
-benefit of full EBR depth at $1.72\times$ throughput. Predicting improvement
-does not clearly outperform predicting error.
+On a separate test, a recurrent editor corrects 289 of 806 searches where
+all eight attempts failed, raising accuracy from 97.540\% to 98.422\% at
+1.3\% extra time. Giving the editor a peer reduces accuracy to 98.270\%.
 On 16,384 independently generated Sudoku puzzles, branching on an uncertain
 cell beats a random cell by 0.116 points and equal-work serial reasoning by
 0.256. Combining branches with a second view scores highest. Serial accuracy
@@ -466,6 +466,64 @@ establish an improvement on FPRM's exact-match benchmark or a benefit of
 communication during generation.
 
 \clearpage
+\kicker{Maze study 5 \enspace / \enspace Editing after search}
+\section{Can an editor add a missing answer?}
+If the reader already returns a solution whenever one exists, improving its
+rankings cannot increase strict success. We keep the original eight attempts
+at step 42 and let each of the first four propose one extra answer.
+A frozen, energy-free reader ranks the resulting twelve grids.
+
+\runin{Four recurrent updates}
+For each of 900 positions the editor sees the input, the attempt's final symbol,
+its probabilities at 42 and their changes since 18 and 30. A proposed alternative
+is the strongest competing symbol in its history. A paired version also sees the
+next attempt in a random cycle. Where they disagree, the other attempt supplies
+the alternative. The private control supplies its own record to both inputs.
+A tied network with 137,768 parameters uses local convolutions and global
+attention to revise 96 features at each position. It assigns probabilities to
+keeping the current answer, using the alternative or generating another token.
+Four rounds feed back soft predictions. Decode the last one.
+
+\runin{Supervision}
+For each training attempt, use the closest complete verified solution in a pool
+of eight solver outputs and the reference. Correct predictions target themselves.
+The \current{answer_revision/LOCK.md}{two editors} share initialization, draws,
+augmentations and 8,000 updates within each seed. This uses additional labels.
+At inference neither model sees correctness, targets or a path checker.
+
+{\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Method & Strict (\%) & Exact (\%) & Added & Missed & ms/maze\\\midrule
+Eight starts & 97.540 & 93.073 & 0 & 0 & 43.19\\
+Twelve starts & 97.937 & 93.173 & 130 & 0 & 64.58\\
+One-site search, own & 94.519 & 89.877 & 121 & 1,111 & 43.82\\
+One-site search, four starts & 97.769 & 93.176 & 76 & 1 & 43.82\\
+Paired revision & 98.270 & 93.433 & 239 & 0 & 43.81\\
+\textbf{Private revision} & \textbf{98.422} & \textbf{93.454} & \textbf{289} & 0 & 43.74\\\bottomrule
+\end{tabular}\par}
+\sidenote{\textbf{Table 7.} \current{answer_revision/OUTCOMES.md}{16,384 new layouts} under two solver fits.
+Added counts rescues available among 806 panels with no valid original.
+Missed counts panels with a valid option overlooked. Twelve starts keep the
+first eight fixed for scoring. We time simultaneous execution. Repacking swaps
+one strict gain for one loss. Each timing uses twelve batches of 16 per fit on a GH200.}
+
+\runin{Primary test}
+The \current{answer_revision/EVALUATION.md}{paired editor} wins 15 and loses 65
+against private, $-0.153$ points $[-0.208,-0.101]$, with both fits negative.
+Intervals resample whole layouts 20,000 times. Substituting its own record
+at test time gives 98.291\%. We find no benefit from adding a peer.
+
+\runin{Secondary comparison}
+Private editing gains 289 and loses zero over eight starts, $+0.882$ points
+$[0.769,0.998]$. Of these rescues, 204 change multiple cells. In 198, the answer
+uses a symbol absent from all first-four endpoints at that location. A simpler
+one-site rival retains one of up to sixteen edits per anchor. A discarded edit
+could also have worked. Relative to twelve starts the
+\current{answer_revision/PRIVATE.md}{exploratory gain} is $0.485$ points
+$[0.378,0.595]$. Exact agreement gains 173 and loses 48 against eight.
+We cannot isolate the value of recurrence or of the earlier readings.
+
+\clearpage
 \kicker{Sudoku study 1 \enspace / \enspace Transfer of the selection approach with a new fit}
 \section{Branching helps even with simple confidence}
 Does the spatial reader still improve selection if the solver already gives
@@ -507,7 +565,7 @@ Correct board available & 26 & 29,526 & 90.106 & ---\\
 \bottomrule
 \end{tabular}
 \end{center}
-\sidenote{\textbf{Table 7.} \current{grid_reader/evidence/report.json}{Whole-board results}
+\sidenote{\textbf{Table 8.} \current{grid_reader/evidence/report.json}{Whole-board results}
 on 32,768 puzzles. Times average 12 synchronized calls on the same batch of 64
 development puzzles on one GH200. Children run sequentially. Branch timing
 includes the seed 17 spatial reader. Other selectors were not timed separately.}
@@ -573,7 +631,7 @@ Hybrid & 26 & 16,338 & 99.719 & 99.927 & 99.512 & 8.572\\
 \end{tabular}
 \endgroup
 \end{center}
-\sidenote{\textbf{Table 8.} \current{branch_controls/evidence/report.json}{Whole-board accuracy (\%)}
+\sidenote{\textbf{Table 9.} \current{branch_controls/evidence/report.json}{Whole-board accuracy (\%)}
 and time per puzzle on one GH200. Average 12 synchronized development batches
 of 64, timing one random trial. Branches run sequentially. Intervals use
 20,000 paired resamples within groups, keeping repeats together.}

@@ -1,5 +1,9 @@
 # Status
 
+## 21 December 2026 · A new answer after eight failures
+
+On [16,384 new mazes with two solver fits](../experiments/answer_revision/OUTCOMES.md), private editing rescued 289 of 806 failed searches without losing a valid route. Strict success rose from 97.540% to 98.422% at 43.74 versus 43.19 ms per maze. Giving the editor a peer scored 98.270%, failing the primary test. See page 14 of the [notebook](parallel_hypotheses/notebook.pdf) and page 7 of the [paper](../experiments/submission/paper.pdf).
+
 ## 21 December 2026 · Test the value of the released checkpoint
 
 The [new comparison](../experiments/source_diversity/PLAN.md) asks whether keeping the released solver for four of eight attempts beats using two separately continued models. In the [exploratory replay](../experiments/native_comparison/MIXTURES.md) this difference was +0.744 percentage points at 42 steps. The new evaluation will measure execution time on one GPU and use different mazes.

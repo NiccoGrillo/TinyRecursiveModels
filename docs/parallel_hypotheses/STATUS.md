@@ -1,5 +1,13 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · A new answer after eight failures
+
+The [answer revision result](../../experiments/answer_revision/OUTCOMES.md) goes against sharing. Paired editing lost 0.153 points [−0.208, −0.101] to an equally trained private editor. Both solver fits declined. Private revision added 289 successes and lost none to the original eight. Among 806 failed panels, 204 returned corrections changed several cells. The gain over 12 ordinary starts was 0.485 points at 43.74 versus 64.58 ms per maze. These two private contrasts are exploratory.
+
+Two reviewers independently reproduced the reports. The frozen energy-free reader selected correctly on all 3,971 private panels containing both correct and wrong options. A one-site rival exposed 1,111 selection misses. A final-only editor trained on the same labels remains an important untested control. The [longer schedules](../../experiments/revision_budget/PLAN.md) test a separate question.
+
+On the first temporary-hint diagnostic, four fresh starts solved 38 of 128 failures, the private model 68 and the paired model 77. These reserved training diagnostics are separate from the [fresh decision](../../experiments/recovery_generator/LOCK.md). At 04:32 UTC the [ledger](../../experiments/replication/evidence/budget.json) recorded 29 completed, five active and no failed jobs.
+
 ## 21 December 2026 · Test the value of the released checkpoint
 
 A weak solver can still add routes the stronger solver misses. We have frozen a single [live replication](../../experiments/source_diversity/PLAN.md) of this possibility. Hold fixed each of two continued EBR models for the first four starts. The last four use either the release or the other continued fit with identical noise. Measure a second copy of the same model and an unsplit eight-start execution as controls. The [manifest](../../experiments/replication/packages/diverse1.txt) has been checked on Isambard. All 645 local tests pass. Neither communication nor speed follows from the [stored predictions](../../experiments/native_comparison/MIXTURES.md).

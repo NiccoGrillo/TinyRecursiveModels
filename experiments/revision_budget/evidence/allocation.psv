@@ -1,0 +1,2 @@
+JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
+9732044|ph-budget1-both-17|RUNNING|0:0|9|60|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T04:31:51|Unknown

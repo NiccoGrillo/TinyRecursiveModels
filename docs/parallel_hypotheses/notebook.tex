@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{Where we stand.}{On Sudoku, targeted guesses beat random guesses at equal cost. On mazes, a reader trained to rank one solver's guesses also worked on a second solver. It picked a shortest route 99.84\% of the time, yet matched the reference route only 24.67\%. Pages 13--14 explain why both can be true and what we try when every guess fails.}
+\note{Where we stand.}{On Sudoku, targeted guesses beat random guesses at equal cost. On mazes, the reader often finds a valid route if one exists. When all eight guesses failed, a learned editor recovered 289 of 806 searches. Adding another attempt's history hurt. Pages 13--14 explain why we are now testing whether more training helps.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}\quad\textbullet\quad\recordfile{family_transfer/OUTCOMES.md}{Reader transfer}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -398,32 +398,40 @@ Stop everyone at 42 steps and our reader still scores 97.739\%. Continue only th
 \note{Can it choose for FPRM too?}{We removed energy from the reader and retrained it on EBR answers alone. On 8,192 new mazes, it chose among eight rotated or reflected FPRM proposals. It reached \ok{99.84\%} versus 97.45\% for consensus. When only one view worked, each reader found it in all 29 cases. Consensus found it once. Each maze admitted at least 48 shortest routes. Exact reference agreement fell from 86.47\% for the original view to 24.67\%.}
 \pagefoot{\recordfile{native_comparison/OUTCOMES.md}{Matched scores}\quad\textbullet\quad\recordfile{native_comparison/MIXTURES.md}{Mixing solvers}\quad\textbullet\quad\recordfile{family_transfer/OUTCOMES.md}{FPRM}\quad\textbullet\quad\recordfile{marginal_value/OUTCOMES.md}{Timing}}
 \newpage
-\startpage{GENERATING BETTER GUESSES}{What should a new attempt borrow?}
-Suppose A starts well but loses the route near the exit. B makes an early mistake and recovers near the exit. Neither is a correct answer. Can C use their histories to solve the maze? We never tell C which parts are right.
+\startpage{GENERATING BETTER GUESSES}{Can a wrong answer repair itself?}
+All eight EBR attempts failed after 42 steps in 806 searches. Could we fix them? Let the first four write one more draft each, keeping all eight originals.
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth,
- p/.style={rounded corners=3pt,align=center,inner sep=5pt,minimum height=.85cm,fill=mist},
- a/.style={->,thick,ocean}]
-\node[p] (old) at (1.35,0) {Four starts\\42 steps each};
-\node[p,fill=mint] (gen) at (4.9,0) {C starts freely\\steps 1--6};
-\node[p,fill=peach] (child) at (8.5,0) {Optional hint\\steps 7--18};
-\node[p,fill=mint] (read) at (12.1,0) {Remove hint\\steps 19--42};
-\draw[a] (old)--(gen);\draw[a] (gen)--(child);\draw[a] (child)--(read);
-\draw[a] (old.south)--++(0,-.55) -| (read.south);
-\node[fill=white,text=ocean] at (6.8,-1.06) {keep all four originals and all four new answers};
+ b/.style={rounded corners=3pt,align=center,minimum height=.85cm,inner sep=5pt,fill=mist},
+ a/.style={->,semithick,draw=quiet}]
+\node[b] (e) at (1.05,0) {Eight starts\\42 steps};
+\node[b,fill=mint] (d) at (4.38,.54) {Four editors\\four rounds};
+\node[b] (u) at (4.38,-.54) {Eight originals};
+\node[b] (r) at (7.94,0) {Reader scores\\twelve grids};
+\node[b,fill=mint] (w) at (11,0) {One answer};
+\draw[a] (e.east)--(d.west);\draw[a] (e.east)--(u.west);
+\draw[a] (d.east)--(r.west);\draw[a] (u.east)--(r.west);\draw[a] (r)--(w);
 \end{tikzpicture}
 \end{center}
-\vspace{-5pt}
-\textbf{Why let C invent?} In 1,121 earlier cases where all four guesses failed, even a perfect chooser copying one of their symbols at each square could solve just 236. Four ordinary restarts solved 334. Yet pairs contained enough to solve 120 cases missed by those restarts. We want C to reuse clues and still explore.
+\sub{What does one editor see?}
+Take attempt A's probabilities at steps 18, 30 and 42. A square now says \emph{empty}. It used to favor \emph{route}. The editor sees the input, A's final guess and how its probabilities changed. In each round it can keep the guess, choose its strongest alternative from that history, or propose another symbol. Local convolutions and attention across the maze let nearby and distant edits affect each other.
 
-\textbf{First design.} A and B give six probabilities per square at steps 18, 30 and 42. A network uses those histories to change C's starting state. Replacing an edit with its untouched twin changed the training reward only 5.6\% of the time in the first paired fit. How can we give the model clearer feedback?
+\textbf{Training.} The target is the closest verified grid in a training pool, including the reference. If A is already right, copy it. A 137,768-parameter network learns to revise all squares, feeding probabilities into the next round. Only the last round produces a grid. The frozen reader on page 13, without energy, chooses a whole answer.
 
-\sub{A temporary hint C can ignore}
-In the new design C first sees how its own guesses change at steps 2, 4 and 6. Two attention layers compare this with A and B. The network proposes two hints, each adjusting the internal representation of the input at up to 72 of 900 squares. It picks one hint or leaves C alone. The hint lasts 12 steps. C then has 24 ordinary steps to recover from a bad idea.
+\sub{Would a second history help?}
+We trained an equal-sized editor that also sees attempt B. If B disagrees, its symbol becomes the proposed alternative. Both editors trained for 8,000 updates.
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+What joined the original eight? & Rescued & Solved & ms per maze\\\midrule
+Nothing & 0 & 97.540\% & 43.19\\
+Four fresh starts & 130 & 97.937\% & 64.58\\
+Four drafts using A and B & 239 & 98.270\% & 43.81\\
+Four drafts using only A & \ok{289} & \ok{98.422\%} & 43.74\\\bottomrule
+\end{tabular*}
+\end{center}
+Across 16,384 mazes and two solver fits, private editing changed multiple cells in 204 rescues and lost no successes. We timed batches of sixteen on one GH200.
 
-\textbf{Training.} Four new attempts can each make three choices, so there are $3^4=81$ combinations. Run each action once per attempt with the same noise. Reuse those twelve outcomes to score all 81 combinations with the four originals. Reward getting a correct answer back and having one available. Errors at the end also train the hints through all 36 remaining steps. At deployment each attempt takes one action. The reader chooses one of eight intact grids.
-
-\note{What if we edit the answers themselves?}{Keep eight starts. Add four drafts that learn to keep, borrow or replace each symbol over four rounds. On 128 development mazes per fit where the first \emph{four} attempts failed, paired revision solved 49 and 31. Private revision solved 51 and 40. All four models were still improving. We will compare 8,000 and 16,000 training updates on fresh mazes after \emph{eight} starts.}
-\pagefoot{\recordfile{repair_opportunity/OUTCOMES.md}{Copying limit}\quad\textbullet\quad\recordfile{recovery_generator/LOCK.md}{Temporary hints}\quad\textbullet\quad\recordfile{answer_revision/LOCK.md}{Revision}\quad\textbullet\quad\recordfile{revision_budget/PLAN.md}{Longer fits}}
+\note{The simpler editor won.}{Adding B gained 15 and lost 65 against private revision. An \recordfile{answer_revision/DIVERSITY.md}{exploratory check} found that private revision rescued 261 of 455 failures with four different grids to edit. When all eight guesses agreed on one wrong grid, it rescued none of 178. Agreement may simply mark harder mazes.}
+\pagefoot{\recordfile{answer_revision/OUTCOMES.md}{Evidence}\quad\textbullet\quad\recordfile{answer_revision/LOCK.md}{Editor}\quad\textbullet\quad\recordfile{revision_budget/PLAN.md}{Longer fits}\quad\textbullet\quad\recordfile{recovery_generator/LOCK.md}{Temporary hints}}
 \end{document}

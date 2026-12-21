@@ -1,0 +1,1906 @@
+{
+  "all_eight_failed": {
+    "by_seed": [
+      425,
+      381
+    ],
+    "distinct_layouts": 599,
+    "panels": 806
+  },
+  "all_eight_identical": {
+    "by_seed": [
+      76,
+      102
+    ],
+    "distinct_layouts": 134,
+    "methods": {
+      "displace": {
+        "any_edit": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "available": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        }
+      },
+      "own": {
+        "any_edit": {
+          "by_seed": [
+            13,
+            7
+          ],
+          "distinct_layouts": 20,
+          "panels": 20
+        },
+        "available": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        }
+      },
+      "paired": {
+        "any_edit": {
+          "by_seed": [
+            10,
+            7
+          ],
+          "distinct_layouts": 17,
+          "panels": 17
+        },
+        "available": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        }
+      },
+      "private": {
+        "any_edit": {
+          "by_seed": [
+            1,
+            4
+          ],
+          "distinct_layouts": 5,
+          "panels": 5
+        },
+        "available": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        }
+      },
+      "site_all_peers": {
+        "any_edit": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "available": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        }
+      },
+      "site_paired": {
+        "any_edit": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "available": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        }
+      },
+      "site_private": {
+        "any_edit": {
+          "by_seed": [
+            76,
+            102
+          ],
+          "distinct_layouts": 134,
+          "panels": 178
+        },
+        "available": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        }
+      },
+      "unlinked": {
+        "any_edit": {
+          "by_seed": [
+            10,
+            7
+          ],
+          "distinct_layouts": 17,
+          "panels": 17
+        },
+        "available": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        }
+      },
+      "width10": {
+        "available": {
+          "by_seed": [
+            1,
+            2
+          ],
+          "distinct_layouts": 3,
+          "panels": 3
+        },
+        "returned": {
+          "by_seed": [
+            1,
+            2
+          ],
+          "distinct_layouts": 3,
+          "panels": 3
+        }
+      },
+      "width11": {
+        "available": {
+          "by_seed": [
+            2,
+            2
+          ],
+          "distinct_layouts": 4,
+          "panels": 4
+        },
+        "returned": {
+          "by_seed": [
+            2,
+            2
+          ],
+          "distinct_layouts": 4,
+          "panels": 4
+        }
+      },
+      "width12": {
+        "available": {
+          "by_seed": [
+            2,
+            2
+          ],
+          "distinct_layouts": 4,
+          "panels": 4
+        },
+        "returned": {
+          "by_seed": [
+            2,
+            2
+          ],
+          "distinct_layouts": 4,
+          "panels": 4
+        }
+      },
+      "width8": {
+        "available": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        },
+        "returned": {
+          "by_seed": [
+            0,
+            0
+          ],
+          "distinct_layouts": 0,
+          "panels": 0
+        }
+      },
+      "width9": {
+        "available": {
+          "by_seed": [
+            1,
+            1
+          ],
+          "distinct_layouts": 2,
+          "panels": 2
+        },
+        "returned": {
+          "by_seed": [
+            1,
+            1
+          ],
+          "distinct_layouts": 2,
+          "panels": 2
+        }
+      }
+    },
+    "panels": 178
+  },
+  "analysis_sha": "aa1b25a77fc287b52d5d34286c8487c5ca2bfd3c37064b77ccdb6bbd9f517d19",
+  "by_distinct_first_four": {
+    "1": {
+      "by_seed": [
+        93,
+        126
+      ],
+      "distinct_layouts": 165,
+      "methods": {
+        "displace": {
+          "any_edit": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "own": {
+          "any_edit": {
+            "by_seed": [
+              18,
+              13
+            ],
+            "distinct_layouts": 31,
+            "panels": 31
+          },
+          "available": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          },
+          "returned": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          }
+        },
+        "paired": {
+          "any_edit": {
+            "by_seed": [
+              14,
+              13
+            ],
+            "distinct_layouts": 27,
+            "panels": 27
+          },
+          "available": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          },
+          "returned": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          }
+        },
+        "private": {
+          "any_edit": {
+            "by_seed": [
+              5,
+              7
+            ],
+            "distinct_layouts": 12,
+            "panels": 12
+          },
+          "available": {
+            "by_seed": [
+              1,
+              2
+            ],
+            "distinct_layouts": 3,
+            "panels": 3
+          },
+          "returned": {
+            "by_seed": [
+              1,
+              2
+            ],
+            "distinct_layouts": 3,
+            "panels": 3
+          }
+        },
+        "site_all_peers": {
+          "any_edit": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "site_paired": {
+          "any_edit": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "site_private": {
+          "any_edit": {
+            "by_seed": [
+              93,
+              126
+            ],
+            "distinct_layouts": 165,
+            "panels": 219
+          },
+          "available": {
+            "by_seed": [
+              0,
+              1
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              1
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          }
+        },
+        "unlinked": {
+          "any_edit": {
+            "by_seed": [
+              15,
+              13
+            ],
+            "distinct_layouts": 28,
+            "panels": 28
+          },
+          "available": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          },
+          "returned": {
+            "by_seed": [
+              1,
+              1
+            ],
+            "distinct_layouts": 2,
+            "panels": 2
+          }
+        },
+        "width10": {
+          "available": {
+            "by_seed": [
+              2,
+              4
+            ],
+            "distinct_layouts": 6,
+            "panels": 6
+          },
+          "returned": {
+            "by_seed": [
+              2,
+              4
+            ],
+            "distinct_layouts": 6,
+            "panels": 6
+          }
+        },
+        "width11": {
+          "available": {
+            "by_seed": [
+              4,
+              4
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              4
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          }
+        },
+        "width12": {
+          "available": {
+            "by_seed": [
+              6,
+              6
+            ],
+            "distinct_layouts": 12,
+            "panels": 12
+          },
+          "returned": {
+            "by_seed": [
+              6,
+              6
+            ],
+            "distinct_layouts": 12,
+            "panels": 12
+          }
+        },
+        "width8": {
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "width9": {
+          "available": {
+            "by_seed": [
+              1,
+              3
+            ],
+            "distinct_layouts": 4,
+            "panels": 4
+          },
+          "returned": {
+            "by_seed": [
+              1,
+              3
+            ],
+            "distinct_layouts": 4,
+            "panels": 4
+          }
+        }
+      },
+      "panels": 219
+    },
+    "2": {
+      "by_seed": [
+        39,
+        30
+      ],
+      "distinct_layouts": 66,
+      "methods": {
+        "displace": {
+          "any_edit": {
+            "by_seed": [
+              10,
+              0
+            ],
+            "distinct_layouts": 10,
+            "panels": 10
+          },
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "own": {
+          "any_edit": {
+            "by_seed": [
+              35,
+              20
+            ],
+            "distinct_layouts": 52,
+            "panels": 55
+          },
+          "available": {
+            "by_seed": [
+              2,
+              3
+            ],
+            "distinct_layouts": 4,
+            "panels": 5
+          },
+          "returned": {
+            "by_seed": [
+              2,
+              3
+            ],
+            "distinct_layouts": 4,
+            "panels": 5
+          }
+        },
+        "paired": {
+          "any_edit": {
+            "by_seed": [
+              34,
+              21
+            ],
+            "distinct_layouts": 52,
+            "panels": 55
+          },
+          "available": {
+            "by_seed": [
+              2,
+              2
+            ],
+            "distinct_layouts": 3,
+            "panels": 4
+          },
+          "returned": {
+            "by_seed": [
+              2,
+              2
+            ],
+            "distinct_layouts": 3,
+            "panels": 4
+          }
+        },
+        "private": {
+          "any_edit": {
+            "by_seed": [
+              35,
+              22
+            ],
+            "distinct_layouts": 55,
+            "panels": 57
+          },
+          "available": {
+            "by_seed": [
+              3,
+              3
+            ],
+            "distinct_layouts": 5,
+            "panels": 6
+          },
+          "returned": {
+            "by_seed": [
+              3,
+              3
+            ],
+            "distinct_layouts": 5,
+            "panels": 6
+          }
+        },
+        "site_all_peers": {
+          "any_edit": {
+            "by_seed": [
+              39,
+              30
+            ],
+            "distinct_layouts": 66,
+            "panels": 69
+          },
+          "available": {
+            "by_seed": [
+              0,
+              1
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              1
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          }
+        },
+        "site_paired": {
+          "any_edit": {
+            "by_seed": [
+              39,
+              30
+            ],
+            "distinct_layouts": 66,
+            "panels": 69
+          },
+          "available": {
+            "by_seed": [
+              0,
+              1
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              1
+            ],
+            "distinct_layouts": 1,
+            "panels": 1
+          }
+        },
+        "site_private": {
+          "any_edit": {
+            "by_seed": [
+              39,
+              30
+            ],
+            "distinct_layouts": 66,
+            "panels": 69
+          },
+          "available": {
+            "by_seed": [
+              2,
+              2
+            ],
+            "distinct_layouts": 3,
+            "panels": 4
+          },
+          "returned": {
+            "by_seed": [
+              2,
+              2
+            ],
+            "distinct_layouts": 3,
+            "panels": 4
+          }
+        },
+        "unlinked": {
+          "any_edit": {
+            "by_seed": [
+              35,
+              21
+            ],
+            "distinct_layouts": 53,
+            "panels": 56
+          },
+          "available": {
+            "by_seed": [
+              3,
+              2
+            ],
+            "distinct_layouts": 4,
+            "panels": 5
+          },
+          "returned": {
+            "by_seed": [
+              3,
+              2
+            ],
+            "distinct_layouts": 4,
+            "panels": 5
+          }
+        },
+        "width10": {
+          "available": {
+            "by_seed": [
+              3,
+              3
+            ],
+            "distinct_layouts": 6,
+            "panels": 6
+          },
+          "returned": {
+            "by_seed": [
+              3,
+              3
+            ],
+            "distinct_layouts": 6,
+            "panels": 6
+          }
+        },
+        "width11": {
+          "available": {
+            "by_seed": [
+              4,
+              4
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              4
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          }
+        },
+        "width12": {
+          "available": {
+            "by_seed": [
+              4,
+              4
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              4
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          }
+        },
+        "width8": {
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "width9": {
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        }
+      },
+      "panels": 69
+    },
+    "3": {
+      "by_seed": [
+        44,
+        19
+      ],
+      "distinct_layouts": 61,
+      "methods": {
+        "displace": {
+          "any_edit": {
+            "by_seed": [
+              25,
+              0
+            ],
+            "distinct_layouts": 25,
+            "panels": 25
+          },
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "own": {
+          "any_edit": {
+            "by_seed": [
+              44,
+              17
+            ],
+            "distinct_layouts": 59,
+            "panels": 61
+          },
+          "available": {
+            "by_seed": [
+              13,
+              5
+            ],
+            "distinct_layouts": 17,
+            "panels": 18
+          },
+          "returned": {
+            "by_seed": [
+              13,
+              5
+            ],
+            "distinct_layouts": 17,
+            "panels": 18
+          }
+        },
+        "paired": {
+          "any_edit": {
+            "by_seed": [
+              44,
+              15
+            ],
+            "distinct_layouts": 57,
+            "panels": 59
+          },
+          "available": {
+            "by_seed": [
+              14,
+              4
+            ],
+            "distinct_layouts": 18,
+            "panels": 18
+          },
+          "returned": {
+            "by_seed": [
+              14,
+              4
+            ],
+            "distinct_layouts": 18,
+            "panels": 18
+          }
+        },
+        "private": {
+          "any_edit": {
+            "by_seed": [
+              43,
+              18
+            ],
+            "distinct_layouts": 59,
+            "panels": 61
+          },
+          "available": {
+            "by_seed": [
+              14,
+              5
+            ],
+            "distinct_layouts": 18,
+            "panels": 19
+          },
+          "returned": {
+            "by_seed": [
+              14,
+              5
+            ],
+            "distinct_layouts": 18,
+            "panels": 19
+          }
+        },
+        "site_all_peers": {
+          "any_edit": {
+            "by_seed": [
+              44,
+              19
+            ],
+            "distinct_layouts": 61,
+            "panels": 63
+          },
+          "available": {
+            "by_seed": [
+              8,
+              2
+            ],
+            "distinct_layouts": 10,
+            "panels": 10
+          },
+          "returned": {
+            "by_seed": [
+              8,
+              2
+            ],
+            "distinct_layouts": 10,
+            "panels": 10
+          }
+        },
+        "site_paired": {
+          "any_edit": {
+            "by_seed": [
+              44,
+              19
+            ],
+            "distinct_layouts": 61,
+            "panels": 63
+          },
+          "available": {
+            "by_seed": [
+              7,
+              1
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          },
+          "returned": {
+            "by_seed": [
+              7,
+              1
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          }
+        },
+        "site_private": {
+          "any_edit": {
+            "by_seed": [
+              44,
+              19
+            ],
+            "distinct_layouts": 61,
+            "panels": 63
+          },
+          "available": {
+            "by_seed": [
+              8,
+              4
+            ],
+            "distinct_layouts": 12,
+            "panels": 12
+          },
+          "returned": {
+            "by_seed": [
+              8,
+              4
+            ],
+            "distinct_layouts": 12,
+            "panels": 12
+          }
+        },
+        "unlinked": {
+          "any_edit": {
+            "by_seed": [
+              44,
+              16
+            ],
+            "distinct_layouts": 58,
+            "panels": 60
+          },
+          "available": {
+            "by_seed": [
+              14,
+              4
+            ],
+            "distinct_layouts": 18,
+            "panels": 18
+          },
+          "returned": {
+            "by_seed": [
+              14,
+              4
+            ],
+            "distinct_layouts": 18,
+            "panels": 18
+          }
+        },
+        "width10": {
+          "available": {
+            "by_seed": [
+              4,
+              2
+            ],
+            "distinct_layouts": 6,
+            "panels": 6
+          },
+          "returned": {
+            "by_seed": [
+              4,
+              2
+            ],
+            "distinct_layouts": 6,
+            "panels": 6
+          }
+        },
+        "width11": {
+          "available": {
+            "by_seed": [
+              5,
+              3
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          },
+          "returned": {
+            "by_seed": [
+              5,
+              3
+            ],
+            "distinct_layouts": 8,
+            "panels": 8
+          }
+        },
+        "width12": {
+          "available": {
+            "by_seed": [
+              7,
+              3
+            ],
+            "distinct_layouts": 10,
+            "panels": 10
+          },
+          "returned": {
+            "by_seed": [
+              7,
+              3
+            ],
+            "distinct_layouts": 10,
+            "panels": 10
+          }
+        },
+        "width8": {
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "width9": {
+          "available": {
+            "by_seed": [
+              3,
+              2
+            ],
+            "distinct_layouts": 5,
+            "panels": 5
+          },
+          "returned": {
+            "by_seed": [
+              3,
+              2
+            ],
+            "distinct_layouts": 5,
+            "panels": 5
+          }
+        }
+      },
+      "panels": 63
+    },
+    "4": {
+      "by_seed": [
+        249,
+        206
+      ],
+      "distinct_layouts": 364,
+      "methods": {
+        "displace": {
+          "any_edit": {
+            "by_seed": [
+              218,
+              0
+            ],
+            "distinct_layouts": 218,
+            "panels": 218
+          },
+          "available": {
+            "by_seed": [
+              7,
+              0
+            ],
+            "distinct_layouts": 7,
+            "panels": 7
+          },
+          "returned": {
+            "by_seed": [
+              7,
+              0
+            ],
+            "distinct_layouts": 7,
+            "panels": 7
+          }
+        },
+        "own": {
+          "any_edit": {
+            "by_seed": [
+              249,
+              199
+            ],
+            "distinct_layouts": 361,
+            "panels": 448
+          },
+          "available": {
+            "by_seed": [
+              120,
+              101
+            ],
+            "distinct_layouts": 198,
+            "panels": 221
+          },
+          "returned": {
+            "by_seed": [
+              120,
+              101
+            ],
+            "distinct_layouts": 198,
+            "panels": 221
+          }
+        },
+        "paired": {
+          "any_edit": {
+            "by_seed": [
+              249,
+              189
+            ],
+            "distinct_layouts": 356,
+            "panels": 438
+          },
+          "available": {
+            "by_seed": [
+              117,
+              98
+            ],
+            "distinct_layouts": 193,
+            "panels": 215
+          },
+          "returned": {
+            "by_seed": [
+              117,
+              98
+            ],
+            "distinct_layouts": 193,
+            "panels": 215
+          }
+        },
+        "private": {
+          "any_edit": {
+            "by_seed": [
+              249,
+              206
+            ],
+            "distinct_layouts": 364,
+            "panels": 455
+          },
+          "available": {
+            "by_seed": [
+              134,
+              127
+            ],
+            "distinct_layouts": 223,
+            "panels": 261
+          },
+          "returned": {
+            "by_seed": [
+              134,
+              127
+            ],
+            "distinct_layouts": 223,
+            "panels": 261
+          }
+        },
+        "site_all_peers": {
+          "any_edit": {
+            "by_seed": [
+              249,
+              206
+            ],
+            "distinct_layouts": 364,
+            "panels": 455
+          },
+          "available": {
+            "by_seed": [
+              30,
+              35
+            ],
+            "distinct_layouts": 63,
+            "panels": 65
+          },
+          "returned": {
+            "by_seed": [
+              30,
+              35
+            ],
+            "distinct_layouts": 63,
+            "panels": 65
+          }
+        },
+        "site_paired": {
+          "any_edit": {
+            "by_seed": [
+              249,
+              206
+            ],
+            "distinct_layouts": 364,
+            "panels": 455
+          },
+          "available": {
+            "by_seed": [
+              17,
+              26
+            ],
+            "distinct_layouts": 42,
+            "panels": 43
+          },
+          "returned": {
+            "by_seed": [
+              17,
+              26
+            ],
+            "distinct_layouts": 42,
+            "panels": 43
+          }
+        },
+        "site_private": {
+          "any_edit": {
+            "by_seed": [
+              249,
+              206
+            ],
+            "distinct_layouts": 364,
+            "panels": 455
+          },
+          "available": {
+            "by_seed": [
+              50,
+              54
+            ],
+            "distinct_layouts": 98,
+            "panels": 104
+          },
+          "returned": {
+            "by_seed": [
+              50,
+              54
+            ],
+            "distinct_layouts": 98,
+            "panels": 104
+          }
+        },
+        "unlinked": {
+          "any_edit": {
+            "by_seed": [
+              249,
+              186
+            ],
+            "distinct_layouts": 357,
+            "panels": 435
+          },
+          "available": {
+            "by_seed": [
+              116,
+              93
+            ],
+            "distinct_layouts": 188,
+            "panels": 209
+          },
+          "returned": {
+            "by_seed": [
+              116,
+              93
+            ],
+            "distinct_layouts": 188,
+            "panels": 209
+          }
+        },
+        "width10": {
+          "available": {
+            "by_seed": [
+              38,
+              29
+            ],
+            "distinct_layouts": 67,
+            "panels": 67
+          },
+          "returned": {
+            "by_seed": [
+              38,
+              29
+            ],
+            "distinct_layouts": 67,
+            "panels": 67
+          }
+        },
+        "width11": {
+          "available": {
+            "by_seed": [
+              48,
+              38
+            ],
+            "distinct_layouts": 86,
+            "panels": 86
+          },
+          "returned": {
+            "by_seed": [
+              48,
+              38
+            ],
+            "distinct_layouts": 86,
+            "panels": 86
+          }
+        },
+        "width12": {
+          "available": {
+            "by_seed": [
+              57,
+              43
+            ],
+            "distinct_layouts": 100,
+            "panels": 100
+          },
+          "returned": {
+            "by_seed": [
+              57,
+              43
+            ],
+            "distinct_layouts": 100,
+            "panels": 100
+          }
+        },
+        "width8": {
+          "available": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          },
+          "returned": {
+            "by_seed": [
+              0,
+              0
+            ],
+            "distinct_layouts": 0,
+            "panels": 0
+          }
+        },
+        "width9": {
+          "available": {
+            "by_seed": [
+              22,
+              16
+            ],
+            "distinct_layouts": 38,
+            "panels": 38
+          },
+          "returned": {
+            "by_seed": [
+              22,
+              16
+            ],
+            "distinct_layouts": 38,
+            "panels": 38
+          }
+        }
+      },
+      "panels": 455
+    }
+  },
+  "examples": {
+    "paired": {
+      "anchor": 0,
+      "assigned_peer": 1,
+      "changed": [
+        1,
+        1,
+        2,
+        5
+      ],
+      "draft_first": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "layout": 2455,
+      "matches_peer": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "method": "paired",
+      "methods_returning_solution": [
+        "paired"
+      ],
+      "methods_with_solution": [
+        "paired"
+      ],
+      "original_first": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "outside_first_four": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "seed": 53,
+      "selected_slot": 10,
+      "valid_drafts": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    "private": {
+      "anchor": 3,
+      "assigned_peer": 2,
+      "changed": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "draft_first": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "layout": 16060,
+      "matches_peer": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "method": "private",
+      "methods_returning_solution": [
+        "private"
+      ],
+      "methods_with_solution": [
+        "private"
+      ],
+      "original_first": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        5,
+        6,
+        7
+      ],
+      "outside_first_four": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "seed": 53,
+      "selected_slot": 8,
+      "valid_drafts": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "exploratory": true,
+  "layouts": 16384,
+  "notes": [
+    "Post hoc subgroup and overlap counts. No adjusted intervals, new gate or claim of mechanism.",
+    "A panel is a solver and layout. Seeds share layouts. Original failures require all eight strict flags false.",
+    "Diversity counts distinct whole grids among the four editable endpoints. It measures neither hidden states nor independence.",
+    "Overlap uses returned strict answers. Exclusive availability examines all registered methods on the shared eight starts, including only the retained one-site drafts.",
+    "The paired model's own replay replaces the peer with the anchor. Unlinked replaces the peer's earlier readings but keeps its endpoint.",
+    "Matching a designated peer does not imply copying. The private model never receives its peer.",
+    "Example indices are zero-based. Draft arrays use worker order. Repeated valid drafts can be the same complete grid.",
+    "The one-site displacement check uses the entire sample and the submitted shortest-path flag."
+  ],
+  "original_report_sha": "52bdb96159ac023e5b98e556465298c90cc0cdaef36f4d7ed07bd47a66bcf8e4",
+  "private_site_control": {
+    "still_pass_shortest": {
+      "by_seed": [
+        897,
+        209
+      ],
+      "distinct_layouts": 1027,
+      "panels": 1106
+    },
+    "strict_losses": {
+      "by_seed": [
+        899,
+        212
+      ],
+      "distinct_layouts": 1032,
+      "panels": 1111
+    }
+  },
+  "returned_overlap": {
+    "both": {
+      "by_seed": [
+        126,
+        98
+      ],
+      "distinct_layouts": 200,
+      "panels": 224
+    },
+    "paired": {
+      "by_seed": [
+        134,
+        105
+      ],
+      "distinct_layouts": 212,
+      "panels": 239
+    },
+    "paired_not_private": {
+      "by_seed": [
+        8,
+        7
+      ],
+      "distinct_layouts": 15,
+      "panels": 15
+    },
+    "paired_not_private_also_own": {
+      "by_seed": [
+        5,
+        5
+      ],
+      "distinct_layouts": 10,
+      "panels": 10
+    },
+    "paired_not_private_or_own": {
+      "by_seed": [
+        3,
+        2
+      ],
+      "distinct_layouts": 5,
+      "panels": 5
+    },
+    "paired_not_private_or_own_also_unlinked": {
+      "by_seed": [
+        3,
+        1
+      ],
+      "distinct_layouts": 4,
+      "panels": 4
+    },
+    "paired_not_private_own_or_unlinked": {
+      "by_seed": [
+        0,
+        1
+      ],
+      "distinct_layouts": 1,
+      "panels": 1
+    },
+    "paired_only_available": {
+      "by_seed": [
+        0,
+        1
+      ],
+      "distinct_layouts": 1,
+      "panels": 1
+    },
+    "paired_only_available_and_returned": {
+      "by_seed": [
+        0,
+        1
+      ],
+      "distinct_layouts": 1,
+      "panels": 1
+    },
+    "private": {
+      "by_seed": [
+        152,
+        137
+      ],
+      "distinct_layouts": 246,
+      "panels": 289
+    },
+    "private_not_paired": {
+      "by_seed": [
+        26,
+        39
+      ],
+      "distinct_layouts": 63,
+      "panels": 65
+    },
+    "private_only_available": {
+      "by_seed": [
+        9,
+        11
+      ],
+      "distinct_layouts": 20,
+      "panels": 20
+    },
+    "private_only_available_and_returned": {
+      "by_seed": [
+        9,
+        11
+      ],
+      "distinct_layouts": 20,
+      "panels": 20
+    },
+    "private_only_returned_with_identical_first_four": {
+      "by_seed": [
+        0,
+        1
+      ],
+      "distinct_layouts": 1,
+      "panels": 1
+    }
+  },
+  "seeds": [
+    17,
+    53
+  ],
+  "selected_edits": {
+    "paired": {
+      "all_match": {
+        "by_seed": [
+          15,
+          22
+        ],
+        "distinct_layouts": 36,
+        "panels": 37
+      },
+      "any_match": {
+        "by_seed": [
+          71,
+          58
+        ],
+        "distinct_layouts": 117,
+        "panels": 129
+      },
+      "multiple_edits": {
+        "by_seed": [
+          89,
+          74
+        ],
+        "distinct_layouts": 149,
+        "panels": 163
+      },
+      "outside_first_four": {
+        "by_seed": [
+          92,
+          56
+        ],
+        "distinct_layouts": 134,
+        "panels": 148
+      }
+    },
+    "private": {
+      "all_match": {
+        "by_seed": [
+          15,
+          22
+        ],
+        "distinct_layouts": 36,
+        "panels": 37
+      },
+      "any_match": {
+        "by_seed": [
+          76,
+          70
+        ],
+        "distinct_layouts": 128,
+        "panels": 146
+      },
+      "multiple_edits": {
+        "by_seed": [
+          101,
+          103
+        ],
+        "distinct_layouts": 179,
+        "panels": 204
+      },
+      "outside_first_four": {
+        "by_seed": [
+          112,
+          86
+        ],
+        "distinct_layouts": 177,
+        "panels": 198
+      }
+    }
+  },
+  "sources": [
+    {
+      "choice_sha": "cfcfaa14eb272281aeda60002d0330d9204f7462540459f5df3cc420327f1f97",
+      "drift_sha": "ac242f2821b49380f1664b02caba9d419201ffacb1ffd1eae81301592ac053cf",
+      "evaluation_sha": "ce302561292a0fb5b938936bfe9880055527aae730457b34c58567691cce7c37",
+      "groups_sha": "0f2b94460c78f188f211e35523bb8a5361aad9a40abc7b5f7b0ed7a2676ab9b1",
+      "job": "9723438",
+      "private_sha": "dd15073bca4460b09d21227ca26aa614afffd509b44c0317c4d98060497e93ec",
+      "seal_sha": "f4de6333301fa90bb4bddef7e800bc85ecb02ffa3c94de1a8963d0b38877dc5e",
+      "seconds": 5113.017665417981,
+      "seed": 17
+    },
+    {
+      "choice_sha": "a0f257d8d923f18aea657ebc306dc8204b824729acec3b2fb9406d416fe31dac",
+      "drift_sha": "e13ed0c770abb5d556e9d4ef7c3371a91ee90eaa7a1f109eae7ea49ff29430b1",
+      "evaluation_sha": "3c2dbfbebdf85791d498bd99fe0461f23ce811deb25144bcaee9650192df1517",
+      "groups_sha": "9f0c36220fe302f847e17285a3b64a63b5307925886f81ae0f5d9ddc99e18618",
+      "job": "9727874",
+      "private_sha": "9d53cfe8a72019f614141f62ded6174a9189dfec92d927d111a81c8f25793784",
+      "seal_sha": "eec38316984c91816ce9160f985b2a16710060cd1069508df7b23738839d7c6b",
+      "seconds": 5097.2444129399955,
+      "seed": 53
+    }
+  ]
+}

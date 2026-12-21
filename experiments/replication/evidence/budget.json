@@ -1,17 +1,17 @@
 {
   "total": {
-    "job_count": 32,
-    "completed": 27,
+    "job_count": 34,
+    "completed": 29,
     "active": [
-      "9723405",
       "9727266",
       "9727633",
       "9728736",
-      "9727874"
+      "9731348",
+      "9732044"
     ],
     "failed": [],
-    "elapsed_gpu_seconds": 125086,
-    "open_reservation_seconds": 92544,
+    "elapsed_gpu_seconds": 149536,
+    "open_reservation_seconds": 66000,
     "peak_running": 5
   },
   "groups": {
@@ -61,18 +61,18 @@
       "peak_running": 1
     },
     "recovery_generator/evidence": {
-      "job_count": 7,
-      "completed": 3,
+      "job_count": 8,
+      "completed": 4,
       "active": [
-        "9723405",
         "9727266",
         "9727633",
-        "9728736"
+        "9728736",
+        "9731348"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 19139,
-      "open_reservation_seconds": 71055,
-      "peak_running": 3
+      "elapsed_gpu_seconds": 38566,
+      "open_reservation_seconds": 62409,
+      "peak_running": 4
     },
     "family_transfer/evidence": {
       "job_count": 3,
@@ -94,13 +94,11 @@
     },
     "answer_revision/evidence/eval": {
       "job_count": 2,
-      "completed": 1,
-      "active": [
-        "9727874"
-      ],
+      "completed": 2,
+      "active": [],
       "failed": [],
-      "elapsed_gpu_seconds": 5236,
-      "open_reservation_seconds": 21489,
+      "elapsed_gpu_seconds": 10250,
+      "open_reservation_seconds": 0,
       "peak_running": 1
     },
     "native_comparison/evidence": {
@@ -110,6 +108,17 @@
       "failed": [],
       "elapsed_gpu_seconds": 6924,
       "open_reservation_seconds": 0,
+      "peak_running": 1
+    },
+    "revision_budget/evidence": {
+      "job_count": 1,
+      "completed": 0,
+      "active": [
+        "9732044"
+      ],
+      "failed": [],
+      "elapsed_gpu_seconds": 9,
+      "open_reservation_seconds": 3591,
       "peak_running": 1
     }
   },
