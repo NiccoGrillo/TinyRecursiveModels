@@ -1,5 +1,11 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · Different solver versions find different routes
+
+The [4+4 test](../../experiments/source_diversity/OUTCOMES.md) passed for strict success. The gain against two continued models was 0.642 points [0.427, 0.858]. The mixture also beat the one-model controls by 1.157 points, with about 10% more time than joint execution. It found solutions in 365 of 585 cases with no valid answer in the common first four. The other continued model covered 254 of those. Exact success fell 1.096 points. Of 1,806 lost exact matches, 1,529 returned a different valid route.
+
+At 06:27 UTC the [ledger](../../experiments/replication/evidence/budget.json) covered 37 completed jobs and five active with no failures. The [temporary hint fits](../../experiments/recovery_generator/evidence/training.json) show 77, 68 and 63 rescues for paired, private and one earlier record on the 128 failure diagnostic for solver 17. On solver 53, paired yielded 62 against 61 private. The single model is still fitting. The first solver's evaluation and both allocation replications are running.
+
 ## 21 December 2026 · Longer training improves repair, with a tie on sharing
 
 Both editors improved at both solver seeds. The [registered comparison](../../experiments/revision_budget/OUTCOMES.md) passed with 180 wins and 13 losses, or 127 layouts better on balance and seven worse. Every gain came from newly available answers. Every loss came from a lost option. Both longer models recovered 335 of 833 failed searches. The same three reader errors persisted. A [diagnostic](../../experiments/revision_budget/DIVERSITY.md) again finds that agreement on a wrong answer predicts failure to repair it.

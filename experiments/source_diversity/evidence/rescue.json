@@ -1,0 +1,898 @@
+{
+  "analysis_sha": "d4cb3a33ca48d3f470ee56dade123c522d712fafb87a743cbb9765a6841a5302",
+  "anchors": [
+    17,
+    53
+  ],
+  "by_distinct_first_four": {
+    "1": {
+      "availability_switches": {
+        "both": 11,
+        "mixed_only": 20,
+        "neither": 87,
+        "net": 8,
+        "net_by_anchor": [
+          8,
+          0
+        ],
+        "trials": 130,
+        "two_only": 12
+      },
+      "by_anchor": [
+        61,
+        69
+      ],
+      "decisions": 520,
+      "distinct_layouts": 92,
+      "methods": {
+        "mixed": {
+          "all_readers": {
+            "by_anchor": [
+              17,
+              14
+            ],
+            "distinct_layouts": 25,
+            "panels": 31
+          },
+          "any_reader": {
+            "by_anchor": [
+              17,
+              14
+            ],
+            "distinct_layouts": 25,
+            "panels": 31
+          },
+          "available": {
+            "by_anchor": [
+              17,
+              14
+            ],
+            "distinct_layouts": 25,
+            "panels": 31
+          },
+          "available_pct": 23.846153846153847,
+          "missed_available": 0,
+          "returned": 124,
+          "returned_by_anchor": [
+            68,
+            56
+          ],
+          "returned_by_reader": [
+            31,
+            31,
+            31,
+            31
+          ],
+          "returned_pct": 23.846153846153847
+        },
+        "two": {
+          "all_readers": {
+            "by_anchor": [
+              8,
+              13
+            ],
+            "distinct_layouts": 21,
+            "panels": 21
+          },
+          "any_reader": {
+            "by_anchor": [
+              9,
+              14
+            ],
+            "distinct_layouts": 23,
+            "panels": 23
+          },
+          "available": {
+            "by_anchor": [
+              9,
+              14
+            ],
+            "distinct_layouts": 23,
+            "panels": 23
+          },
+          "available_pct": 17.692307692307693,
+          "missed_available": 2,
+          "returned": 90,
+          "returned_by_anchor": [
+            35,
+            55
+          ],
+          "returned_by_reader": [
+            23,
+            23,
+            23,
+            21
+          ],
+          "returned_pct": 17.307692307692307
+        }
+      },
+      "panels": 130,
+      "returned_switches": {
+        "both": 43,
+        "mixed_only": 81,
+        "neither": 349,
+        "net": 34,
+        "net_by_anchor": [
+          33,
+          1
+        ],
+        "trials": 520,
+        "two_only": 47
+      }
+    },
+    "2": {
+      "availability_switches": {
+        "both": 3,
+        "mixed_only": 6,
+        "neither": 19,
+        "net": -3,
+        "net_by_anchor": [
+          -4,
+          1
+        ],
+        "trials": 37,
+        "two_only": 9
+      },
+      "by_anchor": [
+        20,
+        17
+      ],
+      "decisions": 148,
+      "distinct_layouts": 37,
+      "methods": {
+        "mixed": {
+          "all_readers": {
+            "by_anchor": [
+              5,
+              4
+            ],
+            "distinct_layouts": 9,
+            "panels": 9
+          },
+          "any_reader": {
+            "by_anchor": [
+              5,
+              4
+            ],
+            "distinct_layouts": 9,
+            "panels": 9
+          },
+          "available": {
+            "by_anchor": [
+              5,
+              4
+            ],
+            "distinct_layouts": 9,
+            "panels": 9
+          },
+          "available_pct": 24.324324324324323,
+          "missed_available": 0,
+          "returned": 36,
+          "returned_by_anchor": [
+            20,
+            16
+          ],
+          "returned_by_reader": [
+            9,
+            9,
+            9,
+            9
+          ],
+          "returned_pct": 24.324324324324323
+        },
+        "two": {
+          "all_readers": {
+            "by_anchor": [
+              7,
+              2
+            ],
+            "distinct_layouts": 9,
+            "panels": 9
+          },
+          "any_reader": {
+            "by_anchor": [
+              9,
+              3
+            ],
+            "distinct_layouts": 12,
+            "panels": 12
+          },
+          "available": {
+            "by_anchor": [
+              9,
+              3
+            ],
+            "distinct_layouts": 12,
+            "panels": 12
+          },
+          "available_pct": 32.432432432432435,
+          "missed_available": 3,
+          "returned": 45,
+          "returned_by_anchor": [
+            34,
+            11
+          ],
+          "returned_by_reader": [
+            12,
+            12,
+            12,
+            9
+          ],
+          "returned_pct": 30.405405405405407
+        }
+      },
+      "panels": 37,
+      "returned_switches": {
+        "both": 11,
+        "mixed_only": 25,
+        "neither": 78,
+        "net": -9,
+        "net_by_anchor": [
+          -14,
+          5
+        ],
+        "trials": 148,
+        "two_only": 34
+      }
+    },
+    "3": {
+      "availability_switches": {
+        "both": 8,
+        "mixed_only": 10,
+        "neither": 15,
+        "net": 4,
+        "net_by_anchor": [
+          2,
+          2
+        ],
+        "trials": 39,
+        "two_only": 6
+      },
+      "by_anchor": [
+        19,
+        20
+      ],
+      "decisions": 156,
+      "distinct_layouts": 36,
+      "methods": {
+        "mixed": {
+          "all_readers": {
+            "by_anchor": [
+              7,
+              11
+            ],
+            "distinct_layouts": 17,
+            "panels": 18
+          },
+          "any_reader": {
+            "by_anchor": [
+              7,
+              11
+            ],
+            "distinct_layouts": 17,
+            "panels": 18
+          },
+          "available": {
+            "by_anchor": [
+              7,
+              11
+            ],
+            "distinct_layouts": 17,
+            "panels": 18
+          },
+          "available_pct": 46.15384615384615,
+          "missed_available": 0,
+          "returned": 72,
+          "returned_by_anchor": [
+            28,
+            44
+          ],
+          "returned_by_reader": [
+            18,
+            18,
+            18,
+            18
+          ],
+          "returned_pct": 46.15384615384615
+        },
+        "two": {
+          "all_readers": {
+            "by_anchor": [
+              5,
+              9
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          },
+          "any_reader": {
+            "by_anchor": [
+              5,
+              9
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          },
+          "available": {
+            "by_anchor": [
+              5,
+              9
+            ],
+            "distinct_layouts": 14,
+            "panels": 14
+          },
+          "available_pct": 35.8974358974359,
+          "missed_available": 0,
+          "returned": 56,
+          "returned_by_anchor": [
+            20,
+            36
+          ],
+          "returned_by_reader": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "returned_pct": 35.8974358974359
+        }
+      },
+      "panels": 39,
+      "returned_switches": {
+        "both": 32,
+        "mixed_only": 40,
+        "neither": 60,
+        "net": 16,
+        "net_by_anchor": [
+          8,
+          8
+        ],
+        "trials": 156,
+        "two_only": 24
+      }
+    },
+    "4": {
+      "availability_switches": {
+        "both": 65,
+        "mixed_only": 104,
+        "neither": 28,
+        "net": 89,
+        "net_by_anchor": [
+          41,
+          48
+        ],
+        "trials": 212,
+        "two_only": 15
+      },
+      "by_anchor": [
+        108,
+        104
+      ],
+      "decisions": 848,
+      "distinct_layouts": 170,
+      "methods": {
+        "mixed": {
+          "all_readers": {
+            "by_anchor": [
+              82,
+              85
+            ],
+            "distinct_layouts": 136,
+            "panels": 167
+          },
+          "any_reader": {
+            "by_anchor": [
+              83,
+              86
+            ],
+            "distinct_layouts": 137,
+            "panels": 169
+          },
+          "available": {
+            "by_anchor": [
+              83,
+              86
+            ],
+            "distinct_layouts": 137,
+            "panels": 169
+          },
+          "available_pct": 79.71698113207547,
+          "missed_available": 2,
+          "returned": 674,
+          "returned_by_anchor": [
+            331,
+            343
+          ],
+          "returned_by_reader": [
+            168,
+            169,
+            169,
+            168
+          ],
+          "returned_pct": 79.48113207547169
+        },
+        "two": {
+          "all_readers": {
+            "by_anchor": [
+              42,
+              37
+            ],
+            "distinct_layouts": 77,
+            "panels": 79
+          },
+          "any_reader": {
+            "by_anchor": [
+              42,
+              38
+            ],
+            "distinct_layouts": 78,
+            "panels": 80
+          },
+          "available": {
+            "by_anchor": [
+              42,
+              38
+            ],
+            "distinct_layouts": 78,
+            "panels": 80
+          },
+          "available_pct": 37.735849056603776,
+          "missed_available": 1,
+          "returned": 319,
+          "returned_by_anchor": [
+            168,
+            151
+          ],
+          "returned_by_reader": [
+            80,
+            80,
+            80,
+            79
+          ],
+          "returned_pct": 37.617924528301884
+        }
+      },
+      "panels": 212,
+      "returned_switches": {
+        "both": 259,
+        "mixed_only": 415,
+        "neither": 114,
+        "net": 355,
+        "net_by_anchor": [
+          163,
+          192
+        ],
+        "trials": 848,
+        "two_only": 60
+      }
+    }
+  },
+  "exploratory": true,
+  "joint_failed_all_eight_identical": {
+    "availability_switches": {
+      "both": 7,
+      "mixed_only": 16,
+      "neither": 75,
+      "net": 6,
+      "net_by_anchor": [
+        6,
+        0
+      ],
+      "trials": 108,
+      "two_only": 10
+    },
+    "by_anchor": [
+      48,
+      60
+    ],
+    "decisions": 432,
+    "distinct_layouts": 79,
+    "methods": {
+      "mixed": {
+        "all_readers": {
+          "by_anchor": [
+            12,
+            11
+          ],
+          "distinct_layouts": 20,
+          "panels": 23
+        },
+        "any_reader": {
+          "by_anchor": [
+            12,
+            11
+          ],
+          "distinct_layouts": 20,
+          "panels": 23
+        },
+        "available": {
+          "by_anchor": [
+            12,
+            11
+          ],
+          "distinct_layouts": 20,
+          "panels": 23
+        },
+        "available_pct": 21.296296296296298,
+        "missed_available": 0,
+        "returned": 92,
+        "returned_by_anchor": [
+          48,
+          44
+        ],
+        "returned_by_reader": [
+          23,
+          23,
+          23,
+          23
+        ],
+        "returned_pct": 21.296296296296298
+      },
+      "two": {
+        "all_readers": {
+          "by_anchor": [
+            6,
+            11
+          ],
+          "distinct_layouts": 17,
+          "panels": 17
+        },
+        "any_reader": {
+          "by_anchor": [
+            6,
+            11
+          ],
+          "distinct_layouts": 17,
+          "panels": 17
+        },
+        "available": {
+          "by_anchor": [
+            6,
+            11
+          ],
+          "distinct_layouts": 17,
+          "panels": 17
+        },
+        "available_pct": 15.74074074074074,
+        "missed_available": 0,
+        "returned": 68,
+        "returned_by_anchor": [
+          24,
+          44
+        ],
+        "returned_by_reader": [
+          17,
+          17,
+          17,
+          17
+        ],
+        "returned_pct": 15.74074074074074
+      }
+    },
+    "panels": 108,
+    "returned_switches": {
+      "both": 28,
+      "mixed_only": 64,
+      "neither": 300,
+      "net": 24,
+      "net_by_anchor": [
+        24,
+        0
+      ],
+      "trials": 432,
+      "two_only": 40
+    }
+  },
+  "layouts": 8192,
+  "notes": [
+    "Post hoc subgroup counts conditional on eight wrong split starts. No new test or selection rule.",
+    "Availability counts solver-layout panels. Each panel contributes four dependent reader decisions.",
+    "The first four starts are identical across split, mixed and two. Every recovery on split failures comes from the replacement half.",
+    "Left endpoint counts are unique whole grids within the first four starts. Equal endpoints can have different hidden states.",
+    "Each half constant is a within-half condition only. The split identity map cannot establish equality across halves.",
+    "All eight identical uses the joint control and joint failure only. Separate packing can change candidates, even when panel identifiers coincide.",
+    "The residual switch counts outside the split failures reconcile the full-sample primary gains and losses.",
+    "These are conditional associations at fixed fits. Subgroups can contain the same layout under different anchors."
+  ],
+  "outside_split_failure": {
+    "both": 63556,
+    "mixed_only": 150,
+    "neither": 33,
+    "net": 25,
+    "net_by_anchor": [
+      43,
+      -18
+    ],
+    "trials": 63864,
+    "two_only": 125
+  },
+  "packing": {
+    "failure_status_differs": {
+      "by_anchor": [
+        0,
+        0
+      ],
+      "distinct_layouts": 0,
+      "panels": 0
+    },
+    "joint_identical_and_split_constant_halves": {
+      "by_anchor": [
+        48,
+        60
+      ],
+      "distinct_layouts": 79,
+      "panels": 108
+    },
+    "joint_identical_outside_split_failure": {
+      "by_anchor": [
+        0,
+        0
+      ],
+      "distinct_layouts": 0,
+      "panels": 0
+    },
+    "split_constant_halves_outside_joint_identical": {
+      "by_anchor": [
+        0,
+        0
+      ],
+      "distinct_layouts": 0,
+      "panels": 0
+    }
+  },
+  "readers": [
+    17,
+    53,
+    79,
+    107
+  ],
+  "sources": {
+    "deployments": {
+      "17": {
+        "decisions_sha": "5670c94c53518ec0abec55767ba770caa6d05447c8bd8b0e6a805730238a5288",
+        "grids_sha": "7f4bbe12a359b313a89ec434db4572ca99c79661ae11fd70d619b5e66466f24c",
+        "score_sha": "4f10f7329b858d7e956fca9316402423df58f72c6913f6bb3320b43ffa688d8f",
+        "selections_sha": "943463ca577c9a5c38e18ebc53d17ea730992aa5588ddcfb6695f3e83b2f011a"
+      },
+      "53": {
+        "decisions_sha": "0b3724341c499aab0ab66348e95ba075edd57028736f45d5de5e659b792b7d57",
+        "grids_sha": "82fc8a82b16440b7d0a311bee189baeb71873422602ddf2b5dbf151d908fd194",
+        "score_sha": "e0360fd716b0bffe7547b1eb68e088fa7bd0868d5cdbbe1a9183802e0acc8efa",
+        "selections_sha": "909bc36c491af30fb1988858141171611a1f023b46427834431a68df7d1dafd6"
+      }
+    },
+    "job": "9735677",
+    "report_sha": "7a905c7c61a8679fe3c17e3ebae6905a1eae44ae6d94a14a65057962661330f7",
+    "seals_sha": "3b086f2c7009a230c1fb7f7354a99c16a07e72d26b489b96d4129ccf2d006337",
+    "table_sha": "cb186687f44ad3c96e87ca16426bf45b74ca9f1962c92c11bffaab7fabdc7b15"
+  },
+  "split_failed": {
+    "availability_switches": {
+      "both": 87,
+      "mixed_only": 140,
+      "neither": 149,
+      "net": 98,
+      "net_by_anchor": [
+        47,
+        51
+      ],
+      "trials": 418,
+      "two_only": 42
+    },
+    "by_anchor": [
+      208,
+      210
+    ],
+    "decisions": 1672,
+    "distinct_layouts": 299,
+    "methods": {
+      "mixed": {
+        "all_readers": {
+          "by_anchor": [
+            111,
+            114
+          ],
+          "distinct_layouts": 180,
+          "panels": 225
+        },
+        "any_reader": {
+          "by_anchor": [
+            112,
+            115
+          ],
+          "distinct_layouts": 181,
+          "panels": 227
+        },
+        "available": {
+          "by_anchor": [
+            112,
+            115
+          ],
+          "distinct_layouts": 181,
+          "panels": 227
+        },
+        "available_pct": 54.30622009569378,
+        "missed_available": 2,
+        "returned": 906,
+        "returned_by_anchor": [
+          447,
+          459
+        ],
+        "returned_by_reader": [
+          226,
+          227,
+          227,
+          226
+        ],
+        "returned_pct": 54.186602870813395
+      },
+      "two": {
+        "all_readers": {
+          "by_anchor": [
+            62,
+            61
+          ],
+          "distinct_layouts": 121,
+          "panels": 123
+        },
+        "any_reader": {
+          "by_anchor": [
+            65,
+            64
+          ],
+          "distinct_layouts": 127,
+          "panels": 129
+        },
+        "available": {
+          "by_anchor": [
+            65,
+            64
+          ],
+          "distinct_layouts": 127,
+          "panels": 129
+        },
+        "available_pct": 30.861244019138756,
+        "missed_available": 6,
+        "returned": 510,
+        "returned_by_anchor": [
+          257,
+          253
+        ],
+        "returned_by_reader": [
+          129,
+          129,
+          129,
+          123
+        ],
+        "returned_pct": 30.502392344497608
+      }
+    },
+    "panels": 418,
+    "returned_switches": {
+      "both": 345,
+      "mixed_only": 561,
+      "neither": 601,
+      "net": 396,
+      "net_by_anchor": [
+        190,
+        206
+      ],
+      "trials": 1672,
+      "two_only": 165
+    }
+  },
+  "split_failed_each_half_constant": {
+    "availability_switches": {
+      "both": 7,
+      "mixed_only": 16,
+      "neither": 75,
+      "net": 6,
+      "net_by_anchor": [
+        6,
+        0
+      ],
+      "trials": 108,
+      "two_only": 10
+    },
+    "by_anchor": [
+      48,
+      60
+    ],
+    "decisions": 432,
+    "distinct_layouts": 79,
+    "methods": {
+      "mixed": {
+        "all_readers": {
+          "by_anchor": [
+            12,
+            11
+          ],
+          "distinct_layouts": 20,
+          "panels": 23
+        },
+        "any_reader": {
+          "by_anchor": [
+            12,
+            11
+          ],
+          "distinct_layouts": 20,
+          "panels": 23
+        },
+        "available": {
+          "by_anchor": [
+            12,
+            11
+          ],
+          "distinct_layouts": 20,
+          "panels": 23
+        },
+        "available_pct": 21.296296296296298,
+        "missed_available": 0,
+        "returned": 92,
+        "returned_by_anchor": [
+          48,
+          44
+        ],
+        "returned_by_reader": [
+          23,
+          23,
+          23,
+          23
+        ],
+        "returned_pct": 21.296296296296298
+      },
+      "two": {
+        "all_readers": {
+          "by_anchor": [
+            6,
+            11
+          ],
+          "distinct_layouts": 17,
+          "panels": 17
+        },
+        "any_reader": {
+          "by_anchor": [
+            6,
+            11
+          ],
+          "distinct_layouts": 17,
+          "panels": 17
+        },
+        "available": {
+          "by_anchor": [
+            6,
+            11
+          ],
+          "distinct_layouts": 17,
+          "panels": 17
+        },
+        "available_pct": 15.74074074074074,
+        "missed_available": 0,
+        "returned": 68,
+        "returned_by_anchor": [
+          24,
+          44
+        ],
+        "returned_by_reader": [
+          17,
+          17,
+          17,
+          17
+        ],
+        "returned_pct": 15.74074074074074
+      }
+    },
+    "panels": 108,
+    "returned_switches": {
+      "both": 28,
+      "mixed_only": 64,
+      "neither": 300,
+      "net": 24,
+      "net_by_anchor": [
+        24,
+        0
+      ],
+      "trials": 432,
+      "two_only": 40
+    }
+  }
+}

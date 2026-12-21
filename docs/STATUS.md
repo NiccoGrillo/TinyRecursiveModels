@@ -1,5 +1,9 @@
 # Status
 
+## 21 December 2026 · Different solver versions find different routes
+
+On [8,192 new generated mazes](../experiments/source_diversity/OUTCOMES.md), four starts from a continued EBR and four from its original release reached 98.590% versus 97.948% for two continued fits. Both took about 48 ms per maze on a GH200. The mixture found more valid routes and matched the reference less often. The [notebook](parallel_hypotheses/notebook.pdf) and [paper](../experiments/submission/paper.pdf) now use the live result.
+
 ## 21 December 2026 · Longer training improves repair, with a tie on sharing
 
 The [fresh training-budget comparison](../experiments/revision_budget/OUTCOMES.md) passed. On 16,384 new generated mazes, the 16,000-update schedule gained 0.255 points [0.204, 0.307] over 8,000 updates. Both editors reached 98.471% against 97.449% without editing. Each won 26 decisions against the other. The [notebook](parallel_hypotheses/notebook.pdf) and [paper](../experiments/submission/paper.pdf) report this separately from the earlier timed result.

@@ -578,6 +578,794 @@
         "schedule": "f254396aead9beec9994ad401b0e8b203cab0188c2db58ad9c0f9e2cbb8b3e23",
         "seconds": 10756.767405864084,
         "unique": 9278
+      },
+      "single": {
+        "cache": "068dceacc997f94e6cf1d55ed49d5080b561d1d9302188e33accfb9d5068211c",
+        "checkpoint": "5a1f66ede893fe3ffb703b421dc601dda3517161c71ada6470bd61c4c2b322ec",
+        "checks": {
+          "1500": {
+            "dev": {
+              "added": 2,
+              "available": 253,
+              "distinct_outputs": 71,
+              "failed": 7,
+              "failed_available": 4,
+              "failed_harmed": 0,
+              "failed_native": 2,
+              "failed_native_available": 2,
+              "failed_oracle_selected": 4,
+              "failed_rescued": 2,
+              "failed_selected": 4,
+              "identities": 0,
+              "lost": 0,
+              "n": 256,
+              "native": 251,
+              "oracle_additions": 2,
+              "selected": 253,
+              "selected_if_all_fields": [
+                253,
+                253
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 30,
+              "available": 191,
+              "distinct_outputs": 360,
+              "failed": 128,
+              "failed_available": 63,
+              "failed_harmed": 5,
+              "failed_native": 38,
+              "failed_native_available": 38,
+              "failed_oracle_selected": 70,
+              "failed_rescued": 30,
+              "failed_selected": 63,
+              "identities": 0,
+              "lost": 5,
+              "n": 256,
+              "native": 166,
+              "oracle_additions": 32,
+              "selected": 191,
+              "selected_if_all_fields": [
+                189,
+                191
+              ],
+              "unrealized_additions": 2
+            }
+          },
+          "250": {
+            "dev": {
+              "added": 0,
+              "available": 251,
+              "distinct_outputs": 50,
+              "failed": 7,
+              "failed_available": 2,
+              "failed_harmed": 0,
+              "failed_native": 2,
+              "failed_native_available": 2,
+              "failed_oracle_selected": 2,
+              "failed_rescued": 0,
+              "failed_selected": 2,
+              "identities": 0,
+              "lost": 0,
+              "n": 256,
+              "native": 251,
+              "oracle_additions": 0,
+              "selected": 251,
+              "selected_if_all_fields": [
+                251,
+                251
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 17,
+              "available": 177,
+              "distinct_outputs": 467,
+              "failed": 128,
+              "failed_available": 49,
+              "failed_harmed": 6,
+              "failed_native": 38,
+              "failed_native_available": 38,
+              "failed_oracle_selected": 56,
+              "failed_rescued": 17,
+              "failed_selected": 49,
+              "identities": 0,
+              "lost": 6,
+              "n": 256,
+              "native": 166,
+              "oracle_additions": 18,
+              "selected": 177,
+              "selected_if_all_fields": [
+                167,
+                177
+              ],
+              "unrealized_additions": 1
+            }
+          },
+          "3000": {
+            "dev": {
+              "added": 2,
+              "available": 253,
+              "distinct_outputs": 51,
+              "failed": 7,
+              "failed_available": 4,
+              "failed_harmed": 0,
+              "failed_native": 2,
+              "failed_native_available": 2,
+              "failed_oracle_selected": 4,
+              "failed_rescued": 2,
+              "failed_selected": 4,
+              "identities": 0,
+              "lost": 0,
+              "n": 256,
+              "native": 251,
+              "oracle_additions": 2,
+              "selected": 253,
+              "selected_if_all_fields": [
+                253,
+                253
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 34,
+              "available": 194,
+              "distinct_outputs": 347,
+              "failed": 128,
+              "failed_available": 66,
+              "failed_harmed": 6,
+              "failed_native": 38,
+              "failed_native_available": 38,
+              "failed_oracle_selected": 79,
+              "failed_rescued": 34,
+              "failed_selected": 66,
+              "identities": 0,
+              "lost": 6,
+              "n": 256,
+              "native": 166,
+              "oracle_additions": 41,
+              "selected": 194,
+              "selected_if_all_fields": [
+                194,
+                201
+              ],
+              "unrealized_additions": 7
+            }
+          },
+          "4500": {
+            "dev": {
+              "added": 2,
+              "available": 253,
+              "distinct_outputs": 64,
+              "failed": 7,
+              "failed_available": 4,
+              "failed_harmed": 0,
+              "failed_native": 2,
+              "failed_native_available": 2,
+              "failed_oracle_selected": 4,
+              "failed_rescued": 2,
+              "failed_selected": 4,
+              "identities": 0,
+              "lost": 0,
+              "n": 256,
+              "native": 251,
+              "oracle_additions": 2,
+              "selected": 253,
+              "selected_if_all_fields": [
+                253,
+                253
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 38,
+              "available": 197,
+              "distinct_outputs": 384,
+              "failed": 128,
+              "failed_available": 69,
+              "failed_harmed": 7,
+              "failed_native": 38,
+              "failed_native_available": 38,
+              "failed_oracle_selected": 80,
+              "failed_rescued": 38,
+              "failed_selected": 69,
+              "identities": 0,
+              "lost": 7,
+              "n": 256,
+              "native": 166,
+              "oracle_additions": 42,
+              "selected": 197,
+              "selected_if_all_fields": [
+                195,
+                197
+              ],
+              "unrealized_additions": 4
+            }
+          },
+          "6000": {
+            "dev": {
+              "added": 2,
+              "available": 253,
+              "distinct_outputs": 66,
+              "failed": 7,
+              "failed_available": 4,
+              "failed_harmed": 0,
+              "failed_native": 2,
+              "failed_native_available": 2,
+              "failed_oracle_selected": 5,
+              "failed_rescued": 2,
+              "failed_selected": 4,
+              "identities": 0,
+              "lost": 0,
+              "n": 256,
+              "native": 251,
+              "oracle_additions": 3,
+              "selected": 253,
+              "selected_if_all_fields": [
+                254,
+                253
+              ],
+              "unrealized_additions": 1
+            },
+            "reserved": {
+              "added": 34,
+              "available": 191,
+              "distinct_outputs": 376,
+              "failed": 128,
+              "failed_available": 63,
+              "failed_harmed": 9,
+              "failed_native": 38,
+              "failed_native_available": 38,
+              "failed_oracle_selected": 78,
+              "failed_rescued": 34,
+              "failed_selected": 63,
+              "identities": 0,
+              "lost": 9,
+              "n": 256,
+              "native": 166,
+              "oracle_additions": 40,
+              "selected": 191,
+              "selected_if_all_fields": [
+                194,
+                191
+              ],
+              "unrealized_additions": 6
+            }
+          }
+        },
+        "config": "ecdd0618a73474595d4fd454d27a707b8e40304967f34961429be79a180ca64f",
+        "job": "9727266",
+        "max_reuse": 19,
+        "schedule": "f254396aead9beec9994ad401b0e8b203cab0188c2db58ad9c0f9e2cbb8b3e23",
+        "seconds": 10726.448740419,
+        "unique": 9278
+      }
+    },
+    "53": {
+      "paired": {
+        "cache": "1d4fd9345dc7505390902bfcc8a87d92fc0cb354f11af073d929a0bcda8d9de6",
+        "checkpoint": "68fe84b0de5fcb0438af1a37aed51f9f47d0d4180b8c43d80419a51eb33145f5",
+        "checks": {
+          "1500": {
+            "dev": {
+              "added": 3,
+              "available": 251,
+              "distinct_outputs": 42,
+              "failed": 8,
+              "failed_available": 3,
+              "failed_harmed": 1,
+              "failed_native": 1,
+              "failed_native_available": 1,
+              "failed_oracle_selected": 4,
+              "failed_rescued": 3,
+              "failed_selected": 3,
+              "identities": 0,
+              "lost": 1,
+              "n": 256,
+              "native": 249,
+              "oracle_additions": 3,
+              "selected": 251,
+              "selected_if_all_fields": [
+                251,
+                251
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 41,
+              "available": 192,
+              "distinct_outputs": 268,
+              "failed": 128,
+              "failed_available": 64,
+              "failed_harmed": 7,
+              "failed_native": 30,
+              "failed_native_available": 30,
+              "failed_oracle_selected": 72,
+              "failed_rescued": 41,
+              "failed_selected": 64,
+              "identities": 0,
+              "lost": 7,
+              "n": 256,
+              "native": 158,
+              "oracle_additions": 42,
+              "selected": 192,
+              "selected_if_all_fields": [
+                188,
+                192
+              ],
+              "unrealized_additions": 1
+            }
+          },
+          "250": {
+            "dev": {
+              "added": 1,
+              "available": 249,
+              "distinct_outputs": 46,
+              "failed": 8,
+              "failed_available": 1,
+              "failed_harmed": 1,
+              "failed_native": 1,
+              "failed_native_available": 1,
+              "failed_oracle_selected": 3,
+              "failed_rescued": 1,
+              "failed_selected": 1,
+              "identities": 0,
+              "lost": 1,
+              "n": 256,
+              "native": 249,
+              "oracle_additions": 2,
+              "selected": 249,
+              "selected_if_all_fields": [
+                249,
+                250
+              ],
+              "unrealized_additions": 1
+            },
+            "reserved": {
+              "added": 23,
+              "available": 178,
+              "distinct_outputs": 338,
+              "failed": 128,
+              "failed_available": 50,
+              "failed_harmed": 3,
+              "failed_native": 30,
+              "failed_native_available": 30,
+              "failed_oracle_selected": 55,
+              "failed_rescued": 23,
+              "failed_selected": 50,
+              "identities": 0,
+              "lost": 3,
+              "n": 256,
+              "native": 158,
+              "oracle_additions": 25,
+              "selected": 178,
+              "selected_if_all_fields": [
+                178,
+                178
+              ],
+              "unrealized_additions": 2
+            }
+          },
+          "3000": {
+            "dev": {
+              "added": 4,
+              "available": 252,
+              "distinct_outputs": 50,
+              "failed": 8,
+              "failed_available": 4,
+              "failed_harmed": 1,
+              "failed_native": 1,
+              "failed_native_available": 1,
+              "failed_oracle_selected": 5,
+              "failed_rescued": 4,
+              "failed_selected": 4,
+              "identities": 0,
+              "lost": 1,
+              "n": 256,
+              "native": 249,
+              "oracle_additions": 4,
+              "selected": 252,
+              "selected_if_all_fields": [
+                252,
+                251
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 41,
+              "available": 193,
+              "distinct_outputs": 304,
+              "failed": 128,
+              "failed_available": 65,
+              "failed_harmed": 6,
+              "failed_native": 30,
+              "failed_native_available": 30,
+              "failed_oracle_selected": 71,
+              "failed_rescued": 41,
+              "failed_selected": 65,
+              "identities": 0,
+              "lost": 6,
+              "n": 256,
+              "native": 158,
+              "oracle_additions": 41,
+              "selected": 193,
+              "selected_if_all_fields": [
+                193,
+                187
+              ],
+              "unrealized_additions": 0
+            }
+          },
+          "4500": {
+            "dev": {
+              "added": 4,
+              "available": 252,
+              "distinct_outputs": 54,
+              "failed": 8,
+              "failed_available": 4,
+              "failed_harmed": 1,
+              "failed_native": 1,
+              "failed_native_available": 1,
+              "failed_oracle_selected": 5,
+              "failed_rescued": 4,
+              "failed_selected": 4,
+              "identities": 0,
+              "lost": 1,
+              "n": 256,
+              "native": 249,
+              "oracle_additions": 4,
+              "selected": 252,
+              "selected_if_all_fields": [
+                252,
+                251
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 42,
+              "available": 193,
+              "distinct_outputs": 306,
+              "failed": 128,
+              "failed_available": 65,
+              "failed_harmed": 7,
+              "failed_native": 30,
+              "failed_native_available": 30,
+              "failed_oracle_selected": 76,
+              "failed_rescued": 42,
+              "failed_selected": 65,
+              "identities": 0,
+              "lost": 7,
+              "n": 256,
+              "native": 158,
+              "oracle_additions": 46,
+              "selected": 193,
+              "selected_if_all_fields": [
+                193,
+                197
+              ],
+              "unrealized_additions": 4
+            }
+          },
+          "6000": {
+            "dev": {
+              "added": 3,
+              "available": 251,
+              "distinct_outputs": 53,
+              "failed": 8,
+              "failed_available": 3,
+              "failed_harmed": 1,
+              "failed_native": 1,
+              "failed_native_available": 1,
+              "failed_oracle_selected": 4,
+              "failed_rescued": 3,
+              "failed_selected": 3,
+              "identities": 0,
+              "lost": 1,
+              "n": 256,
+              "native": 249,
+              "oracle_additions": 3,
+              "selected": 251,
+              "selected_if_all_fields": [
+                251,
+                251
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 39,
+              "available": 190,
+              "distinct_outputs": 299,
+              "failed": 128,
+              "failed_available": 62,
+              "failed_harmed": 7,
+              "failed_native": 30,
+              "failed_native_available": 30,
+              "failed_oracle_selected": 72,
+              "failed_rescued": 39,
+              "failed_selected": 62,
+              "identities": 0,
+              "lost": 7,
+              "n": 256,
+              "native": 158,
+              "oracle_additions": 42,
+              "selected": 190,
+              "selected_if_all_fields": [
+                190,
+                194
+              ],
+              "unrealized_additions": 3
+            }
+          }
+        },
+        "config": "613878a6ee66c94a86a1bcfcbeab762ae01eaaa0d0773758863a630a3c319d4f",
+        "job": "9727633",
+        "max_reuse": 23,
+        "schedule": "dc0b288dcf28affefa9e4bf69c256da802064a967aab3f2cac6e280bfee4deda",
+        "seconds": 10798.116800399963,
+        "unique": 9029
+      },
+      "private": {
+        "cache": "1d4fd9345dc7505390902bfcc8a87d92fc0cb354f11af073d929a0bcda8d9de6",
+        "checkpoint": "074cf4871b38673b3cce86ba01bd12abb622a94ab4b3d306dfb1c09fd4982f62",
+        "checks": {
+          "1500": {
+            "dev": {
+              "added": 4,
+              "available": 253,
+              "distinct_outputs": 62,
+              "failed": 8,
+              "failed_available": 5,
+              "failed_harmed": 0,
+              "failed_native": 1,
+              "failed_native_available": 1,
+              "failed_oracle_selected": 5,
+              "failed_rescued": 4,
+              "failed_selected": 5,
+              "identities": 0,
+              "lost": 0,
+              "n": 256,
+              "native": 249,
+              "oracle_additions": 4,
+              "selected": 253,
+              "selected_if_all_fields": [
+                253,
+                252
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 39,
+              "available": 190,
+              "distinct_outputs": 373,
+              "failed": 128,
+              "failed_available": 62,
+              "failed_harmed": 7,
+              "failed_native": 30,
+              "failed_native_available": 30,
+              "failed_oracle_selected": 78,
+              "failed_rescued": 39,
+              "failed_selected": 62,
+              "identities": 0,
+              "lost": 7,
+              "n": 256,
+              "native": 158,
+              "oracle_additions": 48,
+              "selected": 190,
+              "selected_if_all_fields": [
+                190,
+                193
+              ],
+              "unrealized_additions": 9
+            }
+          },
+          "250": {
+            "dev": {
+              "added": 3,
+              "available": 251,
+              "distinct_outputs": 51,
+              "failed": 8,
+              "failed_available": 3,
+              "failed_harmed": 1,
+              "failed_native": 1,
+              "failed_native_available": 1,
+              "failed_oracle_selected": 4,
+              "failed_rescued": 3,
+              "failed_selected": 3,
+              "identities": 0,
+              "lost": 1,
+              "n": 256,
+              "native": 249,
+              "oracle_additions": 3,
+              "selected": 251,
+              "selected_if_all_fields": [
+                251,
+                251
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 23,
+              "available": 173,
+              "distinct_outputs": 345,
+              "failed": 128,
+              "failed_available": 45,
+              "failed_harmed": 8,
+              "failed_native": 30,
+              "failed_native_available": 30,
+              "failed_oracle_selected": 55,
+              "failed_rescued": 23,
+              "failed_selected": 45,
+              "identities": 0,
+              "lost": 8,
+              "n": 256,
+              "native": 158,
+              "oracle_additions": 25,
+              "selected": 173,
+              "selected_if_all_fields": [
+                170,
+                173
+              ],
+              "unrealized_additions": 2
+            }
+          },
+          "3000": {
+            "dev": {
+              "added": 3,
+              "available": 251,
+              "distinct_outputs": 66,
+              "failed": 8,
+              "failed_available": 3,
+              "failed_harmed": 1,
+              "failed_native": 1,
+              "failed_native_available": 1,
+              "failed_oracle_selected": 5,
+              "failed_rescued": 3,
+              "failed_selected": 3,
+              "identities": 0,
+              "lost": 1,
+              "n": 256,
+              "native": 249,
+              "oracle_additions": 4,
+              "selected": 251,
+              "selected_if_all_fields": [
+                251,
+                252
+              ],
+              "unrealized_additions": 1
+            },
+            "reserved": {
+              "added": 38,
+              "available": 191,
+              "distinct_outputs": 363,
+              "failed": 128,
+              "failed_available": 63,
+              "failed_harmed": 5,
+              "failed_native": 30,
+              "failed_native_available": 30,
+              "failed_oracle_selected": 74,
+              "failed_rescued": 38,
+              "failed_selected": 63,
+              "identities": 0,
+              "lost": 5,
+              "n": 256,
+              "native": 158,
+              "oracle_additions": 44,
+              "selected": 191,
+              "selected_if_all_fields": [
+                191,
+                191
+              ],
+              "unrealized_additions": 6
+            }
+          },
+          "4500": {
+            "dev": {
+              "added": 4,
+              "available": 252,
+              "distinct_outputs": 51,
+              "failed": 8,
+              "failed_available": 4,
+              "failed_harmed": 1,
+              "failed_native": 1,
+              "failed_native_available": 1,
+              "failed_oracle_selected": 5,
+              "failed_rescued": 4,
+              "failed_selected": 4,
+              "identities": 0,
+              "lost": 1,
+              "n": 256,
+              "native": 249,
+              "oracle_additions": 4,
+              "selected": 252,
+              "selected_if_all_fields": [
+                252,
+                252
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 39,
+              "available": 188,
+              "distinct_outputs": 358,
+              "failed": 128,
+              "failed_available": 60,
+              "failed_harmed": 9,
+              "failed_native": 30,
+              "failed_native_available": 30,
+              "failed_oracle_selected": 75,
+              "failed_rescued": 39,
+              "failed_selected": 60,
+              "identities": 0,
+              "lost": 9,
+              "n": 256,
+              "native": 158,
+              "oracle_additions": 45,
+              "selected": 188,
+              "selected_if_all_fields": [
+                188,
+                191
+              ],
+              "unrealized_additions": 6
+            }
+          },
+          "6000": {
+            "dev": {
+              "added": 4,
+              "available": 252,
+              "distinct_outputs": 68,
+              "failed": 8,
+              "failed_available": 4,
+              "failed_harmed": 1,
+              "failed_native": 1,
+              "failed_native_available": 1,
+              "failed_oracle_selected": 5,
+              "failed_rescued": 4,
+              "failed_selected": 4,
+              "identities": 0,
+              "lost": 1,
+              "n": 256,
+              "native": 249,
+              "oracle_additions": 4,
+              "selected": 252,
+              "selected_if_all_fields": [
+                252,
+                252
+              ],
+              "unrealized_additions": 0
+            },
+            "reserved": {
+              "added": 39,
+              "available": 189,
+              "distinct_outputs": 347,
+              "failed": 128,
+              "failed_available": 61,
+              "failed_harmed": 8,
+              "failed_native": 30,
+              "failed_native_available": 30,
+              "failed_oracle_selected": 73,
+              "failed_rescued": 39,
+              "failed_selected": 61,
+              "identities": 0,
+              "lost": 8,
+              "n": 256,
+              "native": 158,
+              "oracle_additions": 43,
+              "selected": 189,
+              "selected_if_all_fields": [
+                189,
+                188
+              ],
+              "unrealized_additions": 4
+            }
+          }
+        },
+        "config": "74e608b59770d4a229f4ac04fb636226fe3146e0132f26c6bf50d8aaa3f9f73b",
+        "job": "9728736",
+        "max_reuse": 23,
+        "schedule": "dc0b288dcf28affefa9e4bf69c256da802064a967aab3f2cac6e280bfee4deda",
+        "seconds": 10390.12738987396,
+        "unique": 9029
       }
     }
   },
@@ -586,50 +1374,14 @@
       "9716625": 48,
       "9716921": 44,
       "9717038": 10902,
-      "9723405": 10781
+      "9723405": 10781,
+      "9727266": 10750,
+      "9727633": 10821,
+      "9728736": 10437
     },
-    "elapsed_gpu_seconds": 34250,
+    "elapsed_gpu_seconds": 61041,
     "failed": [],
     "pending": [
-      {
-        "args": [
-          "9702898",
-          "9716625",
-          "single"
-        ],
-        "exit_code": "0:0",
-        "job": "9727266",
-        "seconds": 4862,
-        "seed": 17,
-        "stage": "train",
-        "state": "RUNNING"
-      },
-      {
-        "args": [
-          "9702899",
-          "9716921",
-          "paired"
-        ],
-        "exit_code": "0:0",
-        "job": "9727633",
-        "seconds": 4395,
-        "seed": 53,
-        "stage": "train",
-        "state": "RUNNING"
-      },
-      {
-        "args": [
-          "9702899",
-          "9716921",
-          "private"
-        ],
-        "exit_code": "0:0",
-        "job": "9728736",
-        "seconds": 3210,
-        "seed": 53,
-        "stage": "train",
-        "state": "RUNNING"
-      },
       {
         "args": [
           "9702899",
@@ -638,7 +1390,7 @@
         ],
         "exit_code": "0:0",
         "job": "9731348",
-        "seconds": 8,
+        "seconds": 7258,
         "seed": 53,
         "stage": "train",
         "state": "RUNNING"
@@ -646,9 +1398,6 @@
     ]
   },
   "missing_fits": [
-    "17/single",
-    "53/paired",
-    "53/private",
     "53/single"
   ],
   "nominal_per_fit": {

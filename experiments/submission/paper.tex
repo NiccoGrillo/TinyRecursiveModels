@@ -528,6 +528,62 @@ the original eight (97.449\%). Each wins 26 against the other. The longer
 cosine schedule changes the learning rates too. We measure no new timings.
 
 \clearpage
+\kicker{Maze study 6 \enspace / \enspace Different checkpoints at fixed width}
+\section{Can a weaker solver add solutions?}
+In the \current{native_comparison/MIXTURES.md}{retrospective replay} of study 3,
+both continued archives lacked any correct answer on 56 layouts. The released
+solver found a solution on 33 of these. At fixed width, could assigning some attempts to the
+original checkpoint fill more gaps?
+
+\runin{A matched change of weights}
+On \current{source_diversity/PLAN.md}{8,192 new mazes}, run four starts from a
+continued solver. Give four more starts to the release, the other continued
+solver or the original continued solver again. Reverse the roles of the
+two continued fits and repeat. Hold the first four starts fixed and match
+all initial states and noise draws in the second half. Within each group of
+four, retain the lowest-energy copy of each grid. Choose by largest
+individual reader score across both groups. We use four separate reader fits.
+There is no exchange between trajectories.
+
+{\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Source of eight starts & Available & Strict & Exact & ms/maze & Peak GB\\\midrule
+One continued, joint & 97.449 & 97.433 & 93.280 & 43.69 & 3.06\\
+One continued, split & 97.449 & 97.433 & 93.280 & 48.03 & 1.81\\
+Two continued & 97.980 & 97.948 & \textbf{93.764} & 47.98 & 1.84\\
+Continued and released & \textbf{98.657} & \textbf{98.590} & 92.668 & 48.14 & 1.84\\\bottomrule
+\end{tabular}\par}
+\sidenote{\textbf{Table 8.} \current{source_diversity/OUTCOMES.md}{New fixed-width study}.
+Available counts any valid route (\%). Strict and exact score the selected answer (\%).
+Every method spends 336 descents. The single joint method processes eight together
+and removes duplicates jointly. Timing uses 16 synchronized batches of 16 on one
+GH200 per anchor. Peak allocated memory includes all three resident solvers.}
+
+\runin{Primary comparison}
+Against the two continued models, the mixture improves by $0.642$ points
+$[0.427,0.858]$. The two anchor effects are $0.711$ and $0.574$.
+We resample 512 complete batches jointly over readers and anchors 20,000
+times. Conditional on primary success, both single-model comparisons pass
+with a gain of $1.157$ points and 97.5\% intervals $[0.906,1.425]$.
+Splitting the same weights changes 44 candidate grids and three selected
+grids, with no change in success.
+
+\runin{Where the release helps}
+The first four attempts failed on 585 layout and anchor pairs. Four attempts
+from the release covered 365 of those gaps, versus 254 from the other continued
+fit. Across 65,536 paired decisions, the mixture gained 711 and lost 290.
+In 703 gains the competing search had no valid candidate. Where both
+offered a solution, the mixture gained eight and lost 35.
+
+\runin{Which route does the reader prefer?}
+Reference availability rose from 95.331\% to 96.155\%, but selection of the
+reference fell by 1.096 points. Of 1,806 lost exact matches, 1,529 returned
+another valid route. A different target for training the reader may be
+appropriate if the particular reference matters. These results concern
+a specific release and its descendants. They give a baseline for methods
+that learn to diversify or share information across attempts.
+
+\clearpage
 \kicker{Sudoku study 1 \enspace / \enspace Transfer of the selection approach with a new fit}
 \section{Branching helps even with simple confidence}
 Does the spatial reader still improve selection if the solver already gives
@@ -569,7 +625,7 @@ Correct board available & 26 & 29,526 & 90.106 & ---\\
 \bottomrule
 \end{tabular}
 \end{center}
-\sidenote{\textbf{Table 8.} \current{grid_reader/evidence/report.json}{Whole-board results}
+\sidenote{\textbf{Table 9.} \current{grid_reader/evidence/report.json}{Whole-board results}
 on 32,768 puzzles. Times average 12 synchronized calls on the same batch of 64
 development puzzles on one GH200. Children run sequentially. Branch timing
 includes the seed 17 spatial reader. Other selectors were not timed separately.}
@@ -635,7 +691,7 @@ Hybrid & 26 & 16,338 & 99.719 & 99.927 & 99.512 & 8.572\\
 \end{tabular}
 \endgroup
 \end{center}
-\sidenote{\textbf{Table 9.} \current{branch_controls/evidence/report.json}{Whole-board accuracy (\%)}
+\sidenote{\textbf{Table 10.} \current{branch_controls/evidence/report.json}{Whole-board accuracy (\%)}
 and time per puzzle on one GH200. Average 12 synchronized development batches
 of 64, timing one random trial. Branches run sequentially. Intervals use
 20,000 paired resamples within groups, keeping repeats together.}

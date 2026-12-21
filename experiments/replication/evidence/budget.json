@@ -1,17 +1,17 @@
 {
   "total": {
-    "job_count": 38,
-    "completed": 33,
+    "job_count": 42,
+    "completed": 37,
     "active": [
-      "9727266",
-      "9727633",
-      "9728736",
       "9731348",
-      "9735677"
+      "9736116",
+      "9736215",
+      "9736418",
+      "9736578"
     ],
     "failed": [],
-    "elapsed_gpu_seconds": 170906,
-    "open_reservation_seconds": 54156,
+    "elapsed_gpu_seconds": 183686,
+    "open_reservation_seconds": 69905,
     "peak_running": 5
   },
   "groups": {
@@ -62,17 +62,26 @@
     },
     "recovery_generator/evidence": {
       "job_count": 8,
-      "completed": 4,
+      "completed": 7,
       "active": [
-        "9727266",
-        "9727633",
-        "9728736",
         "9731348"
       ],
       "failed": [],
-      "elapsed_gpu_seconds": 55810,
-      "open_reservation_seconds": 45165,
+      "elapsed_gpu_seconds": 61769,
+      "open_reservation_seconds": 11814,
       "peak_running": 4
+    },
+    "recovery_generator/evidence/eval": {
+      "job_count": 2,
+      "completed": 0,
+      "active": [
+        "9736116",
+        "9736215"
+      ],
+      "failed": [],
+      "elapsed_gpu_seconds": 3550,
+      "open_reservation_seconds": 30050,
+      "peak_running": 2
     },
     "family_transfer/evidence": {
       "job_count": 3,
@@ -82,6 +91,18 @@
       "elapsed_gpu_seconds": 4813,
       "open_reservation_seconds": 0,
       "peak_running": 1
+    },
+    "allocation_frontier/evidence": {
+      "job_count": 2,
+      "completed": 0,
+      "active": [
+        "9736418",
+        "9736578"
+      ],
+      "failed": [],
+      "elapsed_gpu_seconds": 759,
+      "open_reservation_seconds": 28041,
+      "peak_running": 2
     },
     "answer_revision/evidence": {
       "job_count": 6,
@@ -130,13 +151,11 @@
     },
     "source_diversity/evidence": {
       "job_count": 1,
-      "completed": 0,
-      "active": [
-        "9735677"
-      ],
+      "completed": 1,
+      "active": [],
       "failed": [],
-      "elapsed_gpu_seconds": 9,
-      "open_reservation_seconds": 8991,
+      "elapsed_gpu_seconds": 2521,
+      "open_reservation_seconds": 0,
       "peak_running": 1
     }
   },
