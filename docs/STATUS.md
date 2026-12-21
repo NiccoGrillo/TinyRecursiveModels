@@ -1,5 +1,9 @@
 # Status
 
+## 21 December 2026 · Which maze deserves more time?
+
+The [updated notebook](parallel_hypotheses/notebook.pdf) now distinguishes the original 96.12% final-energy baseline from our learned reader. On a different set, 98.625% at full depth also includes our reader. A [replay](../experiments/allocation_frontier/SLOTS.md) suggests predicting recovery may help most when only one maze in sixteen can continue. A second sample will test that separately from the five-slot result.
+
 ## 20 December 2026 · What can we reuse after a failed solve?
 
 On 16,384 independently generated Sudoku boards, choosing an uncertain cell beat random blanks and continuing serially. A hybrid that also changes the view did better. On 8,192 new generated mazes, a learned allocator reached 98.619% in 100 ms versus 98.625% in 172 ms at full depth. It did not establish superiority over learned error risk. The [notebook](parallel_hypotheses/notebook.pdf) and [paper](../experiments/submission/paper.pdf) now separate these results from the ongoing generation tests. See [replications](../experiments/replication/README.md) for all receipts, controls and exclusions.

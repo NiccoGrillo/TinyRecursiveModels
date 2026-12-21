@@ -29,7 +29,7 @@
 {\sffamily\bfseries\fontsize{22}{24}\selectfont\color{ink}#2\par}\vspace{2pt}}
 \newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{ink}#1\par}\vspace{-4pt}}
 \newcommand{\note}[2]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\textcolor{ocean}{\sffamily\bfseries #1}\enspace #2}}\par\endgroup}
-\newcommand{\pagefoot}[1]{\par\vfill{\color{quiet!45}\hrule}\vspace{4pt}{\sffamily\small\color{quiet}20 December 2026\hfill #1\par}}
+\newcommand{\pagefoot}[1]{\par\vfill{\color{quiet!45}\hrule}\vspace{4pt}{\sffamily\small\color{quiet}21 December 2026\hfill #1\par}}
 \newcommand{\evidence}[2]{\href{https://github.com/NiccoGrillo/TinyRecursiveModels/tree/research/parallel-hypotheses/experiments/#1}{#2}}
 \newcommand{\recordfile}[2]{\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/research/parallel-hypotheses/experiments/#1}{#2}}
 \newcommand{\solverfile}[2]{\recordfile{alternative_descent/#1}{#2}}
@@ -388,7 +388,7 @@ Individual reader & 168 & 98.49\% & \ok{98.47\%} & 94.30\%\\\bottomrule
 The short reader beat full archive energy by \ok{0.80 percentage points} $[0.66,0.94]$, in 43.8 versus 174.3 ms per maze. At full depth, 99\% of its remaining errors had no correct alternative. Replaying the same early answers, a reader retrained without energy missed just 4 available solutions in 131,072 decisions. A small patch model missed 543, though one fit missed only one.
 
 \sub{A second chance for eight failed guesses}
-On 8,192 further mazes we also tried the original released solver. Without retraining, the short reader still beat full archive energy, \ok{97.28\% versus 96.18\%}. Now take only mazes where all eight attempts were wrong at 42. Count mazes with a correct answer after continuing to 84 or 168, or trying eight new starts of 42 steps each. A maze can appear in both columns.
+On 8,192 other mazes the released solver scored 96.12\% by picking the lowest energy among eight final grids. Keeping earlier grids too gave 96.18\%. Our reader gave \ok{97.28\%} using only step 42, without refitting. When all eight were wrong at 42, we tried continuing to 84 and 168, or starting eight more attempts of 42 steps.
 \begin{center}\small
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
 Solver & All failed & Continue & Restart & Both helped\\\midrule
@@ -399,8 +399,8 @@ Continued training, seed 53 & 180 & 66 & 49 & 31\\\bottomrule
 \end{center}
 On the release, 380 wrong attempts became correct by 168. Almost every time another attempt had already solved that maze at 42. Extra training and random draws differ across rows. We cannot isolate the cause.
 
-\note{Learn which five of sixteen to continue.}{An initial rule extending the five least confident mazes reached 98.40\% in 102 ms. Sixteen short starts reached 98.34\% in 88 ms. On a fresh sample, predicting recovery reached \ok{98.619\% in 100 ms}, close to 98.625\% in 172 ms at full depth. Simply predicting errors gave 98.610\%. Their chosen answers differed in success on just five layouts. We still need a direct comparison with wider search.}
-\pagefoot{\recordfile{history_control/OUTCOMES.md}{Selection}\quad\textbullet\quad\recordfile{live_budget/OUTCOMES.md}{Transfer and timing}\quad\textbullet\quad\recordfile{marginal_value/OUTCOMES.md}{Learning to allocate}}
+\note{Five more chances per batch of sixteen.}{Both methods use our reader. With all eight starts run to 168 steps on every maze, we reached 98.625\% in 172 ms per maze. Predict which five mazes will improve, and continue only those. This gave \ok{98.619\% in 100 ms}. Predicting errors gave 98.610\%. Why so close? In a replay, at most two mazes in any batch improved with depth. We will test the forecasts under competition for a single place.}
+\pagefoot{\recordfile{history_control/OUTCOMES.md}{Selection}\quad\textbullet\quad\recordfile{live_budget/OUTCOMES.md}{Transfer and timing}\quad\textbullet\quad\recordfile{allocation_frontier/SLOTS.md}{How many to continue?}}
 \newpage
 \startpage{GENERATING BETTER GUESSES}{What should a new attempt borrow?}
 Suppose A starts well but loses the route near the exit. B makes an early mistake and recovers near the exit. Neither is a correct answer. Can C use their histories to solve the maze? We never tell C which parts are right.

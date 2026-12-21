@@ -1,4 +1,8 @@
-# Parallel hypotheses · 20 December 2026
+# Parallel hypotheses · 21 December 2026
+
+## 21 December 2026 · Which maze deserves more time?
+
+On the [first allocation sample](../../experiments/allocation_frontier/SLOTS.md), full readings improved at most two mazes in any deployment batch of 16. Forecasting improvement beat forecasting error by 0.043 points in a one-slot replay. We saw the outcomes before choosing that contrast. Freeze a secondary one-slot comparison for the upcoming allocation sample without changing any primary test. Full-size replays do not measure the speed or accuracy of executing smaller GPU batches. The same-sample baseline replay for the 98.625% result is in preparation.
 
 ## 20 December 2026 · What can we reuse after a failed solve?
 
