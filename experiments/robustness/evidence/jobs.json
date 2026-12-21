@@ -1,11 +1,11 @@
 {
-  "checked": "2026-12-21 14:55",
+  "checked": "2026-12-21 15:22",
   "jobs": [
     {
       "id": "9763871",
       "group": "maze",
       "state": "RUNNING",
-      "elapsed": 269,
+      "elapsed": 1915,
       "limit": 240,
       "start": "2026-12-21T14:50:39",
       "end": "Unknown",
@@ -15,7 +15,7 @@
       "id": "9763873",
       "group": "fresh",
       "state": "RUNNING",
-      "elapsed": 269,
+      "elapsed": 1915,
       "limit": 240,
       "start": "2026-12-21T14:50:39",
       "end": "Unknown",
@@ -24,30 +24,50 @@
     {
       "id": "9763874",
       "group": "official",
-      "state": "RUNNING",
-      "elapsed": 269,
+      "state": "COMPLETED",
+      "elapsed": 1553,
       "limit": 240,
       "start": "2026-12-21T14:50:39",
-      "end": "Unknown",
+      "end": "2026-12-21T15:16:32",
       "exit": "0:0"
     },
     {
       "id": "9763875",
       "group": "official",
-      "state": "RUNNING",
-      "elapsed": 269,
+      "state": "COMPLETED",
+      "elapsed": 1553,
       "limit": 240,
       "start": "2026-12-21T14:50:39",
-      "end": "Unknown",
+      "end": "2026-12-21T15:16:32",
       "exit": "0:0"
     },
     {
       "id": "9763877",
       "group": "official",
-      "state": "RUNNING",
-      "elapsed": 269,
+      "state": "COMPLETED",
+      "elapsed": 1553,
       "limit": 240,
       "start": "2026-12-21T14:50:39",
+      "end": "2026-12-21T15:16:32",
+      "exit": "0:0"
+    },
+    {
+      "id": "9765916",
+      "group": "content-fresh",
+      "state": "PENDING",
+      "elapsed": 0,
+      "limit": 120,
+      "start": "Unknown",
+      "end": "Unknown",
+      "exit": "0:0"
+    },
+    {
+      "id": "9765919",
+      "group": "content-official",
+      "state": "PENDING",
+      "elapsed": 0,
+      "limit": 120,
+      "start": "Unknown",
       "end": "Unknown",
       "exit": "0:0"
     }

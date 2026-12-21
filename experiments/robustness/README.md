@@ -57,3 +57,20 @@ python -m experiments.submission.atlas.build --stamp '2026-12-21 08:13'
 The stamp refers to the earlier training accounts. The scoreboard and stress tests have their own dated receipts. Prediction files remain private. Under each policy, correctness counts are pooled across deployments only for presentation. The bootstrap first averages their paired differences per batch. For randomized Sudoku comparisons with a fixed arm, each draw is paired to the same fixed outcome. The denominator for gains and losses is the total number of paired decisions. The rate and cost describe one deployment. The same board never contributes as three independent puzzles.
 
 A constant batch difference produces no interval. For Sudoku the analysis additionally checks the deterministic policies against their earlier public outcomes after restoring row order. For Maze the GPU program checks exact grid and energy identity before it accepts a batch. A separate CPU graph scorer checks every returned answer and every candidate in the full archive. Reading accuracy and candidate availability separately distinguishes the cost of selecting the wrong grid from the absence of a good grid.
+
+## Secondary digit-content experiment
+
+We fixed the [secondary protocol](CONTENT.md) after seeing the public subset results. The two jobs entered the queue after all three public shards finished. Both new tasks use a two-hour limit on one GPU. They reuse the exact study cohorts. The original six decisions are unaffected.
+
+```bash
+python -m experiments.robustness.content_stage "$WORK/ct1"
+# After copying the package to the Isambard Sudoku root under src/ct1
+(cd sudoku && bash src/ct1/queue.sh fresh ct1 0)
+(cd sudoku && bash src/ct1/queue.sh official ct1 0)
+# Back in the checkout, after retrieving the same artifacts as for Sudoku above
+for sample in fresh official; do
+  python -m experiments.robustness.analyze_content "$sample" "$WORK" "$PUBLIC"
+done
+```
+
+[The follow-up manifest](evidence/content_stage.sha256) includes both protocols, the original solver and the experiment's separate entry point. Jobs 9765916 and 9765919 correspond to fresh and public inputs. For both, recompute candidate validity and require the four common readings per deployment to match exactly. The ordinary child must also agree with the corresponding recorded round-11 reading. Only the six-grid policies return a scored prediction. Hindsight bounds in [oracle.py](oracle.py) use exactly the aligned candidates in a single deployment and can never be used by a deployed policy.

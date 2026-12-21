@@ -676,6 +676,24 @@ const rbMazeRules={
  mixed:'Make four attempts with the continued solver and four with the original release. The reader chooses among the eight grids at step 42.',
  two:'Make four attempts with each of the two continued solvers. The reader chooses among the eight grids at step 42.'
 };
+function rbContent(g,key){
+ const aux=g.content, top=g.groups.hybrid;
+ const lower=aux?.additional;
+ const when=ROB.jobs.find(j=>j.group==='content-'+key);
+ return `<div class="rbStudy"><div class="kicker">Follow-up · exploratory · same Sudoku puzzles</div><h3>Does the runner-up digit add a useful alternative?</h3>
+ <p>Keep both round-9 parents, the chosen blanks and the first guesses identical. In <em>each</em> view, change what the other child receives for a single round. We use the third-ranked digit or leave the blank untouched, then restore the original puzzle. Every method gets six grids, depth 11 and 26 rounds. The three random rearrangements match across methods.</p>
+ ${aux?`<div class="scroll"><table class="rbTable"><thead><tr><th>Second child</th><th>Exact</th><th>Perfect choice</th><th>ms / puzzle</th><th>Gain from rank 2</th><th>vs perfect choice</th></tr></thead><tbody>
+ <tr><td>Rank 2 · original</td><td>${pct(top.exact)}</td><td>${pct(top.available_pct)}</td><td>${val(top.ms)}</td><td>Reference</td><td>—</td></tr>
+ ${aux.rows.map(r=>`<tr><td>${r.id==='third'?'Rank 3':'No inserted digit'}</td><td>${pct(r.exact)}</td><td>${pct(r.available)}</td><td>${val(r.ms)}</td><td>${signed(r.actual.delta_pp)} pp</td><td>${signed(r.perfect.delta_pp)} pp</td></tr>`).join('')}</tbody></table></div>
+ <p>“Perfect choice” gives credit whenever <em>any</em> of the six grids is correct. The last column subtracts that ceiling from the original solver’s actual ${pct(top.exact)}. A positive gap means better selection alone could not close the difference with these candidates. Only the exact column is deployable.</p>
+ <details><summary>Inspect paired counts, uncertainty and first-guess controls</summary>
+ ${aux.rows.map(r=>`<h4>Rank 2 vs ${r.id==='third'?'rank 3':'an ordinary continuation'}</h4>
+ <p>Matched choices · ${num(r.actual.gains)} gains and ${num(r.actual.losses)} losses. Change ${signed(r.actual.delta_pp)} pp ${rbCI(r.actual.ci95_pp)}. By draw · ${r.actual.by_fit_pp.map(signed).join(' / ')} pp.</p>
+ <p>Against perfect choice · ${num(r.perfect.gains)} gains and ${num(r.perfect.losses)} losses. Change ${signed(r.perfect.delta_pp)} pp ${rbCI(r.perfect.ci95_pp)}. Additional memory for the control peaked at ${val(r.peak_bytes/1048576,1)} MiB.</p>`).join('')}
+ <p>Replacing the first guess instead of the second with the ordinary round-11 reading gives perfect selection ${pct(lower.replace_rank1.rate_pct)}. Using ordinary rounds 9, 10 and 11 for both views gives ${pct(lower.relaxed_replace_both.rate_pct)}. These are hindsight limits from saved predictions. They have no separate inference cost measurement.</p>
+ <p>We replayed ${num(3*g.n)} paired decisions. Intervals are nominal 95%, with repeat draws kept within each puzzle and batches resampled together. ${href('experiments/robustness/evidence/content_'+key+'.json','Full control results')}</p></details>`:`<p>Job ${when.id} · ${esc(when.state.toLowerCase())}. Measurements appear after candidate replay.</p>`}
+ <p class="sub">We designed this follow-up after the public subset results. It uses the same boards, outside the six predeclared decisions. ${href('experiments/robustness/CONTENT.md','Follow-up protocol')}</p></div>`
+}
 function rbTable(key,g,metric){
  const maze=!g.groups, rows=(maze?g.rows:Object.values(g.groups)).slice().sort((x,y)=>y[metric]-x[metric]);
  const pairs=g.pairs.filter(p=>p.metric===metric);
@@ -699,6 +717,7 @@ function rbTable(key,g,metric){
  ${pairs.map(c=>`<tr><td>${rbLabel[c.a]}</td><td>${rbLabel[c.b]}</td><td>${num(c.gains)} / ${num(c.losses)}</td><td><b>${signed(c.delta_pp)}</b></td><td>${rbCI(c.ci_adjusted_pp||c.ci95_pp)}${c.status?' *':''}</td><td>${c.by_fit_pp.map(signed).join(' / ')}</td></tr>`).join('')}</tbody></table></div>
  ${key==='induced_unique'?`<details><summary>How much did the advantage change on the same mazes?</summary><p>Subtract each original paired gap from the gap after closing routes. A positive number favors the tested method more after the change. Both readings use the same 1,024 layout pairs.</p>${pairs.map(c=>`<p>${rbLabel[c.a]} vs ${rbLabel[c.b]} · ${signed(c.paired_shift.delta_pp)} pp ${rbCI(c.paired_shift.ci95_pp)}</p>`).join('')}</details>`:''}
  ${key==='official'?`<p>After shuffling rows, ${num(g.changed.serial)} serial decisions and ${num(g.changed.uncertainty)} single-view fork decisions changed correctness relative to the earlier full-split run.</p>`:''}
+ ${maze?'':rbContent(g,key)}
  ${(g.warnings||[]).map(w=>`<p class="sub">${esc(w)}</p>`).join('')}`
 }
 
@@ -723,9 +742,9 @@ function robustness(id){
  <details><summary>See all planned methods</summary>${Object.entries(maze?rbMazeRules:rbRule).map(([k,v])=>`<p><b>${rbLabel[k]}</b> &nbsp; ${esc(v)}</p>`).join('')}</details>`}</section>
  ${rbBands()}
  <section class="card pad rbBlock" id="rb-jobs"><div class="spread"><h2>Isambard evaluation record</h2>${href('experiments/robustness/PLAN.md','Study design')}</div>
- <p>One GH200 per job, four hours maximum. We used ${val(ROB.jobs.reduce((s,j)=>s+j.elapsed,0)/3600,3)} GPU-hours by this check. Active reservations have at most ${val(ROB.jobs.filter(j=>['PENDING','RUNNING'].includes(j.state)).reduce((s,j)=>s+j.limit*60-j.elapsed,0)/3600,3)} hours left in total. The five jobs are separate from the benchmark and earlier training accounts. Recorded ${ROB.checked} UTC. The three public Sudoku partitions contribute one result together.</p>
+ <p>Five main jobs (four hours maximum each) and two follow-ups (two hours maximum each) used one GH200 per job. The follow-ups entered the queue after the three public jobs finished. We used ${val(ROB.jobs.reduce((s,j)=>s+j.elapsed,0)/3600,3)} GPU-hours by this check. Active reservations have at most ${val(ROB.jobs.filter(j=>['PENDING','RUNNING'].includes(j.state)).reduce((s,j)=>s+j.limit*60-j.elapsed,0)/3600,3)} hours left in total. These jobs are separate from the benchmark and earlier training accounts. Recorded ${ROB.checked} UTC. The three public Sudoku partitions contribute one result together.</p>
  <div class="scroll"><table><thead><tr><th>Job</th><th>Evaluation</th><th>Status</th><th>Start</th><th>Elapsed</th></tr></thead><tbody>
- ${ROB.jobs.map(j=>`<tr><td>${j.id}</td><td>${rbTabs[j.group==='maze'?'natural':j.group]}</td><td>${esc(j.state)}</td><td>${esc(j.start.replace('T',' '))}</td><td>${val(j.elapsed/60,1)} min</td></tr>`).join('')}</tbody></table></div>
+ ${ROB.jobs.map(j=>`<tr><td>${j.id}</td><td>${j.group==='maze'?'Maze · both sets':j.group.startsWith('content-')?'Second digit · '+(j.group==='content-fresh'?'new':'public'):rbTabs[j.group]}</td><td>${esc(j.state)}</td><td>${esc(j.start.replace('T',' '))}</td><td>${val(j.elapsed/60,1)} min</td></tr>`).join('')}</tbody></table></div>
  <details><summary>Evidence, code and checksums</summary>${ROB.sources.map(p=>`<p>${href(p,p.split('/').slice(2).join('/'))} <code>${esc(D.hashes[p])}</code></p>`).join('')}</details></section>`;
  for(const row of $$('[data-rb]'))row.onclick=()=>{const btn=row.querySelector('button'),detail=row.nextElementSibling;detail.hidden=!detail.hidden;btn.setAttribute('aria-expanded',String(!detail.hidden))};
  if(g){
