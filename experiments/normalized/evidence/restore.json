@@ -1,0 +1,83 @@
+[
+  {
+    "job": "9772335",
+    "seed": 17,
+    "step": 5000,
+    "sha256": "4e890b2345f8842f6ce46f1239f0217b03d21fff995e49664b186b5d925c3c64",
+    "bytes": 51286618,
+    "optimizer_states": [
+      9,
+      6
+    ],
+    "ema_tensors": 15,
+    "restored_cpu": [
+      "model",
+      "EMA",
+      "optimizers",
+      "clip",
+      "sampler"
+    ],
+    "present": [
+      "carry",
+      "CPU RNG",
+      "CUDA RNG",
+      "NumPy RNG",
+      "Python RNG"
+    ],
+    "updates_performed": 0
+  },
+  {
+    "job": "9772336",
+    "seed": 53,
+    "step": 5000,
+    "sha256": "85475394c6f8472f4be06e2a96ecdd8c8bf930733b6de06e6e12fad4c7f42591",
+    "bytes": 51286618,
+    "optimizer_states": [
+      9,
+      6
+    ],
+    "ema_tensors": 15,
+    "restored_cpu": [
+      "model",
+      "EMA",
+      "optimizers",
+      "clip",
+      "sampler"
+    ],
+    "present": [
+      "carry",
+      "CPU RNG",
+      "CUDA RNG",
+      "NumPy RNG",
+      "Python RNG"
+    ],
+    "updates_performed": 0
+  },
+  {
+    "job": "9772337",
+    "seed": 107,
+    "step": 5000,
+    "sha256": "2366a4480d7a3a691e40ecef71de23e45272ab222c9452d64eb9c35cbc822b58",
+    "bytes": 51286554,
+    "optimizer_states": [
+      9,
+      6
+    ],
+    "ema_tensors": 15,
+    "restored_cpu": [
+      "model",
+      "EMA",
+      "optimizers",
+      "clip",
+      "sampler"
+    ],
+    "present": [
+      "carry",
+      "CPU RNG",
+      "CUDA RNG",
+      "NumPy RNG",
+      "Python RNG"
+    ],
+    "updates_performed": 0
+  }
+]

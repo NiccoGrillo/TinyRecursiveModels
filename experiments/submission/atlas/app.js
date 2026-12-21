@@ -20,7 +20,7 @@ const kv=obj=>`<div class="kv">${Object.entries(obj).filter(([k,v])=>v!=null&&v!
 const mark=task=>`<span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${task==='Maze'?'M9 3H3v18h12v-6h-5V9h5m-8 9v-5H3m10-10h8v18m0-10h-3V6H7v3':'M3 3h18v18H3z M9 3v18m6-18v18M3 9h18M3 15h18M6 6h.1m6 6h.1m6 6h.1'}"/></svg></span>`;
 const linkStudy=(id,t='Explore experiment')=>`<a class="action" href="#study/${id}">${esc(t)} <b>→</b></a>`;
 const head=(t,sub='',right='')=>`<div class="head"><div><h2>${esc(t)}</h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div>${right}</div>`;
-const statusLink=()=>`<a href="#jobs" class="status flex"><i class="dot"></i>Isambard · ${D.totals.completed} completed${D.totals.active.length?' · '+D.totals.active.length+' active':''} ↗</a>`;
+const statusLink=()=>`<a href="#jobs" class="status flex"><i class="dot"></i>Earlier campaign · ${D.totals.completed} completed${D.totals.active.length?' · '+D.totals.active.length+' active':''} ↗</a>`;
 const intro=(k,t,sub,right='')=>`<div class="intro"><div><div class="kicker">${esc(k)}</div><h1>${esc(t)}</h1>${sub?`<p class="lede">${esc(sub)}</p>`:''}</div>${right}</div>`;
 const breadcrumb=(to,t,rest)=>`<div class="crumb"><a href="#${to}">← ${t}</a><span>/</span><span>${esc(rest)}</span></div>`;
 const options=(a,current)=>a.map(v=>`<option value="${esc(v[0])}" ${current===v[0]?'selected':''}>${esc(v[1])}</option>`).join('');
@@ -55,7 +55,162 @@ function officialLinks(){
   return `<a class="compactLink" href="#scoreboard/${best.id}"><span class="kicker">${esc(g.dataset)} · ${num(g.n)} puzzles</span><strong>${esc(best.name)} →</strong><span>${pct(best.exact)} exact · ${val(best.ms,2)} ms / puzzle</span><small>Baseline · ${esc(base.name)} · ${pct(base.exact)}</small></a>`
  }).join('')}</div></section>`
 }
+const N=D.normalized;
+const benchMaze=k=>named(D.official.groups.find(g=>g.id==='maze'),k);
+const repMaze=k=>named(ROB.maze.natural,k);
+const paperScore=id=>esc(D.published.find(p=>p.id===id).score);
+const nStates=()=>[...new Set(N.jobs.map(j=>j.state))].map(s=>N.jobs.filter(j=>j.state===s).length+' '+s.toLowerCase()).join(' · ');
+const nLink=()=>`<a class="nLink" href="#program"><div><span class="kicker">Original data · Maze-Hard · ${esc(N.checked.slice(0,16))} UTC</span>
+ <strong>Three fresh EBR training runs</strong><span>1,000 training mazes · 50,000 updates per seed · no extra puzzles</span></div>
+ <div><b>${esc(nStates())}</b><span>Protocol & progress →</span></div></a>`;
+const nRate=(name,row)=>`<tr><th scope="row">${esc(name)}</th><td>${pct(row.exact)}</td><td>${pct(row.strict)}</td><td>${val(row.ms,2)}</td></tr>`;
+function nTable(rows){return `<div class="nScroll"><table class="nTable"><thead><tr><th>Rule</th><th>Exact</th><th>Strict</th><th>ms</th></tr></thead><tbody>${rows.map(a=>nRate(...a)).join('')}</tbody></table></div>`}
+const switchLabels={continued_full:'Full reader',continued_mode:'Voting',continued_archive:'Lowest energy',continued_gain:'Selective depth',two:'Two continued solvers',mixed:'Public + continued solver',consensus:'Consensus',identity:'Original view',no_energy:'Frozen EBR reader'};
+function transitions(){
+ const which=$('#nCohort').value, transfer=which==='transfer',d=N.transitions[which];
+ const p=d.pairs[Number($('#nComparison').value)],m=p.matrix;
+ const [b,a]=[p.baseline,p.tested].map(k=>switchLabels[k]);
+ const labels=['Failed strict','Other shortest','Exact grid'];
+ const delta=(x)=>x===0?'0':(x<0?'−':'+')+num(Math.abs(x));
+ const net=p.net_exact_from_failures+p.net_exact_from_ties;
+ const text=transfer?'Four frozen readers score the same eight FPRM views independently. We count each fixed-rule decision four times, once per reader.':which==='fresh'?'Two continued EBR fits each made a decision on every maze.':'Two deployments per layout on the same public test file. Earlier studies examined these layouts.';
+ const same=p.baseline==='two'?'Four public and four continued attempts replace four attempts from each of two continued EBR fits. The candidate sets change. Both read at step 42.':p.tested==='continued_gain'?'The selective method chooses which puzzles to continue. Only those continued to full depth can use all 24 grids.':transfer?'Each selection uses the predictions described in the FPRM transfer experiment below. The original view simply takes the untransformed answer.':'All rules choose among the same 24 candidate grids after 42, 84 and 168 steps.';
+ const detail=d.reader&&p.tested===d.pairs[0].tested?`<p><b>What can ranking still fix?</b> Among ${num(p.total)} decisions, the reader missed ${num(d.reader.strict.overlooked)} available strict solutions and ${num(d.reader.exact.overlooked)} available exact grids. No candidate satisfied strict scoring in ${num(d.reader.strict.absent)} decisions. The reference was absent in ${num(d.reader.exact.absent)}.</p>`:'';
+ $('#nMatrix').innerHTML=`<p class="sub">${num(d.layouts)} layouts · ${num(p.total)} paired decisions. ${text} ${same}</p>
+ <div class="nGrid"><div><h4>Rows · ${b} &nbsp; / &nbsp; Columns · ${a}</h4>
+ <div class="nScroll"><table class="nTable moves"><thead><tr><th>Decisions</th>${labels.map(l=>`<th>${l}</th>`).join('')}</tr></thead>
+ <tbody>${m.map((row,i)=>`<tr><th scope="row">${labels[i]}</th>${row.map((v,j)=>`<td class="${i===j?'tie':i*j?'switch':i>j?'loss':'win'}" title="${labels[i]} → ${labels[j]}">${num(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="sub">For example, the top right cell counts ${num(m[0][2])} decisions where ${b.toLowerCase()} failed the strict test and ${a.toLowerCase()} matched the reference. The diagonal counts unchanged grades, even if the answer changed.</p></div>
+ <div><h4>What changed when we used ${a.toLowerCase()}?</h4>
+ <p><b>Strict success</b> gained ${num(p.strict_gain)} decisions and lost ${num(p.strict_loss)}. Net change <b>${delta(p.strict_gain-p.strict_loss)}</b>.</p>
+ <p><b>Exact match</b> changed by <b>${delta(net)}</b> decisions. Switches between a failed grid and the reference contributed ${delta(p.net_exact_from_failures)}. Switches between two valid routes contributed ${delta(p.net_exact_from_ties)}.</p>${detail}</div>
+ </div><div class="nByline"><span class="sub">Descriptive analysis of previous runs · repeated decisions share puzzles</span>${href('experiments/normalized/evidence/transitions.json','Counts by fit')}</div>`
+}
+function switchOptions(){
+ const pairs=N.transitions[$('#nCohort').value].pairs;
+ $('#nComparison').innerHTML=options(pairs.map((p,i)=>[i,switchLabels[p.baseline]+' → '+switchLabels[p.tested]]),0);
+ transitions()
+}
+function switchPanel(){return `<section class="card nCard nSwitch">
+ <div class="kicker">Error analysis · archived decisions</div><h3>Did we find a valid route or choose a different valid one?</h3>
+ <p>Every original Maze-Hard puzzle has several shortest routes. “Other shortest” means a valid grid that differs from the reference. “Failed strict” includes an incorrect route or a change outside it. A better grade here can come from selecting an existing answer.</p>
+ <div class="nSelectors"><label>Evaluation set<select id="nCohort"><option value="fresh">EBR · 3,072 generated mazes</option><option value="public">EBR · 1,000 public test mazes</option><option value="transfer">FPRM · 8,192 generated mazes</option></select></label>
+ <label>Baseline → tested method<select id="nComparison"></select></label></div>
+ <div id="nMatrix" aria-live="polite"></div></section>`}
 function home(){
+ const f=repMaze('continued_full'),a=repMaze('continued_gain'),m=repMaze('continued_mode');
+ const t=S.transfer,b=S.budget;
+ const pick=k=>named(t,k), arm=k=>named(b,k);
+ const missed=Math.round(ROB.maze.natural.available_pct.strict*f.total/100)-f.counts.strict;
+ content.innerHTML=intro('Maze-Hard   /   Research overview','Learning which attempts to trust','A solver tries several routes through the same maze. A reader scores the proposed grids. A separate model can decide which puzzles deserve more steps. Can we also learn to repair an answer when every attempt fails?',`<a class="action" href="#scoreboard">Benchmark scores →</a>`)+
+ nLink()+`<section class="nOverview">
+ <div class="nByline"><h2>What the reader can do</h2><a href="#robustness/natural" class="text">All methods & paired tests →</a></div>
+ <p class="nIntro">On <b>3,072 new generated mazes</b>, two independently continued Energy-Based Reasoners (EBR) each made eight attempts per maze. That gives 6,144 decisions. The first two comparisons share those starts. These experiments used <b>extra training data</b>.</p>
+ <div class="nGrid">
+ <article class="card nCard"><div class="kicker">01 &nbsp; Choose an answer</div>
+ <h3>${signed(f.strict-m.strict)} points in strict success</h3>
+ <p>Voting picks the most frequent full grid. The reader learns which grids look correct from the input maze and proposed answer. Both see the same 24 grids.</p>
+ ${nTable([['Voting',m],['Lowest energy',repMaze('continued_archive')],['Reader',f]])}
+ <p>Of ${num(f.total-f.counts.strict)} reader failures, ${num(f.total-f.counts.strict-missed)} had no valid candidate. Only ${missed} could be fixed by better ranking alone.</p>
+ <a href="#robustness/natural" class="text">See what changed on the same puzzles →</a></article>
+ <article class="card nCard"><div class="kicker">02 &nbsp; Allocate extra steps</div>
+ <h3>${val(100*(1-a.ms/f.ms),1)}% less execution time</h3>
+ <p>After 42 steps a predictor estimates the benefit of continuing each maze. Only five of every sixteen go to 168 steps. The same reader chooses the final answer.</p>
+ ${nTable([['Full depth',f],['Selective',a]])}
+ <p>Mean solver steps fell from ${num(f.total_steps)} to ${num(a.total_steps)}. Exact match gained 7 and lost 9 decisions. We saw no strict switches. Equivalence remains unproven.</p>
+ <a href="#study/frontier" class="text">See the separate depth experiment →</a></article>
+ </div>
+ <p class="nNote"><b>Exact</b> requires matching the entire reference grid. <b>Strict</b> accepts any shortest route if all other cells stay unchanged. <b>ms</b> is synchronized time per maze on a GH200 at batch 16, including selection. One percentage point means one extra success per hundred decisions.</p>
+ <details class="primer"><summary>How were these models trained? What does each one see?</summary>
+ <div class="primerFlow"><div><h4>Energy-Based Reasoner (EBR)</h4><p>We continued the public weights for 12,000 updates on 32,768 generated training layouts. EBR refines a state by following its learned energy gradient. Eight independent noise draws produce different attempts. Read each at 42, 84 and 168 updates. The full run costs 8 × 168 = 1,344 solver steps.</p></div>
+ <div><h4>Reader and baselines</h4><p>The reader trained for 9,600 updates on predictions from 16,384 additional layouts, with correctness labels. It combines local patterns with larger regions. It only returns an existing grid. Lowest energy uses EBR’s own scalar. Voting counts duplicates and breaks ties by confidence, then order.</p></div>
+ <div><h4>Selective depth</h4><p>The allocation model estimates the chance of fixing a mistake minus the risk of losing a correct answer. Continuing five mazes per batch of sixteen saves 51.6% of solver updates. Time savings depend on hardware and batch size.</p><a class="text" href="#study/frontier/training">Training records →</a></div></div></details>
+ </section>${switchPanel()}
+ <div class="nGrid">
+ <article class="card nCard"><div class="kicker">03 &nbsp; Transfer · 8,192 new generated mazes</div><h3>Does this work with another solver?</h3>
+ <p>We froze four readers trained on EBR outputs without energy and applied each to the same eight 400-step attempts of a released Fixed-Point Reasoning Model (FPRM). We rotated and reflected each puzzle, then mapped predictions back. This uses maze symmetries and 3,200 solver steps.</p>
+ ${nTable([['Original view',pick('identity')],['Consensus',pick('consensus')],['Frozen reader',pick('no_energy')]])}
+ <p>Consensus rewards agreement with the average predicted probabilities. The reader finds more valid routes, yet it often selects a different shortest route from the reference. The original view wins on exact match. We lack a separate timing for each selection rule.</p>
+ ${linkStudy('transfer','Examine frozen transfer')}</article>
+ <article class="card nCard"><div class="kicker">04 &nbsp; Revise · 16,384 new generated mazes</div><h3>Can a peer help repair a mistake?</h3>
+ <p>A private editor revises one attempt from its own history. A paired editor also sees another attempt. Each trained for 16,000 updates on extra data. Four of eight attempts provide predictions at steps 18, 30 and 42. Each editor adds four new grids. A frozen reader chooses among the original and revised grids. Both editors use the same continued EBR attempts.</p>
+ ${nTable([['No editor',arm('width8')],['Private',arm('private_16000')],['Paired',arm('paired_16000')]])}
+ <p>Each editor won 26 strict decisions against the other. The tie leaves the value of sharing unresolved. We have no separate deployment timings for these longer fits. The new prototype tests whether keeping evidence from each attempt together helps.</p>
+ <a href="#program/revision" class="text">Explore the new design →</a> · <a href="#study/budget" class="text">Earlier test →</a></article></div>
+ <section class="wide"><h2>Keep the comparisons separate</h2><div class="nGrid">
+ <div class="card nCard"><h3>Original Maze-Hard benchmark</h3><p>On the 1,000 public test mazes, the released EBR weights with five attempts reached ${pct(benchMaze('release_five').exact)} exact in our earlier evaluation. With additional training data, voting scored ${pct(benchMaze('continued_mode').exact)} and the reader ${pct(benchMaze('continued_full').exact)} on identical grids. Only that last pair isolates selection at inference.</p>
+ <a class="text" href="#scoreboard/continued_full/exact/continued_mode">Our full test →</a> · <a class="text" href="#papers/ebr-maze-exact-5x16">Published recipe →</a></div>
+ <div class="card nCard"><h3>Sudoku is a separate search study</h3><p>A frozen Tiny Recursive Model uses Sudoku symmetries and a policy for trying digits in an uncertain blank. It tested how to generate alternatives. It provides no evidence yet for a general learned editor. The public comparison uses 422,786 boards and 26 rounds for each two-view policy.</p><a class="text" href="#scoreboard/hybrid/exact/views">Compare both policies →</a></div>
+ </div></section>${rbLink()}
+ <div class="nByline"><a class="action" href="#archive">Explore all earlier comparisons →</a><a href="#log" class="text">Browse by date →</a><a href="#plan" class="text">Future tests →</a></div>`;
+ $("#nCohort").onchange=switchOptions;$("#nComparison").onchange=transitions;switchOptions()
+}
+function afterLabel(mode){
+ const job=(N.downstream||[]).filter(j=>j.mode===mode).at(-1);
+ return job?`Job ${esc(job.id)} · ${esc(job.state.toLowerCase())} · ${num(job.seconds)} s used of 5 h`:'Prepared for Isambard'
+}
+function nJob(j){
+ const point=j.points.at(-1),start=j.points.at(-6)||j.points[0];
+ const speed=start&&point[1]>start[1]?(point[0]-start[0])/(point[1]-start[1]):0;
+ const eta=speed&&j.state==='RUNNING'&&j.steps>=500?Math.ceil((50000-j.steps)/speed/60):null;
+ let plot='';
+ if(j.points.length>1){
+  const losses=j.points.map(p=>p[2]),low=Math.min(...losses),high=Math.max(...losses);
+  const x=p=>4+292*p[0]/j.steps,y=p=>6+54*(high-p[2])/(high-low||1);
+  plot=`<svg class="nLoss" viewBox="0 0 300 68" role="img" aria-label="Training loss against updates through ${j.steps}"><path stroke="#dce4df" d="M4 6H296 M4 60H296"/><polyline fill="none" stroke="#0b6d59" stroke-width="1.7" points="${j.points.map(p=>x(p)+','+y(p)).join(' ')}"/></svg><div class="sub">Training loss · ${val(losses[0])} → ${val(losses.at(-1))} · range ${val(low)}–${val(high)}</div>`
+ }
+ return `<article class="card nCard"><div class="spread"><h3>Seed ${j.seed}</h3>${tag(j.state.toLowerCase())}</div><div class="sub">Isambard job ${esc(j.id)} · ${esc(j.version)}</div>
+ <progress max="50000" value="${j.steps}" aria-label="Completed updates for seed ${j.seed}"></progress>
+ <b>${num(j.steps)} / 50,000 updates</b>
+ <p>${j.final?'Final weights saved':eta?'About '+num(eta)+' min left at recent speed':j.state==='PENDING'?'Waiting for a GPU':j.state==='RUNNING'?'Measuring update speed…':'See job record'}</p>
+ ${plot}<details><summary>Allocation and checkpoints</summary>
+ <p>${num(j.seconds)} seconds used · ${j.minutes} min maximum · 1 GH200. ${j.saved.length?'Saved at '+j.saved.map(num).join(', ')+'.':'No saved weights yet.'}</p>
+ <p>${point?'Peak allocated '+val(point[3]/2**30,2)+' GiB. ':''}${speed?val(speed,2)+' recent updates/s.':''}${j.end?' Exit '+esc(j.exit)+'.':''}</p>
+ ${j.final?'Final SHA-256 <code>'+esc(j.final)+'</code>':''}</details></article>`
+}
+function program(id){
+ content.innerHTML=breadcrumb('main','Main results','Original-data study')+intro('Research protocol · '+N.checked+' UTC','Can the reader help on the original 1,000 mazes?','The benchmark has 1,000 training mazes and a separate public test of 1,000. We are starting again from random weights to measure what selection adds without generating extra training layouts.',`<a href="#papers/ebr-maze-exact-5x16" class="action">Published setup →</a>`)+
+ `<div class="nByline"><h2>A1 · Train three independent solvers</h2><button class="quiet" id="nCSV">Training records ↓</button></div>
+ <p class="nIntro">Each run trains a 1.77 million parameter Energy-Based Reasoner (EBR) for 50,000 optimizer updates at batch 64. One update processes one reasoning segment per batch row. A puzzle can span up to six segments. The solver receives only the original training file.</p>
+ <div class="nSeeds">${N.jobs.map(nJob).join('')}</div>
+ ${N.restore.length?`<div class="callout"><b>First checkpoints verified · ${N.restore.length} seeds</b><p>At step 5,000 we verified the file digests and loaded the model, moving average, optimizer state, clipping history and data sampler on CPU. The saved files include the reasoning state and random generators. Training continued uninterrupted. Exact replay after a GPU restart remains untested. ${href('experiments/normalized/evidence/restore.json','Checkpoint checks')}</p></div>`:''}
+ <p class="nNote">Snapshot at ${esc(N.checked)} UTC. Estimates use up to the last 500 updates and exclude queue time. Loss is measured on training batches. No test scores enter these traces or checkpoint choices.</p>
+ <details class="primer"><summary>Which training settings match the paper? What differs?</summary>
+ <p>We use the authors’ recommended fast Maze-Hard preset. The model has two transformer blocks, width 256 and four heads. The first segment takes 7–15 steps, later ones 15–21. Only the last seven carry gradients. Muon and AdamW use a 500-update warmup to 0.0001, with weight decay 0.1. Training adds noise at scale 0.4. The moving average retains 99.9% of the previous weights per update.</p>
+ <p>Fused attention, vectorized sampling and adaptive gradient clipping come from the fast release. The older public checkpoint used different implementation settings. We chose the seeds and disabled periodic test evaluation. We retain intermediate checkpoints every 5,000 updates to audit training examples. Only final moving-average weights qualify for scoring.</p>
+ ${href('experiments/normalized/LOCK.md','Protocol frozen before launch')} · ${href('experiments/normalized/solver.py','Training driver')} · ${href('experiments/normalized/evidence/jobs.json','Progress records')}</details>
+ <section class="card nCard"><div class="kicker">A2 · Benchmark replication · ${afterLabel('evaluate')}</div><h2>How does EBR perform by itself?</h2>
+ <p>Run the same final weights on all 1,000 test mazes, using 16 segments of 21 steps each. Keep the first sample, then ask whether choosing the lowest energy among five helps. All rows here refer to the <b>paper’s averages over three training seeds</b>. Both scores use the same five draws. We time a one-attempt deployment separately because changing the batch shape changes its random draws. Our results will include each fit, the mean, sample standard deviation, peak memory and measured time.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Paper policy</th><th>Depth</th><th>Total steps</th><th>Exact</th><th>Any shortest</th></tr></thead><tbody>
+ ${[1,5].map(k=>`<tr><th><a class="text" href="#papers/ebr-maze-exact-${k}x16">${k===1?'First sample':'Lowest energy of five'} →</a></th><td>336</td><td>${num(k*336)}</td><td>${paperScore('ebr-maze-exact-'+k+'x16')}</td><td>${paperScore('ebr-maze-path-'+k+'x16')}</td></tr>`).join('')}</tbody></table></div>
+ <p><b>Why three scores?</b> All ${num(N.ties.train.rows+N.ties.test.rows)} original mazes admit multiple shortest routes. Always taking the first distance-reducing move in the order down, left, right, up reproduces every reference. Exact match rewards that convention. Any shortest accepts a route of optimal length. Strict also requires unchanged cells off the route. We will separate switches between two valid paths from fixes of invalid paths. The checker only grades outputs.</p>
+ ${href('experiments/normalized/evidence/ties.json','Dataset audit')} · <a class="text" href="#scoreboard/release_five">Earlier public-checkpoint evaluation →</a></section>
+ <section class="card nCard wide"><div class="kicker">A3 · Training data audit · ${afterLabel('reader')}</div>
+ <h2>Will the reader have mistakes to learn from?</h2>
+ <p>After training, we generate 24 proposals for each of the 1,000 <b>training</b> mazes at each of ten saved checkpoints. We count how many mazes have both a reference match and a wrong answer. We also check how often the contrast exists at the same reasoning depth.</p>
+ <p>Prefer final weights if every seed supplies at least 250 distinct mixed mazes. Otherwise test an equal mixture of the ten checkpoints. If that still offers too little diversity, use predictions from solvers trained on folds excluding each scored maze. These thresholds guide data collection. They do not measure statistical significance.</p>
+ <p class="sub">Both follow-up jobs require successful completion of all three solvers and matching final weight records. Each processes the three seeds in turn. No selector is trained during this audit.</p>
+ ${href('experiments/normalized/contrast.py','Training audit')} · ${href('experiments/normalized/benchmark.py','Benchmark evaluator')}</section>
+ <div class="nGrid wide"><article class="card nCard"><div class="kicker">A3 · Selector prototypes · untrained</div>
+ <h3>Give each selector the same 24 answers</h3><p>Each of eight starts yields a grid after 42, 84 and 168 steps. Maximum depth is 168 and total work is 1,344 solver steps. Each rule receives the identical ordered candidates. Voting and lowest energy need no additional training.</p>
+ <p>Our reader combines several neighborhood sizes with three spatial processing layers. Its closest control sees a single 3 × 3 patch at each position and processes it independently before whole-grid pooling. A cheaper control sees only symbol statistics, time and energy. All receive identical proposals, training draws, update budgets and exact labels.</p>
+ <p><b>How close is the control?</b> The reader has 44,260 parameters and the local scorer has 44,644. Each uses 37.86 million multiply-accumulates in its learned projections per grid. Pooling, memory traffic and timing can still differ. The final training recipe will be fixed before fitting either method.</p>${href('experiments/normalized/SELECTION.md','Selector definitions')}</article>
+ <article class="card nCard"><div class="kicker">A3 · Decision rule</div><h3>Separate better ranking from extra training</h3>
+ <p>Use whole-grid exact match first. Pair methods by puzzle, average within each puzzle across the three fits, then resample whole puzzles 50,000 times. Require a positive lower bound of a two-sided 95% interval and improvement in every fit. Show strict and any-shortest outcomes alongside it.</p>
+ <p>Also give the baseline solver the extra GPU time spent generating reader examples and training the reader. Measure end-to-end execution with selection. Compare selective depth with full depth and count both wins and losses.</p>
+ <p>The test set has been examined before. A generalization claim needs an independent replication on fresh layouts. ${href('experiments/normalized/paired.py','Paired analysis')}</p>
+ ${href('experiments/normalized/CRITIQUE.md','Independent review')}</article></div>
+ <section class="card nCard wide"><div class="kicker">B · Generality · planned</div><h2>Change the solver and keep the maze</h2>
+ <p>Give each reader the input grid, a proposed answer and the fraction of reasoning completed. Remove solver-specific energy. Apply the same frozen EBR reader to FPRM and TRM on Maze-Hard. Then separately fit a reader per solver. Compare against confidence and voting within each candidate set. Report ordinary input orientation separately from the eight rotations and reflections. Equal step counts across solvers can have different runtimes.</p>${linkStudy('transfer','What the first FPRM result showed')}</section>
+ <section class="card nCard wide" id="n-revision"><div class="kicker">C · Revision · untrained prototype</div><h2>Can two failed attempts yield a new solution?</h2>
+ <p>Suppose two attempts agree at one cell and disagree elsewhere. A local vote loses track of which distant predictions came together. The new editor keeps four learned summaries per attempt and symbol. Each location can ask which summaries matter, then update its own symbol probabilities twice. It can propose a symbol missing from all final guesses. No maze moves or Sudoku deductions are coded into this operation.</p>
+ <p>Keep all original grids. Append one revision per attempt and let a separate frozen reader choose. Compare a private editor, one that sees local evidence averaged across attempts and one that keeps each attempt intact. Shuffle which cells came from the same attempt as a further test. Match training and compare with spending the same time on ordinary additional reasoning.</p>
+ <p><b>What would count?</b> Record newly available correct grids when none of the originals worked. Separately count how often the reader returns those solutions and how many old successes it loses. A benefit over private and averaged evidence is essential before crediting access to coherent alternatives. Only synthetic implementation checks have run.</p>
+ ${href('experiments/normalized/REVISION.md','Design and controls')} · ${href('experiments/normalized/revision.py','Prototype')} · <a href="#study/budget" class="text">Earlier paired editor →</a></section>`;
+ $('#nCSV').onclick=()=>csv('maze-original-training',N.jobs.flatMap(j=>(j.points.length?j.points:[[]]).map(p=>({checked:N.checked,id:j.id,seed:j.seed,state:j.state,elapsed:j.seconds,...Object.fromEntries(N.columns.map((key,i)=>[key,p[i]??'']))}))));
+ if(id==='revision')$('#n-revision').scrollIntoView()
+}
+function archive(){
  const core=['frontier','mixed','budget','hints','editor','baseline','reader','transfer','sudoku'];
  const other=sorted.filter(s=>!core.includes(s.id)).map(s=>s.id);
  const keys=(homeTab==='core'?core:other).filter(k=>S[k]&&mainpair(S[k]));
@@ -74,7 +229,7 @@ function home(){
  }).join('');
  const pending=sorted.filter(s=>s.status==='Running');
  const activePlan=D.plans[0];
- content.innerHTML=intro('Internal experiments   /   '+shortDate(D.stamp),'Main results','We test how a solver generates several answers, chooses one and revises mistakes. Maze rewards a valid shortest route. Sudoku requires every digit to match the solution.',`<a href="#scoreboard" class="action">Official scoreboard →</a>`)+
+ content.innerHTML=intro('Archive   /   '+shortDate(D.stamp),'Earlier comparisons','We test how a solver generates several answers, chooses one and revises mistakes. Maze rewards a valid shortest route. Sudoku requires every digit to match the solution.',`<a href="#scoreboard" class="action">Official scoreboard →</a>`)+
  `<div class="scope"><div><strong>Which models?</strong> Most Maze tests use the Energy-Based Reasoner (EBR) after 12,000 extra training updates. We also test the Fixed-Point Reasoning Model (FPRM) on Maze and the Tiny Recursive Model (TRM-MLP) on Sudoku. These are our own evaluation sets.</div><a class="text" href="#papers">Published baselines →</a></div>
  ${rbLink()}<details class="primer"><summary>How do the solver, reader and editor work together?</summary>
  <div class="primerFlow"><div><h4>1 · Make candidate answers</h4><p>The solver repeatedly updates an internal state. One attempt starts from a particular initial state or view of a puzzle. A step is one update during that attempt. We can read a proposed board at several steps.</p></div>
@@ -113,7 +268,7 @@ const filter={date:'',task:'',status:'',q:''};
 const indexText=s=>[s.model,s.backbone,...Object.values(s.guide),s.title,s.question,s.finding,s.change,s.training,s.id,...s.terms,...s.terms.map(k=>T[k]?.name),...s.rows.map(r=>r.name),...s.jobs].join(' ').toLowerCase();
 function log(){
  content.innerHTML=intro('Experiment journal','Results by date','Browse experiments by their evaluation date in UTC. Select a study for the protocol, plots and individual outcomes.',statusLink())+
- rbLink()+officialLinks()+`<h2 class="wide">Internal comparisons</h2><div class="filter"><input type="search" id="query" placeholder="Find an experiment or job…" aria-label="Search experiments" value="${esc(filter.q)}">
+ nLink()+rbLink()+officialLinks()+`<h2 class="wide">Internal comparisons</h2><div class="filter"><input type="search" id="query" placeholder="Find an experiment or job…" aria-label="Search experiments" value="${esc(filter.q)}">
  ${[['date','All dates',dates],['task','Both tasks',['Maze','Sudoku']],['status','All outcomes',[...new Set(D.studies.map(s=>s.status))]]].map(([key,title,values])=>`<select aria-label="Filter by ${key}" data-filter="${key}">${options([['',title],...values.map(v=>[v,key==='date'?shortDate(v):v])],filter[key])}</select>`).join('')}
  <button data-reset="log" class="text reset">Clear filters</button></div><div class="sub" id="matches" aria-live="polite"></div><div id="results"></div>`;
  const refilter=()=>{
@@ -130,8 +285,8 @@ function log(){
  $('#query').oninput=e=>{filter.q=e.target.value;refilter()};$$('[data-filter]').forEach(n=>n.onchange=()=>{filter[n.dataset.filter]=n.value;refilter()});refilter()
 }
 function plan(id){
- content.innerHTML=intro('Research queue','Future tests','Proposed experiments and the decisions they would change. These proposals are separate from submitted jobs.',statusLink())+
- rbLink()+D.plans.map((p,i)=>`<article class="card pad plan" id="plan-${p.id}"><div class="index">${String(i+1).padStart(2,'0')}</div>
+ content.innerHTML=intro('Research queue','Future tests','The original-data study comes first, then transfer and revision. Later entries retain earlier proposals and supporting controls.',statusLink())+
+ nLink()+D.plans.map((p,i)=>`<article class="card pad plan" id="plan-${p.id}"><div class="index">${String(i+1).padStart(2,'0')}</div>
  <div><div class="spread"><h2>${esc(p.title)}</h2>${tag(['matchmaze','matchsudoku'].includes(p.id)?'Started':p.id==='forkcontrol'?(ROB.fresh?'Evaluated':'Running'):p.priority)}</div>${['matchmaze','matchsudoku'].includes(p.id)?`<p><a class="text" href="#scoreboard/${p.id==='matchmaze'?'release_five':'serial16'}">First benchmark runs and settings →</a> · The design below also includes follow-up controls.</p>`:p.id==='forkcontrol'?`<p><a class="text" href="#robustness/fresh">Inspect the matched forks →</a> · The new runs cover the random site, archive and unchanged single-view control. A forced top-digit comparison remains open.</p>`:''}<p>${esc(p.why)}</p><div class="bodycols">
  <div><h4>Test design</h4><p>${esc(p.design)}</p></div><div><h4>Strongest control</h4><p>${esc(p.rival)}</p></div></div>
  <div class="callout"><b>Decision rule</b><p>${esc(p.decision)}</p></div><div class="spread flex">${chips(p.terms)}${linkStudy(p.study,'Motivating result')}</div></div></article>`).join('');
@@ -165,6 +320,9 @@ function search(){
  ...D.official.groups.flatMap(g=>g.rows.map(r=>[r.name,'Official · '+g.dataset,r.rule+' '+r.training+' '+g.jobs.map(j=>j.id).join(' '),'href="#scoreboard/'+r.id+'"'])),
  ...Object.entries(rbTabs).map(([k,name])=>[name+' · Robustness','Frozen comparisons · '+ROB.checked,rbSetup[k]+' '+ROB.jobs.filter(j=>j.group===(k==='natural'||k==='induced_unique'?'maze':k)).map(j=>j.id).join(' '),'href="#robustness/'+k+'"']),
  ...D.published.map(r=>[r.model+' · '+r.dataset+' · '+r.score,'Published · '+r.setting,paperIndex(r),'href="#papers/'+r.id+'"']),
+ ['Original-data Maze study','Protocol & jobs','EBR 50000 training seeds '+N.jobs.map(j=>j.id).join(' '),'href="#program"'],
+ ['Revision from coherent attempts','Prototype','linked private marginal swap revision','href="#program/revision"'],
+ ['Earlier comparisons','Study archive','effect size controls confidence intervals','href="#archive"'],
  ...D.plans.map(p=>[p.title,'Future test',p.why+' '+p.rival,'href="#plan/'+p.id+'"']),
  ...D.terms.map(t=>[t.name,'Definition · '+t.category,t.summary+' '+t.body,'data-term="'+t.id+'"'])];
  const found=rows.filter(r=>r.slice(0,3).join(' ').toLowerCase().includes(q)).sort((a,b)=>Number(b[0].toLowerCase().includes(q))-Number(a[0].toLowerCase().includes(q)));
@@ -303,7 +461,7 @@ function runs(jobs){
 function jobs(){
  const t=D.totals;
  content.innerHTML=breadcrumb('main','Main results','Isambard')+intro('Compute ledger','Isambard runs','Internal campaign that began on 20 December. Snapshot taken '+timeLabel+'. Each job uses one GPU. Times come from Slurm. For active jobs the end time may be a reservation limit.',`<button class="quiet" id="jobsCsv">Export CSV ↓</button>`)+
- `${rbLink()}<div class="callout" style="margin-bottom:18px"><b>Official evaluations · separate accounting</b><p>${D.official.jobs.length} benchmark jobs at the ${D.official.checked} UTC check. These are separate from the earlier campaign totals. <a class="text" href="#scoreboard">Benchmark scores and jobs →</a></p></div>
+ `${nLink()}${rbLink()}<div class="callout" style="margin-bottom:18px"><b>Official evaluations · separate accounting</b><p>${D.official.jobs.length} benchmark jobs at the ${D.official.checked} UTC check. These are separate from the earlier campaign totals. <a class="text" href="#scoreboard">Benchmark scores and jobs →</a></p></div>
  <div class="card pad">${kv({'Recorded jobs':t.job_count,'Completed':t.completed,'Active at snapshot':t.active.length,'Failed':t.failed.length,'Peak simultaneous':t.peak_running,'Elapsed GPU hours':val(t.elapsed_gpu_seconds/3600,2)})}</div>
  <div class="filter wide" style="margin-top:24px"><input id="jobquery" type="search" aria-label="Search jobs" placeholder="Job ID, experiment or state…"><select id="jobstate" aria-label="Run state">${options([['','All states'],...[...new Set(D.jobs.map(j=>j.state))].map(k=>[k,k])],'')}</select></div>
  <div id="runs" class="card"></div>
@@ -406,7 +564,7 @@ function papers(id){
  `<div class="sub paperCross">Looking for our measurements on those files? <a class="text" href="#scoreboard">Official scoreboard →</a></div><div class="dual scopeCards"><article class="card pad"><div class="kicker">Maze · How our tests differ</div><h3>Which shortest route counts?</h3>
  <p>Maze-Hard uses 1,000 training and 1,000 test mazes. EBR’s five attempts score <a class="text" href="#papers/ebr-maze-exact-5x16">88.27% exact</a> or <a class="text" href="#papers/ebr-maze-path-5x16">94.77% for any shortest path</a> on the same outputs. Maze-Unique is a separate dataset.</p>
  <p>Our <a class="text" href="#study/baseline">98.625% result</a> uses 8,192 generated mazes, two separately evaluated EBR copies trained on extra layouts, a learned reader and a check that the rest of the grid is preserved.</p>
- <a class="text" href="#plan/matchmaze">How to match Maze-Hard →</a></article>
+ <a class="text" href="#plan/matchmaze">Earlier Maze-Hard proposal →</a></article>
  <article class="card pad"><div class="kicker">Sudoku · How our tests differ</div><h3>Which boards and how many tries?</h3>
  <p>Sudoku-Extreme has 422,786 test boards. The common small-data setup starts with 1,000 training boards and transforms them. Some papers test a subset. <a class="text" href="#papers/infiloop-sdk">InfiLoop</a> can use a Sudoku checker to choose among runs at different depths.</p>
  <p>We used <a class="text" href="#study/sudoku">16,384 generated boards</a> or <a class="text" href="#study/sudokureader">32,768 training-file boards</a> held out from reader fitting. These internal cohorts have different difficulty and the solver’s exposure to the latter is unknown. The <a class="text" href="#scoreboard/serial16">official replay</a> now covers the entire test split.</p>
@@ -576,7 +734,7 @@ function scoreboard(id){
  const all=D.official.groups.slice().sort((a,b)=>Number(b.rows[0].exact!=null)-Number(a.rows[0].exact!=null));
  content.innerHTML=intro('Official test sets   /   '+D.official.checked+' UTC','Benchmark scoreboard','Our runs on the full public Maze-Hard and Sudoku-Extreme test files. Each method returns one grid per puzzle. Scores default to exact agreement with every cell in the stored answer.',`<a class="quiet" href="#papers">Published baselines →</a>`)+
  `<div class="scope"><div><strong>What can we compare?</strong> Rank methods within a table. Prior studies examined all 1,000 Maze-Hard mazes and a subset of Sudoku-Extreme. We fixed the new methods before scoring. These results describe performance on the public benchmarks. They cannot establish generalization to untouched puzzles.</div></div>
- ${rbLink()}${benchmarkHighlights()}<div class="dual"><div class="callout"><h4>Depth and total steps</h4><p>Depth counts the longest chain of dependent solver updates. Total steps add up all attempts and branches, counting a shared prefix once. Five independent runs of 336 steps have depth 336 and cost 1,680 steps. EBR and TRM use different units.</p></div>
+ ${nLink()}${rbLink()}${benchmarkHighlights()}<div class="dual"><div class="callout"><h4>Depth and total steps</h4><p>Depth counts the longest chain of dependent solver updates. Total steps add up all attempts and branches, counting a shared prefix once. Five independent runs of 336 steps have depth 336 and cost 1,680 steps. EBR and TRM use different units.</p></div>
  <div class="callout"><h4>Execution time</h4><p>We synchronize a GH200 before and after each method and divide elapsed time by the number of puzzles. This measures batched throughput, including selection. The implementation executes Sudoku branches sequentially, so a shorter dependency chain can take as long as a deeper one. Loading, warm-up and grading are excluded. Lower milliseconds per puzzle is faster.</p></div></div>
  <p class="sub wide">The scoreboard is an offline snapshot. For the new Maze runs, switch the scoring rule to count any shortest route, or require the rest of the input grid to stay unchanged as well. Only full test sets receive a score. <a class="text" href="#papers">Compare the authors’ protocols →</a></p>
  <div class="sectionnav">${all.map(g=>`<button data-jump="board-${g.id}">${esc(g.title)} ↓</button>`).join('')}</div>
@@ -790,8 +948,8 @@ function robustness(id){
 function render(){
  modal.close();chartResize?.disconnect();
  const [route,id,section,ref]=location.hash.slice(1).split('/');
- const routes={main:home,log,study,reference,plan,jobs,papers,scoreboard,robustness};
- const page=Object.hasOwn(routes,route)?route:'main',tab=page==='study'?'log':page==='robustness'?'scoreboard':page;
+ const routes={main:home,archive,program,log,study,reference,plan,jobs,papers,scoreboard,robustness};
+ const page=Object.hasOwn(routes,route)?route:'main',tab=['archive','program'].includes(page)?'main':page==='study'?'log':page==='robustness'?'scoreboard':page;
  $$('nav a').forEach(n=>{const active=n.hash==='#'+tab;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
  window.scrollTo(0,0);routes[page](id);
  if(page==='study'&&S[id]&&section){
@@ -816,7 +974,7 @@ document.addEventListener('click',e=>{
   focus=d.pick;updateFocus();
   if(innerWidth<=850)$('#focus').scrollIntoView({block:'start'});else if($('#focus').getBoundingClientRect().top<0)$('#focus').scrollIntoView({block:'start'})
  }
- if(d.home){homeTab=d.home;home();$('[data-home="'+d.home+'"]').focus({preventScroll:true})}
+ if(d.home){homeTab=d.home;archive();$('[data-home="'+d.home+'"]').focus({preventScroll:true})}
  if(d.reset==='log'){Object.keys(filter).forEach(k=>filter[k]='');log()}
  if(d.reset==='ref')reference();
  if(button.matches('a[href^="#"]')&&button.hash===location.hash){e.preventDefault();render()}
@@ -825,7 +983,7 @@ $('#find').onclick=search;
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}});
 $('#print').onclick=()=>window.print();
 $('#alljson').onclick=()=>download('parallel-hypotheses-'+D.stamp.slice(0,10)+'.json',JSON.stringify(D,null,2),'application/json');
-$('#stamp').textContent='Snapshot · '+timeLabel+' · Internal evaluations';
+$('#stamp').textContent='Maze training · '+N.checked.slice(0,16)+' UTC · Static snapshot';
 for(const [id,path] of [['paper','experiments/submission/paper.pdf'],['book','docs/parallel_hypotheses/notebook.pdf']]){
  const el=$('#'+id);el.href=D.base+path;el.target='_blank';el.rel='noopener'
 }

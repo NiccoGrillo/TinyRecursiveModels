@@ -1,0 +1,828 @@
+{
+  "order": [
+    "strict_failure",
+    "other_strict_path",
+    "reference"
+  ],
+  "public": {
+    "layouts": 1000,
+    "scores": {
+      "continued_mode": {
+        "exact": 1846,
+        "strict": 1936
+      },
+      "continued_full": {
+        "exact": 1860,
+        "strict": 1963
+      },
+      "continued_archive": {
+        "exact": 1840,
+        "strict": 1920
+      },
+      "continued_gain": {
+        "exact": 1859,
+        "strict": 1963
+      },
+      "two": {
+        "exact": 1853,
+        "strict": 1954
+      },
+      "mixed": {
+        "exact": 1852,
+        "strict": 1973
+      }
+    },
+    "seeds": [
+      17,
+      53
+    ],
+    "sources": {
+      "9741718": "e557c0408056bbfb1f771dc3724772e369d3441ebd451ab45c169f80d043a3f0"
+    },
+    "pairs": [
+      {
+        "baseline": "continued_mode",
+        "tested": "continued_full",
+        "matrix": [
+          [
+            36,
+            7,
+            21
+          ],
+          [
+            0,
+            85,
+            5
+          ],
+          [
+            1,
+            11,
+            1834
+          ]
+        ],
+        "by_fit": [
+          [
+            [
+              19,
+              4,
+              11
+            ],
+            [
+              0,
+              42,
+              1
+            ],
+            [
+              0,
+              6,
+              917
+            ]
+          ],
+          [
+            [
+              17,
+              3,
+              10
+            ],
+            [
+              0,
+              43,
+              4
+            ],
+            [
+              1,
+              5,
+              917
+            ]
+          ]
+        ],
+        "total": 2000,
+        "strict_gain": 28,
+        "strict_loss": 1,
+        "net_exact_from_failures": 20,
+        "net_exact_from_ties": -6
+      },
+      {
+        "baseline": "continued_archive",
+        "tested": "continued_full",
+        "matrix": [
+          [
+            37,
+            21,
+            22
+          ],
+          [
+            0,
+            80,
+            0
+          ],
+          [
+            0,
+            2,
+            1838
+          ]
+        ],
+        "by_fit": [
+          [
+            [
+              19,
+              10,
+              10
+            ],
+            [
+              0,
+              41,
+              0
+            ],
+            [
+              0,
+              1,
+              919
+            ]
+          ],
+          [
+            [
+              18,
+              11,
+              12
+            ],
+            [
+              0,
+              39,
+              0
+            ],
+            [
+              0,
+              1,
+              919
+            ]
+          ]
+        ],
+        "total": 2000,
+        "strict_gain": 43,
+        "strict_loss": 0,
+        "net_exact_from_failures": 22,
+        "net_exact_from_ties": -2
+      },
+      {
+        "baseline": "continued_full",
+        "tested": "continued_gain",
+        "matrix": [
+          [
+            37,
+            0,
+            0
+          ],
+          [
+            0,
+            101,
+            2
+          ],
+          [
+            0,
+            3,
+            1857
+          ]
+        ],
+        "by_fit": [
+          [
+            [
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              51,
+              1
+            ],
+            [
+              0,
+              1,
+              928
+            ]
+          ],
+          [
+            [
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              1
+            ],
+            [
+              0,
+              2,
+              929
+            ]
+          ]
+        ],
+        "total": 2000,
+        "strict_gain": 0,
+        "strict_loss": 0,
+        "net_exact_from_failures": 0,
+        "net_exact_from_ties": -1
+      },
+      {
+        "baseline": "two",
+        "tested": "mixed",
+        "matrix": [
+          [
+            23,
+            8,
+            15
+          ],
+          [
+            0,
+            70,
+            31
+          ],
+          [
+            4,
+            43,
+            1806
+          ]
+        ],
+        "by_fit": [
+          [
+            [
+              13,
+              4,
+              7
+            ],
+            [
+              0,
+              36,
+              13
+            ],
+            [
+              3,
+              19,
+              905
+            ]
+          ],
+          [
+            [
+              10,
+              4,
+              8
+            ],
+            [
+              0,
+              34,
+              18
+            ],
+            [
+              1,
+              24,
+              901
+            ]
+          ]
+        ],
+        "total": 2000,
+        "strict_gain": 23,
+        "strict_loss": 4,
+        "net_exact_from_failures": 11,
+        "net_exact_from_ties": -12
+      }
+    ]
+  },
+  "fresh": {
+    "layouts": 3072,
+    "scores": {
+      "continued_mode": {
+        "exact": 5697,
+        "strict": 5963
+      },
+      "continued_full": {
+        "exact": 5746,
+        "strict": 6056
+      },
+      "continued_archive": {
+        "exact": 5682,
+        "strict": 5941
+      },
+      "continued_gain": {
+        "exact": 5744,
+        "strict": 6056
+      },
+      "two": {
+        "exact": 5731,
+        "strict": 6026
+      },
+      "mixed": {
+        "exact": 5687,
+        "strict": 6078
+      }
+    },
+    "seeds": [
+      17,
+      53
+    ],
+    "sources": {
+      "9763871": "111ad0146c74acdcc764bd424c4983ababa8a81afa8c3279b1c4b43c3432a1ca"
+    },
+    "pairs": [
+      {
+        "baseline": "continued_mode",
+        "tested": "continued_full",
+        "matrix": [
+          [
+            87,
+            21,
+            73
+          ],
+          [
+            0,
+            248,
+            18
+          ],
+          [
+            1,
+            41,
+            5655
+          ]
+        ],
+        "by_fit": [
+          [
+            [
+              46,
+              7,
+              35
+            ],
+            [
+              0,
+              120,
+              9
+            ],
+            [
+              1,
+              12,
+              2842
+            ]
+          ],
+          [
+            [
+              41,
+              14,
+              38
+            ],
+            [
+              0,
+              128,
+              9
+            ],
+            [
+              0,
+              29,
+              2813
+            ]
+          ]
+        ],
+        "total": 6144,
+        "strict_gain": 94,
+        "strict_loss": 1,
+        "net_exact_from_failures": 72,
+        "net_exact_from_ties": -23
+      },
+      {
+        "baseline": "continued_archive",
+        "tested": "continued_full",
+        "matrix": [
+          [
+            88,
+            45,
+            70
+          ],
+          [
+            0,
+            257,
+            2
+          ],
+          [
+            0,
+            8,
+            5674
+          ]
+        ],
+        "by_fit": [
+          [
+            [
+              47,
+              20,
+              35
+            ],
+            [
+              0,
+              116,
+              0
+            ],
+            [
+              0,
+              3,
+              2851
+            ]
+          ],
+          [
+            [
+              41,
+              25,
+              35
+            ],
+            [
+              0,
+              141,
+              2
+            ],
+            [
+              0,
+              5,
+              2823
+            ]
+          ]
+        ],
+        "total": 6144,
+        "strict_gain": 115,
+        "strict_loss": 0,
+        "net_exact_from_failures": 70,
+        "net_exact_from_ties": -6
+      },
+      {
+        "baseline": "continued_full",
+        "tested": "continued_gain",
+        "matrix": [
+          [
+            88,
+            0,
+            0
+          ],
+          [
+            0,
+            303,
+            7
+          ],
+          [
+            0,
+            9,
+            5737
+          ]
+        ],
+        "by_fit": [
+          [
+            [
+              47,
+              0,
+              0
+            ],
+            [
+              0,
+              135,
+              4
+            ],
+            [
+              0,
+              6,
+              2880
+            ]
+          ],
+          [
+            [
+              41,
+              0,
+              0
+            ],
+            [
+              0,
+              168,
+              3
+            ],
+            [
+              0,
+              3,
+              2857
+            ]
+          ]
+        ],
+        "total": 6144,
+        "strict_gain": 0,
+        "strict_loss": 0,
+        "net_exact_from_failures": 0,
+        "net_exact_from_ties": -2
+      },
+      {
+        "baseline": "two",
+        "tested": "mixed",
+        "matrix": [
+          [
+            48,
+            30,
+            40
+          ],
+          [
+            3,
+            201,
+            91
+          ],
+          [
+            15,
+            160,
+            5556
+          ]
+        ],
+        "by_fit": [
+          [
+            [
+              25,
+              14,
+              25
+            ],
+            [
+              3,
+              95,
+              44
+            ],
+            [
+              10,
+              68,
+              2788
+            ]
+          ],
+          [
+            [
+              23,
+              16,
+              15
+            ],
+            [
+              0,
+              106,
+              47
+            ],
+            [
+              5,
+              92,
+              2768
+            ]
+          ]
+        ],
+        "total": 6144,
+        "strict_gain": 70,
+        "strict_loss": 18,
+        "net_exact_from_failures": 25,
+        "net_exact_from_ties": -69
+      }
+    ],
+    "reader": {
+      "exact": {
+        "available": 5847,
+        "returned": 5746,
+        "absent": 297,
+        "overlooked": 101
+      },
+      "strict": {
+        "available": 6057,
+        "returned": 6056,
+        "absent": 87,
+        "overlooked": 1
+      }
+    }
+  },
+  "transfer": {
+    "layouts": 8192,
+    "scores": {
+      "consensus": {
+        "exact": 7116,
+        "strict": 31932
+      },
+      "no_energy": {
+        "exact": 8085,
+        "strict": 32715
+      },
+      "identity": {
+        "exact": 28336,
+        "strict": 30232
+      }
+    },
+    "seeds": [
+      17,
+      53,
+      79,
+      107
+    ],
+    "sources": {
+      "9717122": "473bbc770bed736dba7d25edeff8060a633323adb49fe3353b706a093ed24808",
+      "9719749": "8f2d09187081dcc3d5636fb2606366c28b96856e3a086de49ea7edccf15f3af1"
+    },
+    "pairs": [
+      {
+        "baseline": "consensus",
+        "tested": "no_energy",
+        "matrix": [
+          [
+            44,
+            606,
+            186
+          ],
+          [
+            8,
+            18807,
+            6001
+          ],
+          [
+            1,
+            5217,
+            1898
+          ]
+        ],
+        "by_fit": [
+          [
+            [
+              11,
+              156,
+              42
+            ],
+            [
+              4,
+              4812,
+              1388
+            ],
+            [
+              0,
+              1348,
+              431
+            ]
+          ],
+          [
+            [
+              11,
+              150,
+              48
+            ],
+            [
+              3,
+              4545,
+              1656
+            ],
+            [
+              1,
+              1253,
+              525
+            ]
+          ],
+          [
+            [
+              11,
+              152,
+              46
+            ],
+            [
+              0,
+              4745,
+              1459
+            ],
+            [
+              0,
+              1347,
+              432
+            ]
+          ],
+          [
+            [
+              11,
+              148,
+              50
+            ],
+            [
+              1,
+              4705,
+              1498
+            ],
+            [
+              0,
+              1269,
+              510
+            ]
+          ]
+        ],
+        "total": 32768,
+        "strict_gain": 792,
+        "strict_loss": 9,
+        "net_exact_from_failures": 185,
+        "net_exact_from_ties": 784
+      },
+      {
+        "baseline": "identity",
+        "tested": "no_energy",
+        "matrix": [
+          [
+            49,
+            2087,
+            400
+          ],
+          [
+            0,
+            1773,
+            123
+          ],
+          [
+            4,
+            20770,
+            7562
+          ]
+        ],
+        "by_fit": [
+          [
+            [
+              13,
+              529,
+              92
+            ],
+            [
+              0,
+              442,
+              32
+            ],
+            [
+              2,
+              5345,
+              1737
+            ]
+          ],
+          [
+            [
+              13,
+              505,
+              116
+            ],
+            [
+              0,
+              441,
+              33
+            ],
+            [
+              2,
+              5002,
+              2080
+            ]
+          ],
+          [
+            [
+              11,
+              526,
+              97
+            ],
+            [
+              0,
+              448,
+              26
+            ],
+            [
+              0,
+              5270,
+              1814
+            ]
+          ],
+          [
+            [
+              12,
+              527,
+              95
+            ],
+            [
+              0,
+              442,
+              32
+            ],
+            [
+              0,
+              5153,
+              1931
+            ]
+          ]
+        ],
+        "total": 32768,
+        "strict_gain": 2487,
+        "strict_loss": 4,
+        "net_exact_from_failures": 396,
+        "net_exact_from_ties": -20647
+      }
+    ],
+    "reader": {
+      "exact": {
+        "available": 30616,
+        "returned": 8085,
+        "absent": 2152,
+        "overlooked": 22531
+      },
+      "strict": {
+        "available": 32724,
+        "returned": 32715,
+        "absent": 44,
+        "overlooked": 9
+      }
+    }
+  }
+}

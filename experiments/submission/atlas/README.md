@@ -4,7 +4,8 @@
 
 ## What to read
 
-- **Main results** pairs the method and comparator from each experiment. Select a line to inspect both rates and the uncertainty on their difference. The two examples underneath separate the full-depth reader from its baselines and the benefit of editing from the benefit of sharing.
+- **Main results** focuses on selecting a route, allocating additional solver steps, transferring to FPRM and revising a failed attempt. Each table labels the cohort and its own comparator. **Earlier results** retains the interactive comparison chart, confidence intervals and editor examples.
+- **Current study** separates [the original-data comparison](../../normalized/README.md) from extra-data studies and published baselines. Select the green status panel for the training records, test protocol and proposed revision architecture. Progress is a dated snapshot. The ledger export contains per-seed updates, elapsed time, losses and peak allocation.
 - **Scoreboard** shows complete [official evaluations](../../official_eval/README.md) with a separate timestamp. Select a metric and baseline, sort by score, time or work, and use the time slider to see which measured method fits a budget. Open a row for weight origin, inference procedure, timing scope and paired counts. Queued rows stay unscored.
 - **Published baselines** gives the numbers authors reported. Filter by task and model, open a row to inspect the protocol and source table, or check rows for a side-by-side comparison. Never substitute paper numbers for our measured results.
 - **By date** lists the studied cohorts by evaluation date in UTC. Search by model or job ID. An experiment records its question, architectural change, training setup, evaluation, limitations, and files. Only completed comparisons have headline scores.

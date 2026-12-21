@@ -1,5 +1,11 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · Reproduce Maze-Hard on the original training data
+
+The [interactive notebook](../../docs/parallel_hypotheses/results.html) separates selection, selective depth, transfer and revision. The [training lock](../../experiments/normalized/LOCK.md) fixes three independent EBR seeds, 50,000 updates each, one unaugmented set of 1,000 mazes and a final moving average. Check [Isambard progress](../../experiments/normalized/evidence/jobs.json) and the [benchmark and training audit](../../experiments/normalized/README.md) before interpreting a result. The matched local scorer and the new revision component are untrained.
+
+A [retrospective audit](../../experiments/normalized/evidence/transitions.json) of the generated Maze cohort found 94 strict gains and one loss for the reader over voting. On 6,144 decisions, switches between valid routes cost 23 exact matches on balance. Selective depth changed exact agreement seven times in its favor and nine against it, all on strict successes. These results come from earlier fits with additional data.
+
 ## 21 December 2026 · One earlier attempt merits a fresh test
 
 The [interactive notebook](results.html) includes the held-out results, training traces and intended follow-ups. See [paper page 10](../../experiments/submission/paper.pdf) and [notebook page 14](notebook.pdf). On [new starting states](../../experiments/paired_generation/OUTCOMES.md), both models had 31,976 successes in 32,768 and tied for each fit. On [temporary inputs](../../experiments/recovery_generator/OUTCOMES.md), two histories gained 137 decisions and lost 128 against private hints, +0.027 points [−0.073, +0.128]. The [post hoc one-source analysis](../../experiments/recovery_generator/evidence/one_source.json) found +0.229 points [0.131, 0.330] against private. Both fits improved, by 0.067 and 0.391 points. Every one-source worker chose the second field. Its spatial content could still vary.

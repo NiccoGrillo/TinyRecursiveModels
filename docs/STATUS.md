@@ -1,5 +1,11 @@
 # Status
 
+## 21 December 2026 · Reproduce Maze-Hard on the original training data
+
+The [interactive notebook](../docs/parallel_hypotheses/results.html) separates selection, selective depth, transfer and revision. The [training lock](../experiments/normalized/LOCK.md) fixes three independent EBR seeds, 50,000 updates each, one unaugmented set of 1,000 mazes and a final moving average. Check [Isambard progress](../experiments/normalized/evidence/jobs.json) and the [benchmark and training audit](../experiments/normalized/README.md) before interpreting a result. The matched local scorer and the new revision component are untrained.
+
+A [retrospective audit](../experiments/normalized/evidence/transitions.json) of the generated Maze cohort found 94 strict gains and one loss for the reader over voting. On 6,144 decisions, switches between valid routes cost 23 exact matches on balance. Selective depth changed exact agreement seven times in its favor and nine against it, all on strict successes. These results come from earlier fits with additional data.
+
 ## 21 December 2026 · One earlier attempt merits a fresh test
 
 All 48 [campaign jobs](../experiments/replication/evidence/budget.json) completed. The [interactive notebook](parallel_hypotheses/results.html) covers 14 studies. The [initial state](../experiments/paired_generation/OUTCOMES.md) comparison tied at 97.583%. The [temporary hint](../experiments/recovery_generator/OUTCOMES.md) comparison gave 98.453% for two sources and 98.425% for private hints. The exploratory one-source variant reached 98.654%. Test it on fresh data and additional fits before crediting access to a previous attempt.

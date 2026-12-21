@@ -17,7 +17,7 @@ def read_robust(root):
     info["cohort"]=read("cohort")
     info["audit"]=read("audit")
     assert info["audit"]["order"]==info["cohort"]["order"]
-    info["sources"]=[BASE+p for p in ("PLAN.md","CONTENT.md","content.py","analyze_content.py","oracle.py",
+    info["sources"]=[BASE+p for p in ("PLAN.md","NORMALIZED.md","CONTENT.md","content.py","analyze_content.py","oracle.py",
                      "evidence/content_stage.sha256","README.md","analyze.py","audit_strata.py","evidence/audit.json","cohort.py","maze_generate.py",
                      "sudoku.py","maze_run.py","sudoku_merge.py","maze_verify.py","subgroups.py",
                      "evidence/jobs.json","evidence/cohort.json","evidence/maze_input.json",
