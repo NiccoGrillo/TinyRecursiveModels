@@ -56,6 +56,79 @@ function officialLinks(){
  }).join('')}</div></section>`
 }
 const N=D.normalized;
+const C3=D.cooperative;
+const c3name={linked:"Four histories",private:"Own history",single:"One history"};
+const c3summary=()=>C3.jobs.length?C3.jobs.flatMap(j=>j.fits).filter(f=>f.final).length+' of 6 fits complete':'Protocol locked';
+const c3link=()=>`<a class="nLink" href="#cooperative"><div><span class="kicker">C3 · Generated Maze · ${esc(C3.checked?.slice(0,16)||'21 Dec 2026')}${C3.checked?' UTC':''}</span><strong>Can another attempt help the solver change its mind?</strong><span>Four protected answers · four new attempts · two chances to revise</span></div><div><b>${c3summary()}</b><span>Design & training →</span></div></a>`;
+function c3item(j,seed){
+ const f=j.fits.find(f=>f.seed===seed),p=f?.points.at(-1),v=f?.points||[],steps=f?.steps||0;
+ const levels=v.map(q=>q.nll),lo=Math.min(...levels),hi=Math.max(...levels);
+ const status=f?.final?'Final weights saved':f?.ready?'GPU checks passed':j.state==='RUNNING'?(seed===53&&!j.fits[0].final?'Runs after seed 17':'Starting checks'):j.state.toLowerCase();
+ const window=v.at(-5)||v[0],secs=p&&window&&p.step>window.step?(p.seconds-window.seconds)/(p.step-window.step):null;
+ const plot=v.length<2?'':`<svg class="nLoss" viewBox="0 0 300 68" role="img" aria-label="Loss per recipient, plotted by update"><path stroke="#dce4df" d="M4 6H296 M4 60H296"/><polyline fill="none" stroke="#0b6d59" stroke-width="1.7" points="${v.map(q=>(4+292*q.step/steps)+','+(6+54*(hi-q.nll)/(hi-lo||1))).join(' ')}"/></svg><div class="sub">Training loss per grid · ${val(levels[0],2)} → ${val(levels.at(-1),2)}</div>`;
+ const detail=v.filter(q=>q.dev).map(q=>`<p>Step ${num(q.step)} on the same 256 natural development mazes. Correct selections with guidance ${q.dev['natural_'+j.arm].selected}, without it ${q.dev.natural_off.selected}. Both use the adapted solver.</p>`).join('');
+ return `<article class="card nCard"><div class="spread"><h3>${esc(c3name[j.arm])}</h3>${tag(j.state.toLowerCase())}</div><div class="sub">Job ${esc(j.id)} · seed ${seed} · ${esc(j.version)}</div>
+ <progress max="6000" value="${steps}" aria-label="Updates for ${esc(c3name[j.arm])}"></progress><b>${num(steps)} / 6,000 updates</b>
+ <p>${esc(status)}${secs&&steps>=100&&steps<6000&&j.state==='RUNNING'?' · about '+Math.ceil((6000-steps)*secs/60)+' min of fitting left for this seed':''}</p>
+ ${plot}${p?`<details><summary>Latest training interval</summary><p>${p.counts.empty_solved} of ${p.counts.source_empty} sampled cases where all originals failed ended with a correct selection. New attempts displaced ${p.counts.losses} correct selections in ${p.counts.layouts} sampled cases.</p>
+ <p>Across the fit so far, ${num(p.unique)} distinct layouts appeared. The most frequent appeared ${num(p.max_reuse)} times. Peak allocated memory was ${val(p.peak_bytes/1e9,1)} GB. Elapsed fitting time was ${val(p.seconds/60,1)} minutes.</p>${detail}</details>`:''}</article>`
+}
+function c3dev(seed) {
+ const fits=C3.jobs.filter(j=>j.fits.some(f=>f.seed===seed));
+ const points=j=>j.fits.find(f=>f.seed===seed).points.filter(p=>p.dev);
+ const steps=[...new Set(fits.flatMap(j=>points(j).map(p=>p.step)))].sort((a,b)=>a-b);
+ if(!steps.length)return '';
+ return `<article class="card nCard wide"><div class="kicker">Development · seed ${seed} · descriptive</div><h3>Does using the controller change what gets solved?</h3>
+ <p>The same trained solver runs twice at each checkpoint, once normally and once with both interventions disabled. Both versions use matched noise and the same frozen reader. Turning off guidance still leaves the energy layers that trained alongside it.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Solver</th><th>Update</th><th>Natural · on / off</th><th>Hard rescues · on / off</th><th>Mixed losses · on / off</th></tr></thead><tbody>
+ ${steps.flatMap(t=>fits.map(j=>{const p=points(j).find(x=>x.step===t);if(!p)return '';
+ const d=p.dev,n=d['natural_'+j.arm],h=d['enriched_'+j.arm],o=d.enriched_off;
+ return `<tr><th>${esc(c3name[j.arm])}</th><td>${num(t)}</td><td>${n.selected} / ${d.natural_off.selected}</td><td>${h.empty_solved} / ${o.empty_solved}</td><td>${h.losses} / ${o.losses}</td></tr>`
+ })).join('')}</tbody></table></div>
+ <p>Natural counts correct selections on a fixed slice of 256 ordinary development mazes. Hard rescues count successes on another 128 where all four protected answers failed. Mixed losses count correct choices that became wrong on 128 layouts with both correct and incorrect originals. The diagnostic sets have been used before. All counts use strict success.</p></article>`
+}
+function cooperative(){
+ content.innerHTML=breadcrumb('main','Main results','C3 · Generated Maze')+intro('Architecture study · Generated Maze · 21 December 2026','Can a solver use a second opinion twice?','A solver may commit to an unhelpful route early. We give four new attempts a chance to reconsider while they are still solving. The test asks whether having several earlier attempts to consult helps more than having just one.',`<a class="action" href="#program">Original-data study →</a>`)+
+ `<div class="callout"><b>${c3summary()} · no held-out C3 score yet</b><p>This experiment uses additional generated mazes and verified training routes. The separate public Maze-Hard study starts from random weights on the original 1,000 training layouts.</p></div>
+ <div class="nByline"><h2>One maze through the system</h2>${href('experiments/cooperative/LOCK.md','Protocol frozen before training')}</div>
+ <div class="nSeeds"><article class="card nCard"><div class="kicker">01 · Preserve</div><h3>Keep four complete attempts</h3><p>Four independent starts of a frozen Energy-Based Reasoner (EBR) each take 42 steps. Save their answers and the probabilities assigned to each symbol at every position after steps 18, 30 and 42. A history is this sequence for one attempt.</p></article>
+ <article class="card nCard"><div class="kicker">02 · Revise or explore</div><h3>Give four new starts two reads</h3><p>After steps 6 and 24, a small transformer can temporarily change how the solver sees up to 72 of 900 cells. It learns where and how strongly to intervene. The solver keeps its reasoning state and finishes with 12 ordinary steps.</p></article>
+ <article class="card nCard"><div class="kicker">03 · Choose</div><h3>Return one of eight answers</h3><p>A frozen reader scores each grid against the maze. It ignores solver energy so changes in energy calibration cannot drive the result. Preserving the originals protects the set of available answers. The reader can still make a worse choice.</p></article></div>
+ <details class="primer"><summary>What does a read change, and what is learned?</summary>
+ <p>At step 6 the controller sees its own symbol probabilities from steps 2, 4 and 6. At step 24 it sees steps 20, 22 and 24. It also sees the change in its hidden state, the input and a random vector identifying this start. Each of four attention heads can weight entire histories or take a zero message. A head uses the same weight for that history across the board, then retrieves local features at matching positions.</p>
+ <p>The controller adds a vector to chosen cell embeddings for steps 7–18 and again for 25–30. Steps 19–24 and 31–42 use the original input. Nothing forces disagreement, a copy, a restart or a particular puzzle move. Preservation, revision and exploration describe possible effects of the update. They are not three labeled actions.</p>
+ <p>The script executes two waves with a serial depth of 84 solver steps. Total work is 8 × 42 = 336 descents per maze, plus two batched controller calls and the reader. Independent retries could run at depth 42. The held-out timer includes both waves and selection.</p>
+ ${href('experiments/cooperative/controller.py','Controller')} · ${href('experiments/cooperative/rollout.py','Solver integration')}</details>
+ <div class="nGrid wide"><article class="card nCard"><div class="kicker">Motivation · earlier study</div><h2>One history looked promising</h2>
+ <p>On 16,384 different generated mazes, the earlier frozen solver accepted one temporary intervention. Strict success averaged <b>98.425%</b> with private guidance, <b>98.654%</b> with one history and <b>98.453%</b> with two. The preplanned two-history comparison failed. The one-history lead was identified after scoring.</p>
+ <p>C3 adds a second read and adapts the recipient solver alongside the controller. It also changes the reader and training signal. Compare C3 variants on the same new examples before drawing conclusions.</p>${href('experiments/recovery_generator/OUTCOMES.md','Earlier comparison')} · <a class="text" href="#program/revision">Separate C2 editor →</a></article>
+ <article class="card nCard"><div class="kicker">Current experiment · matched controls</div><h2>Only the available histories change</h2>
+ <p><b>Own history.</b> Each new attempt consults itself. This measures what the same trained controller and adaptable solver can do without communication.</p>
+ <p><b>One history.</b> Each new attempt is assigned a different original attempt. It reads that same one both times. This is the primary baseline.</p>
+ <p><b>Four histories.</b> Every new attempt can choose among all four original attempts at both reads. We train each variant separately, matching initialization, layouts, random draws, parameters and schedule.</p></article></div>
+ <div class="nByline"><h2>Training on Isambard</h2><button class="quiet" id="c3CSV">Training records ↓</button></div>
+ <p class="nIntro">Each job fits seed 17, then 53 on one GPU. Switch seeds to inspect the two independent continuations. ${C3.checked?'Snapshot at '+esc(C3.checked)+' UTC.':''}</p>
+ <label class="sub">Solver seed &nbsp;<select id="c3Seed">${options([['17','17'],['53','53']],'17')}</select></label>
+ <div class="nSeeds" id="c3Fits"></div>
+ <p class="nNote">The plots show mean negative log probability of a complete target grid over the latest logged training interval. Lower means closer to the training target. Targets can differ across variants and the sampled batches deliberately contain many failures. Do not rank methods by this plot. Estimates use the recent rate, which can include development checks. They exclude the held-out comparison and queue time.</p>
+ <div id="c3Dev"></div>
+ <details class="primer"><summary>Which model, data, supervision and optimizer?</summary>
+ <p>Start from the public Maze EBR continued for 12,000 updates on 32,768 generated layouts. The scoring network is the matching 9,600-update reader trained without energy. The four original attempts, the reader and the recipient input and output layers stay fixed. Only the recipient energy layers and 279,729-parameter controller learn.</p>
+ <p>For each of 6,000 updates draw four layouts from a pool of 40,960 with replacement. Two have no successful original, one has a mix of successes and failures, and one is uniform. The hard subsets contain 1,519 and 1,358 layouts for seeds 17 and 53. Frequent reuse is why a fresh evaluation matters.</p>
+ <p>During training, a verifier certifies complete paths. A worker learns from the closest correct grid among the reference and valid attempts. If all originals failed, the loss puts more weight on getting at least one recipient right. Removing each new answer in turn reveals which ones rescued the choice or spoiled it. Those workers get stronger supervision. The model never receives these labels at inference.</p>
+ <p>AdamW peaks at 0.00035 for the controller and 0.000003 for the energy layers after 300 warmup steps. Cosine decay ends at one tenth of peak. We evaluate the final moving average with decay 0.995. Checkpoints on 256 natural development mazes and 256 deliberately difficult or mixed cases are diagnostic only.</p>
+ ${href('experiments/cooperative/credit.py','Training loss')} · ${href('experiments/cooperative/c3train.py','Trainer')}</details>
+ <section class="card nCard wide"><div class="kicker">Held-out decision · pending</div><h2>Did sharing find a solution or just change the choice?</h2>
+ <p>Test the two fits on the same ${num(C3.fresh.rows)} new generated mazes. All admit multiple shortest routes. <b>Strict success</b> requires a shortest route with every other token preserved. <b>Exact</b> requires the particular stored grid. <b>Availability</b> means any of the eight attempts achieved strict success.</p>
+ <p>Compare four histories with one first, then with private guidance. For a positive claim, both fits must improve in strict success and the 95% interval must lie above zero. Resample whole mazes 50,000 times keeping the two fits paired. A gain in generation also requires better availability. Report lost answers as well as rescues.</p>
+ <p>Run ordinary retries too. Disable guidance, partially shuffle the links between positions or average histories in the trained four-history system as diagnostics. These changes test sensitivity. A separately trained average-history model would be needed to isolate the value of keeping each attempt intact.</p>
+ ${href('experiments/cooperative/evidence/fresh.json','Layout audit')} · ${href('experiments/cooperative/evaluate.py','Evaluation code')}</section>`;
+ const show=()=>{$('#c3Fits').innerHTML=C3.jobs.map(j=>c3item(j,Number($('#c3Seed').value))).join('')||'<p>Waiting for a free job slot.</p>';$('#c3Dev').innerHTML=c3dev(Number($('#c3Seed').value))};
+ $('#c3Seed').onchange=show;show();
+ $('#c3CSV').disabled=!C3.jobs.some(j=>j.fits.some(f=>f.points.length));
+ $('#c3CSV').onclick=()=>csv('c3-training',C3.jobs.flatMap(j=>j.fits.flatMap(f=>f.points.map(({counts,dev,...p})=>({checked:C3.checked,job:j.id,arm:j.arm,seed:f.seed,...p,...counts})))));
+}
+
 const benchMaze=k=>named(D.official.groups.find(g=>g.id==='maze'),k);
 const repMaze=k=>named(ROB.maze.natural,k);
 const paperScore=id=>esc(D.published.find(p=>p.id===id).score);
@@ -103,7 +176,7 @@ function home(){
  const pick=k=>named(t,k), arm=k=>named(b,k);
  const missed=Math.round(ROB.maze.natural.available_pct.strict*f.total/100)-f.counts.strict;
  content.innerHTML=intro('Maze-Hard   /   Research overview','Learning which attempts to trust','A solver tries several routes through the same maze. A reader scores the proposed grids. A separate model can decide which puzzles deserve more steps. Can we also learn to repair an answer when every attempt fails?',`<a class="action" href="#scoreboard">Benchmark scores →</a>`)+
- nLink()+`<section class="nOverview">
+ nLink()+c3link()+`<section class="nOverview">
  <div class="nByline"><h2>What the reader can do</h2><a href="#robustness/natural" class="text">All methods & paired tests →</a></div>
  <p class="nIntro">On <b>3,072 new generated mazes</b>, two independently continued Energy-Based Reasoners (EBR) each made eight attempts per maze. That gives 6,144 decisions. The first two comparisons share those starts. These experiments used <b>extra training data</b>.</p>
  <div class="nGrid">
@@ -135,8 +208,8 @@ function home(){
  <article class="card nCard"><div class="kicker">04 &nbsp; Revise · 16,384 new generated mazes</div><h3>Can a peer help repair a mistake?</h3>
  <p>A private editor revises one attempt from its own history. A paired editor also sees another attempt. Each trained for 16,000 updates on extra data. Four of eight attempts provide predictions at steps 18, 30 and 42. Each editor adds four new grids. A frozen reader chooses among the original and revised grids. Both editors use the same continued EBR attempts.</p>
  ${nTable([['No editor',arm('width8')],['Private',arm('private_16000')],['Paired',arm('paired_16000')]])}
- <p>Each editor won 26 strict decisions against the other. The tie leaves the value of sharing unresolved. We have no separate deployment timings for these longer fits. The new prototype tests whether keeping evidence from each attempt together helps.</p>
- <a href="#program/revision" class="text">Explore the new design →</a> · <a href="#study/budget" class="text">Earlier test →</a></article></div>
+ <p>Each editor won 26 strict decisions against the other. The tie leaves the value of sharing unresolved. We have no separate deployment timings for these longer fits. C3 now tests how to use earlier attempts while the solver is still working.</p>
+ <a href="#cooperative" class="text">Explore C3 →</a> · <a href="#study/budget" class="text">Earlier test →</a></article></div>
  <section class="wide"><h2>Keep the comparisons separate</h2><div class="nGrid">
  <div class="card nCard"><h3>Original Maze-Hard benchmark</h3><p>On the 1,000 public test mazes, the released EBR weights with five attempts reached ${pct(benchMaze('release_five').exact)} exact in our earlier evaluation. With additional training data, voting scored ${pct(benchMaze('continued_mode').exact)} and the reader ${pct(benchMaze('continued_full').exact)} on identical grids. Only that last pair isolates selection at inference.</p>
  <a class="text" href="#scoreboard/continued_full/exact/continued_mode">Our full test →</a> · <a class="text" href="#papers/ebr-maze-exact-5x16">Published recipe →</a></div>
@@ -168,8 +241,33 @@ function nJob(j){
  <p>${point?'Peak allocated '+val(point[3]/2**30,2)+' GiB. ':''}${speed?val(speed,2)+' recent updates/s.':''}${j.end?' Exit '+esc(j.exit)+'.':''}</p>
  ${j.final?'Final SHA-256 <code>'+esc(j.final)+'</code>':''}</details></article>`
 }
+function nMeasured(){
+ if(!N.evaluate)return '';
+ const rows=N.evaluate.rows;
+ const title=r=>r.starts===1?'First sample':'Lowest energy of five';
+ return `<div class="nByline"><h3>Our independent runs</h3>${href('experiments/normalized/evidence/evaluate.json','Verified measurements')}</div>
+ <p>The numbers below use final weights from the three jobs above, with no reader or additional training data. Each fit sees the same 1,000 public test mazes. Values are the mean and sample standard deviation over the three training seeds. The test set has been examined before.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Our EBR</th><th>Depth / total</th><th>Exact</th><th>Any shortest</th><th>Strict</th><th>ms / maze</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr><th>${title(r)}</th><td>${r.depth} / ${num(r.total_steps)}</td>${['exact','shortest','strict','ms'].map(k=>`<td>${val(r.mean[k],2)}${k==='ms'?'':'%'} ± ${val(r.sample_sd[k],2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p>Warmed, synchronized execution on a GH200 at batch 1,000. Time covers device input to chosen device answer. Batch time is divided by 1,000. Earlier timings at batch 16 use a different execution setup.</p>
+ <details><summary>Each seed, number solved and peak memory</summary>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Method</th><th>Seed</th><th>Exact</th><th>Shortest</th><th>Strict</th><th>ms / maze</th><th>Peak GB</th></tr></thead><tbody>
+ ${rows.flatMap(r=>r.by_seed.map(x=>`<tr><th>${title(r)}</th><td>${num(x.seed)}</td><td>${x.counts.exact}</td><td>${x.counts.shortest}</td><td>${x.counts.strict}</td><td>${val(x.ms,2)}</td><td>${val(x.peak_bytes/1e9,2)}</td></tr>`)).join('')}</tbody></table></div></details>`
+}
+function nAudit(){
+ const r=N.reader;if(!r)return '';
+ const choice={final_ema:'Use the final weights',uniform_ten_ema:'Use a uniform mix of the ten checkpoints',out_of_fold:'Generate predictions on folds left out of training'};
+ return `<h3>${esc(choice[r.recommendation])}</h3>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Seed</th><th>Final mixed</th><th>Mixed at any checkpoint</th><th>Effective layouts</th><th>Mixed at step 168, final</th></tr></thead><tbody>
+ ${r.reports.map(p=>`<tr><th>${num(p.seed)}</th><td>${num(p.final.distinct_layouts)}</td><td>${num(p.mixture.distinct_layouts)}</td><td>${val(p.mixture.effective_layouts,1)}</td><td>${num(p.checkpoints.at(-1).last.mixed)}</td></tr>`).join('')}</tbody></table></div>
+ <p>A mixed maze has at least one exact and one different proposal among eight starts at steps 42, 84 and 168. A different answer can still be a shortest route. Effective layouts discount repetition when the same mazes supply most of the mixed cases. The mixture needs 250 distinct and 200 effective layouts in every fit.</p>
+ <details><summary>Training contrasts at each checkpoint</summary>
+ <p>Each entry counts distinct training mazes with at least one exact and one different proposal at that checkpoint. Each column has 1,000 possible layouts.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Solver updates</th>${r.reports.map(p=>`<th>Seed ${num(p.seed)}</th>`).join('')}</tr></thead><tbody>
+ ${r.reports[0].steps.map((t,i)=>`<tr><th>${num(t)}</th>${r.reports.map(p=>`<td>${num(p.checkpoints[i].all.mixed)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${href('experiments/normalized/evidence/reader.json','Full audit')}</details>`
+}
 function program(id){
- content.innerHTML=breadcrumb('main','Main results','Original-data study')+intro('Research protocol · '+N.checked+' UTC','Can the reader help on the original 1,000 mazes?','The benchmark has 1,000 training mazes and a separate public test of 1,000. We are starting again from random weights to measure what selection adds without generating extra training layouts.',`<a href="#papers/ebr-maze-exact-5x16" class="action">Published setup →</a>`)+
+ content.innerHTML=breadcrumb('main','Main results','Original-data study')+intro('Research protocol · '+N.checked+' UTC','Can the reader help on the original 1,000 mazes?','The benchmark has 1,000 training mazes and a separate public test of 1,000. We train three solvers from random weights to measure what selection adds without generating extra training layouts.',`<a href="#papers/ebr-maze-exact-5x16" class="action">Published setup →</a>`)+
  `<div class="nByline"><h2>A1 · Train three independent solvers</h2><button class="quiet" id="nCSV">Training records ↓</button></div>
  <p class="nIntro">Each run trains a 1.77 million parameter Energy-Based Reasoner (EBR) for 50,000 optimizer updates at batch 64. One update processes one reasoning segment per batch row. A puzzle can span up to six segments. The solver receives only the original training file.</p>
  <div class="nSeeds">${N.jobs.map(nJob).join('')}</div>
@@ -180,15 +278,21 @@ function program(id){
  <p>Fused attention, vectorized sampling and adaptive gradient clipping come from the fast release. The older public checkpoint used different implementation settings. We chose the seeds and disabled periodic test evaluation. We retain intermediate checkpoints every 5,000 updates to audit training examples. Only final moving-average weights qualify for scoring.</p>
  ${href('experiments/normalized/LOCK.md','Protocol frozen before launch')} · ${href('experiments/normalized/solver.py','Training driver')} · ${href('experiments/normalized/evidence/jobs.json','Progress records')}</details>
  <section class="card nCard"><div class="kicker">A2 · Benchmark replication · ${afterLabel('evaluate')}</div><h2>How does EBR perform by itself?</h2>
- <p>Run the same final weights on all 1,000 test mazes, using 16 segments of 21 steps each. Keep the first sample, then ask whether choosing the lowest energy among five helps. All rows here refer to the <b>paper’s averages over three training seeds</b>. Both scores use the same five draws. We time a one-attempt deployment separately because changing the batch shape changes its random draws. Our results will include each fit, the mean, sample standard deviation, peak memory and measured time.</p>
+ <p>Run the same final weights on all 1,000 test mazes, using 16 segments of 21 steps each. Keep the first sample, then ask whether choosing the lowest energy among five helps. The first table gives the <b>paper’s averages over three training seeds</b>. Both scores use the same five draws. We time a one-attempt deployment separately because changing the batch shape changes its random draws. We record each fit, the mean, sample standard deviation, peak memory and measured time.</p>
  <div class="nScroll"><table class="nTable"><thead><tr><th>Paper policy</th><th>Depth</th><th>Total steps</th><th>Exact</th><th>Any shortest</th></tr></thead><tbody>
  ${[1,5].map(k=>`<tr><th><a class="text" href="#papers/ebr-maze-exact-${k}x16">${k===1?'First sample':'Lowest energy of five'} →</a></th><td>336</td><td>${num(k*336)}</td><td>${paperScore('ebr-maze-exact-'+k+'x16')}</td><td>${paperScore('ebr-maze-path-'+k+'x16')}</td></tr>`).join('')}</tbody></table></div>
+ <details class="primer"><summary>Why did two benchmark jobs stop?</summary>
+ <p>Jobs 9774297 and 9781505 ran out of GPU memory before scoring. The second tried a less fragmented memory allocator. Job 9781756 keeps that allocator and releases intermediate solver states earlier. EBR records seven recent moves by default. At inference only the last two are used to measure convergence.</p>
+ <p>This change keeps all 5,000 trajectories in one batch, samples the same noise shapes and runs all 336 descents. The original and shorter retention windows produced identical grids, energies, gradient norms, convergence estimates and random-generator states on a synthetic CPU example. The full GPU run with seven moves never produced predictions for comparison.</p>
+ ${href('experiments/normalized/retain.py','Evaluation change')} · ${href('experiments/normalized/test_benchmark.py','Parity test')}</details>
+ ${nMeasured()}
  <p><b>Why three scores?</b> All ${num(N.ties.train.rows+N.ties.test.rows)} original mazes admit multiple shortest routes. Always taking the first distance-reducing move in the order down, left, right, up reproduces every reference. Exact match rewards that convention. Any shortest accepts a route of optimal length. Strict also requires unchanged cells off the route. We will separate switches between two valid paths from fixes of invalid paths. The checker only grades outputs.</p>
  ${href('experiments/normalized/evidence/ties.json','Dataset audit')} · <a class="text" href="#scoreboard/release_five">Earlier public-checkpoint evaluation →</a></section>
  <section class="card nCard wide"><div class="kicker">A3 · Training data audit · ${afterLabel('reader')}</div>
  <h2>Will the reader have mistakes to learn from?</h2>
  <p>After training, we generate 24 proposals for each of the 1,000 <b>training</b> mazes at each of ten saved checkpoints. We count how many mazes have both a reference match and a wrong answer. We also check how often the contrast exists at the same reasoning depth.</p>
  <p>Prefer final weights if every seed supplies at least 250 distinct mixed mazes. Otherwise test an equal mixture of the ten checkpoints. If that still offers too little diversity, use predictions from solvers trained on folds excluding each scored maze. These thresholds guide data collection. They do not measure statistical significance.</p>
+ ${nAudit()}
  <p class="sub">Both follow-up jobs require successful completion of all three solvers and matching final weight records. Each processes the three seeds in turn. No selector is trained during this audit.</p>
  ${href('experiments/normalized/contrast.py','Training audit')} · ${href('experiments/normalized/benchmark.py','Benchmark evaluator')}</section>
  <div class="nGrid wide"><article class="card nCard"><div class="kicker">A3 · Selector prototypes · untrained</div>
@@ -202,7 +306,7 @@ function program(id){
  ${href('experiments/normalized/CRITIQUE.md','Independent review')}</article></div>
  <section class="card nCard wide"><div class="kicker">B · Generality · planned</div><h2>Change the solver and keep the maze</h2>
  <p>Give each reader the input grid, a proposed answer and the fraction of reasoning completed. Remove solver-specific energy. Apply the same frozen EBR reader to FPRM and TRM on Maze-Hard. Then separately fit a reader per solver. Compare against confidence and voting within each candidate set. Report ordinary input orientation separately from the eight rotations and reflections. Equal step counts across solvers can have different runtimes.</p>${linkStudy('transfer','What the first FPRM result showed')}</section>
- <section class="card nCard wide" id="n-revision"><div class="kicker">C · Revision · untrained prototype</div><h2>Can two failed attempts yield a new solution?</h2>
+ ${c3link()}<section class="card nCard wide" id="n-revision"><div class="kicker">C2 · Answer editor · untrained prototype</div><h2>Can two failed attempts yield a new solution?</h2>
  <p>Suppose two attempts agree at one cell and disagree elsewhere. A local vote loses track of which distant predictions came together. The new editor keeps four learned summaries per attempt and symbol. Each location can ask which summaries matter, then update its own symbol probabilities twice. It can propose a symbol missing from all final guesses. No maze moves or Sudoku deductions are coded into this operation.</p>
  <p>Keep all original grids. Append one revision per attempt and let a separate frozen reader choose. Compare a private editor, one that sees local evidence averaged across attempts and one that keeps each attempt intact. Shuffle which cells came from the same attempt as a further test. Match training and compare with spending the same time on ordinary additional reasoning.</p>
  <p><b>What would count?</b> Record newly available correct grids when none of the originals worked. Separately count how often the reader returns those solutions and how many old successes it loses. A benefit over private and averaged evidence is essential before crediting access to coherent alternatives. Only synthetic implementation checks have run.</p>
@@ -268,7 +372,7 @@ const filter={date:'',task:'',status:'',q:''};
 const indexText=s=>[s.model,s.backbone,...Object.values(s.guide),s.title,s.question,s.finding,s.change,s.training,s.id,...s.terms,...s.terms.map(k=>T[k]?.name),...s.rows.map(r=>r.name),...s.jobs].join(' ').toLowerCase();
 function log(){
  content.innerHTML=intro('Experiment journal','Results by date','Browse experiments by their evaluation date in UTC. Select a study for the protocol, plots and individual outcomes.',statusLink())+
- nLink()+rbLink()+officialLinks()+`<h2 class="wide">Internal comparisons</h2><div class="filter"><input type="search" id="query" placeholder="Find an experiment or job…" aria-label="Search experiments" value="${esc(filter.q)}">
+ nLink()+c3link()+rbLink()+officialLinks()+`<h2 class="wide">Internal comparisons</h2><div class="filter"><input type="search" id="query" placeholder="Find an experiment or job…" aria-label="Search experiments" value="${esc(filter.q)}">
  ${[['date','All dates',dates],['task','Both tasks',['Maze','Sudoku']],['status','All outcomes',[...new Set(D.studies.map(s=>s.status))]]].map(([key,title,values])=>`<select aria-label="Filter by ${key}" data-filter="${key}">${options([['',title],...values.map(v=>[v,key==='date'?shortDate(v):v])],filter[key])}</select>`).join('')}
  <button data-reset="log" class="text reset">Clear filters</button></div><div class="sub" id="matches" aria-live="polite"></div><div id="results"></div>`;
  const refilter=()=>{
@@ -286,7 +390,7 @@ function log(){
 }
 function plan(id){
  content.innerHTML=intro('Research queue','Future tests','The original-data study comes first, then transfer and revision. Later entries retain earlier proposals and supporting controls.',statusLink())+
- nLink()+D.plans.map((p,i)=>`<article class="card pad plan" id="plan-${p.id}"><div class="index">${String(i+1).padStart(2,'0')}</div>
+ nLink()+c3link()+D.plans.map((p,i)=>`<article class="card pad plan" id="plan-${p.id}"><div class="index">${String(i+1).padStart(2,'0')}</div>
  <div><div class="spread"><h2>${esc(p.title)}</h2>${tag(['matchmaze','matchsudoku'].includes(p.id)?'Started':p.id==='forkcontrol'?(ROB.fresh?'Evaluated':'Running'):p.priority)}</div>${['matchmaze','matchsudoku'].includes(p.id)?`<p><a class="text" href="#scoreboard/${p.id==='matchmaze'?'release_five':'serial16'}">First benchmark runs and settings →</a> · The design below also includes follow-up controls.</p>`:p.id==='forkcontrol'?`<p><a class="text" href="#robustness/fresh">Inspect the matched forks →</a> · The new runs cover the random site, archive and unchanged single-view control. A forced top-digit comparison remains open.</p>`:''}<p>${esc(p.why)}</p><div class="bodycols">
  <div><h4>Test design</h4><p>${esc(p.design)}</p></div><div><h4>Strongest control</h4><p>${esc(p.rival)}</p></div></div>
  <div class="callout"><b>Decision rule</b><p>${esc(p.decision)}</p></div><div class="spread flex">${chips(p.terms)}${linkStudy(p.study,'Motivating result')}</div></div></article>`).join('');
@@ -321,6 +425,7 @@ function search(){
  ...Object.entries(rbTabs).map(([k,name])=>[name+' · Robustness','Frozen comparisons · '+ROB.checked,rbSetup[k]+' '+ROB.jobs.filter(j=>j.group===(k==='natural'||k==='induced_unique'?'maze':k)).map(j=>j.id).join(' '),'href="#robustness/'+k+'"']),
  ...D.published.map(r=>[r.model+' · '+r.dataset+' · '+r.score,'Published · '+r.setting,paperIndex(r),'href="#papers/'+r.id+'"']),
  ['Original-data Maze study','Protocol & jobs','EBR 50000 training seeds '+N.jobs.map(j=>j.id).join(' '),'href="#program"'],
+ ['C3 · Generated Maze','Architecture study','controller revision linked temporary guidance '+C3.jobs.map(j=>j.id).join(' '),'href="#cooperative"'],
  ['Revision from coherent attempts','Prototype','linked private marginal swap revision','href="#program/revision"'],
  ['Earlier comparisons','Study archive','effect size controls confidence intervals','href="#archive"'],
  ...D.plans.map(p=>[p.title,'Future test',p.why+' '+p.rival,'href="#plan/'+p.id+'"']),
@@ -461,7 +566,7 @@ function runs(jobs){
 function jobs(){
  const t=D.totals;
  content.innerHTML=breadcrumb('main','Main results','Isambard')+intro('Compute ledger','Isambard runs','Internal campaign that began on 20 December. Snapshot taken '+timeLabel+'. Each job uses one GPU. Times come from Slurm. For active jobs the end time may be a reservation limit.',`<button class="quiet" id="jobsCsv">Export CSV ↓</button>`)+
- `${nLink()}${rbLink()}<div class="callout" style="margin-bottom:18px"><b>Official evaluations · separate accounting</b><p>${D.official.jobs.length} benchmark jobs at the ${D.official.checked} UTC check. These are separate from the earlier campaign totals. <a class="text" href="#scoreboard">Benchmark scores and jobs →</a></p></div>
+ `${nLink()}${c3link()}${rbLink()}<div class="callout" style="margin-bottom:18px"><b>Official evaluations · separate accounting</b><p>${D.official.jobs.length} benchmark jobs at the ${D.official.checked} UTC check. These are separate from the earlier campaign totals. <a class="text" href="#scoreboard">Benchmark scores and jobs →</a></p></div>
  <div class="card pad">${kv({'Recorded jobs':t.job_count,'Completed':t.completed,'Active at snapshot':t.active.length,'Failed':t.failed.length,'Peak simultaneous':t.peak_running,'Elapsed GPU hours':val(t.elapsed_gpu_seconds/3600,2)})}</div>
  <div class="filter wide" style="margin-top:24px"><input id="jobquery" type="search" aria-label="Search jobs" placeholder="Job ID, experiment or state…"><select id="jobstate" aria-label="Run state">${options([['','All states'],...[...new Set(D.jobs.map(j=>j.state))].map(k=>[k,k])],'')}</select></div>
  <div id="runs" class="card"></div>
@@ -948,8 +1053,8 @@ function robustness(id){
 function render(){
  modal.close();chartResize?.disconnect();
  const [route,id,section,ref]=location.hash.slice(1).split('/');
- const routes={main:home,archive,program,log,study,reference,plan,jobs,papers,scoreboard,robustness};
- const page=Object.hasOwn(routes,route)?route:'main',tab=['archive','program'].includes(page)?'main':page==='study'?'log':page==='robustness'?'scoreboard':page;
+ const routes={main:home,archive,program,cooperative,log,study,reference,plan,jobs,papers,scoreboard,robustness};
+ const page=Object.hasOwn(routes,route)?route:'main',tab=['archive','program','cooperative'].includes(page)?'main':page==='study'?'log':page==='robustness'?'scoreboard':page;
  $$('nav a').forEach(n=>{const active=n.hash==='#'+tab;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
  window.scrollTo(0,0);routes[page](id);
  if(page==='study'&&S[id]&&section){

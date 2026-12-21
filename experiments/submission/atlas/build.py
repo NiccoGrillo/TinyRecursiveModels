@@ -15,6 +15,7 @@ from .training import training
 from .official import results, validate_groups
 from .robust import read_robust, validate_robust
 from .normalized import read_normalized, validate_normalized
+from .cooperative import read_c3, validate_c3
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
@@ -67,6 +68,7 @@ def validate(data,root=ROOT):
     assert len({p["id"] for p in data["plans"]})==len(data["plans"])
     paths=validate_groups(data["official"]) | validate_robust(data["robust"])
     paths.update(validate_normalized(data["normalized"], root))
+    paths.update(validate_c3(data["cooperative"],root))
     for t in data["terms"]:
         paths.add(t["source"])
     for s in data["studies"]:
@@ -165,6 +167,7 @@ def collect(root=ROOT):
     data["official"]=results(root)
     data["robust"]=read_robust(root)
     data["normalized"]=read_normalized(root)
+    data["cooperative"]=read_c3(root)
     paths=validate(data,root)
     data["hashes"]={p:hashlib.sha256((root/p.split("#")[0]).read_bytes()).hexdigest() for p in paths}
     return data

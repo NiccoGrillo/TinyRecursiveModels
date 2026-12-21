@@ -2,11 +2,27 @@
 from datetime import datetime
 import hashlib
 import json
-from pathlib import Path
 import math
 import re
+import statistics
 
 BASE = "experiments/normalized/"
+SEEDS = [17, 53, 107]
+STEPS = list(range(5000, 50001, 5000))
+TRAIN_SHA = "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0"
+EVALUATION = dict(batch=1000, starts=5, segments=16, cycles=21, grad_chunk=2500,
+                  noise=.4, step_size=250., init_std=1., reads=[8,16], train=TRAIN_SHA,
+                  test="5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+                  step=50000, ema=.999, revision="5036bda850a3db12f0db381935d1a4cbbfda9c30",
+                  training_preset="train/maze_hard_fast", test_split_reused=True)
+
+
+def _optional(path):
+    if not path.exists():
+        return None
+    result = json.loads(path.read_text())
+    assert isinstance(result, dict), path
+    return result
 
 
 def read_normalized(root):
@@ -14,8 +30,166 @@ def read_normalized(root):
     restore = path/"evidence/restore.json"
     return dict(**json.loads((path/"evidence/jobs.json").read_text()),
                 restore=json.loads(restore.read_text()) if restore.is_file() else [],
+                evaluate=_optional(path/"evidence/evaluate.json"),
+                reader=_optional(path/"evidence/reader.json"),
                 ties=json.loads((path/"evidence/ties.json").read_text()),
                 transitions=json.loads((path/"evidence/transitions.json").read_text()))
+
+
+def _digest(value):
+    return isinstance(value, str) and bool(re.fullmatch("[a-f0-9]{64}", value))
+
+
+def _sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _evaluate(data, job, sources):
+    """Recompute every A2 headline from the three ordered count and timing rows."""
+    settings = dict(EVALUATION,retained_moves=2) if job.get("version") == "f3" else EVALUATION
+    assert data["task"] == "Maze-Hard" and data["settings"] == settings
+    assert data["ids"] == ["sample_0", "minimum_energy_5"] and data["seeds"] == SEEDS
+    assert [fit["seed"] for fit in data["fits"]] == SEEDS
+    assert len({fit["sealed_sha"] for fit in data["fits"]}) == 3
+    for fit, source in zip(data["fits"], sources):
+        assert fit["job"] == f"{job['id']}-{source['seed']}"
+        assert fit["solver_sha"] == source["solver"] and _digest(fit["sealed_sha"])
+        assert "GH200" in fit["environment"]["gpu"]
+    metrics = ("exact", "strict", "shortest", "valid")
+    assert [row["id"] for row in data["rows"]] == data["ids"]
+    for row, starts in zip(data["rows"], (1, 5)):
+        assert [f["seed"] for f in row["by_seed"]] == SEEDS
+        for item in [row, *row["by_seed"]]:
+            assert item["id"] == row["id"] and item["n"] == 1000 and item["starts"] == starts
+            assert item["depth"] == 336 and item["total_steps"] == starts*336
+        for fit, identity in zip(row["by_seed"], data["fits"]):
+            counts = [fit["counts"][key] for key in metrics]
+            assert all(type(v) is int and 0 <= v <= 1000 for v in counts) and counts == sorted(counts)
+            assert all(fit[k] == 100.*fit["counts"][k]/1000 for k in metrics)
+            assert 0 < fit["seconds"] < math.inf and fit["ms"] == 1000*fit["seconds"]/1000
+            assert fit["batch"] == 1000 and fit["measurements"] == int(starts > 1)
+            assert 0 <= fit["extra_bytes"] <= fit["peak_bytes"] <= fit["peak_reserved_bytes"]
+            assert 0 < fit["peak_bytes"] <= identity["environment"]["total_memory"]
+        for key in (*metrics, "ms", "seconds", "peak_bytes"):
+            values = [fit[key] for fit in row["by_seed"]]
+            assert math.isclose(row["mean"][key], statistics.mean(values), rel_tol=1e-12)
+            assert math.isclose(row["sample_sd"][key], statistics.stdev(values), rel_tol=1e-12)
+    assert sum(f["seconds"] for row in data["rows"] for f in row["by_seed"]) <= job["seconds"] + 1
+
+
+def _panel(panel, width):
+    assert all(type(x) is int and x >= 0 for x in panel.values())
+    assert panel["layouts"] == 1000 and panel["candidates"] == width and panel["total"] == 1000*width
+    assert panel["available"] + panel["unavailable"] == 1000
+    assert panel["all_correct"] + panel["mixed"] == panel["available"]
+    # A mixed layout contributes at least one match and at least one non-match.
+    assert (panel["all_correct"]*width + panel["mixed"] <= panel["correct"]
+            <= panel["available"]*width - panel["mixed"])
+
+
+def _checkpoint(c):
+    assert (c["layouts"], c["starts"], c["times"]) == (1000, 8, 3)
+    times, union = c["by_time"], c["all"]
+    assert len(times) == 3 and c["last"] == times[-1]
+    for t in times:
+        _panel(t, 8)
+    _panel(union, 24)
+    assert union["correct"] == sum(t["correct"] for t in times)
+    assert max(t["available"] for t in times) <= union["available"] <= sum(t["available"] for t in times)
+    assert union["all_correct"] <= min(t["all_correct"] for t in times)
+    assert c["correct_only_before_last"] == union["available"] - c["last"]["available"]
+    same = c["mixed_at_any_one_time"]
+    assert max(t["mixed"] for t in times) <= same <= sum(t["mixed"] for t in times)
+    assert 0 <= c["mixed_only_across_times"] == union["mixed"] - same
+
+
+def _support(summary, mixed):
+    hist = summary["layouts_by_mixed_count"]
+    assert len(hist) == len(mixed)+1 and sum(hist) == 1000
+    assert all(type(v) is int and v >= 0 for v in hist)
+    total = sum(k*v for k,v in enumerate(hist))
+    assert summary["mixed_panels"] == total == sum(mixed)
+    assert max(mixed) <= summary["distinct_layouts"] == 1000-hist[0]
+    squared = sum(k*k*v for k,v in enumerate(hist))
+    assert summary["effective_layouts"] == (total**2/squared if total else 0.)
+
+
+def _reader(data, job, sources, manifest):
+    """A3 records contrast on training layouts only, before any selector fitting."""
+    reports = data["reports"]
+    assert [r["seed"] for r in reports] == SEEDS
+    for report, source in zip(reports, sources):
+        assert report["status"] == [source["status"]] and _digest(report["sealed"])
+        assert report["training_only"] is True and report["train"] == TRAIN_SHA
+        assert report["code"] == manifest["contrast.py"] and "GH200" in report["environment"]["gpu"]
+        assert report["helpers"] == {k:manifest[k] for k in ("adaptive.py","backbone.py","budget.py","reader.py")}
+        assert report["steps"] == STEPS and report["clocks"] == [42,84,168]
+        assert (report["batch"],report["starts"],report["rows"],report["padded_rows"]) == (16,8,1000,8)
+        assert report["total_steps_per_panel"] == 8*168 and report["executed_steps"] == 10*1008*8*168
+        assert report["order"] == "layout,start,time,position"
+        assert report["draws"] == "46000000 + 100000*fit_seed + 100*batch"
+        banks, digests = report["banks"], report["checkpoint_digests"]
+        assert set(banks) == set(digests) == set(map(str, STEPS))
+        assert len(set(digests.values())) == 10 and all(map(_digest, digests.values()))
+        for bank in banks.values():
+            assert _digest(bank["sha"]) and bank["peak_bytes"] > 0
+            assert 0 < bank["generation_seconds"] <= bank["load_through_save_seconds"]
+        assert sum(b["load_through_save_seconds"] for b in banks.values()) <= report["elapsed_seconds"]
+        assert len(report["checkpoints"]) == 10
+        for checkpoint in report["checkpoints"]:
+            _checkpoint(checkpoint)
+        mixed = [c["all"]["mixed"] for c in report["checkpoints"]]
+        _support(report["final"], mixed[-1:])
+        _support(report["mixture"], mixed)
+        assert report["mixed_at_every_checkpoint"] == report["mixture"]["layouts_by_mixed_count"][-1]
+    assert sum(r["elapsed_seconds"] for r in reports) <= job["seconds"] + 1
+    action = "out_of_fold"
+    if all(r["final"]["distinct_layouts"] >= 250 for r in reports):
+        action = "final_ema"
+    elif all(r["mixture"]["distinct_layouts"] >= 250 and
+             r["mixture"]["effective_layouts"] >= 200 for r in reports):
+        action = "uniform_ten_ema"
+    assert data["recommendation"] == action
+
+
+def _downstream(d, mode, seen, root):
+    data = d[mode]
+    if data is None:
+        return set()
+    # Keep the byte-for-byte aggregate and its original Slurm receipt together.
+    # The A3 report carries the A1 status digest, not a solver export hash.
+    # sources.json links it back to the same three A1 jobs and final exports.
+    evidence = root / BASE / "evidence"
+    aggregate, source, receipt = mode+".json", mode+"_sources.json", mode+"_receipts.sha256"
+    entries = [line.split() for line in (evidence/receipt).read_text().splitlines()]
+    assert [name for sha,name in entries] == ["code.txt", "sources.json", "aggregate.json"]
+    assert entries[1][0] == _sha(evidence/source) and entries[2][0] == _sha(evidence/aggregate)
+    assert data == json.loads((evidence/aggregate).read_text())
+    sources = json.loads((evidence/source).read_text())
+    assert [s["seed"] for s in sources] == SEEDS
+    jobs = [j for j in d["downstream"] if j["mode"] == mode and j["state"] == "COMPLETED"
+            and j["parents"] == [s["job"] for s in sources]]
+    assert len(jobs) == 1
+    job = jobs[0]
+    manifest = evidence / f"{job['version']}_{mode}.sha256"
+    assert entries[0][0] == _sha(manifest)
+    assert len({s["solver"] for s in sources}) == len({s["status"] for s in sources}) == 3
+    for s in sources:
+        parent = seen[s["job"]]
+        assert parent["state"] == "COMPLETED" and parent["saved"] == STEPS
+        assert s["solver"] == parent["final"] and _digest(s["solver"]) and _digest(s["status"])
+    if mode == "evaluate":
+        _evaluate(data, job, sources)
+    else:
+        code = {name:sha for sha,name in (line.split() for line in manifest.read_text().splitlines())}
+        _reader(data, job, sources, code)
+        if d["evaluate"] is not None:
+            assert sources == json.loads((evidence/"evaluate_sources.json").read_text())
+        restores = {r["job"]: r for r in d["restore"]}
+        for s, report in zip(sources, data["reports"]):
+            if s["job"] in restores:
+                assert report["checkpoint_digests"]["5000"] == restores[s["job"]]["sha256"]
+    return {BASE+"evidence/"+name for name in (aggregate, source, receipt)}
 
 
 def validate_transitions(t):
@@ -44,7 +218,7 @@ def validate_transitions(t):
 def validate_normalized(d, root):
     datetime.strptime(d["checked"], "%Y-%m-%d %H:%M:%S")
     assert d["columns"] == ["step", "fit_seconds", "loss", "peak_bytes"]
-    assert {j["seed"] for j in d["jobs"]} == {17, 53, 107}
+    assert {j["seed"] for j in d["jobs"]} == set(SEEDS)
     assert d["ties"]["distinct_wall_masks_up_to_rotation_and_reflection"] == 2000
     for part in ("train", "test"):
         assert d["ties"][part] == dict(rows=1000, unique_shortest=0, multiple_shortest=1000,
@@ -69,20 +243,23 @@ def validate_normalized(d, root):
             assert j["steps"] == 50000 and 50000 in j["saved"] and re.fullmatch("[a-f0-9]{64}", j["final"])
         seen[j["id"]] = j
         files.add("evidence/"+j["version"]+".sha256")
+    ids = set(seen)
     for follow in d.get("downstream", []):
-        assert follow["id"].isdigit() and follow["id"] not in seen and follow["minutes"] == 300
+        assert follow["id"].isdigit() and follow["id"] not in ids and follow["minutes"] == 300
+        ids.add(follow["id"])
+        assert follow["seconds"] >= 0
         assert re.fullmatch("f[0-9]+",follow["version"]) and follow["mode"] in ("reader","evaluate")
-        assert [seen[parent]["seed"] for parent in follow["parents"]] == [17,53,107]
+        assert [seen[parent]["seed"] for parent in follow["parents"]] == SEEDS
         files.add(f"evidence/{follow['version']}_{follow['mode']}.sha256")
     if d["restore"]:
         files.add("evidence/restore.json")
-        assert sorted(row["seed"] for row in d["restore"]) == [17,53,107]
+        assert sorted(row["seed"] for row in d["restore"]) == SEEDS
         for row in d["restore"]:
             job = seen[row["job"]]
             assert row["seed"]==job["seed"] and row["step"]==5000 and row["step"] in job["saved"]
             assert row["ema_tensors"]==15 and row["updates_performed"]==0 and row["bytes"]>0
             assert re.fullmatch("[a-f0-9]{64}",row["sha256"])
-    files.update({"SELECTION.md","selection.py","README.md","check_resume.py","paired.py"})
+    files.update({"retain.py","SELECTION.md","selection.py","README.md","check_resume.py","paired.py"})
     # Both pre-run documents and submitted code must stay reproducible.
     extras = dict(zip(("backbone.py","adaptive.py","budget.py","reader.py"),
                       ("alternative_descent","live_budget","answer_archive","answer_archive")))
@@ -95,8 +272,12 @@ def validate_normalized(d, root):
             if name == "inputs.txt":
                 assert sha == "f92cc2c241b7b9c03d1fce40b40761ece5de22ed86409bdb8252cc2d3c1d0b3b"
                 continue
+            if path.endswith("/f3_evaluate.sha256"):
+                name = {"benchmark.py":"retain.py","unblocked.py":"benchmark.py"}.get(name,name)
             assert name in files or name in extras
             file = "experiments/"+extras[name]+"/"+name if name in extras else BASE+name
             assert hashlib.sha256((root/file).read_bytes()).hexdigest() == sha
             paths.add(file)
+    for mode in ("evaluate", "reader"):
+        paths.update(_downstream(d, mode, seen, root))
     return paths

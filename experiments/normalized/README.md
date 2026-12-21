@@ -37,6 +37,14 @@ A positive count means a gain for the second method. The last two columns add to
 
 We queued the benchmark as job 9774297 and training-prediction audit as job 9774300. Both require all three training jobs to succeed. The audit trains no reader. A completed training job and a verified benchmark result are separate events.
 
+All three training jobs completed 50,000 updates with ten saved checkpoints each. Checksums of the three final exports and their receipts passed. The [C3 training line](../cooperative/README.md) runs separately with generated layouts and extra supervision.
+
+### Benchmark memory record
+
+Jobs 9774297 and 9781505 ran out of device memory during the first seed, before any scoring. The device exposed 95 GiB to CUDA. The second attempt used `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`. The 12.88 GiB buffer still exceeded 12.31 GiB free. A synthetic investigation also found that splitting energy gradients across smaller batches could change final answers. We excluded that approach from the benchmark.
+
+Job 9781756 retains the expandable allocator. It uses [retain.py](retain.py) as benchmark.py and the unchanged [benchmark.py](benchmark.py) as unblocked.py in the [f3 package](evidence/f3_evaluate.sha256). In evaluation, `grad_cycles` controls how many state transitions are kept for the convergence calculation. Keep only the final two transitions consumed by the existing convergence window. Training used the original seven. Preserve every solver step, noise draw shape, full rollout batch, gradient measurement batch and evaluation choice. The [synthetic regression](test_benchmark.py) compares both widths and both retention settings through all 16 segments. It reproduced every scalar, grid and RNG state. This does not establish GPU equivalence. The two failed runs cannot supply corresponding GPU outputs. Scheduler dependencies had aged out by the third submission. The submission explicitly checked completed parent states and file receipts. The downstream verifier still checks all three seeds and identities before the first model call.
+
 ## Operations and provenance
 
 1. Reproduce the [pinned upstream tree](https://github.com/wwillchen/ebr/tree/5036bda850a3db12f0db381935d1a4cbbfda9c30) and [original data](https://huggingface.co/datasets/sapientinc/maze-30x30-hard-1k/tree/549754de3d67eebe57b6b22c7d226b9412d55b07). Keep only train.csv, the upstream source and Python dependencies under the solver input directory. Use the NVIDIA PyTorch 25.05 ARM container with Hydra 1.3.2 and OmegaConf 2.3.0. The source and data conversion digests are checked by [solver.py](solver.py). The EBR tree precedes other packages on the Python path. The default launcher trains only on Isambard.

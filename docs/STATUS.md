@@ -1,5 +1,13 @@
 # Status
 
+## 21 December 2026 · C3 training and original-data evaluation on Isambard
+
+All three [solver fits](../experiments/normalized/evidence/jobs.json) finished 50,000 updates with matching file receipts. Their durations were 2 h 24 min 50 s, 2 h 24 min 42 s and 2 h 23 min 9 s. The training-panel audit 9774300 is collecting predictions. Two benchmark jobs exhausted GPU memory before scoring. The [memory record](../experiments/normalized/README.md) explains the revised retention window for 9781756. The complete 1,000 × 5 first-seed rollout reached timing. Neither follow-up has a final score here.
+
+The [C3 ledger](../experiments/cooperative/evidence/jobs.json) tracks 9781371 (four histories), 9781423 (one) and 9781438 (private). Each passed GPU replay, source access, nonzero gradient and checkpoint integrity checks for seed 17. Seed 53 runs second in each nine-hour allocation. On 128 deliberately difficult development layouts at step 250 the three models rescued 60, 61 and 56 respectively, compared with 60, 63 and 58 with guidance disabled on their own trained weights. On 256 ordinary development layouts all three tied their own disabled version at 250, 251 and 250. This early check shows no incremental benefit from activating guidance. It cannot resolve the main question. The [blinded evaluation package](../experiments/cooperative/evidence/e1.sha256) is staged separately. Only questions and the manifest are staged there. All five job slots are occupied, so no held-out C3 runs have been submitted.
+
+The 78 core tests and 846 tests in the research regression suite passed. A final run of 92 targeted tests includes an additional receipt check for the changed retention window. Offline desktop and mobile checks covered all 14 archived studies, the normalized protocol, the new C3 training view, both seed settings and its diagnostic table.
+
 ## 21 December 2026 · Lock C3 before training
 
 The [C3 protocol](../experiments/cooperative/LOCK.md) tests two opportunities to guide a live EBR attempt. Train three matched variants with private, single or four-source observations across two solver fits. Keep the four donor answers available and score all eight with one fixed energy-free reader per fit. This study uses generated Maze training data and additional feedback. Keep standardized Maze-Hard results separate.

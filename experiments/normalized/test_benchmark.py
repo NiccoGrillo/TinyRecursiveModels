@@ -71,6 +71,17 @@ with torch.inference_mode():
         assert cells[f'seg{seg}']==maze.protocol.maze_cells(ref,n=5,segment=seg)
         hashes = (bank['grids'][i].astype(np.int64)*weights.numpy()).sum(-1)
         assert np.array_equal(ref['ans'][seg-1],hashes.flatten())
+from retain import retain
+rng = torch.get_rng_state()
+assert retain(model)["grad_cycles"]==2
+compact = generate(5,True)
+assert torch.equal(rng,torch.get_rng_state())
+for key in bank:
+    assert np.array_equal(bank[key],compact[key]),key
+for key,v in generate(1).items():
+    assert np.array_equal(v,one[key])
+for key,v in generate(5).items():
+    assert np.array_equal(v,five[key])
 five["energy"][0,0] += 10
 try:
     b.verify_deployments(bank,one,five)
