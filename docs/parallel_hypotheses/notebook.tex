@@ -49,7 +49,7 @@ At update 100 the solver gave the wrong digit 90\% probability. By update 270 it
 
 \textbf{Was that cell holding everything back?} We restored the solver at update 100 and weakened its preference for the wrong digit. The original run solved at 271. The edited run still had 28 other blanks wrong at 400. An equally large edit that left the digit's displayed probability unchanged also prevented the solve. The trajectory was sensitive to disruption. We decided to preserve it and try alternatives in copies.
 
-\note{Where we stand.}{On Sudoku, targeted guesses beat random guesses at equal cost. On new mazes, choosing five of sixteen to continue preserved accuracy within 0.10 points at 48.4\% of the work. A separate editor repaired 335 of 833 failed searches. Giving it another attempt's history brought no net gain. See pages 13--14.}
+\note{Where we stand.}{On Sudoku, targeted guesses beat random guesses at equal cost. On new mazes, choosing five of sixteen to continue preserved accuracy within 0.10 points at 48.4\% of the work. A separate editor repaired 335 of 833 failures. At initialization, one and two histories tied. Later, a hint from one attempt looked promising. See pages 13--14.}
 \pagefoot{\recordfile{anchor_revision/FPRM-NOTES.md}{Observed trace and intervention}\quad\textbullet\quad\recordfile{family_transfer/OUTCOMES.md}{Reader transfer}}
 \newpage
 \startpage{THE SOLVER}{What does it mean to try a guess?}
@@ -415,12 +415,12 @@ All eight EBR attempts failed after 42 steps in 806 searches. Could we fix them?
 \end{tikzpicture}
 \end{center}
 \sub{What does one editor see?}
-Take attempt A's probabilities at steps 18, 30 and 42. A square now says \emph{empty}. It used to favor \emph{route}. The editor sees the input, A's final guess and how its probabilities changed. In each round it can keep the guess, choose its strongest alternative from that history, or propose another symbol. Local convolutions and attention across the maze let nearby and distant edits affect each other.
+A square now says \emph{empty}. Earlier it favored \emph{route}. Read attempt A's probabilities at steps 18, 30 and 42. At each square the editor can keep the guess, take the best alternative from that history, or propose another symbol. Convolutions and attention couple nearby and distant edits.
 
-\textbf{Training.} The target is the closest verified grid in a training pool, including the reference. If A is already right, copy it. A 137,768-parameter network learns to revise all squares, feeding probabilities into the next round. Only the last round produces a grid. The frozen reader on page 13, without energy, chooses a whole answer.
+\textbf{Training.} Copy a correct A. Otherwise target the closest verified grid in a pool including the reference. The 137,768-parameter editor feeds probabilities into the next round. The frozen energy-free reader ranks the four final drafts and eight originals.
 
 \sub{Would a second history help?}
-We trained an equal-sized editor that also sees attempt B. If B disagrees, its symbol becomes the proposed alternative. Both editors trained for 8,000 updates.
+An equal-sized editor uses attempt B’s symbol as the alternative when A and B disagree. Both trained for 8,000 updates.
 \begin{center}\small
 \begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
 What joined the original eight? & Rescued & Solved & ms per maze\\\midrule
@@ -430,8 +430,8 @@ Four drafts using A and B & 239 & 98.270\% & 43.81\\
 Four drafts using only A & \ok{289} & \ok{98.422\%} & 43.74\\\bottomrule
 \end{tabular*}
 \end{center}
-We tested 16,384 mazes with two solver fits and timed batches of sixteen on one GH200. Adding B gained 15 and lost 65 against private revision.
+Adding B gained 15 and lost 65 on 16,384 mazes with two fits. With twice the training, both editors reached \ok{98.471\%} on fresh data. Each rescued 335 of 833 failures. Private revision fixed only one of 191 when all eight agreed.
 
-\note{Twice the training.}{On 16,384 new mazes, both editors improved, tying at \ok{98.471\%}. Each rescued 335 of 833 failed searches. Private revision recovered 312 of 472 when all four editable guesses differed, but only one of 191 when all eight agreed. Agreement may mark harder mazes.}
-\pagefoot{\recordfile{answer_revision/OUTCOMES.md}{Evidence}\quad\textbullet\quad\recordfile{answer_revision/LOCK.md}{Editor}\quad\textbullet\quad\recordfile{revision_budget/OUTCOMES.md}{Longer fits}\quad\textbullet\quad\recordfile{recovery_generator/LOCK.md}{Temporary hints}}
+\note{What if we intervene earlier?}{In a separate test, four attempts finished first. Four new workers used hints at steps 7--18. Two earlier histories scored 98.453\%, close to private hints at 98.425\%. One history reached \ok{98.654\%}. Its advantage over private hints was an exploratory finding. We need a fresh test.}
+\pagefoot{\recordfile{answer_revision/OUTCOMES.md}{Evidence}\quad\textbullet\quad\recordfile{answer_revision/LOCK.md}{Editor}\quad\textbullet\quad\recordfile{revision_budget/OUTCOMES.md}{Longer fits}\quad\textbullet\quad\recordfile{recovery_generator/OUTCOMES.md}{Hints}}
 \end{document}

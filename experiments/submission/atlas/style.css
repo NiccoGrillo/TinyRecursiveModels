@@ -38,3 +38,4 @@ main{min-height:75vh;outline:none;padding-bottom:24px}h1,h2,h3,p,h4{margin:0}h1,
 .key .chosen,.key button:hover{background:#edf5ee}.key .chosen{font-weight:550}
 @media(max-width:850px){.trade{grid-template-columns:1fr;gap:15px}.key{display:flex;flex-wrap:wrap}.plane{height:210px;margin-left:53px}.gridline span,.axislabel{font-size:10px}}
 @media(max-width:750px){.criteria{display:grid;grid-template-columns:1fr;gap:12px}}
+.stepRow.recover{grid-template-columns:minmax(135px,1fr) 2fr auto 14px}.recover b{white-space:nowrap}@media(max-width:620px){.stepRow.recover{grid-template-columns:1fr auto 14px}.recover .bar{display:none}}

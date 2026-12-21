@@ -1,5 +1,6 @@
 """Completed generation studies for the atlas, from audited reports and job ledgers."""
 import csv
+from hashlib import sha256
 from datetime import datetime
 from math import isclose, isfinite
 from pathlib import Path
@@ -91,7 +92,7 @@ def _rows(b, methods, hints):
         _check(0 <= exact <= strict <= shortest <= 100 and strict <= available <= 100, key)
         count = _count(strict, total)
         missed = _count(available, total) - count
-        extra = {"Official shortest path": f"{shortest:.3f}%", "Overlooked solutions": missed,
+        extra = {"Original path metric": f"{shortest:.3f}%", "Overlooked solutions": missed,
                  "Solver steps": 336, "Serial steps as run": 42 if key in WIDE else 84}
         r = dict(id=key, name=name, detail=detail, strict=strict, available=available, exact=exact,
                  count=count, total=total, extra=extra)
@@ -109,6 +110,16 @@ def _rows(b, methods, hints):
                 actions = b["actions"][key]
                 extra["No hint, first hint, second hint"] = actions["counts"]
                 extra["Mean cells changed per worker"] = f"{actions['average_support']:.2f}"
+        elif "breakdown" in b:
+            stats = b["breakdown"][key]
+            _check(len(stats["selected_by_seed"]) == len(seeds)
+                   and sum(stats["selected_by_seed"]) == count
+                   and stats["failed_by_seed"] == b["mechanism"]["groups"],key)
+            r["seeds"] = [100 * value / n for value in stats["selected_by_seed"]]
+            extra.update({"Fit order": ", ".join(map(str, seeds)),
+                          "First four failed": sum(stats["failed_by_seed"]),
+                          "Recovered after those failures": sum(stats["recovered_by_seed"]),
+                          "Available after those failures": sum(stats["available_on_failures"])})
         if key not in REPLAYS:
             if hints:
                 timing = [b["timing"][str(s)]["methods"][key] for s in seeds]
@@ -195,6 +206,23 @@ def _study(root, hints):
     date, docs = _sources(root, folder, hints)
     rows = _rows(b, _names(hints), hints)
     pairs = _comparisons(b, rows, hints)
+    followup = root / "experiments" / folder / "evidence/one_source.json"
+    if hints and followup.exists():
+        extra = read(root, folder, "one_source")
+        _check(extra["source"] == sha256((followup.parent / "report.json").read_bytes()).hexdigest()
+               and extra["layouts"] == b["layouts"] and extra["seeds"] == b["seeds"], "follow-up provenance")
+        docs.update({"One-source analysis": "one_source.py", "Exploratory comparisons": "evidence/one_source.json"})
+        for key, entry in extra["differences"].items():
+            left, right = key.split("-")
+            estimate = _contrast(entry["strict"], left, right,
+                "Exploratory · Chosen after evaluating the primary comparison. Requires independent confirmation.", rows)
+            _check(abs(rows[left]["available"]-rows[right]["available"]-entry["availability"]["change_pp"])<1e-8,
+                   "follow-up coverage")
+            estimate.update(exploratory=True, conditional=entry["first_wave_failed"])
+            pairs.append(estimate)
+        for key, counts in extra["action_counts_by_fit"].items():
+            for seed, actions in zip(b["seeds"], counts):
+                rows[key]["extra"][f"None, hint 1, hint 2 · fit {seed}"] = actions
     main = pairs[0]
     target = rows[main["b"]]
     result = "passed" if b["primary_pass"] else "did not pass"
@@ -228,7 +256,7 @@ def _study(root, hints):
         passed = "passed" if gates["single"] else "did not pass"
         analysis += (f"The separate two-versus-one test {passed} "
                      f"({single['change_pp']:+.3f} points). The simultaneous private model changed "
-                     f"strict success by {pairs[-1]['delta']:+.3f} points versus eight ordinary parallel starts.")
+                     f"strict success by {next(p['delta'] for p in pairs if p['a']=='parallel_private'):+.3f} points versus eight ordinary parallel starts.")
         caveat = ("The two parallel policies share a separate set of draws. Their first-four failures "
                   "may differ from those of the sequential runs. ")
         terms = "hints paired private single"
@@ -249,6 +277,11 @@ def _study(root, hints):
                      "ms per maze. Only the two-wave policies have accuracy measurements.")
         caveat = ""
         terms = "initial paired single none"
+    fallback = "the worker’s own early readings" if hints else "zeros"
+    training += (" During training, the paired model sees both histories 70% of the time, the first "
+                 "or second alone 10% each, and neither 10%. The single-source model sees one history "
+                 f"90% of the time. With no source the slots contain {fallback}. A one-history replay "
+                 "therefore uses a condition the paired model experienced during training.")
     protocol = (f"{b['layouts']:,} fresh mazes, each run with solver fits 17 and 53. Match noise within "
                 "the two-wave comparisons. Each policy spends 336 solver steps. Time complete deployments "
                 "in batches of 16. Resample whole layouts with both fits together 20,000 times. Require a "

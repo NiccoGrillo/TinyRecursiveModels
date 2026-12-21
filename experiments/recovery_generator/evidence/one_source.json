@@ -1,0 +1,297 @@
+{
+  "note": "Exploratory comparisons chosen after scoring. Intervals condition on existing fits. Two waves use matched draws. The simultaneous private model has its own ordinary comparator.",
+  "source": "4d4a3bdbef08a59688bd099232e6f025ebc3e9ef18308ce2800cc8a90c5f7f2f",
+  "seeds": [
+    17,
+    53
+  ],
+  "layouts": 16384,
+  "differences": {
+    "single-private": {
+      "strict": {
+        "change_pp": 0.2288818359375,
+        "low_pp": 0.13114929199218756,
+        "high_pp": 0.32958984375,
+        "by_seed_pp": [
+          0.067138671875,
+          0.390625
+        ],
+        "gains": 177,
+        "losses": 102,
+        "gains_by_seed": [
+          72,
+          105
+        ],
+        "losses_by_seed": [
+          61,
+          41
+        ]
+      },
+      "availability": {
+        "change_pp": 0.2349853515625,
+        "low_pp": 0.1373291015625,
+        "high_pp": 0.335693359375,
+        "by_seed_pp": [
+          0.067138671875,
+          0.40283203125
+        ],
+        "gains": 177,
+        "losses": 100,
+        "gains_by_seed": [
+          72,
+          105
+        ],
+        "losses_by_seed": [
+          61,
+          39
+        ]
+      },
+      "first_wave_failed": {
+        "change_pp": 6.632213608957795,
+        "low_pp": 3.8320674073308743,
+        "high_pp": 9.496343979658752,
+        "by_seed_pp": [
+          1.824212271973466,
+          11.827956989247312
+        ],
+        "gains": 177,
+        "losses": 100,
+        "gains_by_seed": [
+          72,
+          105
+        ],
+        "losses_by_seed": [
+          61,
+          39
+        ]
+      }
+    },
+    "single-fixed_0": {
+      "strict": {
+        "change_pp": 1.2542724609375,
+        "low_pp": 1.0986328125,
+        "high_pp": 1.409912109375,
+        "by_seed_pp": [
+          1.214599609375,
+          1.2939453125
+        ],
+        "gains": 477,
+        "losses": 66,
+        "gains_by_seed": [
+          236,
+          241
+        ],
+        "losses_by_seed": [
+          37,
+          29
+        ]
+      },
+      "availability": {
+        "change_pp": 1.2603759765625,
+        "low_pp": 1.1077880859375,
+        "high_pp": 1.416015625,
+        "by_seed_pp": [
+          1.214599609375,
+          1.30615234375
+        ],
+        "gains": 477,
+        "losses": 64,
+        "gains_by_seed": [
+          236,
+          241
+        ],
+        "losses_by_seed": [
+          37,
+          27
+        ]
+      },
+      "first_wave_failed": {
+        "change_pp": 35.65891472868217,
+        "low_pp": 32.08694387220355,
+        "high_pp": 39.21069613041762,
+        "by_seed_pp": [
+          33.001658374792704,
+          38.53046594982079
+        ],
+        "gains": 477,
+        "losses": 63,
+        "gains_by_seed": [
+          236,
+          241
+        ],
+        "losses_by_seed": [
+          37,
+          26
+        ]
+      }
+    },
+    "single-fixed_2": {
+      "strict": {
+        "change_pp": 1.239013671875,
+        "low_pp": 1.0894775390625,
+        "high_pp": 1.3946533203125,
+        "by_seed_pp": [
+          1.177978515625,
+          1.300048828125
+        ],
+        "gains": 468,
+        "losses": 62,
+        "gains_by_seed": [
+          229,
+          239
+        ],
+        "losses_by_seed": [
+          36,
+          26
+        ]
+      },
+      "availability": {
+        "change_pp": 1.2451171875,
+        "low_pp": 1.092529296875,
+        "high_pp": 1.4007568359375,
+        "by_seed_pp": [
+          1.177978515625,
+          1.312255859375
+        ],
+        "gains": 468,
+        "losses": 60,
+        "gains_by_seed": [
+          229,
+          239
+        ],
+        "losses_by_seed": [
+          36,
+          24
+        ]
+      },
+      "first_wave_failed": {
+        "change_pp": 35.228251507321275,
+        "low_pp": 31.70731707317073,
+        "high_pp": 38.760377688642414,
+        "by_seed_pp": [
+          32.00663349917081,
+          38.70967741935484
+        ],
+        "gains": 468,
+        "losses": 59,
+        "gains_by_seed": [
+          229,
+          239
+        ],
+        "losses_by_seed": [
+          36,
+          23
+        ]
+      }
+    },
+    "private-fixed_0": {
+      "strict": {
+        "change_pp": 1.025390625,
+        "low_pp": 0.8819580078125,
+        "high_pp": 1.171875,
+        "by_seed_pp": [
+          1.1474609375,
+          0.9033203125
+        ],
+        "gains": 410,
+        "losses": 74,
+        "gains_by_seed": [
+          224,
+          186
+        ],
+        "losses_by_seed": [
+          36,
+          38
+        ]
+      },
+      "availability": {
+        "change_pp": 1.025390625,
+        "low_pp": 0.8819580078125,
+        "high_pp": 1.171875,
+        "by_seed_pp": [
+          1.1474609375,
+          0.9033203125
+        ],
+        "gains": 410,
+        "losses": 74,
+        "gains_by_seed": [
+          224,
+          186
+        ],
+        "losses_by_seed": [
+          36,
+          38
+        ]
+      },
+      "first_wave_failed": {
+        "change_pp": 29.026701119724375,
+        "low_pp": 25.454545454545453,
+        "high_pp": 32.55411255411256,
+        "by_seed_pp": [
+          31.177446102819236,
+          26.70250896057348
+        ],
+        "gains": 410,
+        "losses": 73,
+        "gains_by_seed": [
+          224,
+          186
+        ],
+        "losses_by_seed": [
+          36,
+          37
+        ]
+      }
+    }
+  },
+  "action_counts_by_fit": {
+    "paired": [
+      [
+        0,
+        46581,
+        18955
+      ],
+      [
+        0,
+        65536,
+        0
+      ]
+    ],
+    "private": [
+      [
+        0,
+        0,
+        65536
+      ],
+      [
+        0,
+        65536,
+        0
+      ]
+    ],
+    "single": [
+      [
+        0,
+        0,
+        65536
+      ],
+      [
+        0,
+        0,
+        65536
+      ]
+    ],
+    "parallel_private": [
+      [
+        0,
+        0,
+        65536
+      ],
+      [
+        0,
+        65536,
+        0
+      ]
+    ]
+  }
+}

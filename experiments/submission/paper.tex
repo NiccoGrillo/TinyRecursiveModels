@@ -634,6 +634,65 @@ A separate \current{allocation_frontier/SLOTS.md}{one-slot replay} also fails
 to separate gain from risk ($0.021$ points, 95\% interval $[-0.023,0.067]$).
 
 \clearpage
+\kicker{Maze study 8 \enspace / \enspace Information for a new attempt}
+\section{Can an earlier attempt help a later one?}
+Keep four ordinary answers at step 42. For each of four new workers, a
+random cycle assigns two of those attempts as potential sources. Each source
+supplies probability maps from steps 18, 30 and 42. One trained generator
+gets both histories and another repeats one source in both slots. Keep the
+same starts, disturbances, frozen solver and individual reader within a fit.
+Each generator produces four more answers. The reader chooses among all eight.
+Two separate tests use 16,384 new mazes each. We average differences over
+two fits per layout and resample whole layouts 20,000 times.
+
+\runin{A change at initialization}
+A \current{paired_generation/OUTCOMES.md}{two-layer transformer} chooses one
+of four changes to the initial hidden state. After 8,000 training updates
+the one- and two-source policies tie at 97.583\%. Two sources gain 65
+decisions and lose 65, a difference of 0.000 points $[-0.067,0.070]$.
+Each solver fit ties. A trained generator with zeroed records reaches
+97.626\%. Ordinary retries reach 97.595\%.
+
+\runin{A temporary hint}
+A \current{recovery_generator/LOCK.md}{second design}, trained for
+6,000 updates, observes the new attempt's first six steps. It can leave the input unchanged or choose one of two fields
+that alter at most 72 cell embeddings. Restore the original input after step
+18. During training we score all $3^4$ combinations of actions to teach the
+four workers which choices help the reader return a correct answer. At
+inference each worker chooses once. The control fills both history slots
+with the worker's own early readings.
+
+{\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Source for new workers & Strict & Available & Exact & Rescued & ms/maze\\\midrule
+Four ordinary retries & 97.400 & 97.412 & 93.506 & 312 & 44.48\\
+Private hints & 98.425 & 98.438 & 93.448 & 649 & 44.71\\
+One earlier attempt & 98.654 & 98.672 & 93.542 & 726 & 44.72\\
+Two earlier attempts & 98.453 & 98.465 & 93.225 & 658 & 44.80\\\bottomrule
+\end{tabular}\par}
+\sidenote{\textbf{Table 10.} \current{recovery_generator/OUTCOMES.md}{Hint study}.
+Rates in percent. Rescues count valid answers among the 1,161 solver-layout
+pairs with four initial failures. The same 336 solver updates use 84 serial
+steps in two waves. In a separate concurrent test, private hints improve
+97.397\% to 98.395\% at 43.78 versus 43.51 ms per maze.}
+
+\runin{Primary comparison}
+Two histories gain 137 decisions and lose 128 against private hints,
+$+0.027$ points $[-0.073,0.128]$. The two effects have opposite signs.
+Against a single history the difference is $-0.201$ points $[-0.299,-0.104]$.
+
+\runin{An exploratory lead}
+The \current{recovery_generator/evidence/one_source.json}{post hoc comparison}
+of one history with private hints yields $+0.229$ points $[0.131,0.330]$.
+Both fits improve, by 0.067 and 0.391 points. All 131,072 single-source
+recipients choose the second field. Its location and content can still vary.
+A fresh comparison against private hints and a single always-active
+field would test whether the worker needs the earlier history or a
+choice of actions. Training presented both histories 70\% of the time,
+one alone 20\% and neither 10\%. The single-source model saw one history
+90\% of the time and neither 10\%.
+
+\clearpage
 \kicker{Sudoku study 1 \enspace / \enspace Transfer of the selection approach with a new fit}
 \section{Branching helps even with simple confidence}
 Does the spatial reader still improve selection if the solver already gives
@@ -675,7 +734,7 @@ Correct board available & 26 & 29,526 & 90.106 & ---\\
 \bottomrule
 \end{tabular}
 \end{center}
-\sidenote{\textbf{Table 10.} \current{grid_reader/evidence/report.json}{Whole-board results}
+\sidenote{\textbf{Table 11.} \current{grid_reader/evidence/report.json}{Whole-board results}
 on 32,768 puzzles. Times average 12 synchronized calls on the same batch of 64
 development puzzles on one GH200. Children run sequentially. Branch timing
 includes the seed 17 spatial reader. Other selectors were not timed separately.}
@@ -741,7 +800,7 @@ Hybrid & 26 & 16,338 & 99.719 & 99.927 & 99.512 & 8.572\\
 \end{tabular}
 \endgroup
 \end{center}
-\sidenote{\textbf{Table 11.} \current{branch_controls/evidence/report.json}{Whole-board accuracy (\%)}
+\sidenote{\textbf{Table 12.} \current{branch_controls/evidence/report.json}{Whole-board accuracy (\%)}
 and time per puzzle on one GH200. Average 12 synchronized development batches
 of 64, timing one random trial. Branches run sequentially. Intervals use
 20,000 paired resamples within groups, keeping repeats together.}
@@ -807,11 +866,12 @@ but fails the seed test. Against the individual reader it wins 17 and loses 16.
 In Figure 1 deeper search makes a solution available 1,164 more times.
 But energy at depth overlooks 2,212 more successes than the early reader.
 The balance is 1,048 additional correct decisions for early verification.
-A \current{paired_generation/LOCK.md}{separate generator} conditions four
-restarts on pairs of earlier attempts. Compare against a trained one-source
-model. When all earlier attempts fail, replay each restart at fixed noise with
-two different records, a duplicated record or neither. Measure success before
-selection. This experiment awaits results.
+Study 8 tests whether two attempts can jointly guide a new one. On
+4,644 recipients after four initial failures, 49 succeed only with both
+histories compared with repeating either one or using only their own
+readings. In 459 cases at least one such substitution succeeds where the
+pair fails. The paired generator saw single histories during training.
+These interventions leave the benefit of combining records unresolved.
 
 \sidenote{\textbf{Reproducibility.} Study 1 links to
 \record{history_control/README.md}{snapshot \texttt{54b78e0}}. The

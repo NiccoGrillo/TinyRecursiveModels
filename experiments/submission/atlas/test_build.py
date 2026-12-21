@@ -82,6 +82,46 @@ class NotebookTest(unittest.TestCase):
         self.assertAlmostEqual(s["comparisons"][0]["delta"], .255, places=3)
         self.assertTrue(all(r.get("ms") is None for r in s["rows"]))
 
+    def test_registered_frontier_uses_correct_intervals(self):
+        study = self.by_id["frontier"]
+        p, risk, w16, w18 = study["comparisons"][:4]
+        self.assertEqual(study["primary"], ["gain", "full"])
+        self.assertEqual((p["wins"], p["losses"]), (4, 5))
+        self.assertEqual(p["level"], 95)
+        self.assertGreater(p["low"], -.1)
+        self.assertEqual(risk["low"], 0)
+        self.assertGreater(risk["nominal_low"], 0)
+        for t in (risk, w16, w18):
+            self.assertAlmostEqual(t["level"], 100-5/3)
+        for t in (w16, w18):
+            self.assertGreater(t["low"], 0)
+
+    def test_one_source_exploration_stays_separate(self):
+        s = self.by_id["hints"]
+        self.assertEqual(s["primary"], ["paired", "private"])
+        primary = s["comparisons"][0]
+        self.assertLess(primary["low"], 0)
+        self.assertGreater(primary["high"], 0)
+        self.assertEqual(s["status"], "Unsupported")
+        c = next(c for c in s["comparisons"] if c["a"] == "single" and c["b"] == "private")
+        self.assertTrue(c["exploratory"])
+        self.assertEqual((c["wins"], c["losses"]), (177, 102))
+        self.assertAlmostEqual(c["delta"], .229, places=3)
+        self.assertEqual(c["conditional"]["gains"]-c["conditional"]["losses"], 77)
+        single = next(r for r in s["rows"] if r["id"] == "single")
+        self.assertAlmostEqual(single["strict"], 98.654, places=3)
+        self.assertEqual(single["extra"]["Recovered after those failures"], 726)
+
+    def test_starting_state_tie_is_paired(self):
+        study = self.by_id["initial"]
+        self.assertEqual(study["primary"], ["paired", "single"])
+        self.assertEqual(study["status"], "Unsupported")
+        c = study["comparisons"][0]
+        self.assertEqual((c["wins"], c["losses"]), (65, 65))
+        self.assertEqual(c["seeds"], [0., 0.])
+        self.assertEqual(study["rows"][0]["extra"]["Recovered after those failures"], 327)
+        self.assertFalse(any(r["id"] == "simultaneous" for r in study["rows"]))
+
     def test_only_completed_pairs_get_results(self):
         for s in self.data["studies"]:
             self.assertEqual(bool(s["rows"]), bool(s["comparisons"]))

@@ -176,10 +176,19 @@ def report(jobs):
         rates[name] = {k:float(100*v[:,:,i].mean()) for k,v in results.items()}
         if i:
             paired[name] = {k:contrast(v[:,:,0], v[:,:,i]) for k,v in results.items()}
+    # Additional descriptive counts for each row in the results notebook.
+    failed = ~stack("strict")[:,:,0,:4].any(2)
+    breakdown = {}
+    for i, name in enumerate(METHODS):
+        selected, available = (results[k][:,:,i] for k in ("selected","available"))
+        breakdown[name] = dict(selected_by_seed=selected.sum(1).tolist(),
+                               failed_by_seed=failed.sum(1).tolist(),
+                               recovered_by_seed=(selected & failed).sum(1).tolist(),
+                               available_on_failures=(available & failed).sum(1).tolist())
     primary = paired["single"]["selected"]
     passed = primary["low"] is not None and primary["low"] > 0 and min(primary["by_seed"]) > 0
     return dict(layouts=HALF*2, seeds=SEEDS, bootstrap=SAMPLES, rates_pct=rates,
-                paired_minus=paired, primary_pass=passed,
+                paired_minus=paired, primary_pass=passed, breakdown=breakdown,
                 mechanism=mechanism(stack("strict")), milliseconds_per_layout=times_by_seed(timing))
 
 

@@ -1,5 +1,11 @@
 # Parallel hypotheses · 21 December 2026
 
+## 21 December 2026 · One earlier attempt merits a fresh test
+
+The [interactive notebook](results.html) includes the held-out results, training traces and intended follow-ups. See [paper page 10](../../experiments/submission/paper.pdf) and [notebook page 14](notebook.pdf). On [new starting states](../../experiments/paired_generation/OUTCOMES.md), both models had 31,976 successes in 32,768 and tied for each fit. On [temporary inputs](../../experiments/recovery_generator/OUTCOMES.md), two histories gained 137 decisions and lost 128 against private hints, +0.027 points [−0.073, +0.128]. The [post hoc one-source analysis](../../experiments/recovery_generator/evidence/one_source.json) found +0.229 points [0.131, 0.330] against private. Both fits improved, by 0.067 and 0.391 points. Every one-source worker chose the second field. Its spatial content could still vary.
+
+The strongest objection is that the alternative was singled out after observing these fits and the router may add nothing beyond one field. Use the same input and training opportunity for an always-active field, fresh matched fits, a private control and altered source replays. Include the simultaneous private model for speed. The other main proposal is the factorial test of longer editing after mixed checkpoints. Both remain proposals. All 48 decision campaign jobs are complete, using 211,328 GPU seconds (58.70 GPU hours), peak five concurrent, no outstanding reservation. The earlier reader jobs are separate. See the [rebuild guide](../../experiments/submission/atlas/README.md).
+
 ## 21 December 2026 · Extra depth for five of sixteen passes the fresh efficiency test
 
 The [fresh selective-depth evaluation](../../experiments/allocation_frontier/OUTCOMES.md) used 512 complete batches per solver and reader pairing. The interval for the difference from full depth was [−0.0198, +0.0168] points, above the −0.10 margin. Strict accuracy beat 16 and 18 short starts under the adjusted tests, although those were faster. The risk model shared 19,272 of 20,480 continuation choices with the gain model. The [one-slot replay](../../experiments/allocation_frontier/evidence/slots.json) was inconclusive. See the [interactive results](results.html), [paper](../../experiments/submission/paper.pdf) page 9 and [notebook](notebook.pdf) page 13.

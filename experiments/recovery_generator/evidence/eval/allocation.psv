@@ -2,4 +2,4 @@ JobIDRaw|JobName|State|ExitCode|ElapsedRaw|TimelimitRaw|AllocTRES|Start|End
 9736116|ph-measure-17-first|COMPLETED|0:0|2616|280|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T05:53:23|2026-12-21T06:36:59
 9736215|ph-measure-17-last|COMPLETED|0:0|2453|280|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T06:01:25|2026-12-21T06:42:18
 9737405|ph-measure-53-first|COMPLETED|0:0|2584|280|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T07:05:25|2026-12-21T07:48:29
-9737683|ph-measure-53-last|RUNNING|0:0|1730|280|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T07:20:05|Unknown
+9737683|ph-measure-53-last|COMPLETED|0:0|2447|280|billing=72,cpu=72,gres/gpu=1,mem=72G,node=1|2026-12-21T07:20:05|2026-12-21T08:00:52

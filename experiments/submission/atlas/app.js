@@ -42,7 +42,7 @@ function item(s){return `<a class="item" href="#study/${s.id}">${mark(s.task)}<d
 const names={mixed:['Mixing checkpoints','Released + continued vs two continued'],budget:['Longer editor training','16,000 vs 8,000 updates'],baseline:['Full-depth reader','Learned score vs most frequent grid'],reader:['Early verification','42-step reader vs 168-step energy'],transfer:['Transfer to FPRM','Transferred reader vs consensus'],sudoku:['Targeted Sudoku guesses','Uncertain vs random blank'],editor:['Peer information','Paired vs private editor at 8k'],allocation:['Compute allocation','Predicted gain vs risk'],hints:['Temporary hints','Two histories vs own history'],initial:['Initial-state edits','Two histories vs one'],frontier:['Selective depth','Continue 5 of 16 vs full depth']};
 let focus=S.frontier?.rows.length?'frontier':'mixed',homeTab='core';
 function home(){
- const core=['frontier','mixed','budget','editor','baseline','reader','transfer','sudoku'];
+ const core=['frontier','hints','mixed','budget','editor','baseline','reader','transfer','sudoku'];
  const other=sorted.filter(s=>!core.includes(s.id)).map(s=>s.id);
  const keys=(homeTab==='core'?core:other).filter(k=>S[k]&&mainpair(S[k]));
  if(!keys.includes(focus))focus=keys[0];
@@ -185,9 +185,9 @@ function results(s){
  $('#evalCsv').onclick=()=>csv(s.id+'-evaluation',expRows(s,s.rows));draw();
  const pairbox=$('#pairs');
  pairbox.innerHTML=`<div class="scroll"><table aria-label="Matched comparisons"><thead><tr><th>Method / comparator</th><th>Δ pp</th><th>Interval in pp</th><th>Gains</th><th>Losses</th></tr></thead><tbody>
- ${s.comparisons.map((c,i)=>`<tr class="pick" data-contrast="${i}"><td><button class="method" aria-expanded="false"><span>+</span><span>${esc(named(s,c.a).name)}<small class="sub" style="display:block">vs ${esc(named(s,c.b).name)}</small></span></button></td>
+ ${s.comparisons.map((c,i)=>`<tr class="pick" data-contrast="${i}"><td><button class="method" aria-expanded="false"><span>+</span><span>${esc(named(s,c.a).name)}<small class="sub" style="display:block">vs ${esc(named(s,c.b).name)}${c.exploratory?' · Exploratory':''}</small></span></button></td>
  <td class="num ${effect(c)}">${signed(c.delta)}</td><td class="num">${c.low==null?'—':ci(c)}</td><td class="num">${num(c.wins)}</td><td class="num">${num(c.losses)}</td></tr>
- <tr class="more" hidden><td colspan="5"><p>${esc(c.detail)} <a class="text" href="#study/${s.id}/pair/${i}">Link to this comparison ↗</a>${c.seeds?.length?'<br>Changes by fit in pp · '+c.seeds.map(signed).join(' · '):''}</p></td></tr>`).join('')}</tbody></table></div>
+ <tr class="more" hidden><td colspan="5"><p>${esc(c.detail)}${c.conditional?` Among cases where the first four attempts failed, the difference was ${signed(c.conditional.change_pp)} pp, ${ci({low:c.conditional.low_pp,high:c.conditional.high_pp})}.`:''} <a class="text" href="#study/${s.id}/pair/${i}">Link to this comparison ↗</a>${c.seeds?.length?'<br>Changes by fit in pp · '+c.seeds.map(signed).join(' · '):''}</p></td></tr>`).join('')}</tbody></table></div>
  <div class="tabfoot">Gains and losses are paired decisions. Several fits can see the same puzzle. Intervals describe uncertainty for the recorded comparison. A dash means the report provides no interval or count.</div>`;
  const openPair=(i,always)=>{
   const el=$('[data-contrast="'+i+'"]'),expanded=always||el.nextElementSibling.hidden;
@@ -305,6 +305,7 @@ function study(id){
  <section class="card pad"><p class="finding">${esc(s.finding)}</p>
  ${hasData?`<div class="scoreboard">${card(a.name,pct(a[s.metric]),measures[s.metric])}${card(b.name,pct(b[s.metric]),'Control')}${card('Change',signed(c.delta)+' pp',ci(c),effect(c))}${card('Generated '+(s.task==='Maze'?'mazes':'puzzles'),num(s.n),c.wins!=null&&c.losses!=null?num(c.wins)+' gains · '+num(c.losses)+' losses':'Paired evaluation')}</div>`:''}</section>
  ${s.id==='frontier'&&hasData?efficiencyCriteria(s,c):''}
+ ${s.id==='hints'&&hasData?hintSummary(s):''}
  <div class="sectionnav">${nav.map(([key,name])=>`<button data-jump="${key}">${name} ↓</button>`).join('')}</div>
  <section id="design"><div class="card pad"><div class="bodycols">
  <div><h3>What changed</h3><p>${esc(s.change)}</p></div><div><h3>How we tested it</h3><p>${esc(s.protocol)}</p></div></div>
@@ -376,6 +377,23 @@ const trainingNotes={
  ablations:'The energy-free reader ended with zero missed solutions in all four development fits. The patch reader missed four, zero, one and one. These counts measure selection only, conditional on a correct candidate being available.',
  allocation:'Each point is a separate regularization setting. The two charts ask how well the forecasts predict errors and rescues on held-out folds. Only the live evaluation measures success after allocating the extra steps.'
 };
+function hintSummary(s){
+ const p=s.comparisons.find(c=>c.a==='single'&&c.b==='private');
+ if(!p)return '';
+ const counts=['fixed_0','private','single','paired'];
+ const q=s.comparisons.find(c=>c.a==='parallel_private'&&c.b==='simultaneous');
+ return `<details open class="panel"><summary>What helped when the first four attempts failed?</summary>
+ <div class="pad"><p>Four attempts try again. A new worker can solve on its own or receive a temporary hint at steps 7–18. We compare four ways of producing its next answer.</p>
+ <div class="gap">${counts.map(k=>{
+  const r=named(s,k),correct=r.extra['Recovered after those failures'],total=r.extra['First four failed'];
+  return `<a href="#study/hints/row/${k}" class="stepRow recover"><span>${k==='fixed_0'?'Four ordinary retries':esc(r.name)}</span><div class="bar"><b style="width:${100*correct/total}%"></b></div><b>${num(correct)} / ${num(total)}</b><span>›</span></a>`
+ }).join('')}</div>
+ <div class="callout warn"><b>Exploratory · One earlier attempt looks worth testing again</b>
+ <p>The one-history worker reached <b>${pct(named(s,'single').strict)}</b> overall. Against the private worker it gained ${num(p.wins)} decisions and lost ${num(p.losses)}. The change was ${signed(p.delta)} pp, ${ci(p)}. We chose this comparison after reading the primary result. The two fits improved by ${p.seeds.map(signed).join(' and ')} points.</p>
+ <p>Every one-history worker used the second hint. Its locations and values could still vary. We need to check whether the earlier history actually helped. <a class="text" href="#plan/verifyhint">See the replication plan →</a></p></div>
+ <p class="gap">The private variant can run all eight attempts together. With matched parallel starts it improved by <a class="text" href="#study/hints/pair/${s.comparisons.indexOf(q)}">${signed(q.delta)} points</a> at ${val(named(s,'parallel_private').ms,2)} versus ${val(named(s,'simultaneous').ms,2)} ms per maze. These parallel runs use a separate set of draws.</p>
+ </div></details>`
+}
 function efficiencyCriteria(s,c){
  const method=named(s,c.a),full=named(s,c.b);
  const work=method.extra['Solver updates per maze']/full.extra['Solver updates per maze'];

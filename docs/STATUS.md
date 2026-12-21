@@ -1,5 +1,9 @@
 # Status
 
+## 21 December 2026 · One earlier attempt merits a fresh test
+
+All 48 [campaign jobs](../experiments/replication/evidence/budget.json) completed. The [interactive notebook](parallel_hypotheses/results.html) covers 14 studies. The [initial state](../experiments/paired_generation/OUTCOMES.md) comparison tied at 97.583%. The [temporary hint](../experiments/recovery_generator/OUTCOMES.md) comparison gave 98.453% for two sources and 98.425% for private hints. The exploratory one-source variant reached 98.654%. Test it on fresh data and additional fits before crediting access to a previous attempt.
+
 ## 21 December 2026 · Extra depth for five of sixteen passes the fresh efficiency test
 
 On [8,192 new generated mazes](../experiments/allocation_frontier/OUTCOMES.md), selective depth reached 98.370% versus 98.372% at full depth. Throughput rose by 1.707× and 1.759× with 48.44% of the solver work. Accuracy beat both wider controls. The adjusted test against error risk remains inconclusive. The [interactive notebook](parallel_hypotheses/results.html) shows those comparisons together.

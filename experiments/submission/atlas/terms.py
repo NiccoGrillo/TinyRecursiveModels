@@ -418,7 +418,18 @@ def glossary():
 def plans():
     """Proposed tests. These decisions describe what future evidence would justify."""
     return [
-        dict(id="combine", priority="Next", study="mixed",
+        dict(id="verifyhint", priority="Next", study="hints",
+             title="Can one earlier attempt reliably guide a new one?",
+             why="One earlier history beat the private hint by 0.229 points in an exploratory comparison. "
+                 "The effect ranged from 0.067 to 0.391 points across two fits. The single-source model always chose its second hint.",
+             design="Before testing on fresh mazes, fix the single-source versus private contrast and repeat training with several new matched seeds. "
+                    "Keep the solver, noise, training draws, hint schedule and reader paired. Record whether the spatial edit changes with the source.",
+             rival="Include a private model with the same training budget, simultaneous private hints timed in their own deployment, and a trained version with one always-active field. "
+                   "Replay the single-source model with its source replaced by its own readings and with the source spatially shifted.",
+             decision="Use fresh held-out puzzles and require a positive paired lower limit, consistent gains across new fits, and more available solutions. "
+                      "Report speed, exact agreement and regressions. Credit source information only if it also beats the equally trained private rule.",
+             terms=["hints", "single", "privatehints", "hintfit", "simultaneous", "communication"]),
+        dict(id="combine", priority="Planned", study="mixed",
              title="Can editing still help after mixing checkpoints?",
              why="Both approaches recovered many failures with four different guesses. They may be solving the same puzzles.",
              design="Run a 2 × 2 comparison on fresh mazes. Keep four continued starts fixed. Give the other four to the same model or the release. "
