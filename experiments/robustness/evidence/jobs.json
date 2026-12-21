@@ -1,11 +1,11 @@
 {
-  "checked": "2026-12-21 15:22",
+  "checked": "2026-12-21 16:15",
   "jobs": [
     {
       "id": "9763871",
       "group": "maze",
       "state": "RUNNING",
-      "elapsed": 1915,
+      "elapsed": 5070,
       "limit": 240,
       "start": "2026-12-21T14:50:39",
       "end": "Unknown",
@@ -14,11 +14,11 @@
     {
       "id": "9763873",
       "group": "fresh",
-      "state": "RUNNING",
-      "elapsed": 1915,
+      "state": "COMPLETED",
+      "elapsed": 2361,
       "limit": 240,
       "start": "2026-12-21T14:50:39",
-      "end": "Unknown",
+      "end": "2026-12-21T15:30:00",
       "exit": "0:0"
     },
     {
@@ -54,21 +54,21 @@
     {
       "id": "9765916",
       "group": "content-fresh",
-      "state": "PENDING",
-      "elapsed": 0,
+      "state": "COMPLETED",
+      "elapsed": 883,
       "limit": 120,
-      "start": "Unknown",
-      "end": "Unknown",
+      "start": "2026-12-21T15:46:01",
+      "end": "2026-12-21T16:00:44",
       "exit": "0:0"
     },
     {
       "id": "9765919",
       "group": "content-official",
-      "state": "PENDING",
-      "elapsed": 0,
+      "state": "COMPLETED",
+      "elapsed": 1709,
       "limit": 120,
-      "start": "Unknown",
-      "end": "Unknown",
+      "start": "2026-12-21T15:46:01",
+      "end": "2026-12-21T16:14:30",
       "exit": "0:0"
     }
   ]

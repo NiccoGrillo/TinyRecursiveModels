@@ -1,0 +1,851 @@
+{
+  "job": "9765919",
+  "primary_audit": {
+    "sample": "official",
+    "n": 32768,
+    "jobs": [
+      "9763874",
+      "9763875",
+      "9763877"
+    ],
+    "test_sha256": "a2fd52aea23d331d5b4ee723c856236e838a9fb9a70e66f4e0e0cf26c338c6a8",
+    "order_sha256": "23d637f1c3f625649b7b05e6381eb7d78aa47c02b8b8fceaef9a48b3f6d97aa6",
+    "code": "a67490c76502688df304fe6e074d9463909d34da775cf6fa981b6f3e0f122923",
+    "plan": "31927fea4fc7a61ad63a0174cef2e418164de6fb574a2d9f531b52ee66ceceef",
+    "predictions_sha256": [
+      "787b58dc2e564bda285c06fce17c0d809fff043a58c3fb87b4db3f744c313fcf",
+      "7f14dbcda965705ae0847833d10e3f28da5ccddaf71471d86bf52c7c013d5d31",
+      "9cab6edd076177705bbdd944c59a483515c6e680ba6b52fa1da0df1e8dfebd69"
+    ],
+    "analysis_sha256": "76fc4289db0d7cc018520e24dbca90ed5ea8e40ee211fa2f627dfbddf142b429"
+  },
+  "rows": [
+    {
+      "id": "third",
+      "depth": 11,
+      "total_steps": 26,
+      "candidates": 6,
+      "draws": 3,
+      "ms": 8.565809954177439,
+      "peak_bytes": 192221696,
+      "exact": 90.130615234375,
+      "available": 90.15604654947916,
+      "by_draw": [
+        90.13671875,
+        90.14892578125,
+        90.106201171875
+      ],
+      "by_draw_ms": [
+        8.56557252415513,
+        8.565082131699597,
+        8.56677520667759
+      ],
+      "actual": {
+        "gains": 995,
+        "losses": 863,
+        "trials": 98304,
+        "clusters": 512,
+        "by_fit_pp": [
+          0.1617431640625,
+          0.1068115234375,
+          0.13427734375
+        ],
+        "delta_pp": 0.13427734375,
+        "ci95_pp": [
+          0.026448567708333336,
+          0.24414062500000003
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_stratum_pp": [
+          0.04069010416666667,
+          0.15869140625,
+          0.37027994791666663,
+          -0.03255208333333333
+        ]
+      },
+      "perfect": {
+        "gains": 994,
+        "losses": 887,
+        "trials": 98304,
+        "clusters": 512,
+        "by_fit_pp": [
+          0.1373291015625,
+          0.079345703125,
+          0.10986328125
+        ],
+        "delta_pp": 0.10884602864583333,
+        "ci95_pp": [
+          -0.0020345052083333335,
+          0.21972656250000003
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_stratum_pp": [
+          -0.016276041666666664,
+          0.14241536458333331,
+          0.36214192708333337,
+          -0.052897135416666664
+        ]
+      }
+    },
+    {
+      "id": "ordinary",
+      "depth": 11,
+      "total_steps": 26,
+      "candidates": 6,
+      "draws": 3,
+      "ms": 8.565328169499509,
+      "peak_bytes": 192212992,
+      "exact": 89.71659342447916,
+      "available": 89.73795572916666,
+      "by_draw": [
+        89.7186279296875,
+        89.7369384765625,
+        89.6942138671875
+      ],
+      "by_draw_ms": [
+        8.564218249812683,
+        8.564401445973147,
+        8.567364812712697
+      ],
+      "actual": {
+        "gains": 939,
+        "losses": 400,
+        "trials": 98304,
+        "clusters": 512,
+        "by_fit_pp": [
+          0.579833984375,
+          0.518798828125,
+          0.5462646484375
+        ],
+        "delta_pp": 0.5482991536458333,
+        "ci95_pp": [
+          0.46284993489583337,
+          0.6357828776041667
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_stratum_pp": [
+          0.04475911458333333,
+          0.74462890625,
+          0.8097330729166666,
+          0.5940755208333333
+        ]
+      },
+      "perfect": {
+        "gains": 939,
+        "losses": 421,
+        "trials": 98304,
+        "clusters": 512,
+        "by_fit_pp": [
+          0.5615234375,
+          0.494384765625,
+          0.52490234375
+        ],
+        "delta_pp": 0.5269368489583333,
+        "ci95_pp": [
+          0.4404703776041667,
+          0.6154378255208334
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_stratum_pp": [
+          -0.01220703125,
+          0.7364908854166667,
+          0.8056640625,
+          0.5777994791666667
+        ]
+      }
+    }
+  ],
+  "n": 32768,
+  "exploratory": true,
+  "replayed": true,
+  "code": "7aa3932f15ff9834173544425f51ac61453b55884fe1a5dc41a45f616bc0e803",
+  "plan": "a5d4a8679ac0fe31a91d4ee66351717439f145119994dc1c1c50a930754e17d8",
+  "predictions": "442132f8b2a67c332888510ebb85ecb4faca0d3189e4e773e248748299ba5f96",
+  "receipts": "d08dcdea15aafa9ea0507028af95c084843f0ea51bedaee7d0faa6d14341dec2",
+  "timing": "batch 64, synchronized GH200, single draw deployment",
+  "bootstrap": {
+    "unit": "whole batch",
+    "draws": 50000,
+    "seed": 809327,
+    "level": 95
+  },
+  "additional": {
+    "hybrid": {
+      "rate_pct": 90.264892578125,
+      "count_by_draw": [
+        29589,
+        29575,
+        29570
+      ],
+      "by_draw_pct": [
+        90.2984619140625,
+        90.2557373046875,
+        90.240478515625
+      ],
+      "by_stratum_pct": [
+        99.59716796875,
+        85.79508463541666,
+        85.95784505208334,
+        89.70947265625
+      ]
+    },
+    "replace_rank2": {
+      "rate_pct": 89.73795572916666,
+      "count_by_draw": [
+        29405,
+        29413,
+        29398
+      ],
+      "by_draw_pct": [
+        89.7369384765625,
+        89.7613525390625,
+        89.715576171875
+      ],
+      "by_stratum_pct": [
+        99.609375,
+        85.05859375,
+        85.15218098958334,
+        89.13167317708334
+      ],
+      "components": [
+        "parent",
+        "rank1",
+        "ordinary11"
+      ],
+      "candidates": 6,
+      "relaxed_search": false,
+      "hybrid_minus_oracle": {
+        "gains": 939,
+        "losses": 421,
+        "trials": 98304,
+        "clusters": 512,
+        "delta_pp": 0.5269368489583333,
+        "ci95_pp": [
+          0.4404703776041667,
+          0.6154378255208334
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_draw_pp": [
+          0.5615234375,
+          0.494384765625,
+          0.52490234375
+        ],
+        "by_stratum_pp": [
+          -0.01220703125,
+          0.7364908854166667,
+          0.8056640625,
+          0.5777994791666667
+        ],
+        "gains_by_draw": [
+          323,
+          309,
+          307
+        ],
+        "losses_by_draw": [
+          139,
+          147,
+          135
+        ]
+      }
+    },
+    "replace_rank1": {
+      "rate_pct": 89.764404296875,
+      "count_by_draw": [
+        29428,
+        29435,
+        29379
+      ],
+      "by_draw_pct": [
+        89.80712890625,
+        89.8284912109375,
+        89.6575927734375
+      ],
+      "by_stratum_pct": [
+        99.64192708333334,
+        85.05045572916666,
+        85.33121744791666,
+        89.03401692708334
+      ],
+      "components": [
+        "parent",
+        "rank2",
+        "ordinary11"
+      ],
+      "candidates": 6,
+      "relaxed_search": false,
+      "hybrid_minus_oracle": {
+        "gains": 914,
+        "losses": 422,
+        "trials": 98304,
+        "clusters": 512,
+        "delta_pp": 0.50048828125,
+        "ci95_pp": [
+          0.41097005208333337,
+          0.5900065104166667
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_draw_pp": [
+          0.4913330078125,
+          0.42724609375,
+          0.5828857421875
+        ],
+        "by_stratum_pp": [
+          -0.04475911458333333,
+          0.74462890625,
+          0.6266276041666667,
+          0.6754557291666667
+        ],
+        "gains_by_draw": [
+          300,
+          287,
+          327
+        ],
+        "losses_by_draw": [
+          139,
+          147,
+          136
+        ]
+      }
+    },
+    "relaxed_replace_rank2": {
+      "rate_pct": 89.73795572916666,
+      "count_by_draw": [
+        29405,
+        29413,
+        29398
+      ],
+      "by_draw_pct": [
+        89.7369384765625,
+        89.7613525390625,
+        89.715576171875
+      ],
+      "by_stratum_pct": [
+        99.609375,
+        85.05859375,
+        85.15218098958334,
+        89.13167317708334
+      ],
+      "components": [
+        "parent",
+        "rank1",
+        "ordinary10",
+        "ordinary11"
+      ],
+      "candidates": 8,
+      "relaxed_search": true,
+      "hybrid_minus_oracle": {
+        "gains": 939,
+        "losses": 421,
+        "trials": 98304,
+        "clusters": 512,
+        "delta_pp": 0.5269368489583333,
+        "ci95_pp": [
+          0.4404703776041667,
+          0.6154378255208334
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_draw_pp": [
+          0.5615234375,
+          0.494384765625,
+          0.52490234375
+        ],
+        "by_stratum_pp": [
+          -0.01220703125,
+          0.7364908854166667,
+          0.8056640625,
+          0.5777994791666667
+        ],
+        "gains_by_draw": [
+          323,
+          309,
+          307
+        ],
+        "losses_by_draw": [
+          139,
+          147,
+          135
+        ]
+      }
+    },
+    "relaxed_replace_rank1": {
+      "rate_pct": 89.764404296875,
+      "count_by_draw": [
+        29428,
+        29435,
+        29379
+      ],
+      "by_draw_pct": [
+        89.80712890625,
+        89.8284912109375,
+        89.6575927734375
+      ],
+      "by_stratum_pct": [
+        99.64192708333334,
+        85.05045572916666,
+        85.33121744791666,
+        89.03401692708334
+      ],
+      "components": [
+        "parent",
+        "rank2",
+        "ordinary10",
+        "ordinary11"
+      ],
+      "candidates": 8,
+      "relaxed_search": true,
+      "hybrid_minus_oracle": {
+        "gains": 914,
+        "losses": 422,
+        "trials": 98304,
+        "clusters": 512,
+        "delta_pp": 0.50048828125,
+        "ci95_pp": [
+          0.41097005208333337,
+          0.5900065104166667
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_draw_pp": [
+          0.4913330078125,
+          0.42724609375,
+          0.5828857421875
+        ],
+        "by_stratum_pp": [
+          -0.04475911458333333,
+          0.74462890625,
+          0.6266276041666667,
+          0.6754557291666667
+        ],
+        "gains_by_draw": [
+          300,
+          287,
+          327
+        ],
+        "losses_by_draw": [
+          139,
+          147,
+          136
+        ]
+      }
+    },
+    "relaxed_replace_both": {
+      "rate_pct": 88.63525390625,
+      "count_by_draw": [
+        29049,
+        29065,
+        29018
+      ],
+      "by_draw_pct": [
+        88.6505126953125,
+        88.6993408203125,
+        88.555908203125
+      ],
+      "by_stratum_pct": [
+        99.5361328125,
+        83.43098958333334,
+        83.72802734375,
+        87.84586588541666
+      ],
+      "components": [
+        "parent",
+        "ordinary10",
+        "ordinary11"
+      ],
+      "candidates": 6,
+      "relaxed_search": true,
+      "hybrid_minus_oracle": {
+        "gains": 2023,
+        "losses": 421,
+        "trials": 98304,
+        "clusters": 512,
+        "delta_pp": 1.629638671875,
+        "ci95_pp": [
+          1.5106201171875,
+          1.7506917317708335
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_draw_pp": [
+          1.64794921875,
+          1.556396484375,
+          1.6845703125
+        ],
+        "by_stratum_pp": [
+          0.06103515625,
+          2.364095052083333,
+          2.229817708333333,
+          1.8636067708333333
+        ],
+        "gains_by_draw": [
+          679,
+          657,
+          687
+        ],
+        "losses_by_draw": [
+          139,
+          147,
+          135
+        ]
+      }
+    },
+    "hybrid_available": {
+      "rate_pct": 90.289306640625,
+      "count_by_draw": [
+        29597,
+        29583,
+        29578
+      ],
+      "by_draw_pct": [
+        90.3228759765625,
+        90.2801513671875,
+        90.264892578125
+      ],
+      "by_stratum_pct": [
+        99.658203125,
+        85.80729166666666,
+        85.9619140625,
+        89.72981770833334
+      ],
+      "components": [
+        "parent",
+        "rank1",
+        "rank2"
+      ],
+      "candidates": 6,
+      "relaxed_search": false,
+      "hybrid_minus_oracle": {
+        "gains": 0,
+        "losses": 24,
+        "trials": 98304,
+        "clusters": 512,
+        "delta_pp": -0.0244140625,
+        "ci95_pp": [
+          -0.03662109375,
+          -0.013224283854166668
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_draw_pp": [
+          -0.0244140625,
+          -0.0244140625,
+          -0.0244140625
+        ],
+        "by_stratum_pp": [
+          -0.06103515625,
+          -0.01220703125,
+          -0.004069010416666666,
+          -0.020345052083333336
+        ],
+        "gains_by_draw": [
+          0,
+          0,
+          0
+        ],
+        "losses_by_draw": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "rank1_only": {
+      "rate_pct": 89.06453450520834,
+      "count_by_draw": [
+        29193,
+        29177,
+        29184
+      ],
+      "by_draw_pct": [
+        89.0899658203125,
+        89.0411376953125,
+        89.0625
+      ],
+      "by_stratum_pct": [
+        99.54427083333334,
+        84.07389322916666,
+        84.16748046875,
+        88.47249348958334
+      ],
+      "components": [
+        "rank1"
+      ],
+      "candidates": 2,
+      "relaxed_search": false,
+      "hybrid_minus_oracle": {
+        "gains": 1202,
+        "losses": 22,
+        "trials": 98304,
+        "clusters": 512,
+        "delta_pp": 1.2003580729166665,
+        "ci95_pp": [
+          1.1138916015625,
+          1.2888590494791667
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_draw_pp": [
+          1.20849609375,
+          1.214599609375,
+          1.177978515625
+        ],
+        "by_stratum_pp": [
+          0.052897135416666664,
+          1.72119140625,
+          1.7903645833333333,
+          1.2369791666666665
+        ],
+        "gains_by_draw": [
+          404,
+          406,
+          392
+        ],
+        "losses_by_draw": [
+          8,
+          8,
+          6
+        ]
+      }
+    },
+    "rank2_only": {
+      "rate_pct": 89.105224609375,
+      "count_by_draw": [
+        29220,
+        29208,
+        29166
+      ],
+      "by_draw_pct": [
+        89.17236328125,
+        89.1357421875,
+        89.007568359375
+      ],
+      "by_stratum_pct": [
+        99.609375,
+        84.05354817708334,
+        84.36686197916666,
+        88.39111328125
+      ],
+      "components": [
+        "rank2"
+      ],
+      "candidates": 2,
+      "relaxed_search": false,
+      "hybrid_minus_oracle": {
+        "gains": 1164,
+        "losses": 24,
+        "trials": 98304,
+        "clusters": 512,
+        "delta_pp": 1.15966796875,
+        "ci95_pp": [
+          1.0732014973958335,
+          1.2491861979166667
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_draw_pp": [
+          1.1260986328125,
+          1.1199951171875,
+          1.23291015625
+        ],
+        "by_stratum_pp": [
+          -0.01220703125,
+          1.7415364583333333,
+          1.5909830729166667,
+          1.318359375
+        ],
+        "gains_by_draw": [
+          377,
+          375,
+          412
+        ],
+        "losses_by_draw": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "parents_only": {
+      "rate_pct": 87.40234375,
+      "count_by_draw": [
+        28660,
+        28640,
+        28620
+      ],
+      "by_draw_pct": [
+        87.46337890625,
+        87.40234375,
+        87.34130859375
+      ],
+      "by_stratum_pct": [
+        99.43033854166666,
+        81.67317708333334,
+        81.96614583333334,
+        86.53971354166666
+      ],
+      "components": [
+        "parent"
+      ],
+      "candidates": 2,
+      "relaxed_search": false,
+      "hybrid_minus_oracle": {
+        "gains": 2836,
+        "losses": 22,
+        "trials": 98304,
+        "clusters": 512,
+        "delta_pp": 2.862548828125,
+        "ci95_pp": [
+          2.728271484375,
+          2.997843424479167
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_draw_pp": [
+          2.8350830078125,
+          2.8533935546875,
+          2.899169921875
+        ],
+        "by_stratum_pp": [
+          0.16682942708333331,
+          4.121907552083334,
+          3.99169921875,
+          3.1697591145833335
+        ],
+        "gains_by_draw": [
+          937,
+          943,
+          956
+        ],
+        "losses_by_draw": [
+          8,
+          8,
+          6
+        ]
+      }
+    },
+    "parents_rank1": {
+      "rate_pct": 89.06453450520834,
+      "count_by_draw": [
+        29193,
+        29177,
+        29184
+      ],
+      "by_draw_pct": [
+        89.0899658203125,
+        89.0411376953125,
+        89.0625
+      ],
+      "by_stratum_pct": [
+        99.54427083333334,
+        84.07389322916666,
+        84.16748046875,
+        88.47249348958334
+      ],
+      "components": [
+        "parent",
+        "rank1"
+      ],
+      "candidates": 4,
+      "relaxed_search": false,
+      "hybrid_minus_oracle": {
+        "gains": 1202,
+        "losses": 22,
+        "trials": 98304,
+        "clusters": 512,
+        "delta_pp": 1.2003580729166665,
+        "ci95_pp": [
+          1.1138916015625,
+          1.2888590494791667
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_draw_pp": [
+          1.20849609375,
+          1.214599609375,
+          1.177978515625
+        ],
+        "by_stratum_pp": [
+          0.052897135416666664,
+          1.72119140625,
+          1.7903645833333333,
+          1.2369791666666665
+        ],
+        "gains_by_draw": [
+          404,
+          406,
+          392
+        ],
+        "losses_by_draw": [
+          8,
+          8,
+          6
+        ]
+      }
+    },
+    "parents_rank2": {
+      "rate_pct": 89.105224609375,
+      "count_by_draw": [
+        29220,
+        29208,
+        29166
+      ],
+      "by_draw_pct": [
+        89.17236328125,
+        89.1357421875,
+        89.007568359375
+      ],
+      "by_stratum_pct": [
+        99.609375,
+        84.05354817708334,
+        84.36686197916666,
+        88.39111328125
+      ],
+      "components": [
+        "parent",
+        "rank2"
+      ],
+      "candidates": 4,
+      "relaxed_search": false,
+      "hybrid_minus_oracle": {
+        "gains": 1164,
+        "losses": 24,
+        "trials": 98304,
+        "clusters": 512,
+        "delta_pp": 1.15966796875,
+        "ci95_pp": [
+          1.0732014973958335,
+          1.2491861979166667
+        ],
+        "ci_adjusted_pp": null,
+        "degenerate": false,
+        "by_draw_pp": [
+          1.1260986328125,
+          1.1199951171875,
+          1.23291015625
+        ],
+        "by_stratum_pp": [
+          -0.01220703125,
+          1.7415364583333333,
+          1.5909830729166667,
+          1.318359375
+        ],
+        "gains_by_draw": [
+          377,
+          375,
+          412
+        ],
+        "losses_by_draw": [
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  }
+}

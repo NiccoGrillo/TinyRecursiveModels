@@ -630,11 +630,15 @@ function rbForest(){
  const limit=Math.ceil(span*2)/2, pos=x=>50+48*x/limit;
  return `<div class="card rbForest"><div class="rbLine rbKey"><span>Tested method vs baseline</span><span class="rbTicks"><i>−${limit} pp</i><i>0</i><i>+${limit} pp</i></span><span>Change · 99.17% interval</span></div>${arms.map(({a,b,maze,q,c,g},i)=>{
  const metric=maze?'strict':'exact',ci=c?.ci_adjusted_pp;
+ const sensitivity=ROB.influence?.find(s=>s.a===a&&s.b===b);
  return `<details class="rbArm"><summary class="rbLine"><span><small>${maze?'Maze · strict':'Sudoku · exact'} &nbsp; / &nbsp; 0${i+1}</small><strong>${q}</strong><span>${rbLabel[a]} vs ${rbLabel[b]}</span></span>
  <span class="rbTrack" aria-hidden="true">${c?`${ci[0]==null?'':`<i style="left:${pos(ci[0])}%;width:${pos(ci[1])-pos(ci[0])}%"></i>`}<b style="left:${pos(c.delta_pp)}%"></b>`:''}</span>
  <span>${c?`<strong>${signed(c.delta_pp)} pp</strong><span>${rbCI(ci)}</span>`:''}<small class="rb-${c?.status||'wait'}">${rbState(c)} &nbsp; ⌄</small></span></summary>
  <div class="rbMore">${c?`<p>${rbLabel[b]} solved <b>${pct(rbRow(g,b)[metric])}</b>. ${rbLabel[a]} solved <b>${pct(rbRow(g,a)[metric])}</b>. We gained ${num(c.gains)} and lost ${num(c.losses)} decisions across ${num(c.trials??g.n*2)} matched evaluations.</p>
  <p>${maze?'Fits 17 and 53':c.by_fit_pp.length>1?'Three matched draws':'Fixed model'} · ${c.by_fit_pp.map(signed).join(' / ')} pp. ${maze?'Both fits share the same layouts.':'24 and 23 clues · '+c.by_stratum_pp.map(signed).join(' / ')+' pp.'}</p>`:''}
+ ${sensitivity?`<p>On ${num(sensitivity.any_change)} different puzzles, correctness changed at least once. After averaging repeats, ${num(sensitivity.more)} puzzles improved and ${num(sensitivity.fewer)} declined. Removing any one batch left a change between ${signed(sensitivity.omitting_one_batch_pp[0])} and ${signed(sensitivity.omitting_one_batch_pp[1])} pp.</p>
+ ${!maze?`<p>Exploratory 95% intervals by clue count · 24 clues ${rbCI(sensitivity.strata[0].ci95_pp)}, 23 clues ${rbCI(sensitivity.strata[1].ci95_pp)} pp.</p>`:''}
+ ${sensitivity.leave_draw_out?`<p>Omit each draw in turn (exploratory 95% intervals) · ${sensitivity.leave_draw_out.map((d,k)=>`omit ${k+1} → ${signed(d.delta_pp)} ${rbCI(d.ci95_pp)}`).join(' / ')} pp.</p>`:''}`:''}
  ${c&&!maze?`<p>The chance of generating at least one correct grid changed by ${signed(c.availability_pp)} pp. The share of decisions where a correct grid was generated but overlooked changed by ${signed(c.availability_pp-c.delta_pp)} pp.</p>`:''}
  <p>${maze?i===4?'The vote counts identical complete grids. The trained reader can use the input, predicted grid, reading time and energy.':'Minimum energy ranks the same 24 grids using EBR’s own score. A positive result establishes the value of the complete trained selection procedure.':i%2===1?'Both sides spend the same 26 rounds, use the same parent readings and try two local digit choices. Only the rule for picking the blank changes.':'This tests the complete policy at equal total rounds. Depth and the number of candidate grids both change.'}</p>
  <a href="#robustness/${maze?'natural':'fresh'}" class="text">See the methods and per-puzzle costs →</a></div></details>`}).join('')}</div>`
@@ -654,7 +658,7 @@ function rbBands(){
 
 const rbTabs={fresh:'Sudoku · new',natural:'Maze · new',induced_unique:'Maze · altered',official:'Sudoku · public subset'};
 const rbSetup={
- fresh:'We generated 65,536 puzzles and independently checked each has a unique answer. From each clue count (24 or 23), we kept the 8,192 with most blanks remaining after filling obvious single choices. We broke ties by solver search effort and then puzzle hash. All 16,384 stall with at least 42 blanks left. This is a deliberately difficult sample for that procedure.',
+ fresh:'We generated 65,536 puzzles and independently checked each has a unique answer. From each clue count (24 or 23), we kept the 8,192 with most blanks remaining after filling obvious single choices. We broke ties by solver search effort and then puzzle hash. All 16,384 stall with at least 42 blanks left. This makes the puzzles difficult for that simple procedure. TRM still solved 98.627% by serial inference, versus 87.056% on the full public benchmark. These scores apply to different populations.',
  official:'These 32,768 puzzles were included in the original Sudoku-Extreme scoreboard. Sort all 422,786 rows by rating and sample 8,192 from each quarter of the ordered list. Here equal ratings can fall in different quarters. We use new random draws to check the controls on familiar data. Only the full official split belongs on the scoreboard.',
  natural:'We drew 3,072 new layouts with the Maze-Hard generator. All have multiple shortest routes. The main score accepts any shortest route and requires the rest of the input grid to stay unchanged. Exact match instead requires every cell to agree with one reference route, so another correct path can fail that test.',
  induced_unique:'Starting from the first 1,024 new mazes, we blocked alternatives until only one shortest route remained. The start, goal and shortest distance stay fixed. We added 7–50 walls per maze, about 24 on average. Changes can come from the altered layout as well as removal of ties. The random starts are paired to the originals.'
@@ -676,6 +680,18 @@ const rbMazeRules={
  mixed:'Make four attempts with the continued solver and four with the original release. The reader chooses among the eight grids at step 42.',
  two:'Make four attempts with each of the two continued solvers. The reader chooses among the eight grids at step 42.'
 };
+function rbAcross(){
+ const a=ROB.fresh,b=ROB.official;
+ if(!a?.content||!b?.content)return '';
+ const series=g=>[g.groups.hybrid,g.groups.views,g.groups.hybrid_random,g.content.rows.find(r=>r.id==='ordinary'),g.content.rows.find(r=>r.id==='third')];
+ const left=series(a),right=series(b),labels=['Two views · top two digits','Two ordinary views','Top two at random blanks','Top digit + unchanged child','Top digit + third choice'];
+ return `<section class="card pad rbBlock" id="rb-across"><div class="kicker">Sudoku · controlled comparisons</div><h2>Which changes help on both Sudoku sets?</h2>
+ <p>Every row uses the same TRM-MLP checkpoint and spends 26 rounds across the original view and one equivalent rearrangement. In the first row, the solver tries both leading digits at its most uncertain blank in each view. Each gain subtracts the row’s exact score from that first row, averaging three matched draws within each puzzle.</p>
+ <div class="scroll"><table class="rbTable"><thead><tr><th>Method</th><th>New · 16,384</th><th>Gain in pp</th><th>Public subset · 32,768</th><th>Gain in pp</th></tr></thead><tbody>
+ ${labels.map((title,i)=>`<tr><td>${title}</td>${[left,right].map(arr=>`<td>${pct(arr[i].exact)}</td><td>${i?signed(arr[0].exact-arr[i].exact):'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p>Adding a second guess consistently helped over an unchanged continuation. Rank 2 beat rank 3 by 0.134 points on previously scored public puzzles (95% interval +0.026 to +0.244). On new puzzles the 0.041-point difference remained uncertain (−0.014 to +0.096). A genuinely useful alternative may matter more than its exact rank.</p>
+ <p class="sub">The last two rows are exploratory interventions designed after the public subset results. See paired counts, runtime and selection limits on <a class="text" href="#robustness/fresh">new boards</a> and the <a class="text" href="#robustness/official">public subset</a>. The full public benchmark score is <a class="text" href="#scoreboard/hybrid">90.050% →</a></p></section>`
+}
 function rbContent(g,key){
  const aux=g.content, top=g.groups.hybrid;
  const lower=aux?.additional;
@@ -685,6 +701,7 @@ function rbContent(g,key){
  ${aux?`<div class="scroll"><table class="rbTable"><thead><tr><th>Second child</th><th>Exact</th><th>Perfect choice</th><th>ms / puzzle</th><th>Gain from rank 2</th><th>vs perfect choice</th></tr></thead><tbody>
  <tr><td>Rank 2 · original</td><td>${pct(top.exact)}</td><td>${pct(top.available_pct)}</td><td>${val(top.ms)}</td><td>Reference</td><td>—</td></tr>
  ${aux.rows.map(r=>`<tr><td>${r.id==='third'?'Rank 3':'No inserted digit'}</td><td>${pct(r.exact)}</td><td>${pct(r.available)}</td><td>${val(r.ms)}</td><td>${signed(r.actual.delta_pp)} pp</td><td>${signed(r.perfect.delta_pp)} pp</td></tr>`).join('')}</tbody></table></div>
+ ${key==='fresh'?'<p><strong>A second attempt helps, but how much does its rank matter?</strong> Supplying rank 2 improved exact solves by 0.124 points over an unmodified continuation. The 0.041-point gain over rank 3 had a 95% interval from −0.014 to +0.096. These puzzles do not resolve which of those guesses works better.</p>':''}
  <p>“Perfect choice” gives credit whenever <em>any</em> of the six grids is correct. The last column subtracts that ceiling from the original solver’s actual ${pct(top.exact)}. A positive gap means better selection alone could not close the difference with these candidates. Only the exact column is deployable.</p>
  <details><summary>Inspect paired counts, uncertainty and first-guess controls</summary>
  ${aux.rows.map(r=>`<h4>Rank 2 vs ${r.id==='third'?'rank 3':'an ordinary continuation'}</h4>
@@ -732,6 +749,7 @@ function robustness(id){
  content.innerHTML=intro('Replication checks   /   '+ROB.checked+' UTC','Which gains survive tougher tests?','We froze the models, six comparisons and the decision rule before running on new puzzles. The public benchmark stays separate.',`<a class="quiet" href="#scoreboard">Benchmark scores →</a>`)+
  `<div class="scope"><div><strong>What counts as a gain?</strong> On Sudoku we count exact boards. On Maze we count shortest routes that leave the rest of the grid intact. Each change subtracts the named baseline in percentage points (pp). We require the whole adjusted interval and each repeat’s estimate to be above zero. ${rbSummary()}</div></div>
  ${rbForest()}
+ <div class="dual rbReading"><div class="callout"><h4>What the Sudoku comparison establishes</h4><p>On new boards, forks in two views improved exact success by 0.244 points over two ordinary views. The chance of generating a correct grid rose by 0.258 points. Almost all the improvement comes from finding a valid candidate.</p></div><div class="callout"><h4>Where the evidence is thinner</h4><p>Random-site forks also helped. Choosing the most uncertain blank adds another 0.087 points, about nine extra solves per 10,000. Dropping the strongest of three draws puts the exploratory 95% lower limit at zero. All results share one TRM checkpoint.</p></div></div>
  <details class="primer"><summary>Why use 99.17% intervals, and what do they tell us?</summary><p>We set a 5% error budget across six comparisons. Dividing by six gives an individual two-sided confidence level of 99.1667%. We estimate the bounds by resampling 50,000 times. These bootstrap intervals approximate uncertainty from which puzzles were drawn. An interval entirely below zero reverses the comparison. If it includes zero, we leave the claim open.</p>
  <p>Each draw keeps both methods on the same puzzles and keeps repeat runs together. We sample whole batches of 64 Sudoku puzzles within each clue group and 16 Maze layouts across both fits. This matters when a batch shares a quota for extra steps. Different draws using one set of model weights do not count as additional training runs.</p>
  <p>The analysis applies to these checkpoints and generators. For Sudoku we excluded prior IDs and checked known boards and solutions after renaming digits, including all 422,786 public puzzles. A second implementation recovered the same stress sample in the same order. Geometric equivalents and the checkpoint’s complete training history remain unverified.</p>${href('experiments/robustness/PLAN.md','Frozen protocol')}</details>
@@ -740,7 +758,7 @@ function robustness(id){
  ${rbDesign(key)}${maze&&g?`<div class="rbTabs"><a href="#robustness/${key}" ${metric==='strict'?'aria-current="true"':''}>Strict shortest route</a><a href="#robustness/${key}/exact" ${metric==='exact'?'aria-current="true"':''}>Exact reference match</a></div>`:''}
  ${g?rbTable(key,g,metric):`<div class="callout"><b>Awaiting verified measurements</b><p>${jobs.map(j=>j.id+' · '+esc(j.state.toLowerCase())).join(' &nbsp; / &nbsp; ')}</p></div>
  <details><summary>See all planned methods</summary>${Object.entries(maze?rbMazeRules:rbRule).map(([k,v])=>`<p><b>${rbLabel[k]}</b> &nbsp; ${esc(v)}</p>`).join('')}</details>`}</section>
- ${rbBands()}
+ ${rbAcross()}${rbBands()}
  <section class="card pad rbBlock" id="rb-jobs"><div class="spread"><h2>Isambard evaluation record</h2>${href('experiments/robustness/PLAN.md','Study design')}</div>
  <p>Five main jobs (four hours maximum each) and two follow-ups (two hours maximum each) used one GH200 per job. The follow-ups entered the queue after the three public jobs finished. We used ${val(ROB.jobs.reduce((s,j)=>s+j.elapsed,0)/3600,3)} GPU-hours by this check. Active reservations have at most ${val(ROB.jobs.filter(j=>['PENDING','RUNNING'].includes(j.state)).reduce((s,j)=>s+j.limit*60-j.elapsed,0)/3600,3)} hours left in total. These jobs are separate from the benchmark and earlier training accounts. Recorded ${ROB.checked} UTC. The three public Sudoku partitions contribute one result together.</p>
  <div class="scroll"><table><thead><tr><th>Job</th><th>Evaluation</th><th>Status</th><th>Start</th><th>Elapsed</th></tr></thead><tbody>
@@ -761,7 +779,7 @@ function robustness(id){
   }
  }
  if(g)$('#rbSave').onclick=()=>csv('replication-'+key,(maze?g.rows:Object.values(g.groups)).map(r=>({sample:key,method:rbLabel[r.id],rule:(maze?rbMazeRules:rbRule)[r.id],n:g.n,exact_pct:r.exact,strict_pct:r.strict,available_pct:r.available_pct,grids:r.mean_candidates??r.candidates,depth:r.depth,steps:r.total_steps,ms:r.ms,batch:maze?16:64,jobs:jobs.map(j=>j.id).join(' ')})));
- if(id)document.getElementById('rb-'+(['bands','jobs'].includes(id)?id:'methods')).scrollIntoView()
+ if(id)document.getElementById('rb-'+(['bands','jobs','across'].includes(id)?id:'methods')).scrollIntoView()
 }
 
 function render(){

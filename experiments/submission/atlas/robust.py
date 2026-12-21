@@ -46,6 +46,10 @@ def read_robust(root):
                 assert report["plan"]==hashlib.sha256((folder/"CONTENT.md").read_bytes()).hexdigest()
                 info[key]["content"]=report
                 info["sources"].append(secondary)
+    if (folder/"evidence/influence.json").is_file():
+        info["influence"]=read("influence")["rows"]
+        info["sources"].extend([BASE+"influence.py",BASE+"evidence/influence.json"])
+        assert len(info["influence"])==6
     return info
 
 
