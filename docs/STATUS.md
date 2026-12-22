@@ -1,5 +1,11 @@
 # Status
 
+## 22 December 2026 · C6 training complete, development in progress
+
+All three [Isambard fits](../experiments/cooperative/evidence/c6.json) completed 3,600 updates on the same 4,252 training layouts. Across 21,600 repeated visits where seven starts failed, the unchanged eighth EBR solved 5,292. The full model achieved 1,237 gains and 1,019 losses, a net increase of 218. Private gained 646 net and always applying the correction gained 709 net. In the last 1,200 updates, net changes were +127, +324 and +307 respectively. The full gate averaged 0.68111 where the unchanged solver succeeded and 0.68118 where it failed in this final third. No hard visit triggered exact closure. The training summaries offer little evidence that the gate learned when to preserve a route. Repeated visits under changing weights cannot establish held-out performance.
+
+At 10:31 UTC both development jobs reported 768 of 2,048 batches each. Score only the complete sealed pair. Confirmation remains local and unscored.
+
 ## 22 December 2026 · C6 fits running and development submitted
 
 All four [collection jobs](../experiments/cooperative/evidence/c6.json) completed successfully. Of 524,288 generated mazes, 19,256 had no valid route in the first four starts and 2,213 still had none in seven starts. The training pool contains those 2,213 layouts plus 2,039 covered controls. C5 exposed its loss to only 159 distinct seven-attempt failures. The new count measures the supply of training examples. Held-out performance is still unknown.

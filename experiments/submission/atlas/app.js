@@ -73,6 +73,17 @@ function sixTraining(arm){
  <p><b>${num(p?.step||0)} / 3,600</b> updates · ${val((j?.seconds||0)/60,1)} min</p>
  ${r.length>1?`<svg role="img" aria-label="Training objective by update" width="100%" viewBox="0 0 300 67"><path stroke="#dce4df" d="M4 4H296 M4 60H296"/><polyline stroke="#0b6d59" fill="none" stroke-width="1.7" points="${r.map(v=>(4+292*v.step/3600)+','+(60-55*v.loss/peak)).join(' ')}"/></svg><p class="sub">Last mean loss ${val(p.loss)} · ${num(p.unique)} distinct mazes seen</p>`:''}</article>`
 }
+function sixLateTraining(){
+ if(!Object.keys(sixArms).every(k=>sixJob(k)?.state==='COMPLETED'))return '';
+ const summaries=Object.keys(sixArms).map(k=>{
+  const rows=sixJob(k).trace.filter(r=>r.step>2400),sum=f=>rows.reduce((n,r)=>n+r[f],0);
+  return {visits:sum('misses'),hits:sum('keep'),net:sum('gains')-sum('losses'),closed:sum('keep_closed')+sum('need_closed'),keep:sum('keep_gate')/sum('keep'),need:sum('need_gate')/sum('need')}
+ });
+ const [full,own,always]=summaries;
+ return `<div class="callout"><b>Did the gate learn when to intervene?</b>
+ <p>During the final third of training (updates 2,401–3,600), the original EBR solved ${num(full.hits)} of ${num(full.visits)} difficult visits. Relative to that total, the net change was ${num(full.net)} for C6 with seven histories, ${num(own.net)} for the private gate and ${num(always.net)} for always applying the correction.</p>
+ <p>C6 applied an average strength of ${val(full.keep,4)} when EBR would succeed and ${val(full.need,4)} when it would fail. It closed completely on ${num(full.closed)} of these visits. These averages show little separation. Individual gate values on unseen mazes will tell us more.</p></div>`
+}
 function sixTable(){
  const arms=Object.keys(sixArms).filter(k=>sixJob(k)?.trace?.length);
  if(!arms.length)return '';
@@ -113,6 +124,7 @@ function c6Progress(){
  <p>The numbers weight separate mean losses. A separate gate loss has coefficient 0.25. We never give the deployed worker correctness labels or the future EBR answer.</p>
  <div class="nSeeds">${Object.keys(sixArms).map(sixTraining).join('')}</div>
  ${sixTable()}
+ ${sixLateTraining()}
  <details><summary>Architecture, optimizer and hardware checks</summary><p>The gate pools per-cell means and variances for the two groups of earlier starts. It also reads the specialist’s early probabilities and proposed change. A rescaled sigmoid clipped to [0,1] can close exactly. The 65,133 parameters include 3,265 gate parameters omitted from the ungated computation. All EBR weights stay fixed.</p>
  <p>Use 3,600 AdamW updates, warm up for 200 to 0.00035 and decay by cosine to 0.000035. Clip gradient norm at one. Use the last moving average with decay 0.995. All three models see the same training layouts and randomness. C6 also halves C5’s initial target for the perturbation size, so comparison with the historical C5 fit alone cannot isolate the gate.</p>
  <p>Job ${probe.id} checked all three variants on one GH200 in ${probe.seconds} seconds with zero optimizer updates. Open and closed rows shared each batch. Closed rows reproduced the original EBR trajectory and all active branches received gradients.</p>
