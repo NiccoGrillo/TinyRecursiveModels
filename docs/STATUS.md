@@ -1,5 +1,11 @@
 # Status
 
+## 22 December 2026 · Independent C6 data checks and evaluation replay
+
+[All four training tables](../experiments/cooperative/evidence/c6_training.json) matched the independently generated checksums on Isambard. Reverse breadth-first search verified the reference paths on 524,288 layouts. The wall patterns were disjoint from one another and 394,264 earlier layouts, allowing rotations and reflections. Job 9816246 is waiting for all four collection jobs to finish successfully.
+
+[Job 9815528](../experiments/cooperative/c6_replay.py) compared all ten policies on 32 training inputs with untrained corrections. Cached and separate execution agreed exactly on grids, reader scores, duplicate masks, selections and final answers. The three trained policy types also matched on gate values. Four warm batches of 16 took 3.27–3.31 seconds each for the shared computation across policies. This is a throughput check for scheduling the evaluation. Each policy's deployment latency will be timed independently with its final weights. The 221 targeted tests and the mobile and desktop HTML checks passed.
+
 ## 22 December 2026 · C6 Maze study before optimization
 
 C5 lost 63 of the original eighth solver's rescues and gained four. [C6](../experiments/cooperative/C6_LOCK.md) learns how strongly to change this solver's trajectory. Training replays the release with the same noise to distinguish solutions worth preserving from failures to repair. Six examples per update come from layouts missed by the first seven attempts. Two are covered controls. Compare all seven histories against a private worker, the same correction without a gate and the unchanged release. Freeze the reader, solver, 3,600-update schedule, seed 17 and evaluation order before fitting.

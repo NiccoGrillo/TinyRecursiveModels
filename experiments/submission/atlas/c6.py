@@ -61,11 +61,13 @@ def validate(data, root):
     for k in ("evidence/c6.json","c6_snapshot.py","c6_fresh.py","c6_score.py","c6_stage.sh"):
         sha(k)
     stages = {}
-    for tag,kind in (("m1","mine"), ("p1","check"), ("t1","fit"), ("v1","eval")):
+    for tag,kind in (("m1","mine"), ("p1","check"), ("p2","replay"), ("t1","fit"), ("v1","eval")):
         path="evidence/"+tag+".sha256"
         stages[tag] = sha(path)
         mapped={"run.slurm":"c6_"+kind+".slurm",
                 "submit.sh":"c6_submit"+("" if kind=="mine" else "_"+kind)+".sh"}
+        if tag=="p2":
+            mapped["submit.sh"]="c6_submit_check.sh"
         for row in (root/BASE/path).read_text().splitlines():
             h,f=row.split()
             if f.startswith(("C6_", "c6_")) or f in mapped:
@@ -111,6 +113,14 @@ def validate(data, root):
             if done:
                 assert done["rows"]==ROWS
             banks.append(j["id"])
+        elif arm=="check" and j["version"]=="p2":
+            if done:
+                assert done["optimizer_steps"]==0 and done["trained"] is False
+                assert done["checked_rows"]==32 and done["batch"]==16
+                assert done["methods"]==["full","private","ungated","release","retry",
+                                         "single","endpoint","first4","hide","all_adapted"]
+                assert len(done["seconds"])==4 and all(v>0 for v in done["seconds"])
+                assert done["mine"]==banks[0] and done["manifest_sha"]==data["jobs"][0]["progress"]["manifest_sha"]
         elif arm=="check":
             if done:
                 checks=done["checks"]

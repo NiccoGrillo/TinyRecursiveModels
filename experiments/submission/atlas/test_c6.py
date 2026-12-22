@@ -21,3 +21,12 @@ def test_c6_preflight_does_not_count_as_training():
     probe["done"]["checks"]["full"]["checks"]["closed"]=False
     with pytest.raises(AssertionError):
         c6.validate(ledger, ROOT)
+
+
+def test_c6_live_replay_has_all_ten_methods_and_no_updates():
+    ledger=c6.read(ROOT)
+    trial=next(j for j in ledger["jobs"] if j["version"]=="p2")
+    assert trial["done"]["optimizer_steps"]==0 and trial["done"]["trained"] is False
+    trial["done"]["methods"].remove("release")
+    with pytest.raises(AssertionError):
+        c6.validate(ledger, ROOT)

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22 07:55:20",
+  "checked": "2026-12-22 08:12:43",
   "jobs": [
     {
       "id": "9814930",
@@ -9,7 +9,7 @@
       "bank": "none",
       "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
       "state": "RUNNING",
-      "seconds": 890,
+      "seconds": 1933,
       "minutes": 360,
       "start": "2026-12-22T07:40:30",
       "exit": "0:0",
@@ -32,16 +32,16 @@
         "block": 1024,
         "stride": 256,
         "origin": 510000000,
-        "rows": 29696,
-        "original_failed": 1090,
-        "retried": 1203,
-        "misses": 133,
-        "covered": 115,
-        "controls": 116,
+        "rows": 74752,
+        "original_failed": 2669,
+        "retried": 2952,
+        "misses": 304,
+        "covered": 289,
+        "controls": 292,
         "job": "9814930",
-        "seconds": 693.1,
+        "seconds": 1740.369,
         "prior": null,
-        "blocks": 29
+        "blocks": 73
       }
     },
     {
@@ -52,7 +52,7 @@
       "bank": "none",
       "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
       "state": "RUNNING",
-      "seconds": 666,
+      "seconds": 1709,
       "minutes": 360,
       "start": "2026-12-22T07:44:14",
       "exit": "0:0",
@@ -75,16 +75,16 @@
         "block": 1024,
         "stride": 256,
         "origin": 510000000,
-        "rows": 20480,
-        "original_failed": 717,
-        "retried": 796,
-        "misses": 96,
-        "covered": 80,
-        "controls": 80,
+        "rows": 65536,
+        "original_failed": 2373,
+        "retried": 2622,
+        "misses": 280,
+        "covered": 254,
+        "controls": 256,
         "job": "9815063",
-        "seconds": 479.882,
+        "seconds": 1532.086,
         "prior": null,
-        "blocks": 20
+        "blocks": 64
       }
     },
     {
@@ -95,7 +95,7 @@
       "bank": "none",
       "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
       "state": "RUNNING",
-      "seconds": 666,
+      "seconds": 1709,
       "minutes": 360,
       "start": "2026-12-22T07:44:14",
       "exit": "0:0",
@@ -118,16 +118,16 @@
         "block": 1024,
         "stride": 256,
         "origin": 510000000,
-        "rows": 20480,
-        "original_failed": 723,
-        "retried": 799,
-        "misses": 62,
-        "covered": 80,
-        "controls": 80,
+        "rows": 65536,
+        "original_failed": 2398,
+        "retried": 2644,
+        "misses": 256,
+        "covered": 256,
+        "controls": 256,
         "job": "9815067",
-        "seconds": 477.915,
+        "seconds": 1526.995,
         "prior": null,
-        "blocks": 20
+        "blocks": 64
       }
     },
     {
@@ -138,7 +138,7 @@
       "bank": "none",
       "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
       "state": "RUNNING",
-      "seconds": 666,
+      "seconds": 1709,
       "minutes": 360,
       "start": "2026-12-22T07:44:14",
       "exit": "0:0",
@@ -161,16 +161,16 @@
         "block": 1024,
         "stride": 256,
         "origin": 510000000,
-        "rows": 20480,
-        "original_failed": 810,
-        "retried": 884,
-        "misses": 99,
-        "covered": 80,
-        "controls": 80,
+        "rows": 65536,
+        "original_failed": 2450,
+        "retried": 2695,
+        "misses": 306,
+        "covered": 256,
+        "controls": 256,
         "job": "9815072",
-        "seconds": 483.504,
+        "seconds": 1536.212,
         "prior": null,
-        "blocks": 20
+        "blocks": 64
       }
     },
     {
@@ -439,6 +439,68 @@
         "peak_bytes": 15298290688
       },
       "done_sha": "f2fb35fb4334dcdb725f0467b99bb452e9756c86740fb327dca899f102666ad8"
+    },
+    {
+      "id": "9815528",
+      "version": "p2",
+      "arm": "check",
+      "parents": "none",
+      "bank": "9814930",
+      "code": "41a1ab581fbcea5c65802fa357408073dac8c45ef3ab3709f2b1efce71bf8f33",
+      "state": "COMPLETED",
+      "seconds": 60,
+      "minutes": 20,
+      "start": "2026-12-22T07:57:52",
+      "exit": "0:0",
+      "end": "2026-12-22T07:58:52",
+      "done": {
+        "job": "9815528",
+        "code": "41a1ab581fbcea5c65802fa357408073dac8c45ef3ab3709f2b1efce71bf8f33",
+        "mine": "9814930",
+        "manifest_sha": "26438470745dbfbabe5d393017c19e1ce2991db69081c0464bb034486356654b",
+        "optimizer_steps": 0,
+        "trained": false,
+        "methods": [
+          "full",
+          "private",
+          "ungated",
+          "release",
+          "retry",
+          "single",
+          "endpoint",
+          "first4",
+          "hide",
+          "all_adapted"
+        ],
+        "checked_rows": 32,
+        "batch": 16,
+        "seconds": [
+          3.312001154059544,
+          3.303006174042821,
+          3.292692897026427,
+          3.267957304022275
+        ],
+        "peak_bytes": 3026515456
+      },
+      "done_sha": "0d8b0411341e67abe59e50631115b4e7e75f6299d358c7710ddee6491cb7f9ba"
+    },
+    {
+      "id": "9816246",
+      "version": "t1",
+      "arm": "full",
+      "parents": "none",
+      "bank": "9814930:9815063:9815067:9815072",
+      "code": "b2854ff26a55b2013660c5476224599aae3c6de604fb7d29ac672ab136699439",
+      "state": "PENDING",
+      "seconds": 0,
+      "minutes": 360,
+      "start": "Unknown",
+      "exit": "0:0",
+      "end": null,
+      "trace": null,
+      "audit": null,
+      "config": null,
+      "progress": null
     }
   ]
 }
