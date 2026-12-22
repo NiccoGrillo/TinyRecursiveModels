@@ -133,39 +133,40 @@ uncertain blank. At 26 total rounds, choosing among nine boards by
 confidence scored 88.582\% versus 87.056\% for the final serial board on
 422,786 public Sudoku-Extreme puzzles using a third-party checkpoint.
 
-In an exploratory two-view test on 16,384 generated puzzles, only the
-second copy changed. Trying the runner-up digit beat even perfect selection
-over grids from the ordinary continuation control by 0.085 points. The
-intervention made additional solutions available.
+On 16,384 generated puzzles, trying the runner-up digit in the second copy
+beat perfect selection over ordinary continuations by 0.085 points.
 
-\lead{Selection across solvers.} Four frozen readers trained on EBR outputs
-without energy features each ranked eight 400-step attempts by a Fixed-Point
-Reasoning Model (FPRM) under rotations and reflections. On 8,192 generated
-mazes, strict success averaged 99.838\% versus 97.449\% for probability
-consensus. The readers often chose another valid path. Exact match fell
-from 86.475\% for the original view to 24.673\%. This transfer result concerns
-route validity outside the standardized Maze-Hard study.
+\lead{Reader transfer.} On 8,192 generated mazes outside Maze-Hard, four frozen
+EBR readers trained without energy features ranked eight rotated or reflected
+400-step attempts by a Fixed-Point Reasoning Model (FPRM). Strict success
+averaged 99.838\% versus 97.449\% for probability consensus. Readers often
+chose another valid path. Exact match fell from 86.475\% on the original
+view to 24.673\%.
 
 \heading{What the paper still needs}
-\lead{Scale attempts at fixed cost.} The advantage of $8\times42$ over $4\times84$ was uncertain
-(+0.30 points, 95\% interval $-0.23$ to $+0.83$). Test $16\times21$ with an early
-reader. Sweep budgets at matched work and at matched wall time.
+\lead{Scale attempts at fixed cost.} In W1, each EBR used a reader trained
+across depths. Switching from $8\times42$ to $16\times21$ raised mean exact
+accuracy by 0.40 points, but only two of three fits improved. Test on fresh mazes.
 
-\lead{Learn complementary trajectories.} C7, a learned correction to four of eight
-starts, changed only 97 of 12,000 final grids. It found the reference in none of the
-221 cases where all eight short restarts missed it. Testing both alternative EBRs
-separately on each miss produced the reference in 185 of 442 comparisons. The
-reader returned it in 94. Our priority is to train one solver to explore distinct
-paths from the first step.
+\lead{Train the reader on mixed attempts.} With two EBRs at $16\times21$, a valid
+shortest route was available in 98.16\% of cases. The reader trained on one EBR
+returned one in 95.54\%. It passed over a valid route in 470 of 18,000 decisions.
+Test whether training on mixed sets improves exact and strict scores on fixed grids.
+
+\lead{Learn complementary trajectories.} C7 steered four of eight starts, changed
+97 of 12,000 grids and recovered none of 221 missing references. Testing two
+other EBRs separately on each miss recovered 185 references in 442 comparisons.
+The reader returned 94. Train one solver to explore distinct paths from step one.
 
 \lead{Test for information loss.} Track when correct cells flip and when errors
 resolve. Probe later states for earlier correct choices, then restore those
 features to test their effect on the answer. Flat coverage alone cannot
 establish information loss.
-\sources{\record{normalized/evidence/mix.json}{Reader controls}\sepmark
-\record{official_eval/README.md}{Sudoku-Extreme}\sepmark
-\record{robustness/CONTENT.md}{Second-copy test}\sepmark
+\sources{\record{normalized/evidence/mix.json}{Controls}\sepmark
+\record{official_eval/README.md}{Sudoku}\sepmark
+\record{robustness/CONTENT.md}{Two copies}\sepmark
 \record{robustness/evidence/content_fresh.json}{Outcomes}\sepmark
-\record{family_transfer/OUTCOMES.md}{FPRM transfer}\sepmark
-\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/2491c2df62a0eafaa927b82ac843c884aeb929de/experiments/normalized/evidence/roles_overlap.json}{C7 audit}}
+\record{family_transfer/OUTCOMES.md}{FPRM}\sepmark
+\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/2491c2df62a0eafaa927b82ac843c884aeb929de/experiments/normalized/evidence/roles_overlap.json}{C7 audit}\sepmark
+\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/38a09d4b54dca24a05bc59367029727563bb869c/experiments/normalized/evidence/width_results.json}{W1 results}}
 \end{document}

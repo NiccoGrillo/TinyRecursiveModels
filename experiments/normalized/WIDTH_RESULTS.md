@@ -39,6 +39,16 @@ Of the 479 displaced exact answers at 16 × 21, 267 became other valid shortest 
 
 The effect of adding a second solver on exact returns was 1.61 points larger at 8 × 42 than at 16 × 21 (interval +0.94 to +2.28). The difference in availability gains was +0.02 points (−0.27 to +0.30). Holding attempt count at 16 and increasing depth from 21 to 42 also increased the benefit of mixing by 1.11 points (+0.47 to +1.77), at twice the solver work. Reader transfer and the quality of competing answers remain possible explanations.
 
+## How much can the reader improve?
+
+At 16 × 21 with two solvers, 17,668 of 18,000 decisions included a strict solution and 17,198 returned one. The difference of 470 decisions (2.61 points) is an upper bound on the improvement available from choosing among those grids. At 8 × 42 the corresponding gap was 213 decisions (1.18 points).
+
+The [reader error counts](evidence/width_choices.json) separate choosing a different shortest route from failing the strict check. Among 1,240 missed references at 16 × 21, the reader chose a different valid route 794 times and failed strict validity 446 times. Another 24 decisions had a valid alternative but no reference and the reader failed the strict check. Thus 446 + 24 = 470.
+
+For the next test, train otherwise identical readers on the same training grids from two solvers. Group grids by solver for one reader and mix them within each set for the other. Match the mazes, grid counts, labels, depths and updates. Compare both with the original reader on identical held-out candidates. Track strict and exact returns, incorrect switches and latency. This would test the effect of mixing while controlling for exposure to the second solver.
+
+## Larger budget
+
 At 1,344 steps, one solver at 32 × 42 beat 8 × 168 by 0.76 points on exact returns, with gains on every fit. Two solvers at 32 × 42 reached 90.98% exact and 97.43% strict, the highest observed rates in this sweep. These are secondary observations on a repeatedly examined test set.
 
 Run [width_choices.py](width_choices.py) in the normalized Isambard root to reproduce the audit from the verified Boolean outcomes. All intervals resample 1,000 layouts 50,000 times keeping fits, donors and draws together. Only the original primary comparison was decisive. [C8](C8_LOCK.md) was fixed before these scores arrived. If its mixed roles improve availability only, test a reader trained on both roles using training predictions before changing the solver again.

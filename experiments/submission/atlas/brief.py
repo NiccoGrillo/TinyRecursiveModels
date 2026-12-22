@@ -8,7 +8,7 @@ from statistics import mean
 from .papers_ef import papers
 from .brief_mix import matched
 from .brief_roles import roles
-from .brief_width import width_result
+from .brief_width import latest_board, width_result
 
 HERE = Path(__file__).resolve().parent
 ARCHIVE = 'Parallel-Hypotheses-Archive.html'
@@ -301,16 +301,18 @@ def render(root: Path, stamp: str) -> str:
     require(gap > 0, 'review published comparison')
     fields.update(LOCALRATE=f'{local:.2f}%', PAPERFIVE=reference, GAP=f'{gap:.2f}')
     fields['ARCHIVE'] = ARCHIVE
-    fields['WIDTH_NOTE'] = ''
+    fields['LATEST'] = latest_board(root, score_row)
+    fields['EARLIER'] = ('<h2 class="previous">Earlier benchmarks and published results</h2>'
+                         if fields['LATEST'] else '<h1>What changes when we vary the EBR weights?</h1>')
     fields['NEXTTITLE'] = 'Scaling &amp; runs' if fields['STATUS'] else 'Next tests'
     if fields['MIXROWS']:
         fields['DATE'] = '21–22 Dec 2026'
-    if (root/'experiments/normalized/evidence/c8.json').is_file():
+    if (root/'experiments/normalized/evidence/c8.json').is_file() or fields['LATEST']:
         start = html.index('    <h1>How many attempts should share 336 steps?')
         end = html.index('    {{ROLES}}',start)
-        study = (HERE / 'brief_c8.html').read_text()
+        study = ((HERE / 'brief_c8.html').read_text() if (root/'experiments/normalized/evidence/c8.json').is_file()
+                 else '    {{STATUS}}\n    {{WIDTH}}\n')
         completed = width_result(root)
-        fields['WIDTH_NOTE'] = width_result(root, summary=True)
         study = study.replace('{{WIDTH}}',completed or '<p>W1 · The matched depth comparison is awaiting a verified score.</p>')
         html = html[:start]+study+html[end:]
     for name, value in fields.items():

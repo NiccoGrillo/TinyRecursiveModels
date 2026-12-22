@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from .brief_width import SEEDS, _time, width_result
+from .brief_width import SEEDS, _time, latest_board, width_result
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -34,6 +34,16 @@ class WidthDisclosure(unittest.TestCase):
         (self.dir/RESULT).write_text(json.dumps({'deployment': {'job': score['id']}}))
         with self.assertRaisesRegex(ValueError, 'unverified job'):
             width_result(self.root)
+
+    def test_inconsistent_audit(self):
+        for name in (RESULT,'width_choices.json'):
+            shutil.copyfile(ROOT/FOLDER/name, self.dir/name)
+        path = self.dir/'width_choices.json'
+        audit = json.loads(path.read_text())
+        audit['reader_errors']['mix_w16d21']['other_strict_when_reference'] += 1
+        path.write_text(json.dumps(audit))
+        with self.assertRaisesRegex(ValueError, 'reader error breakdown'):
+            latest_board(self.root, None)
 
     def test_pairing(self):
         # A timing unit test only. No scored predictions or deployment receipts.

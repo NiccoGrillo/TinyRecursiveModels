@@ -54,6 +54,9 @@ p + a, .expanded > a {display: inline-block; margin-top: 12px; font-size: 14px}
 .lead {max-width: 90ch; color: #354e54; font-size: 17px}
 .small, .expanded, .fold {font-size: 14px; line-height: 1.48}
 .columns {display: grid; grid-template-columns: minmax(0, 2.18fr) minmax(265px, 1fr); gap: clamp(26px,4vw,58px); margin-top: 29px; align-items: start}
+.latest {padding-bottom: 30px; border-bottom: 1px solid var(--line); margin-bottom: 32px}
+.previous {font: 500 clamp(29px, 3vw, 40px)/1.1 var(--serif); margin: 10px 0 14px; letter-spacing: -.03em}
+@media(min-width: 711px) { .source.mobile-depth {display: none} }
 .columns.study {grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr)}
 .columns.equal {grid-template-columns: repeat(2, 1fr); margin-bottom: 24px}
 .byline, .delta {justify-content: space-between; gap: 13px; flex-wrap: wrap}
@@ -207,7 +210,7 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
         <g fill="#ce552d"><circle cx="37" cy="5" r="3"/><circle cx="37" cy="16" r="3"/><circle cx="37" cy="27" r="3"/></g>
       </svg>Parallel Hypotheses
     </a>
-    <div class="stamp">22 Dec 2026 · 17:32 UTC</div>
+    <div class="stamp">22 Dec 2026 · 19:34 UTC</div>
     <a class="archive" href="Parallel-Hypotheses-Archive.html">Archive ↗</a>
   </div>
   <nav aria-label="Notebook">
@@ -219,12 +222,79 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
 </div></header>
 <main class="wrap" id="content" tabindex="-1">
   <section id="benchmark" data-page>
+    <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Latest evaluation · W1 · 22 Dec 2026</div>
+    <h1>How many attempts should we run?</h1>
+    <p class="lead">A and B are independently trained copies of the same Energy-Based Reasoner (EBR). Both trained on the original 1,000 mazes. On each of 1,000 test mazes, <b>8 from A</b> means eight random starts with A. <b>4 A + 4 B</b> gives half to B. A’s reader chooses one final grid in both cases.</p>
+    <div class="columns latest">
+      <div>
+        <div class="byline"><h2>One answer per maze</h2><span class="muted">Open a row for counts and comparisons</span></div>
+        <p class="small"><b>Exact</b> requires the supplied route. <b>Strict</b> accepts any shortest route with every other cell intact. <b>Shortest</b> uses the paper’s more permissive check. We average three training runs and all six ordered pairs, with three draws per maze.</p>
+        <div class="board" id="w1-board">
+          <div class="line labels"><span>Attempts</span><strong>Exact</strong><span>Strict</span>
+            <span class="shortest">Shortest</span><span class="effort">Tries × depth</span><span class="effort">Steps</span>
+            <span>ms<span class="unit"> / maze</span></span></div>
+          <h3 class="group">336 steps · Same budget, different depths</h3><details class="score" id="row-w1-w4d84">
+      <summary class="line"><span class="method"><span>4 from A<span class="source mobile-depth">4 × 84</span></span></span><span class="exact">88.43%</span><span class="strict">94.16%</span><span class="shortest">94.16%</span>
+        <span class="effort">4 × 84</span><span class="effort">336</span>
+        <span class="latency">49.21</span></summary>
+      <div class="expanded"><p><b>4 attempts × 84 steps = 336 solver steps.</b> All attempts use one set of EBR weights with independent starting states and noise. Its own reader ranks the final grids.</p><p>The reference was available in 8,195 of 9,000 decisions (91.06%). The reader returned it 7,959 times. A strict solution was available 8,539 times (94.88%) and returned 8,474 times. The paper’s shortest-path check passed in 94.16% of decisions.</p><p>We ran groups of four in sequence on one GH200, giving 84 sequential steps. The measured time includes generation and selection.</p></div></details><details class="score" id="row-w1-w8d42">
+      <summary class="line"><span class="method"><span>8 from A<span class="source mobile-depth">8 × 42</span></span></span><span class="exact">89.04%</span><span class="strict">95.01%</span><span class="shortest">95.01%</span>
+        <span class="effort">8 × 42</span><span class="effort">336</span>
+        <span class="latency">48.92</span></summary>
+      <div class="expanded"><p><b>8 attempts × 42 steps = 336 solver steps.</b> All attempts use one set of EBR weights with independent starting states and noise. Its own reader ranks the final grids.</p><p>The reference was available in 8,335 of 9,000 decisions (92.61%). The reader returned it 8,014 times. A strict solution was available 8,628 times (95.87%) and returned 8,551 times. The paper’s shortest-path check passed in 95.01% of decisions.</p><p>When the reader passed over the reference, it chose another valid shortest route 247 times and failed the strict test 74 times. It also missed 3 opportunities when only an alternative route was valid.</p><p>We ran groups of four in sequence on one GH200, giving 84 sequential steps. The measured time includes generation and selection.</p></div></details><details class="score featured" id="row-w1-mix_w8d42">
+      <summary class="line"><span class="method"><span>4 A + 4 B<span class="source mobile-depth">8 × 42</span></span></span><span class="exact">90.38%</span><span class="strict">96.47%</span><span class="shortest">96.47%</span>
+        <span class="effort">8 × 42</span><span class="effort">336</span>
+        <span class="latency">49.90</span></summary>
+      <div class="expanded"><p><b>8 attempts × 42 steps = 336 solver steps.</b> Each of two independently trained EBRs supplies 4 attempts. A’s reader ranks all grids. Two solvers double training and weight storage. Against one EBR at the same depth and number of attempts, exact accuracy changed by +1.33 points (paired 95% interval +0.88 to +1.81).</p><p>The reference was available in 17,132 of 18,000 decisions (95.18%). The reader returned it 16,268 times. A strict solution was available 17,578 times (97.66%) and returned 17,365 times. The paper’s shortest-path check passed in 96.47% of decisions.</p><p>When the reader passed over the reference, it chose another valid shortest route 670 times and failed the strict test 194 times. It also missed 19 opportunities when only an alternative route was valid.</p><p>We ran groups of four in sequence on one GH200, giving 84 sequential steps. The measured time includes generation and selection.</p></div></details><details class="score" id="row-w1-w16d21">
+      <summary class="line"><span class="method"><span>16 from A<span class="source mobile-depth">16 × 21</span></span></span><span class="exact">89.44%</span><span class="strict">95.48%</span><span class="shortest">95.49%</span>
+        <span class="effort">16 × 21</span><span class="effort">336</span>
+        <span class="latency">48.42</span></summary>
+      <div class="expanded"><p><b>16 attempts × 21 steps = 336 solver steps.</b> All attempts use one set of EBR weights with independent starting states and noise. Its own reader ranks the final grids.</p><p>The reference was available in 8,416 of 9,000 decisions (93.51%). The reader returned it 8,050 times. A strict solution was available 8,698 times (96.64%) and returned 8,593 times. The paper’s shortest-path check passed in 95.49% of decisions.</p><p>When the reader passed over the reference, it chose another valid shortest route 263 times and failed the strict test 103 times. It also missed 2 opportunities when only an alternative route was valid.</p><p>We ran groups of four in sequence on one GH200, giving 84 sequential steps. The measured time includes generation and selection.</p></div></details><details class="score" id="row-w1-mix_w16d21">
+      <summary class="line"><span class="method"><span>8 A + 8 B<span class="source mobile-depth">16 × 21</span></span></span><span class="exact">89.17%</span><span class="strict">95.54%</span><span class="shortest">95.54%</span>
+        <span class="effort">16 × 21</span><span class="effort">336</span>
+        <span class="latency">48.47</span></summary>
+      <div class="expanded"><p><b>16 attempts × 21 steps = 336 solver steps.</b> Each of two independently trained EBRs supplies 8 attempts. A’s reader ranks all grids. Two solvers double training and weight storage. Against one EBR at the same depth and number of attempts, exact accuracy changed by -0.27 points (paired 95% interval -0.81 to +0.27).</p><p>The reference was available in 17,291 of 18,000 decisions (96.06%). The reader returned it 16,051 times. A strict solution was available 17,668 times (98.16%) and returned 17,198 times. The paper’s shortest-path check passed in 95.54% of decisions.</p><p>When the reader passed over the reference, it chose another valid shortest route 794 times and failed the strict test 446 times. It also missed 24 opportunities when only an alternative route was valid.</p><p>We ran groups of four in sequence on one GH200, giving 84 sequential steps. The measured time includes generation and selection.</p></div></details><h3 class="group">672 steps · Twice the work</h3><details class="score" id="row-w1-w16d42">
+      <summary class="line"><span class="method"><span>16 from A<span class="source mobile-depth">16 × 42</span></span></span><span class="exact">89.81%</span><span class="strict">95.83%</span><span class="shortest">95.83%</span>
+        <span class="effort">16 × 42</span><span class="effort">672</span>
+        <span class="latency">97.99</span></summary>
+      <div class="expanded"><p><b>16 attempts × 42 steps = 672 solver steps.</b> All attempts use one set of EBR weights with independent starting states and noise. Its own reader ranks the final grids.</p><p>The reference was available in 8,461 of 9,000 decisions (94.01%). The reader returned it 8,083 times. A strict solution was available 8,711 times (96.79%) and returned 8,625 times. The paper’s shortest-path check passed in 95.83% of decisions.</p><p>When the reader passed over the reference, it chose another valid shortest route 295 times and failed the strict test 83 times. It also missed 3 opportunities when only an alternative route was valid.</p><p>We ran groups of four in sequence on one GH200, giving 168 sequential steps. The measured time includes generation and selection.</p></div></details><details class="score" id="row-w1-mix_w16d42">
+      <summary class="line"><span class="method"><span>8 A + 8 B<span class="source mobile-depth">16 × 42</span></span></span><span class="exact">90.64%</span><span class="strict">96.97%</span><span class="shortest">96.97%</span>
+        <span class="effort">16 × 42</span><span class="effort">672</span>
+        <span class="latency">99.20</span></summary>
+      <div class="expanded"><p><b>16 attempts × 42 steps = 672 solver steps.</b> Each of two independently trained EBRs supplies 8 attempts. A’s reader ranks all grids. Two solvers double training and weight storage. Against one EBR at the same depth and number of attempts, exact accuracy changed by +0.83 points (paired 95% interval +0.38 to +1.29).</p><p>The reference was available in 17,332 of 18,000 decisions (96.29%). The reader returned it 16,316 times. A strict solution was available 17,683 times (98.24%) and returned 17,454 times. The paper’s shortest-path check passed in 96.97% of decisions.</p><p>When the reader passed over the reference, it chose another valid shortest route 800 times and failed the strict test 216 times. It also missed 13 opportunities when only an alternative route was valid.</p><p>We ran groups of four in sequence on one GH200, giving 168 sequential steps. The measured time includes generation and selection.</p></div></details><h3 class="group">1,344 steps · Four times the work</h3><details class="score" id="row-w1-w32d42">
+      <summary class="line"><span class="method"><span>32 from A<span class="source mobile-depth">32 × 42</span></span></span><span class="exact">89.92%</span><span class="strict">96.26%</span><span class="shortest">96.26%</span>
+        <span class="effort">32 × 42</span><span class="effort">1,344</span>
+        <span class="latency">195.41</span></summary>
+      <div class="expanded"><p><b>32 attempts × 42 steps = 1,344 solver steps.</b> All attempts use one set of EBR weights with independent starting states and noise. Its own reader ranks the final grids.</p><p>The reference was available in 8,541 of 9,000 decisions (94.90%). The reader returned it 8,093 times. A strict solution was available 8,759 times (97.32%) and returned 8,663 times. The paper’s shortest-path check passed in 96.26% of decisions.</p><p>When the reader passed over the reference, it chose another valid shortest route 355 times and failed the strict test 93 times. It also missed 3 opportunities when only an alternative route was valid.</p><p>We ran groups of four in sequence on one GH200, giving 336 sequential steps. The measured time includes generation and selection.</p></div></details><details class="score featured" id="row-w1-mix_w32d42">
+      <summary class="line"><span class="method"><span>16 A + 16 B<span class="source mobile-depth">32 × 42</span></span></span><span class="exact">90.98%</span><span class="strict">97.43%</span><span class="shortest">97.44%</span>
+        <span class="effort">32 × 42</span><span class="effort">1,344</span>
+        <span class="latency">195.48</span></summary>
+      <div class="expanded"><p><b>32 attempts × 42 steps = 1,344 solver steps.</b> Each of two independently trained EBRs supplies 16 attempts. A’s reader ranks all grids. Two solvers double training and weight storage. Against one EBR at the same depth and number of attempts, exact accuracy changed by +1.06 points (paired 95% interval +0.56 to +1.57).</p><p>The reference was available in 17,462 of 18,000 decisions (97.01%). The reader returned it 16,376 times. A strict solution was available 17,758 times (98.66%) and returned 17,538 times. The paper’s shortest-path check passed in 97.44% of decisions.</p><p>When the reader passed over the reference, it chose another valid shortest route 875 times and failed the strict test 211 times. It also missed 9 opportunities when only an alternative route was valid.</p><p>We ran groups of four in sequence on one GH200, giving 336 sequential steps. The measured time includes generation and selection.</p></div></details>
+        </div>
+        <p class="caption">Selected schedules from W1. Time includes generation and selection on a GH200. We timed 136 mazes per first solver on the first draw, including three of the six ordered pairs. <a href="#w1">All schedules and controls →</a></p>
+        <details class="fold"><summary>How were these models trained and compared?</summary>
+          <p>Each solver trained for 50,000 updates on the original split. For each solver, a local reader trained for 9,600 updates on its predictions from ten checkpoints on 800 training mazes. It saw grids from steps 21, 42, 84 and 168 with the step number hidden. It never trained on a mixture of solvers.</p>
+          <p>We used three matched random draws on each test maze. A single-solver row averages three fits (9,000 decisions). A two-solver row averages six ordered pairs (18,000 decisions). We kept all repeats of each maze together when resampling. The primary comparison of 16 × 21 against 8 × 42 with one solver improved the mean but missed the requirement to improve all three fits.</p>
+          <p>These are results on a previously examined benchmark. The earlier study below used different readers and draws. W1 uses the original EBR weights. It contains no C8 scores.</p>
+        </details>
+      </div>
+      <aside>
+        <div class="eyebrow">Adding a second solver at 8 × 42</div>
+        <div class="number">+1.33 <span>points</span></div>
+        <p>Replacing four of eight attempts with an independent EBR raised exact accuracy from <b>89.04%</b> to <b>90.38%</b>. Both used 336 solver steps and the same reader.</p>
+        <p class="small">The highest exact score in this sweep, <b>90.98%</b>, used two solvers and 32 attempts of 42 steps. That cost four times as many solver steps.</p>
+        <h3>Can the reader use shorter attempts?</h3>
+        <p>With two solvers at 16 × 21, at least one valid shortest route appeared in <b>98.16%</b> of cases. The reader returned one in <b>95.54%</b>.</p>
+        <p class="small">That leaves 470 missed opportunities in 18,000 decisions. Training the reader on attempts from both solvers could help. We have yet to test it.</p>
+        <a class="nextlink" href="#next">Check C8 training progress →</a>
+      </aside>
+    </div>
     <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Original data &nbsp;·&nbsp; 21–22 Dec 2026</div>
-    <h1>What changes when we vary the EBR weights?</h1>
-    <p class="lead">We trained the same Energy-Based Reasoner (EBR) architecture three times on 1,000 original mazes. For each of 1,000 test mazes, eight attempts start from different random states. The <b>local reader</b> scores complete grids and returns one. The scores below use no learned corrections from C6 or C7.</p>
+    <h2 class="previous">Earlier benchmarks and published results</h2>
+    <p class="lead">The original reader experiment used the same three EBR fits and 1,000 test mazes. Here the local reader can see the step number and trained on grids from steps 42, 84 and 168. The 4 + 4 ensemble comparison uses one random draw per solver pair.</p>
     <div class="columns">
       <div>
-        <div class="byline"><h2>One answer per maze</h2><span class="muted">Open a row for details</span></div>
+        <div class="byline"><h2>Original reader and baselines</h2><span class="muted">Open a row for details</span></div>
         <p class="small"><strong>Exact</strong> requires the supplied route. Strict accepts any shortest route with all other cells unchanged. Shortest uses the paper’s more permissive check. We average over three solver fits, using six ordered pairs when combining two models.</p>
         <div class="board">
           <div class="line labels"><span>Method</span><strong>Exact</strong><span>Strict</span>
@@ -295,7 +365,6 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
                   <a href="https://arxiv.org/html/2611.08977v1#A4">Paper, Table D.1 ↗</a></p></div></details>
         </div>
         <p class="caption">Steps count all solver updates. Timings use a GH200. * adds separately measured generation and scoring times. Batch size was 16 for the reader studies and 1,000 for the EBR reproduction. A dash means unreported.</p>
-        <p class="small"><b>Follow-up with new readers.</b> W1 repeated the comparison with three new draws and readers trained across depths. At 8 × 42, one solver scored 89.04% exact and two scored 90.38%. Two solvers at 32 × 42 reached 90.98% with four times the solver work. <a href="#w1">See the matched comparisons →</a></p>
         <details class="fold"><summary>Training cost, timing and scoring</summary>
           <p>Each solver starts from random weights and trains for 50,000 updates with batches of 64, without augmentation. We used the released fast recipe with adaptive gradient clipping. Each update advances one segment, up to six per maze. Only the last seven steps receive gradients. Test uses the final moving average.</p>
           <p>To teach a reader to distinguish errors, we saved the solver every 5,000 updates and used all ten versions to generate training choices. Each learned rule trained for 9,600 updates on the same 800 original training mazes. The other 200 were reserved for reader diagnostics. The solver saw all 1,000. Only reference matches supplied labels.</p>
@@ -504,14 +573,14 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   </section>
 
   <section data-page id="next" hidden>
-    <div class="eyebrow">Research plan &nbsp;/&nbsp; 22 Dec 2026 · 17:32 UTC</div>
+    <div class="eyebrow">Research plan &nbsp;/&nbsp; 22 Dec 2026 · 19:34 UTC</div>
     <h1>Can one solver learn two search strategies?</h1>
     <p class="lead">C8 · Maze-Hard. A second independently trained Energy-Based Reasoner (EBR) found answers the first one missed. We’re testing whether one model can learn two useful ways to solve the same maze.</p>
     <div class="status">
-      <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">2026-12-22 17:32:25 UTC</span></div>
+      <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">2026-12-22 19:34:30 UTC</span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Isambard job status">
       <table><thead><tr><th>Experiment</th><th>Job</th><th>State</th><th>Progress</th>
-      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">Two roles · paired</th><td>9851175</td><td>Fitting solver</td><td><progress aria-label="Two roles · paired" max="50000" value="4100"></progress>4,100 / 50,000 updates</td><td>13 / 540</td><td>≈ 142 min</td></tr><tr><th scope="row">Two roles · ordinary</th><td>9851176</td><td>Fitting solver</td><td><progress aria-label="Two roles · ordinary" max="50000" value="3900"></progress>3,900 / 50,000 updates</td><td>13 / 540</td><td>≈ 149 min</td></tr><tr><th scope="row">Shared · paired</th><td>9851177</td><td>Fitting solver</td><td><progress aria-label="Shared · paired" max="50000" value="4000"></progress>4,000 / 50,000 updates</td><td>13 / 540</td><td>≈ 142 min</td></tr><tr><th scope="row">Shared · ordinary</th><td>9851178</td><td>Fitting solver</td><td><progress aria-label="Shared · ordinary" max="50000" value="4000"></progress>4,000 / 50,000 updates</td><td>13 / 540</td><td>≈ 143 min</td></tr><tr><th scope="row">C8 evaluation</th><td>9851709</td><td>Queued after fits</td><td>—</td><td>0 / 240</td><td>—</td></tr></tbody></table>
+      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">Two roles · paired</th><td>9851175</td><td>Fitting solver</td><td><progress aria-label="Two roles · paired" max="50000" value="45900"></progress>45,900 / 50,000 updates</td><td>135 / 540</td><td>≈ 12 min</td></tr><tr><th scope="row">Two roles · ordinary</th><td>9851176</td><td>Fitting solver</td><td><progress aria-label="Two roles · ordinary" max="50000" value="44300"></progress>44,300 / 50,000 updates</td><td>135 / 540</td><td>≈ 17 min</td></tr><tr><th scope="row">Shared · paired</th><td>9851177</td><td>Fitting solver</td><td><progress aria-label="Shared · paired" max="50000" value="45800"></progress>45,800 / 50,000 updates</td><td>135 / 540</td><td>≈ 12 min</td></tr><tr><th scope="row">Shared · ordinary</th><td>9851178</td><td>Fitting solver</td><td><progress aria-label="Shared · ordinary" max="50000" value="45700"></progress>45,700 / 50,000 updates</td><td>135 / 540</td><td>≈ 13 min</td></tr><tr><th scope="row">C8 evaluation</th><td>9851709</td><td>Queued after fits</td><td>—</td><td>0 / 240</td><td>—</td></tr></tbody></table>
       </div>
       <p class="caption">One GH200 per job. Training counts optimizer updates. Evaluation waits for all four final models. Times are estimates for the current stage at the saved timestamp.</p></div>
     <details class="fold"><summary>What changes in these four training runs?</summary>

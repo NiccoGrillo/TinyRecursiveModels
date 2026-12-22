@@ -17,7 +17,7 @@ Select a method to see its counts, settings, individual fits where recorded and 
 
 ## Refreshing a snapshot
 
-For the latest standardized experiments, refresh `experiments/normalized/evidence/c7.json` with `experiments/normalized/c7_snapshot.py` from the normalized study root on Isambard. Add `mix.json` only from a completed and verified aggregate. The build always produces both HTML files. From the repository root, reconcile the allocation receipts with the jobs recorded by each study. Generate the complete study reports with the registered analysis programs. Then run the following commands with the UTC timestamp of the last accounting check.
+The front scoreboard uses the verified W1 aggregate and the matching reader audit. Rebuild `width_choices.json` with `experiments/normalized/width_choices.py` at the normalized root on Isambard. Refresh `experiments/normalized/evidence/c8.json` with `experiments/normalized/c8_snapshot.py` for current training status. Keep W1 and the original ensemble study separate because the reader training and draws differ. The build always produces both HTML files. From the repository root, reconcile the allocation receipts with the jobs recorded by each study. Generate the complete study reports with the registered analysis programs. Then run the following commands with the UTC timestamp of the last accounting check.
 
 ```sh
 python -m experiments.replication.accounting --out experiments/replication/evidence/budget.json

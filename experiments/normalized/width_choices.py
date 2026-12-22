@@ -54,6 +54,17 @@ def interaction(d):
                 by_anchor=(d.reshape(3, -1).mean(1)*100).round(6).tolist())
 
 
+def reader_errors(f):
+    """Distinguish choosing a different shortest route from failing strict validity."""
+    require(f.dtype == np.bool_ and f.shape[-2:] == (4, 3))
+    exact, strict = f[..., 0, 0], f[..., 0, 1]
+    ref, valid = f[..., -1, 0], f[..., -1, 1]
+    require(not ((exact & ~strict) | (ref & ~valid) | (exact & ~ref) | (strict & ~valid)).any())
+    return dict(other_strict_when_reference=int((ref & strict & ~exact).sum()),
+                failed_strict_when_reference=int((ref & ~strict).sum()),
+                failed_strict_when_only_alternative=int((valid & ~ref & ~strict).sum()))
+
+
 def audit(root):
     raw = (root / "aggregate.json").read_bytes()
     require(hashlib.sha256(raw).hexdigest() == DIGEST)
@@ -62,7 +73,16 @@ def audit(root):
     require(hashlib.sha256(path.read_bytes()).hexdigest() == report["outcomes"])
     out = dict(aggregate=DIGEST, outcomes=report["outcomes"], exploratory=True,
                resampling="50000 whole layouts, seed 2145307", donors={}, contrasts={})
+    require(report["selectors"] == ["local", "vote", "energy", "available"]
+            and report["metrics"] == ["exact", "strict", "shortest"])
+    out["reader_errors"] = {}
     with np.load(path, allow_pickle=False) as data:
+        for name in SCHEDULES + tuple("mix_"+k for k in SCHEDULES):
+            errors = reader_errors(data[name])
+            misses = report["rates"][name]["reader_misses"]
+            require(errors["other_strict_when_reference"] + errors["failed_strict_when_reference"] == misses[0]
+                    and errors["failed_strict_when_reference"] + errors["failed_strict_when_only_alternative"] == misses[1])
+            out["reader_errors"][name] = errors
         out["single_16x21_vs_8x42"] = decompose(data["w8d42"], data["w16d21"])
         changes = {}
         for key in SCHEDULES:

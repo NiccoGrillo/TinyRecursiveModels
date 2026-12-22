@@ -48,6 +48,9 @@ p + a, .expanded > a {display: inline-block; margin-top: 12px; font-size: 14px}
 .lead {max-width: 90ch; color: #354e54; font-size: 17px}
 .small, .expanded, .fold {font-size: 14px; line-height: 1.48}
 .columns {display: grid; grid-template-columns: minmax(0, 2.18fr) minmax(265px, 1fr); gap: clamp(26px,4vw,58px); margin-top: 29px; align-items: start}
+.latest {padding-bottom: 30px; border-bottom: 1px solid var(--line); margin-bottom: 32px}
+.previous {font: 500 clamp(29px, 3vw, 40px)/1.1 var(--serif); margin: 10px 0 14px; letter-spacing: -.03em}
+@media(min-width: 711px) { .source.mobile-depth {display: none} }
 .columns.study {grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr)}
 .columns.equal {grid-template-columns: repeat(2, 1fr); margin-bottom: 24px}
 .byline, .delta {justify-content: space-between; gap: 13px; flex-wrap: wrap}

@@ -221,14 +221,116 @@ def _render(d, date):
     </details></div>"""
 
 
-def width_result(root, *, summary=False):
+def _study(root):
     folder = Path(root)/'experiments/normalized/evidence'
     path = folder/'width_results.json'
     if not path.is_file():
+        return None
+    return _verify(folder, path.read_bytes())
+
+
+def width_result(root):
+    study = _study(root)
+    return _render(*study) if study else ''
+
+
+def _reader_audit(folder, d):
+    audit = json.loads((folder/'width_choices.json').read_text())
+    _check(audit['aggregate'] == _sha((folder/'width_results.json').read_bytes())
+           and audit['outcomes'] == d['outcomes'], 'audit provenance')
+    for key, counts in audit['reader_errors'].items():
+        hits = d['rates'][key]['correct']
+        diffs = [u-v for u,v in zip(hits['available'], hits['local'], strict=True)]
+        missed = counts['failed_strict_when_reference']
+        _check(all(type(n) is int and n >= 0 for n in counts.values())
+               and diffs[0] == missed + counts['other_strict_when_reference']
+               and diffs[1] == missed + counts['failed_strict_when_only_alternative'],
+               'reader error breakdown')
+    return audit['reader_errors']
+
+
+def latest_board(root, score_row):
+    """Keep the repeated-draw study separate from the first ensemble study."""
+    study = _study(root)
+    if not study:
         return ''
-    d, date = _verify(folder, path.read_bytes())
-    if not summary:
-        return _render(d, date)
-    def exact(key):
-        return f'{d["rates"][key]["percent"]["local"][0]:.2f}%'
-    return f"""<p class="small"><b>Follow-up with new readers.</b> W1 repeated the comparison with three new draws and readers trained across depths. At 8 × 42, one solver scored {exact("w8d42")} exact and two scored {exact("mix_w8d42")}. Two solvers at 32 × 42 reached {exact("mix_w32d42")} with four times the solver work. <a href="#w1">See the matched comparisons →</a></p>"""
+    d, date = study
+    audit = _reader_audit(Path(root)/'experiments/normalized/evidence', d)
+    rates = d['rates']
+    rows = []
+    for label, schedules in (
+        ('336 steps · Same budget, different depths', ((4,84), (8,42), (16,21))),
+        ('672 steps · Twice the work', ((16,42),)),
+        ('1,344 steps · Four times the work', ((32,42),)),
+    ):
+        rows.append(f'<h3 class="group">{label}</h3>')
+        for w, depth in schedules:
+            base = f'w{w}d{depth}'
+            for prefix in ('', 'mix_') if w > 4 else ('',):
+                key = prefix + base
+                r = rates[key]
+                p, hits = r['percent'], r['correct']
+                values = {m:f'{v:.2f}%' for m,v in zip(d['metrics'], p['local'], strict=True)}
+                who = f'{w//2} A + {w//2} B' if prefix else f'{w} from A'
+                title = f'<span>{who}<span class="source mobile-depth">{w} × {depth}</span></span>'
+                if prefix:
+                    c = d['contrasts'][key+'_vs_'+base]['local_exact']
+                    lo, hi = c['paired_ci95_pp']
+                    source = (f'Each of two independently trained EBRs supplies {w//2} attempts. '
+                              'A’s reader ranks all grids. Two solvers double training and weight storage. '
+                              f'Against one EBR at the same depth and number of attempts, exact accuracy changed by '
+                              f'{c["change_pp"]:+.2f} points (paired 95% interval {lo:+.2f} to {hi:+.2f}).')
+                else:
+                    source = ('All attempts use one set of EBR weights with independent starting states and noise. '
+                              'Its own reader ranks the final grids.')
+                note = (f'<p><b>{w} attempts × {depth} steps = {w*depth:,} solver steps.</b> {source}</p>'
+                        f'<p>The reference was available in {hits["available"][0]:,} of {r["n"]:,} decisions '
+                        f'({p["available"][0]:.2f}%). The reader returned it {hits["local"][0]:,} times. '
+                        f'A strict solution was available {hits["available"][1]:,} times ({p["available"][1]:.2f}%) '
+                        f'and returned {hits["local"][1]:,} times. The paper’s shortest-path check passed '
+                        f'in {values["shortest"]} of decisions.</p>')
+                if key in audit:
+                    v = audit[key]
+                    note += (f'<p>When the reader passed over the reference, it chose another valid shortest route '
+                             f'{v["other_strict_when_reference"]:,} times and failed the strict test '
+                             f'{v["failed_strict_when_reference"]:,} times. It also missed '
+                             f'{v["failed_strict_when_only_alternative"]:,} opportunities when only an alternative route was valid.</p>')
+                note += (f'<p>We ran groups of four in sequence on one GH200, giving {w*depth//4} sequential steps. '
+                         'The measured time includes generation and selection.</p>')
+                rows.append(score_row('w1-'+key, title, note, values, (w,depth),
+                                      _time(d['timing'], w, depth, prefix),
+                                      key in ('mix_w8d42','mix_w32d42')))
+    c = d['contrasts']['mix_w8d42_vs_w8d42']['local_exact']
+    short = rates['mix_w16d21']
+    missed = short['correct']['available'][1]-short['correct']['local'][1]
+    return f"""<div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Latest evaluation · W1 · {date}</div>
+    <h1>How many attempts should we run?</h1>
+    <p class="lead">A and B are independently trained copies of the same Energy-Based Reasoner (EBR). Both trained on the original 1,000 mazes. On each of 1,000 test mazes, <b>8 from A</b> means eight random starts with A. <b>4 A + 4 B</b> gives half to B. A’s reader chooses one final grid in both cases.</p>
+    <div class="columns latest">
+      <div>
+        <div class="byline"><h2>One answer per maze</h2><span class="muted">Open a row for counts and comparisons</span></div>
+        <p class="small"><b>Exact</b> requires the supplied route. <b>Strict</b> accepts any shortest route with every other cell intact. <b>Shortest</b> uses the paper’s more permissive check. We average three training runs and all six ordered pairs, with three draws per maze.</p>
+        <div class="board" id="w1-board">
+          <div class="line labels"><span>Attempts</span><strong>Exact</strong><span>Strict</span>
+            <span class="shortest">Shortest</span><span class="effort">Tries × depth</span><span class="effort">Steps</span>
+            <span>ms<span class="unit"> / maze</span></span></div>
+          {''.join(rows)}
+        </div>
+        <p class="caption">Selected schedules from W1. Time includes generation and selection on a GH200. We timed 136 mazes per first solver on the first draw, including three of the six ordered pairs. <a href="#w1">All schedules and controls →</a></p>
+        <details class="fold"><summary>How were these models trained and compared?</summary>
+          <p>Each solver trained for 50,000 updates on the original split. For each solver, a local reader trained for 9,600 updates on its predictions from ten checkpoints on 800 training mazes. It saw grids from steps 21, 42, 84 and 168 with the step number hidden. It never trained on a mixture of solvers.</p>
+          <p>We used three matched random draws on each test maze. A single-solver row averages three fits (9,000 decisions). A two-solver row averages six ordered pairs (18,000 decisions). We kept all repeats of each maze together when resampling. The primary comparison of 16 × 21 against 8 × 42 with one solver improved the mean but missed the requirement to improve all three fits.</p>
+          <p>These are results on a previously examined benchmark. The earlier study below used different readers and draws. W1 uses the original EBR weights. It contains no C8 scores.</p>
+        </details>
+      </div>
+      <aside>
+        <div class="eyebrow">Adding a second solver at 8 × 42</div>
+        <div class="number">{c["change_pp"]:+.2f} <span>points</span></div>
+        <p>Replacing four of eight attempts with an independent EBR raised exact accuracy from <b>{rates['w8d42']['percent']['local'][0]:.2f}%</b> to <b>{rates['mix_w8d42']['percent']['local'][0]:.2f}%</b>. Both used 336 solver steps and the same reader.</p>
+        <p class="small">The highest exact score in this sweep, <b>{rates['mix_w32d42']['percent']['local'][0]:.2f}%</b>, used two solvers and 32 attempts of 42 steps. That cost four times as many solver steps.</p>
+        <h3>Can the reader use shorter attempts?</h3>
+        <p>With two solvers at 16 × 21, at least one valid shortest route appeared in <b>{short['percent']['available'][1]:.2f}%</b> of cases. The reader returned one in <b>{short['percent']['local'][1]:.2f}%</b>.</p>
+        <p class="small">That leaves {missed:,} missed opportunities in {short['n']:,} decisions. Training the reader on attempts from both solvers could help. We have yet to test it.</p>
+        <a class="nextlink" href="#next">Check C8 training progress →</a>
+      </aside>
+    </div>"""

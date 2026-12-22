@@ -23,6 +23,18 @@ class WidthChoicesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit.decompose(*f)
 
+    def test_other_valid_routes_are_distinct_from_failed_selection(self):
+        f = np.zeros((5, 4, 3), bool)
+        f[:3, -1, :] = True
+        f[3, -1, 1:] = True
+        f[0, 0, :] = True
+        f[1, 0, 1:] = True
+        self.assertEqual(audit.reader_errors(f), dict(other_strict_when_reference=1,
+                         failed_strict_when_reference=1, failed_strict_when_only_alternative=1))
+        f[4, 0, 1:] = True
+        with self.assertRaises(ValueError):
+            audit.reader_errors(f)
+
     def test_layout_is_the_unit(self):
         d = np.zeros((6, 3, audit.N), np.int8)
         d[0] = 1
@@ -38,6 +50,11 @@ class WidthChoicesTest(unittest.TestCase):
         d = json.loads((folder/'width_choices.json').read_text())
         ref = json.loads((folder/'width_results.json').read_text())
         self.assertEqual((d['outcomes'], d['aggregate']), (ref['outcomes'], audit.DIGEST))
+        for name, row in d['reader_errors'].items():
+            exact, strict, _ = ref['rates'][name]['reader_misses']
+            failed = row['failed_strict_when_reference']
+            self.assertEqual(exact, failed + row['other_strict_when_reference'])
+            self.assertEqual(strict, failed + row['failed_strict_when_only_alternative'])
         for key in audit.SCHEDULES:
             v = d['donors'][key]
             c = ref['contrasts']['mix_'+key+'_vs_'+key]

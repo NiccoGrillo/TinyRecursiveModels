@@ -30,12 +30,13 @@
 </div></header>
 <main class="wrap" id="content" tabindex="-1">
   <section id="benchmark" data-page>
+    {{LATEST}}
     <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Original data &nbsp;·&nbsp; {{DATE}}</div>
-    <h1>What changes when we vary the EBR weights?</h1>
-    <p class="lead">We trained the same Energy-Based Reasoner (EBR) architecture three times on 1,000 original mazes. For each of 1,000 test mazes, eight attempts start from different random states. The <b>local reader</b> scores complete grids and returns one. The scores below use no learned corrections from C6 or C7.</p>
+    {{EARLIER}}
+    <p class="lead">The original reader experiment used the same three EBR fits and 1,000 test mazes. Here the local reader can see the step number and trained on grids from steps 42, 84 and 168. The 4 + 4 ensemble comparison uses one random draw per solver pair.</p>
     <div class="columns">
       <div>
-        <div class="byline"><h2>One answer per maze</h2><span class="muted">Open a row for details</span></div>
+        <div class="byline"><h2>Original reader and baselines</h2><span class="muted">Open a row for details</span></div>
         <p class="small"><strong>Exact</strong> requires the supplied route. Strict accepts any shortest route with all other cells unchanged. Shortest uses the paper’s more permissive check. We average over three solver fits, using six ordered pairs when combining two models.</p>
         <div class="board">
           <div class="line labels"><span>Method</span><strong>Exact</strong><span>Strict</span>
@@ -44,7 +45,6 @@
           {{MIXROWS}}{{SCORES}}
         </div>
         <p class="caption">Steps count all solver updates. Timings use a GH200. * adds separately measured generation and scoring times. Batch size was 16 for the reader studies and 1,000 for the EBR reproduction. A dash means unreported.</p>
-        {{WIDTH_NOTE}}
         <details class="fold"><summary>Training cost, timing and scoring</summary>
           <p>Each solver starts from random weights and trains for 50,000 updates with batches of 64, without augmentation. We used the released fast recipe with adaptive gradient clipping. Each update advances one segment, up to six per maze. Only the last seven steps receive gradients. Test uses the final moving average.</p>
           <p>To teach a reader to distinguish errors, we saved the solver every 5,000 updates and used all ten versions to generate training choices. Each learned rule trained for 9,600 updates on the same 800 original training mazes. The other 200 were reserved for reader diagnostics. The solver saw all 1,000. Only reference matches supplied labels.</p>

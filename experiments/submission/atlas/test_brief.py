@@ -146,6 +146,15 @@ class BriefTests(unittest.TestCase):
         self.assertIn('href="#w1"', actual)
         self.assertIn('90.38%', actual)
         self.assertIn('90.98%', actual)
+        board = actual.split('id="w1-board"', 1)[1].split('Earlier benchmarks',1)[0]
+        self.assertEqual(board.count('id="row-w1-'), 9)
+        for rate in ('90.38%', '90.98%', '97.43%', '98.16%', '95.54%'):
+            self.assertIn(rate, board)
+        self.assertIn('470 missed opportunities',board)
+        self.assertIn('4 A + 4 B', board)
+        self.assertIn('8 from A', board)
+        self.assertNotIn('89.97%',board)
+        self.assertLess(actual.index('id="w1-board"'),actual.index('id="row-mix"'))
         jobs = [dict(arm='seed17',id='101',step=3,total=10,target=10,state='RUNNING',
                      minutes=540,seconds=126,eta_minutes=4.8,stage='collect'),
                 dict(arm='score',id='104',step=0,total=0,target=0,state='PENDING',

@@ -1,5 +1,13 @@
 # Parallel hypotheses · 22 December 2026
 
+## 22 December 2026 · Reader training and the latest Maze-Hard scoreboard
+
+The [scoreboard](results.html) opens with the W1 schedules. The earlier reader study stays separate because W1 changed the training depths and random draws. At 19:34 UTC all four C8 training jobs were active and evaluation 9851709 was waiting for them.
+
+The [reader audit](../../experiments/normalized/WIDTH_RESULTS.md) on stored W1 decisions distinguishes alternative solutions from errors. With two solvers at 16 × 21, the reader missed 470 strict solutions in 18,000 decisions on 1,000 layouts. Of 1,240 missed references, 794 were replaced by other valid shortest paths. Page two of the [working paper](../../experiments/submission/paper.pdf) proposes training the reader on mixed attempts and testing on fixed grids. The effect of that training is unknown.
+
+Recomputed aggregate counts from the original verified outcomes on Isambard. Checked the notebook on desktop and mobile, verified the PDF evidence links and confirmed the first page rendered identically. No new training or evaluation was submitted.
+
 ## 22 December 2026 · Shared recurrent roles and the width comparison
 
 The [W1 comparison](../../experiments/normalized/WIDTH_RESULTS.md) on 1,000 public Maze-Hard layouts is complete. At 336 solver steps, 16 × 21 improved returned exact match from 89.04% to 89.44% relative to 8 × 42. The paired 95% interval was +0.07 to +0.74 points. One of three fits regressed, so W1 missed its declared success criterion. Availability improved on all three. Four-at-a-time execution took about 49 ms per maze for either policy on a GH200.
