@@ -207,14 +207,14 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
         <g fill="#ce552d"><circle cx="37" cy="5" r="3"/><circle cx="37" cy="16" r="3"/><circle cx="37" cy="27" r="3"/></g>
       </svg>Parallel Hypotheses
     </a>
-    <div class="stamp">22 Dec 2026 · 15:35 UTC</div>
+    <div class="stamp">22 Dec 2026 · 16:46 UTC</div>
     <a class="archive" href="Parallel-Hypotheses-Archive.html">Archive ↗</a>
   </div>
   <nav aria-label="Notebook">
     <a href="#benchmark" aria-current="page">Scoreboard</a>
     <a href="#mix1">EBR ensemble</a>
     <a href="#cooperative/c6">C6 specialist</a>
-    <a href="#next">C7 &amp; runs</a>
+    <a href="#next">Scaling &amp; runs</a>
   </nav>
 </div></header>
 <main class="wrap" id="content" tabindex="-1">
@@ -503,32 +503,107 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   </section>
 
   <section data-page id="next" hidden>
-    <div class="eyebrow">Research plan &nbsp;/&nbsp; 22 Dec 2026 · 15:35 UTC</div>
-    <h1>Can a learned correction replace the second EBR?</h1>
-    <p class="lead">C7 keeps one set of EBR weights. Four attempts run normally. A small network steers the other four. The same frozen local reader chooses one of eight final grids. The ensemble result belongs to a separate experiment.</p>
+    <div class="eyebrow">Research plan &nbsp;/&nbsp; 22 Dec 2026 · 16:46 UTC</div>
+    <h1>How many attempts should share 336 steps?</h1>
+    <p class="lead">W1 · Maze-Hard. Our starting point is eight tries of 42 steps by one trained EBR. Can we get more correct answers by restarting twice as often and stopping each try halfway through?</p>
     <div class="status">
-      <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">2026-12-22 15:35:23 UTC</span></div>
+      <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">2026-12-22 16:46:07 UTC</span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Isambard job status">
       <table><thead><tr><th>Experiment</th><th>Job</th><th>State</th><th>Progress</th>
-      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">Auxiliary solver 1 · seed 701</th><td>9834158</td><td>Completed</td><td><progress aria-label="Auxiliary solver 1 · seed 701" max="50000" value="50000"></progress>50,000 / 50,000 updates</td><td>145 / 540</td><td>—</td></tr><tr><th scope="row">Auxiliary solver 2 · seed 709</th><td>9834255</td><td>Completed</td><td><progress aria-label="Auxiliary solver 2 · seed 709" max="50000" value="50000"></progress>50,000 / 50,000 updates</td><td>146 / 540</td><td>—</td></tr><tr><th scope="row">Auxiliary solver 3 · seed 719</th><td>9834261</td><td>Completed</td><td><progress aria-label="Auxiliary solver 3 · seed 719" max="50000" value="50000"></progress>50,000 / 50,000 updates</td><td>143 / 540</td><td>—</td></tr><tr><th scope="row">Auxiliary solver 4 · seed 727</th><td>9834265</td><td>Completed</td><td><progress aria-label="Auxiliary solver 4 · seed 727" max="50000" value="50000"></progress>50,000 / 50,000 updates</td><td>146 / 540</td><td>—</td></tr><tr><th scope="row">MIX1 · solver mix</th><td>9834358</td><td>Completed</td><td><progress aria-label="MIX1 · solver mix" max="3" value="3"></progress>3 / 3 solvers</td><td>13 / 120</td><td>—</td></tr><tr><th scope="row">C7 · corrections</th><td>9836422</td><td>Running</td><td><progress aria-label="C7 · corrections" max="2400" value="800"></progress>800 / 2,400 updates</td><td>26 / 540</td><td>≈ 48 min</td></tr><tr><th scope="row">C7 · evaluation</th><td>9844006</td><td>Pending</td><td><progress aria-label="C7 · evaluation" max="3" value="0"></progress>0 / 3 solvers</td><td>0 / 120</td><td>—</td></tr></tbody></table>
+      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">EBR seed 17</th><td>9847974</td><td>Reader fit</td><td><progress aria-label="EBR seed 17" max="9600" value="600"></progress>600 / 9,600 updates</td><td>9 / 540</td><td>≈ 4 min</td></tr><tr><th scope="row">EBR seed 53</th><td>9847979</td><td>Reader fit</td><td><progress aria-label="EBR seed 53" max="9600" value="900"></progress>900 / 9,600 updates</td><td>9 / 540</td><td>≈ 4 min</td></tr><tr><th scope="row">EBR seed 107</th><td>9847983</td><td>Reader fit</td><td><progress aria-label="EBR seed 107" max="9600" value="900"></progress>900 / 9,600 updates</td><td>9 / 540</td><td>≈ 4 min</td></tr><tr><th scope="row">Joint evaluation</th><td>9848425</td><td>Queued after fits</td><td>—</td><td>0 / 240</td><td>—</td></tr></tbody></table>
       </div>
-      <p class="caption">Remaining time is an estimate at the last check. This saved notebook updates when rebuilt. Training progress alone tells us nothing about test accuracy.</p></div>
-    <div class="steps">
-      <article><span>01</span><div><h2>The comparison that motivated C7</h2>
-        <p>Short restarts draw all eight attempts from the same trained EBR. The ensemble draws four each from two independently trained EBRs. Both keep the local reader, noise per attempt and 336 solver steps fixed. C6 was a separate study on generated mazes, where one specialist could inspect seven earlier attempts.</p>
-        <a href="#mix1">Read the matched result →</a></div></article>
-      <article><span>02</span><div><h2>C7 · Help a single solver recover missed answers</h2>
-        <p>The final solvers already find every training answer somewhere in eight attempts. To collect realistic errors, leave out a different quarter of the training set for each of four auxiliary solvers. Train each on 750 mazes for 50,000 updates, then predict the 250 it never saw. Together they cover all 1,000 training mazes. No generated training examples enter this test.</p>
-        <p>During evaluation the three original, full-data EBRs each get a separate turn with the same correction. On each corrected attempt the network reads the maze and its own predictions at steps 7, 14 and 21. It adjusts the internal state after steps 21 and 35. The last seven steps run normally. The reader chooses at step 42.</p>
-        <details class="fold"><summary>How C7 learns from misses and what would count as a win</summary>
-          <p>Each of three corrections trains for 2,400 updates with batches of 12. The targeted version gives eight times as much weight to a maze when four unmodified attempts all miss its reference answer. One control shuffles those same weights among the mazes. Another treats every maze equally.</p>
-          <p>Each network adds 105,750 parameters. Only the original solver and the chosen correction run at test time, followed by the same reader. The four auxiliary solvers add 200,000 training updates. They never run during deployment.</p>
-          <p>For example, if all four attempts miss the supplied answer, training gives that maze extra weight even if one of the proposed routes was valid. At test time each corrected attempt sees only its own progress. A gain would support learning to cover likely mistakes. It would leave open whether the model could detect and avoid a specific duplicate online.</p>
-          <p>We require the targeted correction to beat both controls and the unchanged solver on returned exact accuracy, with a positive effect for every solver seed and a positive lower bound for each paired 95% interval. One shared correction across seeds still needs independent replication.</p>
-        </details><p>All methods use 336 solver steps. We will measure the full runtime, including the correction and reader.</p></div></article>
-      <article><span>03</span><div><h2>Check whether a gain survives on fresh mazes</h2>
-        <p>If extra options reach the final answer, freeze the successful method and repeat it on a separate natural sample. If selection loses the gain, investigate how the reader ranks answers from unfamiliar weights before adding more attempts.</p></div></article>
+      <p class="caption">Each job collects ten sets of training predictions, fits one reader for 9,600 updates, then generates 189 batches of test attempts. Evaluation needs all three jobs. Times cover the current stage only. This is a saved snapshot.</p></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="W1 schedules by solver budget">
+      <table><thead><tr><th>Solver steps per maze</th><th>Fewer, deeper tries</th><th>Middle schedule</th><th>More, shorter tries</th></tr></thead>
+      <tbody><tr><th scope="row">336 · main test</th><td>4 × 84</td><td><strong>8 × 42</strong></td><td><strong>16 × 21</strong></td></tr>
+      <tr><th scope="row">672</th><td>8 × 84</td><td>16 × 42</td><td>32 × 21</td></tr>
+      <tr><th scope="row">1,344</th><td>8 × 168</td><td>16 × 84</td><td>32 × 42</td></tr></tbody></table>
     </div>
+    <p class="caption">Attempts × steps per attempt. Each row holds solver work fixed. Extra starts also cost time to initialize and rank. We measure elapsed time on one GH200, including the reader.</p>
+    <details class="fold"><summary>What stays fixed across the comparisons?</summary>
+      <p>Each of three EBR models trained independently for 50,000 updates on the original 1,000 Maze-Hard training mazes. We freeze each model and train one local reader for it. The previous reader had never seen a prediction at step 21, so we rerun the baseline here too.</p>
+      <p>The reader learns from predictions at steps 21, 42, 84 and 168 from ten checkpoints of its EBR. It sees 800 training mazes for 9,600 updates. The other 200 are reserved for diagnostics. We remove the explicit step number. The same reader scores every budget for that EBR. Each try contributes only its final grid in the main comparison.</p>
+      <p>We run each schedule three times on the same 1,000 public test mazes, matching the starting noise across schedules. The main test is returned exact accuracy for 16 × 21 minus 8 × 42. A win requires a gain for each EBR and a paired 95% interval above zero. We keep all nine decisions for a maze together when resampling. A fresh test set would still be needed to confirm the result.</p>
+    </details>
+    <details class="fold"><summary>How will we tell why a schedule wins?</summary>
+      <p><b>Finding an answer.</b> When the first eight attempts miss at step 21, count how often eight new ones succeed and how often the first eight recover by step 42. Count cases where both work, too.</p>
+      <p><b>Keeping and choosing.</b> Give the deeper attempts a second chance by retaining earlier grids. Compare how often the reference appears anywhere with how often the reader, whole-grid vote or lowest energy actually selects it. Also score valid shortest routes.</p>
+      <p><b>Changing the weights.</b> Repeat eligible schedules using an independently trained EBR for the second half of the attempts. Compare both orders of each pair. The extra weights and training cost count separately. <a href="#mix1">Read the matched result →</a></p>
+      <p><b>Timing.</b> Measure generation and selection on eight full batches and one partial batch of the first draw. Compare four-at-a-time execution with larger batches where possible. If packing changes the predictions, keep those times separate.</p>
+    </details>
+    <details class="fold" id="c7-results">
+      <summary>C7 results · 22 Dec 2026 · Prioritizing missed answers showed no clear advantage</summary>
+      <p>Against eight unchanged attempts, the targeted correction gained <b>10 exact matches</b>
+      and lost <b>9</b> across 3,000 decisions. It tied ordinary training.
+      No maze gained a previously unavailable reference answer or strict solution.
+      The reader’s choices changed even when the original attempts already included the answer.</p>
+      <p>We used the original 1,000 Maze-Hard training mazes. For 2,400 updates, <b>targeted</b> training gave
+      eight times the weight to mazes where four attempts missed the reference. <b>Shuffled</b> reassigned
+      those weights at random within each batch. <b>Equal weight</b> treated every maze alike. Each correction
+      steered only the last four attempts, using their own predictions. We kept the solver, noise and local reader fixed within each comparison.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="C7 returned answers and availability">
+        <table class="wide"><thead><tr><th>Correction</th><th>Exact returned</th><th>Exact available</th>
+          <th>Exact misses</th><th>Strict returned</th><th>Strict available</th><th>ms / maze</th></tr></thead>
+          <tbody><tr><th scope="row">Unchanged</th>
+          <td><strong>88.90%</strong></td><td>92.63%</td>
+          <td>112</td><td>95.03%</td>
+          <td>96.03%</td><td>46.45</td></tr><tr><th scope="row">Targeted</th>
+          <td><strong>88.93%</strong></td><td>92.60%</td>
+          <td>110</td><td>95.00%</td>
+          <td>96.03%</td><td>46.53</td></tr><tr><th scope="row">Shuffled</th>
+          <td><strong>88.90%</strong></td><td>92.60%</td>
+          <td>111</td><td>95.03%</td>
+          <td>96.03%</td><td>46.53</td></tr><tr><th scope="row">Equal weight</th>
+          <td><strong>88.93%</strong></td><td>92.60%</td>
+          <td>110</td><td>95.03%</td>
+          <td>96.03%</td><td>46.53</td></tr></tbody></table>
+      </div>
+      <p class="caption">Exact requires the supplied grid. Strict accepts any shortest route with all other cells intact.
+      Available means at least one of eight attempts qualified. Misses count available reference answers the reader skipped.
+      Each method used 8 × 42 = 336 solver steps in two sequential groups (depth 84). GH200 times include selection at batch 16.</p>
+      <details class="fold"><summary>Why did C7 change so few answers?</summary>
+      <p>We compared saved grids after scoring. All eight starting draws and the original predictions
+      matched between studies. C7 changed the energy of all 12,000 steered attempts but changed
+      only 97 complete grids (0.81%).
+      In 15 of the 23 cases where the returned
+      grid changed, all eight proposed grids were identical to the original set. The reader also sees energy.</p>
+      <p>Focus on the 221 cases where none of the original eight attempts
+      found the reference. C7 proposed at least one previously unseen grid in 14
+      cases. None matched the reference. Replacing four attempts with a different trained EBR offered two
+      possible partner models per case, giving 442 comparisons on those same misses.
+      The reference appeared in 185 and the reader returned it in 94.</p>
+      <p>Across all 6,000 paired decisions the ensemble also lost 31 previously available
+      references. This follow-up uses the same public mazes with overlapping comparisons. It shows where the
+      methods differed. It cannot explain why the learned adjustment rarely changed a grid.</p>
+    </details>
+      <details class="fold"><summary>What changed inside the solver?</summary>
+        <p>Four auxiliary EBR models each trained for 50,000 updates on 750 of the original 1,000 mazes.
+        Each then generated training examples on its 250 omitted mazes, so the correction could learn from realistic errors.
+        Those extra models cost 200,000 training updates and stayed out of evaluation.</p>
+        <p>We tested each correction on the same three full-data EBR models used for the short restarts.
+        The first four attempts ran unchanged. For each of the other four, a 105,750-parameter network read
+        the puzzle and that attempt’s predictions at steps 7, 14 and 21. It applied the same learned
+        adjustment to the internal state after steps 21 and 35. The last seven steps ran normally.
+        It never saw the other attempts at inference. The original local reader chose one final grid.</p>
+      </details>
+      <details class="fold"><summary>Paired changes in returned exact accuracy</summary>
+        <p>Each row subtracts the named comparison from targeted training. Gains and losses count decisions.
+        Differences and intervals use percentage points. For strict accuracy versus unchanged, targeted gained
+        4 decisions and lost 5.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="C7 paired comparisons">
+          <table class="wide"><thead><tr><th>Compared with</th><th>Gains</th><th>Losses</th>
+          <th>Change</th><th>95% interval</th><th>Seeds 17 / 53 / 107</th></tr></thead>
+          <tbody><tr><th scope="row">Unchanged</th><td>10</td><td>9</td>
+          <td>+0.03</td><td>-0.27 to +0.33</td><td>+0.1 / -0.1 / +0.1</td></tr><tr><th scope="row">Shuffled</th><td>2</td><td>1</td>
+          <td>+0.03</td><td>-0.07 to +0.17</td><td>-0.1 / +0.1 / +0.1</td></tr><tr><th scope="row">Equal weight</th><td>2</td><td>2</td>
+          <td>+0.00</td><td>-0.13 to +0.13</td><td>+0.0 / -0.1 / +0.1</td></tr></tbody></table>
+        </div>
+        <p>We needed a gain for every solver seed and a positive lower bound against all three comparisons.
+        The 50,000 resamples kept the three runs together for each of the 1,000 public test mazes.
+        These mazes have been examined before. Each correction was trained once and shared across the three solvers.
+        Small differences here do not establish equivalence.</p>
+      </details>
+    </details>
   </section>
   <noscript>Interactive sections require JavaScript. <a href="Parallel-Hypotheses-Archive.html">Open the technical archive</a>.</noscript>
 </main>

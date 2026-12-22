@@ -4,9 +4,11 @@
 
 ## Current experiments on the original split
 
+[W1 · scaling attempts](WIDTH_LOCK.md) compares 16 attempts of 21 steps to eight of 42 on the same three EBR fits. The same newly trained reader serves all schedules within a fit. The earlier reader had never seen a 21-step grid. See [running and verifying W1](WIDTH_RUN.md) and the [job ledger](evidence/width.json).
+
 The [reader comparison](A3_RESULTS.md) found that learned selection helps when the offered grids stay fixed. [MIX1](MIX_LOCK.md) asks if changing which weights supply four of eight attempts improves the answer actually returned. [C7](C7_ROLES.md) tests a smaller correction to a single frozen model. The correction gets no peer inputs at deployment. We use [four additional fits](C7_FOLDS.md) so each correction example comes from a solver that never trained on that maze. All four use only the original training split.
 
-For execution and resumption see [C7 run instructions](C7_RUN.md). The [queue snapshot](evidence/c7.json) includes pending work. Scores require completed jobs with verified outputs.
+[C7 evaluation](evidence/roles.json) returned 2,668 exact grids with targeted training and 2,668 with ordinary training. The unchanged solver returned 2,667. None of the targeted gains added a new available solution. The [MIX1 ensemble](evidence/mix.json) remains a separate result. The subsequent [overlap audit](evidence/roles_overlap.json) checks which grids changed. Run [roles_overlap.py](roles_overlap.py) at the normalized root to reconstruct it using only sealed prediction and grade archives. The audit never runs a model. See the [run instructions](C7_RUN.md) and [completed jobs](evidence/c7.json).
 
 ## What we are trying to establish
 

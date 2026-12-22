@@ -1,0 +1,2675 @@
+{
+  "task": "Maze-Hard",
+  "stage": "C7",
+  "seeds": [
+    17,
+    53,
+    107
+  ],
+  "layouts": 1000,
+  "starts": 8,
+  "depth": 42,
+  "total_steps": 336,
+  "protected_slots": 4,
+  "tested": "targeted",
+  "primary": "returned exact",
+  "policies": {
+    "base": {
+      "exact": {
+        "returned": {
+          "correct": 2667,
+          "n": 3000,
+          "percent": 88.9,
+          "counts_by_seed": [
+            884,
+            870,
+            913
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            88.4,
+            87.0,
+            91.3
+          ]
+        },
+        "available": {
+          "correct": 2779,
+          "n": 3000,
+          "percent": 92.63333333333334,
+          "counts_by_seed": [
+            924,
+            923,
+            932
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            92.4,
+            92.3,
+            93.2
+          ]
+        },
+        "protected": {
+          "correct": 2736,
+          "n": 3000,
+          "percent": 91.2,
+          "counts_by_seed": [
+            911,
+            903,
+            922
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            91.1,
+            90.3,
+            92.2
+          ]
+        },
+        "second": {
+          "correct": 2731,
+          "n": 3000,
+          "percent": 91.03333333333333,
+          "counts_by_seed": [
+            913,
+            907,
+            911
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            91.3,
+            90.7,
+            91.1
+          ]
+        },
+        "second_slots": {
+          "correct": 10200,
+          "n": 12000,
+          "percent": 85.0,
+          "counts_by_seed": [
+            3422,
+            3344,
+            3434
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            85.55,
+            83.6,
+            85.85
+          ]
+        },
+        "conditional_available": {
+          "correct": 43,
+          "n": 264,
+          "percent": 16.28787878787879,
+          "counts_by_seed": [
+            13,
+            20,
+            10
+          ],
+          "n_by_seed": [
+            89,
+            97,
+            78
+          ],
+          "by_seed": [
+            14.606741573033707,
+            20.61855670103093,
+            12.820512820512821
+          ]
+        },
+        "conditional_returned": {
+          "correct": 16,
+          "n": 264,
+          "percent": 6.0606060606060606,
+          "counts_by_seed": [
+            4,
+            7,
+            5
+          ],
+          "n_by_seed": [
+            89,
+            97,
+            78
+          ],
+          "by_seed": [
+            4.49438202247191,
+            7.216494845360825,
+            6.410256410256411
+          ]
+        },
+        "reader_misses": 112,
+        "reader_misses_by_seed": [
+          40,
+          53,
+          19
+        ],
+        "overlooked_rescues": 27,
+        "lost_protected": 85
+      },
+      "strict": {
+        "returned": {
+          "correct": 2851,
+          "n": 3000,
+          "percent": 95.03333333333333,
+          "counts_by_seed": [
+            946,
+            938,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.6,
+            93.8,
+            96.7
+          ]
+        },
+        "available": {
+          "correct": 2881,
+          "n": 3000,
+          "percent": 96.03333333333333,
+          "counts_by_seed": [
+            957,
+            957,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.7,
+            95.7,
+            96.7
+          ]
+        },
+        "protected": {
+          "correct": 2855,
+          "n": 3000,
+          "percent": 95.16666666666667,
+          "counts_by_seed": [
+            948,
+            945,
+            962
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.8,
+            94.5,
+            96.2
+          ]
+        },
+        "second": {
+          "correct": 2850,
+          "n": 3000,
+          "percent": 95.0,
+          "counts_by_seed": [
+            950,
+            947,
+            953
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.0,
+            94.7,
+            95.3
+          ]
+        },
+        "second_slots": {
+          "correct": 10897,
+          "n": 12000,
+          "percent": 90.80833333333334,
+          "counts_by_seed": [
+            3644,
+            3589,
+            3664
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            91.1,
+            89.725,
+            91.6
+          ]
+        },
+        "conditional_available": {
+          "correct": 26,
+          "n": 145,
+          "percent": 17.93103448275862,
+          "counts_by_seed": [
+            9,
+            12,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            17.307692307692307,
+            21.818181818181817,
+            13.157894736842104
+          ]
+        },
+        "conditional_returned": {
+          "correct": 16,
+          "n": 145,
+          "percent": 11.03448275862069,
+          "counts_by_seed": [
+            4,
+            7,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            7.6923076923076925,
+            12.727272727272727,
+            13.157894736842104
+          ]
+        },
+        "reader_misses": 30,
+        "reader_misses_by_seed": [
+          11,
+          19,
+          0
+        ],
+        "overlooked_rescues": 10,
+        "lost_protected": 20
+      },
+      "shortest": {
+        "returned": {
+          "correct": 2851,
+          "n": 3000,
+          "percent": 95.03333333333333,
+          "counts_by_seed": [
+            946,
+            938,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.6,
+            93.8,
+            96.7
+          ]
+        },
+        "available": {
+          "correct": 2881,
+          "n": 3000,
+          "percent": 96.03333333333333,
+          "counts_by_seed": [
+            957,
+            957,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.7,
+            95.7,
+            96.7
+          ]
+        },
+        "protected": {
+          "correct": 2855,
+          "n": 3000,
+          "percent": 95.16666666666667,
+          "counts_by_seed": [
+            948,
+            945,
+            962
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.8,
+            94.5,
+            96.2
+          ]
+        },
+        "second": {
+          "correct": 2850,
+          "n": 3000,
+          "percent": 95.0,
+          "counts_by_seed": [
+            950,
+            947,
+            953
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.0,
+            94.7,
+            95.3
+          ]
+        },
+        "second_slots": {
+          "correct": 10899,
+          "n": 12000,
+          "percent": 90.825,
+          "counts_by_seed": [
+            3645,
+            3589,
+            3665
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            91.125,
+            89.725,
+            91.625
+          ]
+        },
+        "conditional_available": {
+          "correct": 26,
+          "n": 145,
+          "percent": 17.93103448275862,
+          "counts_by_seed": [
+            9,
+            12,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            17.307692307692307,
+            21.818181818181817,
+            13.157894736842104
+          ]
+        },
+        "conditional_returned": {
+          "correct": 16,
+          "n": 145,
+          "percent": 11.03448275862069,
+          "counts_by_seed": [
+            4,
+            7,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            7.6923076923076925,
+            12.727272727272727,
+            13.157894736842104
+          ]
+        },
+        "reader_misses": 30,
+        "reader_misses_by_seed": [
+          11,
+          19,
+          0
+        ],
+        "overlooked_rescues": 10,
+        "lost_protected": 20
+      }
+    },
+    "targeted": {
+      "exact": {
+        "returned": {
+          "correct": 2668,
+          "n": 3000,
+          "percent": 88.93333333333334,
+          "counts_by_seed": [
+            885,
+            869,
+            914
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            88.5,
+            86.9,
+            91.4
+          ]
+        },
+        "available": {
+          "correct": 2778,
+          "n": 3000,
+          "percent": 92.6,
+          "counts_by_seed": [
+            924,
+            923,
+            931
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            92.4,
+            92.3,
+            93.1
+          ]
+        },
+        "protected": {
+          "correct": 2736,
+          "n": 3000,
+          "percent": 91.2,
+          "counts_by_seed": [
+            911,
+            903,
+            922
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            91.1,
+            90.3,
+            92.2
+          ]
+        },
+        "second": {
+          "correct": 2729,
+          "n": 3000,
+          "percent": 90.96666666666667,
+          "counts_by_seed": [
+            913,
+            906,
+            910
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            91.3,
+            90.6,
+            91.0
+          ]
+        },
+        "second_slots": {
+          "correct": 10192,
+          "n": 12000,
+          "percent": 84.93333333333334,
+          "counts_by_seed": [
+            3420,
+            3341,
+            3431
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            85.5,
+            83.525,
+            85.775
+          ]
+        },
+        "conditional_available": {
+          "correct": 42,
+          "n": 264,
+          "percent": 15.909090909090908,
+          "counts_by_seed": [
+            13,
+            20,
+            9
+          ],
+          "n_by_seed": [
+            89,
+            97,
+            78
+          ],
+          "by_seed": [
+            14.606741573033707,
+            20.61855670103093,
+            11.538461538461538
+          ]
+        },
+        "conditional_returned": {
+          "correct": 17,
+          "n": 264,
+          "percent": 6.4393939393939394,
+          "counts_by_seed": [
+            4,
+            8,
+            5
+          ],
+          "n_by_seed": [
+            89,
+            97,
+            78
+          ],
+          "by_seed": [
+            4.49438202247191,
+            8.24742268041237,
+            6.410256410256411
+          ]
+        },
+        "reader_misses": 110,
+        "reader_misses_by_seed": [
+          39,
+          54,
+          17
+        ],
+        "overlooked_rescues": 25,
+        "lost_protected": 85
+      },
+      "strict": {
+        "returned": {
+          "correct": 2850,
+          "n": 3000,
+          "percent": 95.0,
+          "counts_by_seed": [
+            944,
+            939,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.4,
+            93.9,
+            96.7
+          ]
+        },
+        "available": {
+          "correct": 2881,
+          "n": 3000,
+          "percent": 96.03333333333333,
+          "counts_by_seed": [
+            957,
+            957,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.7,
+            95.7,
+            96.7
+          ]
+        },
+        "protected": {
+          "correct": 2855,
+          "n": 3000,
+          "percent": 95.16666666666667,
+          "counts_by_seed": [
+            948,
+            945,
+            962
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.8,
+            94.5,
+            96.2
+          ]
+        },
+        "second": {
+          "correct": 2849,
+          "n": 3000,
+          "percent": 94.96666666666667,
+          "counts_by_seed": [
+            950,
+            946,
+            953
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.0,
+            94.6,
+            95.3
+          ]
+        },
+        "second_slots": {
+          "correct": 10891,
+          "n": 12000,
+          "percent": 90.75833333333334,
+          "counts_by_seed": [
+            3642,
+            3586,
+            3663
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            91.05,
+            89.65,
+            91.575
+          ]
+        },
+        "conditional_available": {
+          "correct": 26,
+          "n": 145,
+          "percent": 17.93103448275862,
+          "counts_by_seed": [
+            9,
+            12,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            17.307692307692307,
+            21.818181818181817,
+            13.157894736842104
+          ]
+        },
+        "conditional_returned": {
+          "correct": 17,
+          "n": 145,
+          "percent": 11.724137931034482,
+          "counts_by_seed": [
+            4,
+            8,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            7.6923076923076925,
+            14.545454545454545,
+            13.157894736842104
+          ]
+        },
+        "reader_misses": 31,
+        "reader_misses_by_seed": [
+          13,
+          18,
+          0
+        ],
+        "overlooked_rescues": 9,
+        "lost_protected": 22
+      },
+      "shortest": {
+        "returned": {
+          "correct": 2850,
+          "n": 3000,
+          "percent": 95.0,
+          "counts_by_seed": [
+            944,
+            939,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.4,
+            93.9,
+            96.7
+          ]
+        },
+        "available": {
+          "correct": 2881,
+          "n": 3000,
+          "percent": 96.03333333333333,
+          "counts_by_seed": [
+            957,
+            957,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.7,
+            95.7,
+            96.7
+          ]
+        },
+        "protected": {
+          "correct": 2855,
+          "n": 3000,
+          "percent": 95.16666666666667,
+          "counts_by_seed": [
+            948,
+            945,
+            962
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.8,
+            94.5,
+            96.2
+          ]
+        },
+        "second": {
+          "correct": 2849,
+          "n": 3000,
+          "percent": 94.96666666666667,
+          "counts_by_seed": [
+            950,
+            946,
+            953
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.0,
+            94.6,
+            95.3
+          ]
+        },
+        "second_slots": {
+          "correct": 10895,
+          "n": 12000,
+          "percent": 90.79166666666667,
+          "counts_by_seed": [
+            3645,
+            3586,
+            3664
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            91.125,
+            89.65,
+            91.6
+          ]
+        },
+        "conditional_available": {
+          "correct": 26,
+          "n": 145,
+          "percent": 17.93103448275862,
+          "counts_by_seed": [
+            9,
+            12,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            17.307692307692307,
+            21.818181818181817,
+            13.157894736842104
+          ]
+        },
+        "conditional_returned": {
+          "correct": 17,
+          "n": 145,
+          "percent": 11.724137931034482,
+          "counts_by_seed": [
+            4,
+            8,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            7.6923076923076925,
+            14.545454545454545,
+            13.157894736842104
+          ]
+        },
+        "reader_misses": 31,
+        "reader_misses_by_seed": [
+          13,
+          18,
+          0
+        ],
+        "overlooked_rescues": 9,
+        "lost_protected": 22
+      }
+    },
+    "shuffled": {
+      "exact": {
+        "returned": {
+          "correct": 2667,
+          "n": 3000,
+          "percent": 88.9,
+          "counts_by_seed": [
+            886,
+            868,
+            913
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            88.6,
+            86.8,
+            91.3
+          ]
+        },
+        "available": {
+          "correct": 2778,
+          "n": 3000,
+          "percent": 92.6,
+          "counts_by_seed": [
+            924,
+            923,
+            931
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            92.4,
+            92.3,
+            93.1
+          ]
+        },
+        "protected": {
+          "correct": 2736,
+          "n": 3000,
+          "percent": 91.2,
+          "counts_by_seed": [
+            911,
+            903,
+            922
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            91.1,
+            90.3,
+            92.2
+          ]
+        },
+        "second": {
+          "correct": 2728,
+          "n": 3000,
+          "percent": 90.93333333333334,
+          "counts_by_seed": [
+            913,
+            905,
+            910
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            91.3,
+            90.5,
+            91.0
+          ]
+        },
+        "second_slots": {
+          "correct": 10191,
+          "n": 12000,
+          "percent": 84.925,
+          "counts_by_seed": [
+            3421,
+            3339,
+            3431
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            85.525,
+            83.475,
+            85.775
+          ]
+        },
+        "conditional_available": {
+          "correct": 42,
+          "n": 264,
+          "percent": 15.909090909090908,
+          "counts_by_seed": [
+            13,
+            20,
+            9
+          ],
+          "n_by_seed": [
+            89,
+            97,
+            78
+          ],
+          "by_seed": [
+            14.606741573033707,
+            20.61855670103093,
+            11.538461538461538
+          ]
+        },
+        "conditional_returned": {
+          "correct": 17,
+          "n": 264,
+          "percent": 6.4393939393939394,
+          "counts_by_seed": [
+            4,
+            8,
+            5
+          ],
+          "n_by_seed": [
+            89,
+            97,
+            78
+          ],
+          "by_seed": [
+            4.49438202247191,
+            8.24742268041237,
+            6.410256410256411
+          ]
+        },
+        "reader_misses": 111,
+        "reader_misses_by_seed": [
+          38,
+          55,
+          18
+        ],
+        "overlooked_rescues": 25,
+        "lost_protected": 86
+      },
+      "strict": {
+        "returned": {
+          "correct": 2851,
+          "n": 3000,
+          "percent": 95.03333333333333,
+          "counts_by_seed": [
+            945,
+            939,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.5,
+            93.9,
+            96.7
+          ]
+        },
+        "available": {
+          "correct": 2881,
+          "n": 3000,
+          "percent": 96.03333333333333,
+          "counts_by_seed": [
+            957,
+            957,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.7,
+            95.7,
+            96.7
+          ]
+        },
+        "protected": {
+          "correct": 2855,
+          "n": 3000,
+          "percent": 95.16666666666667,
+          "counts_by_seed": [
+            948,
+            945,
+            962
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.8,
+            94.5,
+            96.2
+          ]
+        },
+        "second": {
+          "correct": 2849,
+          "n": 3000,
+          "percent": 94.96666666666667,
+          "counts_by_seed": [
+            950,
+            946,
+            953
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.0,
+            94.6,
+            95.3
+          ]
+        },
+        "second_slots": {
+          "correct": 10890,
+          "n": 12000,
+          "percent": 90.75,
+          "counts_by_seed": [
+            3642,
+            3585,
+            3663
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            91.05,
+            89.625,
+            91.575
+          ]
+        },
+        "conditional_available": {
+          "correct": 26,
+          "n": 145,
+          "percent": 17.93103448275862,
+          "counts_by_seed": [
+            9,
+            12,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            17.307692307692307,
+            21.818181818181817,
+            13.157894736842104
+          ]
+        },
+        "conditional_returned": {
+          "correct": 17,
+          "n": 145,
+          "percent": 11.724137931034482,
+          "counts_by_seed": [
+            4,
+            8,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            7.6923076923076925,
+            14.545454545454545,
+            13.157894736842104
+          ]
+        },
+        "reader_misses": 30,
+        "reader_misses_by_seed": [
+          12,
+          18,
+          0
+        ],
+        "overlooked_rescues": 9,
+        "lost_protected": 21
+      },
+      "shortest": {
+        "returned": {
+          "correct": 2851,
+          "n": 3000,
+          "percent": 95.03333333333333,
+          "counts_by_seed": [
+            945,
+            939,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.5,
+            93.9,
+            96.7
+          ]
+        },
+        "available": {
+          "correct": 2881,
+          "n": 3000,
+          "percent": 96.03333333333333,
+          "counts_by_seed": [
+            957,
+            957,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.7,
+            95.7,
+            96.7
+          ]
+        },
+        "protected": {
+          "correct": 2855,
+          "n": 3000,
+          "percent": 95.16666666666667,
+          "counts_by_seed": [
+            948,
+            945,
+            962
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.8,
+            94.5,
+            96.2
+          ]
+        },
+        "second": {
+          "correct": 2849,
+          "n": 3000,
+          "percent": 94.96666666666667,
+          "counts_by_seed": [
+            950,
+            946,
+            953
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.0,
+            94.6,
+            95.3
+          ]
+        },
+        "second_slots": {
+          "correct": 10893,
+          "n": 12000,
+          "percent": 90.775,
+          "counts_by_seed": [
+            3644,
+            3585,
+            3664
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            91.1,
+            89.625,
+            91.6
+          ]
+        },
+        "conditional_available": {
+          "correct": 26,
+          "n": 145,
+          "percent": 17.93103448275862,
+          "counts_by_seed": [
+            9,
+            12,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            17.307692307692307,
+            21.818181818181817,
+            13.157894736842104
+          ]
+        },
+        "conditional_returned": {
+          "correct": 17,
+          "n": 145,
+          "percent": 11.724137931034482,
+          "counts_by_seed": [
+            4,
+            8,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            7.6923076923076925,
+            14.545454545454545,
+            13.157894736842104
+          ]
+        },
+        "reader_misses": 30,
+        "reader_misses_by_seed": [
+          12,
+          18,
+          0
+        ],
+        "overlooked_rescues": 9,
+        "lost_protected": 21
+      }
+    },
+    "ordinary": {
+      "exact": {
+        "returned": {
+          "correct": 2668,
+          "n": 3000,
+          "percent": 88.93333333333334,
+          "counts_by_seed": [
+            885,
+            870,
+            913
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            88.5,
+            87.0,
+            91.3
+          ]
+        },
+        "available": {
+          "correct": 2778,
+          "n": 3000,
+          "percent": 92.6,
+          "counts_by_seed": [
+            924,
+            923,
+            931
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            92.4,
+            92.3,
+            93.1
+          ]
+        },
+        "protected": {
+          "correct": 2736,
+          "n": 3000,
+          "percent": 91.2,
+          "counts_by_seed": [
+            911,
+            903,
+            922
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            91.1,
+            90.3,
+            92.2
+          ]
+        },
+        "second": {
+          "correct": 2730,
+          "n": 3000,
+          "percent": 91.0,
+          "counts_by_seed": [
+            913,
+            907,
+            910
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            91.3,
+            90.7,
+            91.0
+          ]
+        },
+        "second_slots": {
+          "correct": 10193,
+          "n": 12000,
+          "percent": 84.94166666666666,
+          "counts_by_seed": [
+            3420,
+            3344,
+            3429
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            85.5,
+            83.6,
+            85.725
+          ]
+        },
+        "conditional_available": {
+          "correct": 42,
+          "n": 264,
+          "percent": 15.909090909090908,
+          "counts_by_seed": [
+            13,
+            20,
+            9
+          ],
+          "n_by_seed": [
+            89,
+            97,
+            78
+          ],
+          "by_seed": [
+            14.606741573033707,
+            20.61855670103093,
+            11.538461538461538
+          ]
+        },
+        "conditional_returned": {
+          "correct": 17,
+          "n": 264,
+          "percent": 6.4393939393939394,
+          "counts_by_seed": [
+            4,
+            8,
+            5
+          ],
+          "n_by_seed": [
+            89,
+            97,
+            78
+          ],
+          "by_seed": [
+            4.49438202247191,
+            8.24742268041237,
+            6.410256410256411
+          ]
+        },
+        "reader_misses": 110,
+        "reader_misses_by_seed": [
+          39,
+          53,
+          18
+        ],
+        "overlooked_rescues": 25,
+        "lost_protected": 85
+      },
+      "strict": {
+        "returned": {
+          "correct": 2851,
+          "n": 3000,
+          "percent": 95.03333333333333,
+          "counts_by_seed": [
+            945,
+            939,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.5,
+            93.9,
+            96.7
+          ]
+        },
+        "available": {
+          "correct": 2881,
+          "n": 3000,
+          "percent": 96.03333333333333,
+          "counts_by_seed": [
+            957,
+            957,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.7,
+            95.7,
+            96.7
+          ]
+        },
+        "protected": {
+          "correct": 2855,
+          "n": 3000,
+          "percent": 95.16666666666667,
+          "counts_by_seed": [
+            948,
+            945,
+            962
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.8,
+            94.5,
+            96.2
+          ]
+        },
+        "second": {
+          "correct": 2849,
+          "n": 3000,
+          "percent": 94.96666666666667,
+          "counts_by_seed": [
+            950,
+            946,
+            953
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.0,
+            94.6,
+            95.3
+          ]
+        },
+        "second_slots": {
+          "correct": 10888,
+          "n": 12000,
+          "percent": 90.73333333333333,
+          "counts_by_seed": [
+            3640,
+            3589,
+            3659
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            91.0,
+            89.725,
+            91.475
+          ]
+        },
+        "conditional_available": {
+          "correct": 26,
+          "n": 145,
+          "percent": 17.93103448275862,
+          "counts_by_seed": [
+            9,
+            12,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            17.307692307692307,
+            21.818181818181817,
+            13.157894736842104
+          ]
+        },
+        "conditional_returned": {
+          "correct": 17,
+          "n": 145,
+          "percent": 11.724137931034482,
+          "counts_by_seed": [
+            4,
+            8,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            7.6923076923076925,
+            14.545454545454545,
+            13.157894736842104
+          ]
+        },
+        "reader_misses": 30,
+        "reader_misses_by_seed": [
+          12,
+          18,
+          0
+        ],
+        "overlooked_rescues": 9,
+        "lost_protected": 21
+      },
+      "shortest": {
+        "returned": {
+          "correct": 2851,
+          "n": 3000,
+          "percent": 95.03333333333333,
+          "counts_by_seed": [
+            945,
+            939,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.5,
+            93.9,
+            96.7
+          ]
+        },
+        "available": {
+          "correct": 2881,
+          "n": 3000,
+          "percent": 96.03333333333333,
+          "counts_by_seed": [
+            957,
+            957,
+            967
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.7,
+            95.7,
+            96.7
+          ]
+        },
+        "protected": {
+          "correct": 2855,
+          "n": 3000,
+          "percent": 95.16666666666667,
+          "counts_by_seed": [
+            948,
+            945,
+            962
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            94.8,
+            94.5,
+            96.2
+          ]
+        },
+        "second": {
+          "correct": 2849,
+          "n": 3000,
+          "percent": 94.96666666666667,
+          "counts_by_seed": [
+            950,
+            946,
+            953
+          ],
+          "n_by_seed": [
+            1000,
+            1000,
+            1000
+          ],
+          "by_seed": [
+            95.0,
+            94.6,
+            95.3
+          ]
+        },
+        "second_slots": {
+          "correct": 10893,
+          "n": 12000,
+          "percent": 90.775,
+          "counts_by_seed": [
+            3643,
+            3589,
+            3661
+          ],
+          "n_by_seed": [
+            4000,
+            4000,
+            4000
+          ],
+          "by_seed": [
+            91.075,
+            89.725,
+            91.525
+          ]
+        },
+        "conditional_available": {
+          "correct": 26,
+          "n": 145,
+          "percent": 17.93103448275862,
+          "counts_by_seed": [
+            9,
+            12,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            17.307692307692307,
+            21.818181818181817,
+            13.157894736842104
+          ]
+        },
+        "conditional_returned": {
+          "correct": 17,
+          "n": 145,
+          "percent": 11.724137931034482,
+          "counts_by_seed": [
+            4,
+            8,
+            5
+          ],
+          "n_by_seed": [
+            52,
+            55,
+            38
+          ],
+          "by_seed": [
+            7.6923076923076925,
+            14.545454545454545,
+            13.157894736842104
+          ]
+        },
+        "reader_misses": 30,
+        "reader_misses_by_seed": [
+          12,
+          18,
+          0
+        ],
+        "overlooked_rescues": 9,
+        "lost_protected": 21
+      }
+    }
+  },
+  "comparisons": {
+    "ordinary": {
+      "metrics": {
+        "exact": {
+          "returned": {
+            "gains": 2,
+            "losses": 2,
+            "net": 0,
+            "gains_by_seed": [
+              1,
+              0,
+              1
+            ],
+            "losses_by_seed": [
+              1,
+              1,
+              0
+            ],
+            "change_pp": 0.0,
+            "by_seed_pp": [
+              0.0,
+              -0.1,
+              0.1
+            ],
+            "paired_ci95_pp": [
+              -0.13333333333333333,
+              0.13333333333333333
+            ],
+            "gains_from_unavailable": 0,
+            "losses_to_unavailable": 0
+          },
+          "available": {
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "change_pp": 0.0,
+            "by_seed_pp": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": null,
+            "conditional_n": 264,
+            "conditional_change_pp": 0.0
+          }
+        },
+        "strict": {
+          "returned": {
+            "gains": 0,
+            "losses": 1,
+            "net": -1,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              1,
+              0,
+              0
+            ],
+            "change_pp": -0.03333333333333333,
+            "by_seed_pp": [
+              -0.1,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": [
+              -0.1,
+              0.0
+            ],
+            "gains_from_unavailable": 0,
+            "losses_to_unavailable": 0
+          },
+          "available": {
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "change_pp": 0.0,
+            "by_seed_pp": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": null,
+            "conditional_n": 145,
+            "conditional_change_pp": 0.0
+          }
+        },
+        "shortest": {
+          "returned": {
+            "gains": 0,
+            "losses": 1,
+            "net": -1,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              1,
+              0,
+              0
+            ],
+            "change_pp": -0.03333333333333333,
+            "by_seed_pp": [
+              -0.1,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": [
+              -0.1,
+              0.0
+            ],
+            "gains_from_unavailable": 0,
+            "losses_to_unavailable": 0
+          },
+          "available": {
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "change_pp": 0.0,
+            "by_seed_pp": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": null,
+            "conditional_n": 145,
+            "conditional_change_pp": 0.0
+          }
+        }
+      },
+      "passes": false
+    },
+    "shuffled": {
+      "metrics": {
+        "exact": {
+          "returned": {
+            "gains": 2,
+            "losses": 1,
+            "net": 1,
+            "gains_by_seed": [
+              0,
+              1,
+              1
+            ],
+            "losses_by_seed": [
+              1,
+              0,
+              0
+            ],
+            "change_pp": 0.03333333333333333,
+            "by_seed_pp": [
+              -0.1,
+              0.1,
+              0.1
+            ],
+            "paired_ci95_pp": [
+              -0.06666666666666667,
+              0.16666666666666666
+            ],
+            "gains_from_unavailable": 0,
+            "losses_to_unavailable": 0
+          },
+          "available": {
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "change_pp": 0.0,
+            "by_seed_pp": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": null,
+            "conditional_n": 264,
+            "conditional_change_pp": 0.0
+          }
+        },
+        "strict": {
+          "returned": {
+            "gains": 0,
+            "losses": 1,
+            "net": -1,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              1,
+              0,
+              0
+            ],
+            "change_pp": -0.03333333333333333,
+            "by_seed_pp": [
+              -0.1,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": [
+              -0.1,
+              0.0
+            ],
+            "gains_from_unavailable": 0,
+            "losses_to_unavailable": 0
+          },
+          "available": {
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "change_pp": 0.0,
+            "by_seed_pp": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": null,
+            "conditional_n": 145,
+            "conditional_change_pp": 0.0
+          }
+        },
+        "shortest": {
+          "returned": {
+            "gains": 0,
+            "losses": 1,
+            "net": -1,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              1,
+              0,
+              0
+            ],
+            "change_pp": -0.03333333333333333,
+            "by_seed_pp": [
+              -0.1,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": [
+              -0.1,
+              0.0
+            ],
+            "gains_from_unavailable": 0,
+            "losses_to_unavailable": 0
+          },
+          "available": {
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "change_pp": 0.0,
+            "by_seed_pp": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": null,
+            "conditional_n": 145,
+            "conditional_change_pp": 0.0
+          }
+        }
+      },
+      "passes": false
+    },
+    "base": {
+      "metrics": {
+        "exact": {
+          "returned": {
+            "gains": 10,
+            "losses": 9,
+            "net": 1,
+            "gains_by_seed": [
+              3,
+              6,
+              1
+            ],
+            "losses_by_seed": [
+              2,
+              7,
+              0
+            ],
+            "change_pp": 0.03333333333333333,
+            "by_seed_pp": [
+              0.1,
+              -0.1,
+              0.1
+            ],
+            "paired_ci95_pp": [
+              -0.26666666666666666,
+              0.3333333333333333
+            ],
+            "gains_from_unavailable": 0,
+            "losses_to_unavailable": 0
+          },
+          "available": {
+            "gains": 0,
+            "losses": 1,
+            "net": -1,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              0,
+              0,
+              1
+            ],
+            "change_pp": -0.03333333333333333,
+            "by_seed_pp": [
+              0.0,
+              0.0,
+              -0.1
+            ],
+            "paired_ci95_pp": [
+              -0.1,
+              0.0
+            ],
+            "conditional_n": 264,
+            "conditional_change_pp": -0.3787878787878788
+          }
+        },
+        "strict": {
+          "returned": {
+            "gains": 4,
+            "losses": 5,
+            "net": -1,
+            "gains_by_seed": [
+              0,
+              4,
+              0
+            ],
+            "losses_by_seed": [
+              2,
+              3,
+              0
+            ],
+            "change_pp": -0.03333333333333333,
+            "by_seed_pp": [
+              -0.2,
+              0.1,
+              0.0
+            ],
+            "paired_ci95_pp": [
+              -0.23333333333333334,
+              0.16666666666666666
+            ],
+            "gains_from_unavailable": 0,
+            "losses_to_unavailable": 0
+          },
+          "available": {
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "change_pp": 0.0,
+            "by_seed_pp": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": null,
+            "conditional_n": 145,
+            "conditional_change_pp": 0.0
+          }
+        },
+        "shortest": {
+          "returned": {
+            "gains": 4,
+            "losses": 5,
+            "net": -1,
+            "gains_by_seed": [
+              0,
+              4,
+              0
+            ],
+            "losses_by_seed": [
+              2,
+              3,
+              0
+            ],
+            "change_pp": -0.03333333333333333,
+            "by_seed_pp": [
+              -0.2,
+              0.1,
+              0.0
+            ],
+            "paired_ci95_pp": [
+              -0.23333333333333334,
+              0.16666666666666666
+            ],
+            "gains_from_unavailable": 0,
+            "losses_to_unavailable": 0
+          },
+          "available": {
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "gains_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "losses_by_seed": [
+              0,
+              0,
+              0
+            ],
+            "change_pp": 0.0,
+            "by_seed_pp": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "paired_ci95_pp": null,
+            "conditional_n": 145,
+            "conditional_change_pp": 0.0
+          }
+        }
+      },
+      "passes": false
+    }
+  },
+  "passes": false,
+  "timing": {
+    "base": {
+      "ms_per_maze": 46.448077962268144,
+      "by_seed": [
+        46.43893634295091,
+        46.439765742979944,
+        46.46553180087358
+      ]
+    },
+    "targeted": {
+      "ms_per_maze": 46.525844645647645,
+      "by_seed": [
+        46.50855144544039,
+        46.53677747561596,
+        46.532205015886575
+      ]
+    },
+    "shuffled": {
+      "ms_per_maze": 46.52949762534505,
+      "by_seed": [
+        46.52626517985482,
+        46.520897207199596,
+        46.54133048898075
+      ]
+    },
+    "ordinary": {
+      "ms_per_maze": 46.528962566090435,
+      "by_seed": [
+        46.512837357702665,
+        46.53929128393065,
+        46.534759056637995
+      ]
+    }
+  },
+  "draws": 50000,
+  "rng": 2145307,
+  "notes": [
+    "Each difference is targeted minus the named comparator, in percentage points.",
+    "Each comparator must show strictly positive returned exact differences for every anchor and a positive lower bound of the paired two-sided 95% percentile interval.",
+    "The 1,000 resampling units keep all three anchors together. A null interval means every paired layout sum was identical. These are fixed models on a previously examined benchmark, with one shared correction per trained policy.",
+    "Exact matches the reference grid. Strict requires a shortest route with all other cells intact. Shortest allows other changes.",
+    "Conditional rates restrict to misses by slots 1\u20134 at that metric. Second is any success among slots 5\u20138. Second_slots counts each of those four separately.",
+    "Reader misses count available answers left unreturned. Overlooked rescues occur when the first four missed. Lost protected counts the remaining misses."
+  ],
+  "deployment": {
+    "job": "9844006",
+    "train": "9787808",
+    "training_sha": "ab084d1d4687de16556232b5719e874f31944c3ef1a2218c75ded3f0d175eee2",
+    "test": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+    "code": "b0eee85a4e8200195d063dd14c2bde6d95805d7edeff98ce8cfe6fd7e5993569",
+    "environment": {
+      "gpu": "NVIDIA GH200 120GB",
+      "cuda": "12.9",
+      "triton": "3.3.0",
+      "torch": "2.8.0a0+5228986c39.nv25.05",
+      "numpy": "1.26.4"
+    },
+    "fits": [
+      {
+        "job": "9772335",
+        "seed": 17,
+        "status": "79fab1487ab2febe5a783a0c311adffbe17ec61c56f1b3831ddf7b4161b7e440",
+        "solver": "f65a8f014fe94b2a2946976d2b48def0767028487506ab71d3bec356556a48eb",
+        "local": "20f1f30098939d50ce428441eba85ecfaf137b0f72de84d46a723467d811aa4e",
+        "bank": "f1e06bba46f495b2dc6eda79ae748896ad96ff94c027a39a5062f019b2acc4a9",
+        "timing": {
+          "seed": 17,
+          "batch": 16,
+          "padded": 8,
+          "logical_depth": 42,
+          "serial_depth": 84,
+          "per_policy_steps": 336,
+          "executed_per_live_policy": 338688,
+          "warmup_seconds": 8.873668359941803,
+          "probes": {
+            "canonical_noise": true,
+            "inactive": true,
+            "live_replay": true,
+            "first_four": true
+          },
+          "live": {
+            "base": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.43893634295091,
+                "generation": 46.324207848869264,
+                "reader": 0.1147284940816462,
+                "first": 23.169639524188824,
+                "second": 23.15456832468044
+              },
+              "median_batch_ms": 736.9755110703409,
+              "p95_batch_ms": 738.8113424531184,
+              "peak_bytes": 1546769408,
+              "extra_bytes": 1451072000
+            },
+            "targeted": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.50855144544039,
+                "generation": 46.39396102109458,
+                "reader": 0.11459042434580624,
+                "first": 23.162274430971593,
+                "second": 23.23168659012299
+              },
+              "median_batch_ms": 738.2305490318686,
+              "p95_batch_ms": 740.1217332459055,
+              "peak_bytes": 1613149696,
+              "extra_bytes": 1517335040
+            },
+            "shuffled": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.52626517985482,
+                "generation": 46.41206176416017,
+                "reader": 0.11420341569464654,
+                "first": 23.171494765440002,
+                "second": 23.24056699872017
+              },
+              "median_batch_ms": 738.2019360084087,
+              "p95_batch_ms": 740.47405020101,
+              "peak_bytes": 1613266944,
+              "extra_bytes": 1517335040
+            },
+            "ordinary": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.512837357702665,
+                "generation": 46.398492758511566,
+                "reader": 0.1143445991910994,
+                "first": 23.163126745261252,
+                "second": 23.235366013250314
+              },
+              "median_batch_ms": 738.4951760759577,
+              "p95_batch_ms": 739.7864313796163,
+              "peak_bytes": 1613384192,
+              "extra_bytes": 1517335040
+            }
+          }
+        }
+      },
+      {
+        "job": "9772336",
+        "seed": 53,
+        "status": "1f47c58a5d26e0b68fe466ad8b3bf699b0e55170ff589a133ad014c9865dd657",
+        "solver": "ffcfa94d5ba298c396054a58204e610dde8f3c9cf0d17dc5e4094b06a5e3af0e",
+        "local": "f9f7046ed03884c0aa39ab47a8d522d94a6b4314eae64d9eec5f6278c2db55c4",
+        "bank": "f4e621ff3bf3c8b8478586fa77af7280efdf5737953c0c7047444ea6d11c8821",
+        "timing": {
+          "seed": 53,
+          "batch": 16,
+          "padded": 8,
+          "logical_depth": 42,
+          "serial_depth": 84,
+          "per_policy_steps": 336,
+          "executed_per_live_policy": 338688,
+          "warmup_seconds": 3.36222365393769,
+          "probes": {
+            "canonical_noise": true,
+            "inactive": true,
+            "live_replay": true,
+            "first_four": true
+          },
+          "live": {
+            "base": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.439765742979944,
+                "generation": 46.32513697713148,
+                "reader": 0.11462876584846526,
+                "first": 23.167706095497124,
+                "second": 23.157430881634355
+              },
+              "median_batch_ms": 737.086612964049,
+              "p95_batch_ms": 738.5967264766805,
+              "peak_bytes": 1546769408,
+              "extra_bytes": 1451072000
+            },
+            "targeted": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.53677747561596,
+                "generation": 46.421862480347045,
+                "reader": 0.11491499526891857,
+                "first": 23.17600768082775,
+                "second": 23.245854799519293
+              },
+              "median_batch_ms": 738.7920060427859,
+              "p95_batch_ms": 740.3958394541405,
+              "peak_bytes": 1613149696,
+              "extra_bytes": 1517335040
+            },
+            "shuffled": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.520897207199596,
+                "generation": 46.40636575082317,
+                "reader": 0.11453145637642592,
+                "first": 23.172479371889494,
+                "second": 23.233886378933676
+              },
+              "median_batch_ms": 738.2659639697522,
+              "p95_batch_ms": 740.3992706327699,
+              "peak_bytes": 1613266944,
+              "extra_bytes": 1517335040
+            },
+            "ordinary": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.53929128393065,
+                "generation": 46.424435329972766,
+                "reader": 0.1148559539578855,
+                "first": 23.17748521384783,
+                "second": 23.246950116124935
+              },
+              "median_batch_ms": 738.7073290301487,
+              "p95_batch_ms": 740.4591780505143,
+              "peak_bytes": 1613384192,
+              "extra_bytes": 1517335040
+            }
+          }
+        }
+      },
+      {
+        "job": "9772337",
+        "seed": 107,
+        "status": "a20d63bc88de527d79ccd80c2d3447770c304d3d36bc0b21c88b4d48806bd687",
+        "solver": "e561d9a93acdc4ee1398bda5a2db045c569b5932c939caeb1bc2ad2c6b574197",
+        "local": "d41a588e0be35f8c1fa94952520c887abf68f67eb975b0c06e17f6cc19c583dd",
+        "bank": "f46fdc5788953e142d2e7b561dfb1a900afaaf731be0609074f4b2a652412840",
+        "timing": {
+          "seed": 107,
+          "batch": 16,
+          "padded": 8,
+          "logical_depth": 42,
+          "serial_depth": 84,
+          "per_policy_steps": 336,
+          "executed_per_live_policy": 338688,
+          "warmup_seconds": 3.365608095075004,
+          "probes": {
+            "canonical_noise": true,
+            "inactive": true,
+            "live_replay": true,
+            "first_four": true
+          },
+          "live": {
+            "base": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.46553180087358,
+                "generation": 46.35090011253487,
+                "reader": 0.11463168833870441,
+                "first": 23.180574090918526,
+                "second": 23.170326021616347
+              },
+              "median_batch_ms": 737.5087349209934,
+              "p95_batch_ms": 739.0819664113224,
+              "peak_bytes": 1546769408,
+              "extra_bytes": 1451072000
+            },
+            "targeted": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.532205015886575,
+                "generation": 46.417336819460616,
+                "reader": 0.11486819642595947,
+                "first": 23.169571147067472,
+                "second": 23.247765672393143
+              },
+              "median_batch_ms": 738.7079960899428,
+              "p95_batch_ms": 739.8112180060707,
+              "peak_bytes": 1613149696,
+              "extra_bytes": 1517335040
+            },
+            "shuffled": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.54133048898075,
+                "generation": 46.426359769073315,
+                "reader": 0.1149707199074328,
+                "first": 23.18104971642606,
+                "second": 23.245310052647255
+              },
+              "median_batch_ms": 738.7104469817132,
+              "p95_batch_ms": 740.1211585383862,
+              "peak_bytes": 1613266944,
+              "extra_bytes": 1517335040
+            },
+            "ordinary": {
+              "batches": 63,
+              "layouts": 1000,
+              "ms_per_layout": {
+                "total": 46.534759056637995,
+                "generation": 46.419854733510874,
+                "reader": 0.11490432312712073,
+                "first": 23.17937244323548,
+                "second": 23.240482290275395
+              },
+              "median_batch_ms": 738.5708439396694,
+              "p95_batch_ms": 740.2958749094978,
+              "peak_bytes": 1613384192,
+              "extra_bytes": 1517335040
+            }
+          }
+        }
+      }
+    ],
+    "policies": [
+      "base",
+      "targeted",
+      "shuffled",
+      "ordinary"
+    ],
+    "selector": "local",
+    "parent": {
+      "job": "9836422",
+      "step": 2400,
+      "sha256": "4d31a386336547845886a595cd71e9e4193164ce48dd05088faf6adaffe9e7e4",
+      "code": "cc2b773fd3e87693c5ac34b042ffa689b27d68483c2ca8d2e48f56c2f75d2007",
+      "done": "dfe25962f3e9525194ac6cd3784c45ad13de0dee3c80beb8e1e674f3bedcc111",
+      "gain": 4.0
+    },
+    "draws": "86000000 + 100000 * anchor + 100 * batch",
+    "timing": "Synchronized device input to selected device output, excluding copies and grading. One inactive replay, then one warmup per policy per anchor. Timed order rotates by batch. Each arm regenerates both groups of four and synchronizes after each group. The second includes concatenation. Per-layout times charge final padding. Precompute readout lift once per anchor outside timing. All EBRs, local readers and final writers are resident."
+  },
+  "sealed": "d6c6299bb5b685ec0f452754e700e18eb1c5b44cc3bc428963bba843905114af",
+  "details": [
+    {
+      "seed": 17,
+      "outcomes": "43f4704b8137030ce7095cdcab2afd0d2f4db49ac67a90aab66c2b4290b91184"
+    },
+    {
+      "seed": 53,
+      "outcomes": "54bfb3651d2991802041d722da5df9cbba2818924865945c686b0ad4f4cf4d29"
+    },
+    {
+      "seed": 107,
+      "outcomes": "f3486f6fb88acd6d488c977f47b4fcd01fd7c90c8534b311f3115ca25d689a68"
+    }
+  ],
+  "elapsed": 584.4570339199854
+}

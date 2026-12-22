@@ -159,25 +159,28 @@
 
   <section data-page id="next" hidden>
     <div class="eyebrow">Research plan &nbsp;/&nbsp; {{WHEN}}</div>
-    <h1>Can a learned correction replace the second EBR?</h1>
-    <p class="lead">C7 keeps one set of EBR weights. Four attempts run normally. A small network steers the other four. The same frozen local reader chooses one of eight final grids. The ensemble result belongs to a separate experiment.</p>
+    <h1>How many attempts should share 336 steps?</h1>
+    <p class="lead">W1 · Maze-Hard. Our starting point is eight tries of 42 steps by one trained EBR. Can we get more correct answers by restarting twice as often and stopping each try halfway through?</p>
     {{STATUS}}
-    <div class="steps">
-      <article><span>01</span><div><h2>The comparison that motivated C7</h2>
-        <p>Short restarts draw all eight attempts from the same trained EBR. The ensemble draws four each from two independently trained EBRs. Both keep the local reader, noise per attempt and 336 solver steps fixed. C6 was a separate study on generated mazes, where one specialist could inspect seven earlier attempts.</p>
-        {{MIXNEXT}}</div></article>
-      <article><span>02</span><div><h2>C7 · Help a single solver recover missed answers</h2>
-        <p>The final solvers already find every training answer somewhere in eight attempts. To collect realistic errors, leave out a different quarter of the training set for each of four auxiliary solvers. Train each on 750 mazes for 50,000 updates, then predict the 250 it never saw. Together they cover all 1,000 training mazes. No generated training examples enter this test.</p>
-        <p>During evaluation the three original, full-data EBRs each get a separate turn with the same correction. On each corrected attempt the network reads the maze and its own predictions at steps 7, 14 and 21. It adjusts the internal state after steps 21 and 35. The last seven steps run normally. The reader chooses at step 42.</p>
-        <details class="fold"><summary>How C7 learns from misses and what would count as a win</summary>
-          <p>Each of three corrections trains for 2,400 updates with batches of 12. The targeted version gives eight times as much weight to a maze when four unmodified attempts all miss its reference answer. One control shuffles those same weights among the mazes. Another treats every maze equally.</p>
-          <p>Each network adds 105,750 parameters. Only the original solver and the chosen correction run at test time, followed by the same reader. The four auxiliary solvers add 200,000 training updates. They never run during deployment.</p>
-          <p>For example, if all four attempts miss the supplied answer, training gives that maze extra weight even if one of the proposed routes was valid. At test time each corrected attempt sees only its own progress. A gain would support learning to cover likely mistakes. It would leave open whether the model could detect and avoid a specific duplicate online.</p>
-          <p>We require the targeted correction to beat both controls and the unchanged solver on returned exact accuracy, with a positive effect for every solver seed and a positive lower bound for each paired 95% interval. One shared correction across seeds still needs independent replication.</p>
-        </details><p>All methods use 336 solver steps. We will measure the full runtime, including the correction and reader.</p></div></article>
-      <article><span>03</span><div><h2>Check whether a gain survives on fresh mazes</h2>
-        <p>If extra options reach the final answer, freeze the successful method and repeat it on a separate natural sample. If selection loses the gain, investigate how the reader ranks answers from unfamiliar weights before adding more attempts.</p></div></article>
+    <div class="scroll" tabindex="0" role="region" aria-label="W1 schedules by solver budget">
+      <table><thead><tr><th>Solver steps per maze</th><th>Fewer, deeper tries</th><th>Middle schedule</th><th>More, shorter tries</th></tr></thead>
+      <tbody><tr><th scope="row">336 · main test</th><td>4 × 84</td><td><strong>8 × 42</strong></td><td><strong>16 × 21</strong></td></tr>
+      <tr><th scope="row">672</th><td>8 × 84</td><td>16 × 42</td><td>32 × 21</td></tr>
+      <tr><th scope="row">1,344</th><td>8 × 168</td><td>16 × 84</td><td>32 × 42</td></tr></tbody></table>
     </div>
+    <p class="caption">Attempts × steps per attempt. Each row holds solver work fixed. Extra starts also cost time to initialize and rank. We measure elapsed time on one GH200, including the reader.</p>
+    <details class="fold"><summary>What stays fixed across the comparisons?</summary>
+      <p>Each of three EBR models trained independently for 50,000 updates on the original 1,000 Maze-Hard training mazes. We freeze each model and train one local reader for it. The previous reader had never seen a prediction at step 21, so we rerun the baseline here too.</p>
+      <p>The reader learns from predictions at steps 21, 42, 84 and 168 from ten checkpoints of its EBR. It sees 800 training mazes for 9,600 updates. The other 200 are reserved for diagnostics. We remove the explicit step number. The same reader scores every budget for that EBR. Each try contributes only its final grid in the main comparison.</p>
+      <p>We run each schedule three times on the same 1,000 public test mazes, matching the starting noise across schedules. The main test is returned exact accuracy for 16 × 21 minus 8 × 42. A win requires a gain for each EBR and a paired 95% interval above zero. We keep all nine decisions for a maze together when resampling. A fresh test set would still be needed to confirm the result.</p>
+    </details>
+    <details class="fold"><summary>How will we tell why a schedule wins?</summary>
+      <p><b>Finding an answer.</b> When the first eight attempts miss at step 21, count how often eight new ones succeed and how often the first eight recover by step 42. Count cases where both work, too.</p>
+      <p><b>Keeping and choosing.</b> Give the deeper attempts a second chance by retaining earlier grids. Compare how often the reference appears anywhere with how often the reader, whole-grid vote or lowest energy actually selects it. Also score valid shortest routes.</p>
+      <p><b>Changing the weights.</b> Repeat eligible schedules using an independently trained EBR for the second half of the attempts. Compare both orders of each pair. The extra weights and training cost count separately. {{MIXNEXT}}</p>
+      <p><b>Timing.</b> Measure generation and selection on eight full batches and one partial batch of the first draw. Compare four-at-a-time execution with larger batches where possible. If packing changes the predictions, keep those times separate.</p>
+    </details>
+    {{ROLES}}
   </section>
   <noscript>Interactive sections require JavaScript. <a href="{{ARCHIVE}}">Open the technical archive</a>.</noscript>
 </main>

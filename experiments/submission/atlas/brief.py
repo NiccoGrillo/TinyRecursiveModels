@@ -7,6 +7,7 @@ from statistics import mean
 
 from .papers_ef import papers
 from .brief_mix import matched
+from .brief_roles import roles
 
 HERE = Path(__file__).resolve().parent
 ARCHIVE = 'Parallel-Hypotheses-Archive.html'
@@ -195,7 +196,9 @@ def correction(c6, replay):
 
 def fit_status(root):
     """Only show a local snapshot. A finished job never implies a scored method."""
-    path = root / 'experiments/normalized/evidence/c7.json'
+    base = root / 'experiments/normalized/evidence'
+    width = (base/'width.json').is_file()
+    path = base/('width.json' if width else 'c7.json')
     if not path.is_file():
         return ''
     snapshot = json.loads(path.read_text())
@@ -205,6 +208,11 @@ def fit_status(root):
               'mix': 'MIX1 · solver mix', 'role': 'Missing answers',
               'roles': 'C7 · corrections', 'evaluation': 'C7 · evaluation',
               'ordinary': 'Ordinary training', 'shuffled': 'Shuffled priorities'}
+    if width:
+        labels.update({f'seed{s}': f'EBR seed {s}' for s in SEEDS}, score='Joint evaluation')
+    stages = {'collect': ('Training predictions','checkpoints'), 'train': ('Reader fit','updates'),
+              'bank': ('Test attempts','batches'), 'select': ('Selection','panels'),
+              'time': ('Live timing','solvers'), 'grade': ('Grading','draws')}
     for job in snapshot['jobs']:
         arm = job['arm']
         title = escape(labels.get(arm, arm.replace('_',' ').capitalize()))
@@ -213,30 +221,42 @@ def fit_status(root):
         state = escape(job['state'].capitalize())
         if job['state'] == 'COMPLETED' and job.get('verified') is False:
             state += ' · unverified'
+        stage = job.get('stage')
+        if width and job['state']=='RUNNING' and stage in stages:
+            state = stages[stage][0]
+        if width and job['state']=='PENDING' and arm=='score':
+            state = 'Queued after fits'
+        if job.get('error'):
+            state += ' · check records'
         number = escape(job['id'])
         seconds = job['seconds']
         limit = job['minutes']
         target, done, eta = job.get('target'), job.get('step'), job.get('eta_minutes')
         require(job['id'].isdigit() and seconds >= 0 and limit > 0, 'invalid job metadata')
         progress = '—'
-        if target and done is not None:
+        if target and done is not None and (not width or stage in stages):
             require(0 <= done <= target, 'invalid progress')
             progress = (f'<progress aria-label="{title}" max="{target}" value="{done}"></progress>'
                         f'{done:,} / {target:,}')
         remaining = f'≈ {eta:.0f} min' if eta is not None and job['state'] == 'RUNNING' else '—'
         if progress != '—':
-            progress += ' solvers' if arm in ('mix', 'evaluation') else ' updates'
+            unit = stages[stage][1] if width else ('solvers' if arm in ('mix','evaluation') else 'updates')
+            progress += ' ' + unit
         rows.append(f'<tr><th scope="row">{title}</th><td>{number}</td><td>{state}</td>'
                     f'<td>{progress}</td><td>{seconds/60:.0f} / {limit}</td><td>{remaining}</td></tr>')
     if not rows:
         return ''
+    caption = ('Each job collects ten sets of training predictions, fits one reader for 9,600 updates, then generates '
+               '189 batches of test attempts. Evaluation needs all three jobs. Times cover the current stage only. '
+               'This is a saved snapshot.' if width else
+               'Remaining time is an estimate at the last check. This saved notebook updates when rebuilt. Training progress alone tells us nothing about test accuracy.')
     return f"""<div class="status">
       <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">{checked} UTC</span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Isambard job status">
       <table><thead><tr><th>Experiment</th><th>Job</th><th>State</th><th>Progress</th>
       <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
       </div>
-      <p class="caption">Remaining time is an estimate at the last check. This saved notebook updates when rebuilt. Training progress alone tells us nothing about test accuracy.</p></div>"""
+      <p class="caption">{caption}</p></div>"""
 
 
 def render(root: Path, stamp: str) -> str:
@@ -259,7 +279,7 @@ def render(root: Path, stamp: str) -> str:
                   WON=str(d['gains']), LOST=str(d['losses']), DCI=interval(d['ci95']),
                   PGAP=f'{-p["change_pp"]:.2f}', PCI=interval(p['paired_ci95_pp'],3),
                   FIRST=f'{counts[0]:,}', LAST=f'{counts[-1]:,}', ADDED=str(counts[-1]-counts[0]),
-                  MIXTURE=mixture(audit['public'],a3,opp), STATUS=fit_status(root),
+                  MIXTURE=mixture(audit['public'],a3,opp), STATUS=fit_status(root), ROLES=roles(root),
                   **correction(c6,audit['development']), **matched(root,a3,require,interval,score_row))
     for k, label in [('log','Dated studies'), ('program/reader','Training curves'),
                      ('papers','Papers'), ('reference','Definitions'), ('cooperative/c6','Full C6 analysis')]:
@@ -270,7 +290,7 @@ def render(root: Path, stamp: str) -> str:
     require(gap > 0, 'review published comparison')
     fields.update(LOCALRATE=f'{local:.2f}%', PAPERFIVE=reference, GAP=f'{gap:.2f}')
     fields['ARCHIVE'] = ARCHIVE
-    fields['NEXTTITLE'] = 'C7 &amp; runs' if fields['STATUS'] else 'Next tests'
+    fields['NEXTTITLE'] = 'Scaling &amp; runs' if fields['STATUS'] else 'Next tests'
     if fields['MIXROWS']:
         fields['DATE'] = '21–22 Dec 2026'
     for name, value in fields.items():

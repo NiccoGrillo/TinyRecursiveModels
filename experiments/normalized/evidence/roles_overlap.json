@@ -1,0 +1,676 @@
+{
+  "exploratory": true,
+  "sources": [
+    [
+      "c7eval",
+      "9844006",
+      "fc20ca7c1a1f3dd90258e422612f9b0e5ac0aac9ab50444cf62526f7286999f0"
+    ],
+    [
+      "mix",
+      "9834358",
+      "fc6c5dbad04a8d995a9fbf879e9ba01c6465d5bf1f122c6f0549a927e75b59c4"
+    ]
+  ],
+  "matched_baseline": true,
+  "by_seed": [
+    {
+      "seed": 17,
+      "tests": {
+        "targeted": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 24,
+          "panels_changed": 20,
+          "returned_changed": 6,
+          "returned_changed_identical_grids": 3,
+          "new_grid": 19,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 89,
+            "new_grid_after_miss": 5,
+            "original_eight_missed": 76,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 3,
+            "losses": 2
+          },
+          "strict": {
+            "first_four_missed": 52,
+            "new_grid_after_miss": 4,
+            "original_eight_missed": 43,
+            "new_grid_after_eight_missed": 3,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 0,
+            "losses": 2
+          }
+        },
+        "ordinary": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 27,
+          "panels_changed": 21,
+          "returned_changed": 4,
+          "returned_changed_identical_grids": 2,
+          "new_grid": 21,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 89,
+            "new_grid_after_miss": 7,
+            "original_eight_missed": 76,
+            "new_grid_after_eight_missed": 5,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 2,
+            "losses": 1
+          },
+          "strict": {
+            "first_four_missed": 52,
+            "new_grid_after_miss": 6,
+            "original_eight_missed": 43,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 0,
+            "losses": 1
+          }
+        },
+        "shuffled": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 26,
+          "panels_changed": 20,
+          "returned_changed": 5,
+          "returned_changed_identical_grids": 3,
+          "new_grid": 20,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 89,
+            "new_grid_after_miss": 6,
+            "original_eight_missed": 76,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 3,
+            "losses": 1
+          },
+          "strict": {
+            "first_four_missed": 52,
+            "new_grid_after_miss": 5,
+            "original_eight_missed": 43,
+            "new_grid_after_eight_missed": 3,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 0,
+            "losses": 1
+          }
+        },
+        "two_solvers": {
+          "panels": 2000,
+          "slots": 8000,
+          "slots_changed": 1162,
+          "panels_changed": 516,
+          "returned_changed": 97,
+          "returned_changed_identical_grids": 5,
+          "new_grid": 281,
+          "slots_energy_changed": 8000,
+          "exact": {
+            "first_four_missed": 178,
+            "new_grid_after_miss": 88,
+            "original_eight_missed": 152,
+            "new_grid_after_eight_missed": 84,
+            "gained": 71,
+            "lost": 8,
+            "gained_returned": 32,
+            "gains": 52,
+            "losses": 30
+          },
+          "strict": {
+            "first_four_missed": 104,
+            "new_grid_after_miss": 59,
+            "original_eight_missed": 86,
+            "new_grid_after_eight_missed": 56,
+            "gained": 51,
+            "lost": 8,
+            "gained_returned": 29,
+            "gains": 34,
+            "losses": 10
+          }
+        },
+        "targeted_vs_ordinary": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 21,
+          "panels_changed": 17,
+          "returned_changed": 3,
+          "returned_changed_identical_grids": 1,
+          "new_grid": 14,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 89,
+            "new_grid_after_miss": 5,
+            "original_eight_missed": 76,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 1,
+            "losses": 1
+          },
+          "strict": {
+            "first_four_missed": 52,
+            "new_grid_after_miss": 4,
+            "original_eight_missed": 43,
+            "new_grid_after_eight_missed": 3,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 0,
+            "losses": 1
+          }
+        }
+      }
+    },
+    {
+      "seed": 53,
+      "tests": {
+        "targeted": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 34,
+          "panels_changed": 28,
+          "returned_changed": 15,
+          "returned_changed_identical_grids": 11,
+          "new_grid": 23,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 97,
+            "new_grid_after_miss": 6,
+            "original_eight_missed": 77,
+            "new_grid_after_eight_missed": 5,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 6,
+            "losses": 7
+          },
+          "strict": {
+            "first_four_missed": 55,
+            "new_grid_after_miss": 5,
+            "original_eight_missed": 43,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 4,
+            "losses": 3
+          }
+        },
+        "ordinary": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 32,
+          "panels_changed": 25,
+          "returned_changed": 14,
+          "returned_changed_identical_grids": 11,
+          "new_grid": 20,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 97,
+            "new_grid_after_miss": 7,
+            "original_eight_missed": 77,
+            "new_grid_after_eight_missed": 6,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 6,
+            "losses": 6
+          },
+          "strict": {
+            "first_four_missed": 55,
+            "new_grid_after_miss": 5,
+            "original_eight_missed": 43,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 4,
+            "losses": 3
+          }
+        },
+        "shuffled": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 36,
+          "panels_changed": 29,
+          "returned_changed": 14,
+          "returned_changed_identical_grids": 10,
+          "new_grid": 23,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 97,
+            "new_grid_after_miss": 6,
+            "original_eight_missed": 77,
+            "new_grid_after_eight_missed": 5,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 5,
+            "losses": 7
+          },
+          "strict": {
+            "first_four_missed": 55,
+            "new_grid_after_miss": 5,
+            "original_eight_missed": 43,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 4,
+            "losses": 3
+          }
+        },
+        "two_solvers": {
+          "panels": 2000,
+          "slots": 8000,
+          "slots_changed": 1209,
+          "panels_changed": 565,
+          "returned_changed": 110,
+          "returned_changed_identical_grids": 3,
+          "new_grid": 233,
+          "slots_energy_changed": 8000,
+          "exact": {
+            "first_four_missed": 194,
+            "new_grid_after_miss": 91,
+            "original_eight_missed": 154,
+            "new_grid_after_eight_missed": 83,
+            "gained": 64,
+            "lost": 21,
+            "gained_returned": 25,
+            "gains": 65,
+            "losses": 30
+          },
+          "strict": {
+            "first_four_missed": 110,
+            "new_grid_after_miss": 57,
+            "original_eight_missed": 86,
+            "new_grid_after_eight_missed": 52,
+            "gained": 43,
+            "lost": 10,
+            "gained_returned": 25,
+            "gains": 41,
+            "losses": 21
+          }
+        },
+        "targeted_vs_ordinary": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 22,
+          "panels_changed": 16,
+          "returned_changed": 2,
+          "returned_changed_identical_grids": 1,
+          "new_grid": 14,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 97,
+            "new_grid_after_miss": 4,
+            "original_eight_missed": 77,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 0,
+            "losses": 1
+          },
+          "strict": {
+            "first_four_missed": 55,
+            "new_grid_after_miss": 3,
+            "original_eight_missed": 43,
+            "new_grid_after_eight_missed": 3,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 107,
+      "tests": {
+        "targeted": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 39,
+          "panels_changed": 30,
+          "returned_changed": 2,
+          "returned_changed_identical_grids": 1,
+          "new_grid": 21,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 78,
+            "new_grid_after_miss": 7,
+            "original_eight_missed": 68,
+            "new_grid_after_eight_missed": 5,
+            "gained": 0,
+            "lost": 1,
+            "gained_returned": 0,
+            "gains": 1,
+            "losses": 0
+          },
+          "strict": {
+            "first_four_missed": 38,
+            "new_grid_after_miss": 4,
+            "original_eight_missed": 33,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "ordinary": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 34,
+          "panels_changed": 25,
+          "returned_changed": 3,
+          "returned_changed_identical_grids": 2,
+          "new_grid": 23,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 78,
+            "new_grid_after_miss": 7,
+            "original_eight_missed": 68,
+            "new_grid_after_eight_missed": 5,
+            "gained": 0,
+            "lost": 1,
+            "gained_returned": 0,
+            "gains": 1,
+            "losses": 1
+          },
+          "strict": {
+            "first_four_missed": 38,
+            "new_grid_after_miss": 4,
+            "original_eight_missed": 33,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "shuffled": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 37,
+          "panels_changed": 30,
+          "returned_changed": 3,
+          "returned_changed_identical_grids": 2,
+          "new_grid": 22,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 78,
+            "new_grid_after_miss": 7,
+            "original_eight_missed": 68,
+            "new_grid_after_eight_missed": 5,
+            "gained": 0,
+            "lost": 1,
+            "gained_returned": 0,
+            "gains": 1,
+            "losses": 1
+          },
+          "strict": {
+            "first_four_missed": 38,
+            "new_grid_after_miss": 4,
+            "original_eight_missed": 33,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "two_solvers": {
+          "panels": 2000,
+          "slots": 8000,
+          "slots_changed": 1154,
+          "panels_changed": 520,
+          "returned_changed": 113,
+          "returned_changed_identical_grids": 2,
+          "new_grid": 276,
+          "slots_energy_changed": 8000,
+          "exact": {
+            "first_four_missed": 156,
+            "new_grid_after_miss": 81,
+            "original_eight_missed": 136,
+            "new_grid_after_eight_missed": 80,
+            "gained": 50,
+            "lost": 2,
+            "gained_returned": 37,
+            "gains": 53,
+            "losses": 46
+          },
+          "strict": {
+            "first_four_missed": 76,
+            "new_grid_after_miss": 41,
+            "original_eight_missed": 66,
+            "new_grid_after_eight_missed": 41,
+            "gained": 31,
+            "lost": 1,
+            "gained_returned": 31,
+            "gains": 31,
+            "losses": 2
+          }
+        },
+        "targeted_vs_ordinary": {
+          "panels": 1000,
+          "slots": 4000,
+          "slots_changed": 30,
+          "panels_changed": 23,
+          "returned_changed": 2,
+          "returned_changed_identical_grids": 1,
+          "new_grid": 15,
+          "slots_energy_changed": 4000,
+          "exact": {
+            "first_four_missed": 78,
+            "new_grid_after_miss": 5,
+            "original_eight_missed": 69,
+            "new_grid_after_eight_missed": 4,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 1,
+            "losses": 0
+          },
+          "strict": {
+            "first_four_missed": 38,
+            "new_grid_after_miss": 3,
+            "original_eight_missed": 33,
+            "new_grid_after_eight_missed": 3,
+            "gained": 0,
+            "lost": 0,
+            "gained_returned": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      }
+    }
+  ],
+  "totals": {
+    "targeted": {
+      "panels": 3000,
+      "slots": 12000,
+      "slots_changed": 97,
+      "panels_changed": 78,
+      "returned_changed": 23,
+      "returned_changed_identical_grids": 15,
+      "new_grid": 63,
+      "slots_energy_changed": 12000,
+      "exact": {
+        "first_four_missed": 264,
+        "new_grid_after_miss": 18,
+        "original_eight_missed": 221,
+        "new_grid_after_eight_missed": 14,
+        "gained": 0,
+        "lost": 1,
+        "gained_returned": 0,
+        "gains": 10,
+        "losses": 9
+      },
+      "strict": {
+        "first_four_missed": 145,
+        "new_grid_after_miss": 13,
+        "original_eight_missed": 119,
+        "new_grid_after_eight_missed": 11,
+        "gained": 0,
+        "lost": 0,
+        "gained_returned": 0,
+        "gains": 4,
+        "losses": 5
+      }
+    },
+    "ordinary": {
+      "panels": 3000,
+      "slots": 12000,
+      "slots_changed": 93,
+      "panels_changed": 71,
+      "returned_changed": 21,
+      "returned_changed_identical_grids": 15,
+      "new_grid": 64,
+      "slots_energy_changed": 12000,
+      "exact": {
+        "first_four_missed": 264,
+        "new_grid_after_miss": 21,
+        "original_eight_missed": 221,
+        "new_grid_after_eight_missed": 16,
+        "gained": 0,
+        "lost": 1,
+        "gained_returned": 0,
+        "gains": 9,
+        "losses": 8
+      },
+      "strict": {
+        "first_four_missed": 145,
+        "new_grid_after_miss": 15,
+        "original_eight_missed": 119,
+        "new_grid_after_eight_missed": 12,
+        "gained": 0,
+        "lost": 0,
+        "gained_returned": 0,
+        "gains": 4,
+        "losses": 4
+      }
+    },
+    "shuffled": {
+      "panels": 3000,
+      "slots": 12000,
+      "slots_changed": 99,
+      "panels_changed": 79,
+      "returned_changed": 22,
+      "returned_changed_identical_grids": 15,
+      "new_grid": 65,
+      "slots_energy_changed": 12000,
+      "exact": {
+        "first_four_missed": 264,
+        "new_grid_after_miss": 19,
+        "original_eight_missed": 221,
+        "new_grid_after_eight_missed": 14,
+        "gained": 0,
+        "lost": 1,
+        "gained_returned": 0,
+        "gains": 9,
+        "losses": 9
+      },
+      "strict": {
+        "first_four_missed": 145,
+        "new_grid_after_miss": 14,
+        "original_eight_missed": 119,
+        "new_grid_after_eight_missed": 11,
+        "gained": 0,
+        "lost": 0,
+        "gained_returned": 0,
+        "gains": 4,
+        "losses": 4
+      }
+    },
+    "two_solvers": {
+      "panels": 6000,
+      "slots": 24000,
+      "slots_changed": 3525,
+      "panels_changed": 1601,
+      "returned_changed": 320,
+      "returned_changed_identical_grids": 10,
+      "new_grid": 790,
+      "slots_energy_changed": 24000,
+      "exact": {
+        "first_four_missed": 528,
+        "new_grid_after_miss": 260,
+        "original_eight_missed": 442,
+        "new_grid_after_eight_missed": 247,
+        "gained": 185,
+        "lost": 31,
+        "gained_returned": 94,
+        "gains": 170,
+        "losses": 106
+      },
+      "strict": {
+        "first_four_missed": 290,
+        "new_grid_after_miss": 157,
+        "original_eight_missed": 238,
+        "new_grid_after_eight_missed": 149,
+        "gained": 125,
+        "lost": 19,
+        "gained_returned": 85,
+        "gains": 106,
+        "losses": 33
+      }
+    },
+    "targeted_vs_ordinary": {
+      "panels": 3000,
+      "slots": 12000,
+      "slots_changed": 73,
+      "panels_changed": 56,
+      "returned_changed": 7,
+      "returned_changed_identical_grids": 3,
+      "new_grid": 43,
+      "slots_energy_changed": 12000,
+      "exact": {
+        "first_four_missed": 264,
+        "new_grid_after_miss": 14,
+        "original_eight_missed": 222,
+        "new_grid_after_eight_missed": 12,
+        "gained": 0,
+        "lost": 0,
+        "gained_returned": 0,
+        "gains": 2,
+        "losses": 2
+      },
+      "strict": {
+        "first_four_missed": 145,
+        "new_grid_after_miss": 10,
+        "original_eight_missed": 119,
+        "new_grid_after_eight_missed": 9,
+        "gained": 0,
+        "lost": 0,
+        "gained_returned": 0,
+        "gains": 0,
+        "losses": 1
+      }
+    }
+  },
+  "units": "A panel is a maze, anchor and donor direction where applicable. Two solvers pools both donors per anchor. A changed slot differs from the same baseline slot. A new grid is absent from all eight baseline attempts. Gained and lost concern availability. Gains and losses concern returned answers."
+}

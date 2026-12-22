@@ -1,5 +1,15 @@
 # Status
 
+## 22 December 2026 · C7 results and the W1 scaling experiment
+
+The [C7 score](../experiments/normalized/evidence/roles.json) for job 9844006 is final. Targeted training gave 2,668 exact returns across 3,000 maze–solver pairs (88.93%), ordinary training also gave 2,668 and the unchanged EBR gave 2,667 (88.90%). Targeted gained ten and lost nine against unchanged. The paired 95% interval spans −0.27 to +0.33 percentage points. Strict shortest-route accuracy went from 95.03% to 95.00%. Targeted missed its planned success criterion.
+
+An exploratory [audit](../experiments/normalized/roles_overlap.py) of the [sealed outputs](../experiments/normalized/evidence/roles_overlap.json) verified the same original eight grids, energies, reader choices, flags, EBR weights, reader and draws across C7 and MIX1. C7 changed 97 of 12,000 steered grids (0.81%). On 221 decisions with the reference absent it offered a new grid 14 times and recovered zero references. Trying both other EBRs separately on those same misses recovered 185 references in 442 paired comparisons, of which the reader returned 94. The ensemble also lost 31 previously available references across all 6,000 comparisons. This separates failure to generate a solution from failure to rank one. The repeated comparisons share the same 1,000 public mazes.
+
+[W1](../experiments/normalized/WIDTH_LOCK.md) asks whether 16 × 21 beats 8 × 42 at equal solver work. It also checks deeper schedules, larger budgets, retained early answers, donor weights and live device time. Each of three fixed full-data EBRs gets a local reader trained across four depths without an explicit step indicator. This reruns the baseline with a new reader. [Isambard requests](../experiments/normalized/WIDTH_RUN.md) 9847974, 9847979 and 9847983 started at 16:37 UTC. By 16:46 all three had reproduced all ten archived first batches and reached 600–900 of 9,600 reader updates with finite losses and gradients. Joint evaluation 9848425 depends on all three succeeding. No scaling scores yet.
+
+Verified the C7 receipt and both W1 deployment manifests, reproduced staging, passed 443 experiment and notebook checks plus 78 repository tests, and checked the offline HTML on desktop and mobile. The paper and PDF notebooks are unchanged.
+
 ## 22 December 2026 · Two-page working paper
 
 [Depth and diversity in recurrent reasoning](../experiments/submission/paper.pdf) now leads with the original Maze-Hard comparison. It separates shorter inference, complementary weights and selection, then identifies the two-copy Sudoku and frozen FPRM transfer checks and the remaining tests. The [LaTeX source](../experiments/submission/paper.tex) links to the frozen evidence. The [21 December draft](https://github.com/NiccoGrillo/TinyRecursiveModels/blob/f4a1ea3f18063cc25a98156ccb6647600795529e/experiments/submission/paper.pdf) retains the longer experimental history.

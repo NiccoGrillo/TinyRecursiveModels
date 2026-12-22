@@ -106,7 +106,7 @@ class BriefTests(unittest.TestCase):
         self.assertIn('46.29',doc)
         self.assertIn('+1.07',doc)
         for label in ('4 + 4 ensemble', 'Short restarts', 'Long restarts', 'C6 specialist',
-                      'C7 &amp; runs', 'Where the 75% saving comes from'):
+                      'Scaling &amp; runs', 'Where the 75% saving comes from'):
             self.assertIn(label,doc)
         self.assertNotIn('Two EBR models',doc)
         self.assertIn('id="row-mix"',doc)
@@ -136,6 +136,21 @@ class BriefTests(unittest.TestCase):
         self.assertIn('MIX1 · solver mix', doc)
         self.assertIn('Pending',doc)
         self.assertNotIn('id="matched"',doc)
+
+    def test_width_progress_and_completed_roles(self):
+        actual = self.check_page(ROOT)
+        self.assertIn('id="c7-results"',actual)
+        self.assertIn('16 × 21',actual)
+        self.assertIn('EBR seed 107',actual)
+        jobs = [dict(arm='seed17',id='101',step=3,total=10,target=10,state='RUNNING',
+                     minutes=540,seconds=126,eta_minutes=4.8,stage='collect'),
+                dict(arm='score',id='104',step=0,total=0,target=0,state='PENDING',
+                     minutes=240,seconds=0,eta_minutes=None,stage='queued')]
+        (self.n/'width.json').write_text(json.dumps(dict(checked=STAMP, jobs=jobs)))
+        doc = self.check_page(self.root)
+        self.assertIn('3 / 10 checkpoints',doc)
+        self.assertIn('Queued after fits',doc)
+        self.assertNotIn('id="c7-results"',doc)
 
     def test_matched_after_scoring_and_receipt_rejection(self):
         obj = simulated_mix(self.n)
