@@ -1,0 +1,444 @@
+{
+  "checked": "2026-12-22 07:55:20",
+  "jobs": [
+    {
+      "id": "9814930",
+      "version": "m1",
+      "arm": "mine0",
+      "parents": "none",
+      "bank": "none",
+      "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
+      "state": "RUNNING",
+      "seconds": 890,
+      "minutes": 360,
+      "start": "2026-12-22T07:40:30",
+      "exit": "0:0",
+      "end": null,
+      "progress": {
+        "shard": 0,
+        "seed": 17,
+        "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
+        "manifest_sha": "26438470745dbfbabe5d393017c19e1ce2991db69081c0464bb034486356654b",
+        "input_sha": "063bcd5aa72f68b5d4d9dc466088ce9e0a39f2c63905822a9dd714dd6c2b8bd0",
+        "source": [
+          "9643692",
+          "d9ed5b1bd6d9008b6b66fff7660fd11a3716da3739f0b92f071d0b68de16ff09"
+        ],
+        "private": [
+          "9781438",
+          "111b6821937fffa22cb1c74cf0b09f27636bc7f7c74cedf779494751bdffb822"
+        ],
+        "batch": 16,
+        "block": 1024,
+        "stride": 256,
+        "origin": 510000000,
+        "rows": 29696,
+        "original_failed": 1090,
+        "retried": 1203,
+        "misses": 133,
+        "covered": 115,
+        "controls": 116,
+        "job": "9814930",
+        "seconds": 693.1,
+        "prior": null,
+        "blocks": 29
+      }
+    },
+    {
+      "id": "9815063",
+      "version": "m1",
+      "arm": "mine1",
+      "parents": "none",
+      "bank": "none",
+      "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
+      "state": "RUNNING",
+      "seconds": 666,
+      "minutes": 360,
+      "start": "2026-12-22T07:44:14",
+      "exit": "0:0",
+      "end": null,
+      "progress": {
+        "shard": 1,
+        "seed": 17,
+        "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
+        "manifest_sha": "4f6ca0dc8945b906a19a995c57a5d694ce0dddc0cef88dd15955146888134746",
+        "input_sha": "cde055815501ee8d070fdc8ae89fdce7ddf5fa1e87fc1fd9c5ae7bcfb3080cfb",
+        "source": [
+          "9643692",
+          "d9ed5b1bd6d9008b6b66fff7660fd11a3716da3739f0b92f071d0b68de16ff09"
+        ],
+        "private": [
+          "9781438",
+          "111b6821937fffa22cb1c74cf0b09f27636bc7f7c74cedf779494751bdffb822"
+        ],
+        "batch": 16,
+        "block": 1024,
+        "stride": 256,
+        "origin": 510000000,
+        "rows": 20480,
+        "original_failed": 717,
+        "retried": 796,
+        "misses": 96,
+        "covered": 80,
+        "controls": 80,
+        "job": "9815063",
+        "seconds": 479.882,
+        "prior": null,
+        "blocks": 20
+      }
+    },
+    {
+      "id": "9815067",
+      "version": "m1",
+      "arm": "mine2",
+      "parents": "none",
+      "bank": "none",
+      "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
+      "state": "RUNNING",
+      "seconds": 666,
+      "minutes": 360,
+      "start": "2026-12-22T07:44:14",
+      "exit": "0:0",
+      "end": null,
+      "progress": {
+        "shard": 2,
+        "seed": 17,
+        "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
+        "manifest_sha": "d789e2cc35a5707ac50acff888677da0e779241809a01a3ca80b4b5e63ba90a6",
+        "input_sha": "17d25c67bf323274deb6e977b7afc2c47469667f45f6a70806a760722b4106d5",
+        "source": [
+          "9643692",
+          "d9ed5b1bd6d9008b6b66fff7660fd11a3716da3739f0b92f071d0b68de16ff09"
+        ],
+        "private": [
+          "9781438",
+          "111b6821937fffa22cb1c74cf0b09f27636bc7f7c74cedf779494751bdffb822"
+        ],
+        "batch": 16,
+        "block": 1024,
+        "stride": 256,
+        "origin": 510000000,
+        "rows": 20480,
+        "original_failed": 723,
+        "retried": 799,
+        "misses": 62,
+        "covered": 80,
+        "controls": 80,
+        "job": "9815067",
+        "seconds": 477.915,
+        "prior": null,
+        "blocks": 20
+      }
+    },
+    {
+      "id": "9815072",
+      "version": "m1",
+      "arm": "mine3",
+      "parents": "none",
+      "bank": "none",
+      "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
+      "state": "RUNNING",
+      "seconds": 666,
+      "minutes": 360,
+      "start": "2026-12-22T07:44:14",
+      "exit": "0:0",
+      "end": null,
+      "progress": {
+        "shard": 3,
+        "seed": 17,
+        "code": "d8bd2f6b3a6c0f822d36d8a88ab72314db819fea3ad11c6977a85c9bac3c240f",
+        "manifest_sha": "bf4196633e0a8a15de78fc3d30a968fcc20c9ef9a1650351fa1b08b6bba6fee3",
+        "input_sha": "1ddd8aa64c0f68151bb560313ca59b90b367c6f4c55de657a335224471fc4bd3",
+        "source": [
+          "9643692",
+          "d9ed5b1bd6d9008b6b66fff7660fd11a3716da3739f0b92f071d0b68de16ff09"
+        ],
+        "private": [
+          "9781438",
+          "111b6821937fffa22cb1c74cf0b09f27636bc7f7c74cedf779494751bdffb822"
+        ],
+        "batch": 16,
+        "block": 1024,
+        "stride": 256,
+        "origin": 510000000,
+        "rows": 20480,
+        "original_failed": 810,
+        "retried": 884,
+        "misses": 99,
+        "covered": 80,
+        "controls": 80,
+        "job": "9815072",
+        "seconds": 483.504,
+        "prior": null,
+        "blocks": 20
+      }
+    },
+    {
+      "id": "9815137",
+      "version": "p1",
+      "arm": "check",
+      "parents": "none",
+      "bank": "9814930",
+      "code": "6914500b69887cb3b9ee5e9398414ce8753bd67d6208436baf396224e3abefb8",
+      "state": "COMPLETED",
+      "seconds": 36,
+      "minutes": 20,
+      "start": "2026-12-22T07:46:44",
+      "exit": "0:0",
+      "end": "2026-12-22T07:47:20",
+      "done": {
+        "job": "9815137",
+        "code": "6914500b69887cb3b9ee5e9398414ce8753bd67d6208436baf396224e3abefb8",
+        "mine": "9814930",
+        "manifest_sha": "26438470745dbfbabe5d393017c19e1ce2991db69081c0464bb034486356654b",
+        "checks": {
+          "full": {
+            "initial": "19c54b81d1c2a3fb9e6bd8849b2412aad18d3fa9cb0c0aea99b86affb2069d5b",
+            "parameters": 65133,
+            "checks": {
+              "native": true,
+              "private": true,
+              "closed": true,
+              "gain": 0.25,
+              "calibration": [
+                [
+                  0.0009765625,
+                  0.0033575703855603933
+                ],
+                [
+                  0.001953125,
+                  0.0036312753800302744
+                ],
+                [
+                  0.00390625,
+                  0.003915810491889715
+                ],
+                [
+                  0.0078125,
+                  0.00424055615440011
+                ],
+                [
+                  0.015625,
+                  0.0047699157148599625
+                ],
+                [
+                  0.03125,
+                  0.005551803391426802
+                ],
+                [
+                  0.0625,
+                  0.007234516087919474
+                ],
+                [
+                  0.125,
+                  0.011127924546599388
+                ],
+                [
+                  0.25,
+                  0.019917042925953865
+                ],
+                [
+                  0.5,
+                  0.03840978816151619
+                ],
+                [
+                  1,
+                  0.07575377821922302
+                ],
+                [
+                  2,
+                  0.14951226115226746
+                ],
+                [
+                  4,
+                  0.28899747133255005
+                ],
+                [
+                  8,
+                  0.5237988829612732
+                ]
+              ],
+              "projected": 0.019917042925953865,
+              "gated": 0.011181057430803776,
+              "donor_rms": 0.006961536593735218,
+              "replay": true,
+              "terminal_grads": {
+                "coeff": 9.345471382141113,
+                "projection": 13.61704158782959,
+                "history": 2.3617632389068604,
+                "recipient": 20.75092887878418,
+                "gate": 0.0981484204530716
+              }
+            },
+            "finite_loss": true,
+            "backward": true
+          },
+          "private": {
+            "initial": "19c54b81d1c2a3fb9e6bd8849b2412aad18d3fa9cb0c0aea99b86affb2069d5b",
+            "parameters": 65133,
+            "checks": {
+              "native": true,
+              "private": true,
+              "closed": true,
+              "gain": 0.25,
+              "calibration": [
+                [
+                  0.0009765625,
+                  0.0033575703855603933
+                ],
+                [
+                  0.001953125,
+                  0.0036312753800302744
+                ],
+                [
+                  0.00390625,
+                  0.003915810491889715
+                ],
+                [
+                  0.0078125,
+                  0.00424055615440011
+                ],
+                [
+                  0.015625,
+                  0.0047699157148599625
+                ],
+                [
+                  0.03125,
+                  0.005551803391426802
+                ],
+                [
+                  0.0625,
+                  0.007234516087919474
+                ],
+                [
+                  0.125,
+                  0.011127924546599388
+                ],
+                [
+                  0.25,
+                  0.019917042925953865
+                ],
+                [
+                  0.5,
+                  0.03840978816151619
+                ],
+                [
+                  1,
+                  0.07575377821922302
+                ],
+                [
+                  2,
+                  0.14951226115226746
+                ],
+                [
+                  4,
+                  0.28899747133255005
+                ],
+                [
+                  8,
+                  0.5237988829612732
+                ]
+              ],
+              "projected": 0.019917042925953865,
+              "gated": 0.011181057430803776,
+              "donor_rms": 0.006961536593735218,
+              "replay": true,
+              "terminal_grads": {
+                "coeff": 5.555553913116455,
+                "projection": 16.92511749267578,
+                "history": 1.3978850841522217,
+                "recipient": 11.936808586120605,
+                "gate": 0.02134464681148529
+              }
+            },
+            "finite_loss": true,
+            "backward": true
+          },
+          "ungated": {
+            "initial": "19c54b81d1c2a3fb9e6bd8849b2412aad18d3fa9cb0c0aea99b86affb2069d5b",
+            "parameters": 65133,
+            "checks": {
+              "native": true,
+              "private": true,
+              "closed": true,
+              "gain": 0.25,
+              "calibration": [
+                [
+                  0.0009765625,
+                  0.0033575703855603933
+                ],
+                [
+                  0.001953125,
+                  0.0036312753800302744
+                ],
+                [
+                  0.00390625,
+                  0.003915810491889715
+                ],
+                [
+                  0.0078125,
+                  0.00424055615440011
+                ],
+                [
+                  0.015625,
+                  0.0047699157148599625
+                ],
+                [
+                  0.03125,
+                  0.005551803391426802
+                ],
+                [
+                  0.0625,
+                  0.007234516087919474
+                ],
+                [
+                  0.125,
+                  0.011127924546599388
+                ],
+                [
+                  0.25,
+                  0.019917042925953865
+                ],
+                [
+                  0.5,
+                  0.03840978816151619
+                ],
+                [
+                  1,
+                  0.07575377821922302
+                ],
+                [
+                  2,
+                  0.14951226115226746
+                ],
+                [
+                  4,
+                  0.28899747133255005
+                ],
+                [
+                  8,
+                  0.5237988829612732
+                ]
+              ],
+              "projected": 0.019917042925953865,
+              "gated": 0.011181057430803776,
+              "donor_rms": 0.006961536593735218,
+              "replay": true,
+              "terminal_grads": {
+                "coeff": 3.5741183757781982,
+                "projection": 13.885193824768066,
+                "history": 1.9438554048538208,
+                "recipient": 17.6392879486084
+              }
+            },
+            "finite_loss": true,
+            "backward": true
+          }
+        },
+        "optimizer_steps": 0,
+        "peak_bytes": 15298290688
+      },
+      "done_sha": "f2fb35fb4334dcdb725f0467b99bb452e9756c86740fb327dca899f102666ad8"
+    }
+  ]
+}

@@ -5,6 +5,8 @@ import json
 import math
 import re
 
+from . import c6
+
 
 BASE = "experiments/cooperative/"
 
@@ -30,7 +32,7 @@ def read_c3(root):
     c3score["writes"] = flow["strata"]["all"]["overall"]["comparisons"]["linked-off"]["strict"]
     c5.update(score=load("c5_results"), diagnostic=load("c5_diagnostic"),
               overlap=load("c5_overlap"), exposure=load("c5_exposure"))
-    return dict(**jobs,fresh=manifest["test"],c4=c4,c5=c5,score=c3score)
+    return dict(**jobs,fresh=manifest["test"],c4=c4,c5=c5,score=c3score,c6=c6.read(root))
 
 
 def validate_c3(c,root):
@@ -249,7 +251,7 @@ def validate_c3(c,root):
     files.update({"evidence/"+key+".json" for key in ("c3_results", "c3_flow", "c5_results",
                   "c5_overlap", "c5_diagnostic", "c5_exposure")})
     files.update({"c5_diagnostic.py", "c5_overlap.py", "c5_exposure.py", "HELD_OUT.md"})
-    return {BASE+p for p in files}
+    return {BASE+p for p in files} | c6.validate(c["c6"],root)
 
 
 def validate_scores(c, root):

@@ -1,5 +1,11 @@
 # Parallel hypotheses · 22 December 2026
 
+## 22 December 2026 · C6 Maze study before optimization
+
+C5 lost 63 of the original eighth solver's rescues and gained four. [C6](../../experiments/cooperative/C6_LOCK.md) learns how strongly to change this solver's trajectory. Training replays the release with the same noise to distinguish solutions worth preserving from failures to repair. Six examples per update come from layouts missed by the first seven attempts. Two are covered controls. Compare all seven histories against a private worker, the same correction without a gate and the unchanged release. Freeze the reader, solver, 3,600-update schedule, seed 17 and evaluation order before fitting.
+
+[Four collection jobs](../../experiments/cooperative/C6_MINE.md) are screening 524,288 generated layouts. The first 91,136 screened contained 390 seven-attempt failures. The 36-second GH200 check in job 9815137 verified exact closure and the gradient paths on all three variants without updating weights. The local regression suite passed 1,018 tests. The offline HTML checks passed on desktop and mobile. [Job records](../../experiments/cooperative/evidence/c6.json) track collection separately from training and scoring. There is no C6 performance result yet.
+
 ## 22 December 2026 · Sealed C3 and C5 evaluations
 
 [Both registered comparisons](../../experiments/cooperative/HELD_OUT.md) failed. Across two fits on 32,768 generated layouts, C3 with four histories returned 99.593% valid routes against 99.612% for one and 99.619% for private. Eight continued solver attempts returned 97.467% with higher reference exact agreement. On the disjoint C5 evaluation of 65,536 layouts, the seven-history specialist rescued 17 of 273 failures against 45 private and 76 for the original EBR. The strongest observed mixture used four continued, three adapted and one original solver. It returned 99.686% strict and 90.790% exact at 52.86 ms per maze in batches of 16. These are separate generated-data results.
