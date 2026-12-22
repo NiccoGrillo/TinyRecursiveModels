@@ -4,6 +4,8 @@
 
 On the [development set](evidence/c6_results.json), C6 rescued 80 of 272 failures, compared with 72 for the release, 90 for private and 84 for always applying the correction. The full model's rescue advantage over the release was +2.94 percentage points with a paired 95% interval from −1.88 to +7.72. This fails the first criterion. No confirmation run was authorized by that result. The [additional comparisons](evidence/c6_contrasts.json) are exploratory.
 
+[Follow-up review](COVERAGE_REVIEW.md) examines which errors stopped repeating and how independently trained EBR solvers affect candidate coverage on original Maze-Hard. The [replay](coverage_audit.py) uses only previously scored C6 development grids and standard A3 outcome flags.
+
 ## Reproduce the C6 campaign
 
 Run local commands from the repository root with `PYTHONPATH=.:scripts`. Generate only datasets and verify evidence locally. All solver execution and fitting use Isambard. Use a private, empty directory W outside the checkout for the generated data. Use the same private sibling structure and PyTorch image as C5 on Isambard. No held-out answer file belongs on the cluster.

@@ -1,5 +1,11 @@
 # Status
 
+## 22 December 2026 · Complementarity review and public Maze-Hard coverage
+
+[Two rounds of review](../experiments/cooperative/COVERAGE_REVIEW.md) and a [new offline replay](../experiments/cooperative/evidence/c6_coverage.json) shift priority to original-data inference. On the 272 uncovered C6 development mazes, the original eighth solver repeated an earlier wrong grid 145 times and private did so 106 times. Changes between repeated mistakes and valid answers yielded +21 net rescues. Other changes cost three net. Private sees only its own trajectory, and its loss never penalizes duplicate predictions. The team-level benefit does not establish awareness of previous answers.
+
+On 1,000 previously inspected public Maze-Hard layouts, eight step-42 attempts from one original-data EBR fit contained the exact answer 92.63% of the time. Recombining four attempts each from two independent fits raised availability to 94.98%, with a paired difference of +2.35 points [1.83, 2.88] over all six ordered pairs. Strict coverage rose from 96.03% to 97.68%. These are exploratory upper bounds on selection for these draws. The next comparison should measure actual exact and strict returns with matched noise, a fixed reader, separate training cost and end-to-end timing. All 320 focused tests and offline desktop and mobile HTML checks passed. No new GPU runs or confirmation scoring.
+
 ## 22 December 2026 · C6 development scored, confirmation held back
 
 Both development jobs completed. [The registered scorer](../experiments/cooperative/evidence/c6_results.json) verified the two sealed archives, replayed reader choices and graded all 65,536 unseen generated mazes. A separate breadth-first search check reproduced the four main methods’ rescue and return counts. All seven initial attempts failed on 272 layouts. The original EBR rescued 72, full C6 rescued 80, private rescued 90 and always applying the correction rescued 84. Each of these four methods returned all of its rescues. Full C6 gained 26 and lost 18 compared with the release. The rescue difference was +2.94 percentage points with a paired 95% interval from −1.88 to +7.72. This fails the first criterion, so keep the 262,144 confirmation layouts unscored and defer scaling.

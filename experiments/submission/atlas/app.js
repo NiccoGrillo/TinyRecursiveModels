@@ -120,6 +120,37 @@ function sixResultRows(){
     strict_pct:m.returned.pct,exact_pct:m.exact.pct,steps:t.total_solver_steps,depth:t.measured_depth,ms_per_maze:t.ms_per_layout}
  })
 }
+
+function coverageReview(){
+ const a=C3.c6.coverage.public.metrics;
+ const line=k=>{
+  const e=a.exact.split_at_42[k],s=a.strict.split_at_42[k];
+  const diff=r=>signed(r.net_pp)+' ['+r.ci95_pp.map(signed).join(', ')+']';
+  return `<tr><th>${k}</th><td>${pct(e.split_pct)}</td><td>${diff(e)}</td><td>${pct(s.split_pct)}</td><td>${diff(s)}</td></tr>`
+ };
+ return `<section class="card nCard wide" id="coverage">
+ <div class="kicker">22 December 2026 · Original Maze-Hard · Exploratory replay</div>
+ <h2>Do different solvers find different answers?</h2>
+ <p>We reused eight attempts at step 42 from each of three Energy-Based Reasoners (EBR). Each trained from scratch for 50,000 updates on the original 1,000 training mazes. We checked whether <b>any</b> of eight candidates solved each of the 1,000 public test mazes. The selection step is still unmeasured for these combinations.</p>
+ <div class="callout"><b>Two independently trained solvers covered more mazes.</b><p>Four attempts from each fit increased the share of sets containing the exact answer by 2.35 percentage points. All six pairings improved. Whether the reader can return those answers is the next question.</p></div>
+ <p>Each row spends 8 × 42 = 336 solver updates. The split rows use two independently trained models. Exact requires the supplied answer. Strict accepts any shortest path with all other cells preserved. Changes are in percentage points versus one solver with eight attempts, with paired 95% intervals in brackets.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Starts by fit</th><th>Exact available</th><th>Change in exact</th><th>Strict available</th><th>Change in strict</th></tr></thead>
+ <tbody><tr><th>8 from one</th><td>${pct(a.exact.split_at_42['4+4'].base_pct)}</td><td>Reference</td><td>${pct(a.strict.split_at_42['4+4'].base_pct)}</td><td>Reference</td></tr>${line('7+1')}${line('4+4')}</tbody></table></div>
+ <details><summary>How reliable is this comparison?</summary><p>For each ordered pair of the three fits, we retained the first seven or four outputs of the first fit. The remaining positions came from the other fit on the same maze. The 4+4 policy gained 167 exact opportunities and lost 26 across 6,000 paired decisions. All six decisions for each layout stayed together in 50,000 bootstrap resamples. Averaging every four-start subset from both fits gave ${pct(a.exact.split_at_42['4+4'].all_subsets_pct)} exact coverage.</p>
+ <p>The intervals condition on these weights and random draws. Different training seeds also used different noise streams. The public test has been inspected before. We have no measured end-to-end timing or returned score for this replay. Compare against published accuracy only after the reader selects one answer.</p></details>
+ <p><b>Next test.</b> Match random noise slot by slot. Keep one trained reader fixed within a comparison. Time eight same-model starts versus the two splits. Count actual returned answers and the good candidates overlooked by selection. Use fresh generated layouts for replication once the policy is frozen.</p>
+ <p>${href('experiments/cooperative/COVERAGE_REVIEW.md','Review and proposed controls')} · ${evidenceLink('c6_coverage','Replay data')} · <a class="text" href="#program/reader">Original reader study →</a></p></section>`
+}
+function repeatsReview(){
+ const x=C3.c6.coverage.development.methods;
+ const row=(k,name)=>{const a=x[k].missed;return `<tr><th>${name}</th><td>${a.repeat_invalid}</td><td>${a.new_invalid}</td><td>${a.new_valid}</td><td>${pct(100*a.new_valid/(a.new_invalid+a.new_valid))}</td></tr>`};
+ return `<div id="repeatStudy"><h3>Did the private model avoid repeating mistakes?</h3>
+ <p>Take only the 272 development mazes where all seven attempts failed. A repeat is a grid identical to any of those seven answers. Every repeat in this group is wrong.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Eighth attempt</th><th>Repeat</th><th>Different and wrong</th><th>Different and valid</th><th>Valid among different</th></tr></thead><tbody>${row('release','Original EBR')}${row('private','Private gate')}${row('full','Seven histories')}</tbody></table></div>
+ <p><b>The private model produced 39 more distinct answers, split into 18 more valid routes and 21 more errors.</b> It cannot inspect any of the seven other answers during a solve. Its training emphasizes cases the team missed. This could teach it to approach those cases differently.</p>
+ <details><summary>How did particular answers change?</summary><p>On 26 mazes EBR repeated an earlier wrong grid and private solved the maze. Five switched in reverse. On mazes where both proposed something different from the first seven, private gained five solutions and lost eight. That gives +21 − 3 = 18 extra rescues.</p>
+ <p>Both models still failed on 169 mazes. In 24 of those, private replaced a repeated mistake with a different mistake, and in six it did the reverse. More varied predictions can explain part of the pattern even without a learned strategy for recognizing duplicates.</p></details></div>`
+}
 function sixResults(){
  const r=C3.c6.results,extra=C3.c6.contrasts.arms;
  const table=rows=>`<div class="nScroll"><table class="nTable"><thead><tr><th>Policy</th><th>Rescues / 272</th><th>Eighth alone</th><th>Available</th><th>Misses</th><th>Returned</th><th>Strict</th><th>Exact</th><th>Steps</th><th>Depth</th><th>ms / maze</th></tr></thead><tbody>${rows.map(m=>`<tr><th>${m.policy}</th><td>${num(m.rescues)}</td><td>${pct(m.eighth_pct)}</td><td>${num(m.available)}</td><td>${num(m.missed)}</td><td>${num(m.returned)}</td><td>${pct(m.strict_pct)}</td><td>${pct(m.exact_pct)}</td><td>${m.steps}</td><td>${m.depth}</td><td>${val(m.ms_per_maze,2)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -157,6 +188,7 @@ function c6Progress(){
  <article class="card nCard"><div class="kicker">2 · Start independently</div><h3>Choose a strength at step six</h3><p>The eighth attempt starts from the original EBR. A small network reads early predictions and the visible histories. Zero leaves the solver untouched. One applies the entire learned energy correction. Intermediate values reduce its strength.</p></article>
  <article class="card nCard"><div class="kicker">3 · Finish and select</div><h3>Measure what the team gains</h3><p>The correction acts during steps 7–30. The final 12 steps use the original energy. The frozen reader returns one of eight answers. Measure new routes, lost routes and the reader’s decision separately.</p></article></div>
  ${sixResults()}
+ ${repeatsReview()}
  <h3>Building the new training set</h3>
  <p>These are generated 30 × 30 mazes with shortest paths of at least 110 vertices. Several equally short routes can exist. A valid answer marks one shortest route and leaves every other cell unchanged. Exact agreement is stricter because it accepts only the stored route. This experiment is separate from the public Maze benchmark.</p>
  <div class="callout"><b>${num(screened)} / 524,288 layouts screened · ${num(miss)} missed by all seven</b>
@@ -455,6 +487,7 @@ function cooperative(id){
  ${href('experiments/cooperative/C4.md','Design and decisions')} · ${href('experiments/cooperative/ARCHITECT.md','Architect')} · ${href('experiments/cooperative/CRITIC.md','Critic')} · ${href('experiments/cooperative/joint_credit.py','Joint replay')}</section>
  ${c4Progress()}
  ${c5Progress()}
+ ${coverageReview()}
  ${c6Progress()}
  <details class="primer"><summary>Which model, data, supervision and optimizer?</summary>
  <p>Start from the public Maze EBR continued for 12,000 updates on 32,768 generated layouts. The scoring network is the matching 9,600-update reader trained without energy. The four original attempts, the reader and the recipient input and output layers stay fixed. Only the recipient energy layers and 279,729-parameter controller learn.</p>
@@ -479,6 +512,8 @@ function cooperative(id){
  $('#sixScoresCSV').onclick=()=>csv('c6-development',sixResultRows());
  if($('#c6CSV'))$('#c6CSV').onclick=()=>csv('c6-training',C3.c6.jobs.flatMap(j=>(j.trace||[]).map(r=>({job:j.id,arm:j.arm,...r}))));
  if(id==='c6')$('#c6')?.scrollIntoView();
+ if(id==='coverage')$('#coverage')?.scrollIntoView();
+ if(id==='repeats')$('#repeatStudy')?.scrollIntoView();
  if(id==='c5')$('#c5')?.scrollIntoView();
  if(id==='c4')$('#c4')?.scrollIntoView();
  $('#c3CSV').disabled=!C3.jobs.some(j=>j.fits.some(f=>f.points.length));
@@ -536,6 +571,7 @@ function home(){
  <div class="nByline"><h2>Which reader helps after standard EBR training?</h2><a href="#program" class="text">All five methods and training curves →</a></div>
  <p>Each of three solvers trained on the original 1,000 mazes for 50,000 updates. On 1,000 separate test mazes, each supplied 24 grids from eight attempts read at steps 42, 84 and 168. Our multiscale reader and a local patch reader received the same training examples from ten checkpoints and selected from the same grids.</p>
  <p><b>Reference exact match</b> averaged ${pct(N.score.rows[0].mean.exact)} with multiscale features, ${pct(N.score.rows[1].mean.exact)} with local patches and ${pct(N.score.rows[3].mean.exact)} with minimum energy. Multiscale versus local changed ${N.score.metrics.exact.gains} wrong choices to right ones and ${N.score.metrics.exact.losses} right choices to wrong ones across 3,000 decisions. ${N.score.passes?'The registered comparison favors multiscale processing.':'The registered comparison does not establish a multiscale advantage.'}</p></section>`:''}<section class="nOverview">
+ ${coverageReview()}
  <div class="nByline"><h2>Earlier results with extra training data</h2><a href="#robustness/natural" class="text">All methods & paired tests →</a></div>
  <p class="nIntro">On <b>3,072 new generated mazes</b>, two independently continued Energy-Based Reasoners (EBR) each made eight attempts per maze. That gives 6,144 decisions. The first two comparisons share those starts. These experiments used <b>extra training data</b>.</p>
  <div class="nGrid">
@@ -829,11 +865,13 @@ function log(){
  $('#query').oninput=e=>{filter.q=e.target.value;refilter()};$$('[data-filter]').forEach(n=>n.onchange=()=>{filter[n.dataset.filter]=n.value;refilter()});refilter()
 }
 function plan(id){
- content.innerHTML=intro('Research queue','Future tests','The latest generated Maze findings guide the next revision experiment. The public benchmark and earlier proposals remain separate.',statusLink())+
+ content.innerHTML=intro('Research queue','Future tests','Start with the original Maze-Hard training regime. Keep generated layouts for an independent replication and diagnostics.',statusLink())+
  nLink()+c3link()+`<section class="card nCard wide"><div class="kicker">22 December 2026 · C6 development complete · Generated Maze</div>
- <h2>Can an independent correction add more routes?</h2>
+ <h2>Can the reader use complementary solutions?</h2>
+ <p><b>First priority.</b> On the original 1,000 Maze-Hard test mazes, combining four attempts from each of two EBR fits raised exact availability from 92.63% to 94.98%. Test what reaches the reader’s final answer at the same solver work, with matched noise and timed execution. <a class="text" href="#cooperative/coverage">See the coverage audit →</a></p>
  <p><b>What changed.</b> Training included 2,213 distinct failures. On 272 fresh failures, the private gate rescued 90 against 80 with seven histories and 72 for the unmodified solver. Full C6 missed the first criterion for scaling. <a class="text" href="#cooperative/c6">Explore the development results →</a></p>
- <p><b>Proposed comparison.</b> Repeat the private fit with a new seed and compare it with a fixed-strength correction near 0.66 and the original EBR at matched noise. Check whether the extra rescues recur, how many existing rescues disappear and how many correct answers the reader returns. Use fresh development data. Keep the confirmation set sealed.</p>
+ <p><b>Architecture to test if selection works.</b> Retain one shared solver and give some attempts a small, separately trained correction. Compare training on failures of the first group with ordinary training, randomized assignment and a noise-only control. Retain the two independent solvers as the performance baseline. Measure how much extra training and memory each design costs.</p>
+ <p><b>Separate replication.</b> Recheck private C6 with an independent fit and a constant strength near 0.66. Use fresh generated development data. Keep the existing confirmation set sealed.</p>
  <p><b>When to add workers.</b> First require positive paired rescue gains over the matched private fit and untouched release on fresh layouts, at least 20 discordant layouts per comparison and positive 95% lower bounds. Check actual returns, exact scores and timing. Replicate on a second fit before claiming generality. For one, two and four specialists use seven fixed attempts plus the extra workers, comparing to equal numbers of independent retries at 336, 378 and 462 solver updates. Count the gain from each additional attempt and its time. Keep public Maze-Hard evaluation separate.</p>
  <a class="text" href="#cooperative/c6">Evidence behind the proposal →</a></section>`+D.plans.map((p,i)=>`<article class="card pad plan" id="plan-${p.id}"><div class="index">${String(i+1).padStart(2,'0')}</div>
  <div><div class="spread"><h2>${esc(p.title)}</h2>${tag(['matchmaze','matchsudoku'].includes(p.id)?'Started':p.id==='forkcontrol'?(ROB.fresh?'Evaluated':'Running'):p.priority)}</div>${['matchmaze','matchsudoku'].includes(p.id)?`<p><a class="text" href="#scoreboard/${p.id==='matchmaze'?'release_five':'serial16'}">First benchmark runs and settings →</a> · The design below also includes follow-up controls.</p>`:p.id==='forkcontrol'?`<p><a class="text" href="#robustness/fresh">Inspect the matched forks →</a> · The new runs cover the random site, archive and unchanged single-view control. A forced top-digit comparison remains open.</p>`:''}<p>${esc(p.why)}</p><div class="bodycols">
@@ -870,6 +908,7 @@ function search(){
  ...Object.entries(rbTabs).map(([k,name])=>[name+' · Robustness','Frozen comparisons · '+ROB.checked,rbSetup[k]+' '+ROB.jobs.filter(j=>j.group===(k==='natural'||k==='induced_unique'?'maze':k)).map(j=>j.id).join(' '),'href="#robustness/'+k+'"']),
  ...D.published.map(r=>[r.model+' · '+r.dataset+' · '+r.score,'Published · '+r.setting,paperIndex(r),'href="#papers/'+r.id+'"']),
  ['Original-data Maze study','Protocol & jobs','EBR 50000 training seeds '+N.jobs.map(j=>j.id).join(' '),'href="#program"'],
+ ['Maze-Hard · Two fits','How often is the correct answer available?','4+4 7+1 independent weights duplicate coverage','href="#cooperative/coverage"'],
  ['C6 · Generated Maze','Learning when to preserve','gate preservation rescue training '+C3.c6.jobs.map(j=>j.id).join(' '),'href="#cooperative/c6"'],
  ['C5 · Generated Maze','Conditional energy','energy specialist training eighth attempt '+(C3.c5?.jobs||[]).map(j=>j.id).join(' '),'href="#cooperative/c5"'],
  ['C4 · Generated Maze','One-seed screen','writer router post-cast action outcomes 9790543','href="#cooperative/c4"'],

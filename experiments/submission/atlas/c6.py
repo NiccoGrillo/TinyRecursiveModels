@@ -12,7 +12,7 @@ ARMS = ("full", "private", "ungated")
 def read(root):
     folder = root/BASE/"evidence"
     obj = json.loads((folder/"c6.json").read_text())
-    for name in ("training", "dev", "confirm", "results", "contrasts"):
+    for name in ("training", "dev", "confirm", "results", "contrasts", "coverage"):
         path = folder/("c6_"+name+".json")
         if path.exists():
             obj[name] = json.loads(path.read_text())
@@ -171,4 +171,25 @@ def validate(data, root):
                 assert c["gains"]-c["losses"]==c["net"]==m[key]["hits"]-methods["release"][key]["hits"]
                 if k=="full":
                     assert c==report["contrasts"]["release"][key]
+    a=data["coverage"]
+    sha("evidence/c6_coverage.json")
+    sha("COVERAGE_REVIEW.md")
+    assert a["source_sha"]==sha("coverage_audit.py") and a["exploratory"]
+    dev=a["development"]
+    assert dev["report_sha"]==extra["registered_sha"]
+    for k,m in dev["methods"].items():
+        for group in m.values():
+            assert sum(v for f,v in group.items() if f!="n")==group["n"]
+        assert m["missed"]["n"]==n and m["missed"]["repeat_valid"]==0
+        assert m["missed"]["new_valid"]==methods[k]["conditional_worker"]["hits"]
+    pub=a["public"]
+    for key,path in (("report_sha","score.json"),("train_sha","reader.json")):
+        name="experiments/normalized/evidence/"+path
+        files.add(name)
+        assert pub[key]==hashlib.sha256((root/name).read_bytes()).hexdigest()
+    for metric in pub["metrics"].values():
+        for split in metric["split_at_42"].values():
+            assert split["paired_decisions"]==6000 and split["ordered_pairs"]==6
+            assert split["base_hits"]==sum(metric["available_at_42_by_prefix"]["8"])
+            assert math.isclose(split["net_pp"],100*(split["gains"]-split["losses"])/6000)
     return files
