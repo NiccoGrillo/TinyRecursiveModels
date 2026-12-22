@@ -37,14 +37,14 @@
     <div class="columns">
       <div>
         <div class="byline"><h2>One answer per maze</h2><span class="muted">Open a row for details</span></div>
-        <p class="small"><strong>Exact</strong> requires the supplied route. Strict accepts any shortest route with all other cells unchanged. Shortest uses the paper’s more permissive check. Each score averages three training runs.</p>
+        <p class="small"><strong>Exact</strong> requires the supplied route. Strict accepts any shortest route with all other cells unchanged. Shortest uses the paper’s more permissive check. We average over three solver fits, using six ordered pairs when combining two models.</p>
         <div class="board">
           <div class="line labels"><span>Decision rule</span><strong>Exact</strong><span>Strict</span>
             <span class="shortest">Shortest</span><span class="effort">Starts × depth</span><span class="effort">Steps</span>
             <span>ms<span class="unit"> / maze</span></span></div>
-          {{SCORES}}
+          {{MIXROWS}}{{SCORES}}
         </div>
-        <p class="caption">Steps count all solver updates. Timings use a GH200. * adds separately measured generation and scoring times. Batch size was 16 for the first group and 1,000 for our reproduction. A dash means unreported.</p>
+        <p class="caption">Steps count all solver updates. Timings use a GH200. * adds separately measured generation and scoring times. Batch size was 16 for the reader studies and 1,000 for the EBR reproduction. A dash means unreported.</p>
         <details class="fold"><summary>Training cost, timing and scoring</summary>
           <p>Each solver starts from random weights and trains for 50,000 updates with batches of 64, without augmentation. We used the released fast recipe with adaptive gradient clipping. Each update advances one segment, up to six per maze. Only the last seven steps receive gradients. Test uses the final moving average.</p>
           <p>To teach a reader to distinguish errors, we saved the solver every 5,000 updates and used all ten versions to generate training choices. Each learned rule trained for 9,600 updates on the same 800 original training mazes. The other 200 were reserved for reader diagnostics. The solver saw all 1,000. Only reference matches supplied labels.</p>
@@ -54,12 +54,13 @@
         </details>
       </div>
       <aside>
+        {{MIXNOTE}}
         <div class="eyebrow">Local reader vs lowest energy</div>
         <div class="number">{{DELTA}} <span>points</span></div>
         <p>For each of three solvers, we saved the same eight attempts at steps 42, 84 and 168. Giving a learned local reader those 24 grids improved exact accuracy over picking the grid with the lowest solver energy.</p>
         <p class="small">The reader gained {{WON}} and lost {{LOST}} exact matches over 3,000 decisions. The 95% paired interval is {{DCI}} percentage points. This comparison was exploratory.</p>
-        <h3>How does this compare with published EBR?</h3>
-        <p class="small">Both use the same test and exact scoring. The local reader’s {{LOCALRATE}} is {{GAP}} points above the paper’s {{PAPERFIVE}}. Our reader gets extra training and picks among 24 grids saved along eight attempts. The paper picks among five final grids. The cleanest test of the reader is the first group in the table, where everyone gets identical choices.</p>
+        <h3>How does the 24-grid reader compare with published EBR?</h3>
+        <p class="small">Both use the same test and exact scoring. At 168 steps per attempt, the local reader’s {{LOCALRATE}} is {{GAP}} points above the paper’s {{PAPERFIVE}}. Our reader gets extra training and picks among 24 grids saved along eight attempts. The paper picks among five final grids. The 24-proposal group isolates the reader’s effect by giving every rule identical choices.</p>
         <details class="fold"><summary>Did a wider view help the reader?</summary>
         <p class="small">We expected broader spatial context to help. The multiscale reader trailed the local reader by {{PGAP}} points. The paired interval was {{PCI}}. Both intervals resample mazes, keeping all three runs together.</p></details>
         <a class="nextlink" href="{{MIXPATH}}">Can we generate better choices? →</a>

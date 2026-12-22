@@ -4,11 +4,11 @@ import json
 from statistics import mean
 
 
-def matched(root, a3, require, interval):
+def matched(root, a3, require, interval, score_row):
     directory = root / 'experiments/normalized/evidence'
     path = directory / 'mix.json'
     if not path.exists():
-        return dict(MATCHED='', MIXNAV='', MIXPATH='#cooperative/coverage',
+        return dict(MATCHED='', MIXROWS='', MIXNOTE='', MIXNAV='', MIXPATH='#cooperative/coverage',
                     MIXCTA='<a class="nextlink" href="#next">See the test plan →</a>',
                     MIXNEXT='<a href="#cooperative/coverage">Why test this mix? →</a>')
     result = json.loads(path.read_text())
@@ -41,6 +41,7 @@ def matched(root, a3, require, interval):
                 'MIX1 weights or replay')
         times.append(t['live'])
     rows, extra = [], []
+    board = ['<h3 class="group">Eight attempts · frozen local reader · 336 total steps</h3>']
     policies = [('split','A + A', '8 × 42', '84'), ('mix','A + B', '8 × 42', '84'),
                 ('plain','A in one batch', '8 × 42', '42'), ('deep','A, deeper', '4 × 84', '84'),
                 ('one','A + one from B', '8 × 42', '—')]
@@ -63,6 +64,19 @@ def matched(root, a3, require, interval):
             values = [t[k]['ms_per_layout']['total'] for t in times for k in keys]
             require(min(values) > 0, 'MIX1 timer')
             ms = f'{mean(values):.2f}'
+        if arm in ('mix', 'split'):
+            title = 'Two EBR models' if arm == 'mix' else 'One EBR model'
+            note = ('Two independently trained EBRs each supplied four attempts. The first model’s reader selected one grid. '
+                    'We averaged the six ordered pairs. Deployment needs two sets of solver weights.'
+                    if arm == 'mix' else
+                    'We ran the same EBR twice with four starts each. Its reader selected one grid. '
+                    'We averaged results for the three independently trained EBRs.')
+            note = (f'<p>{note}</p><p>Each solver trained for 50,000 updates on all 1,000 training mazes. '
+                    f'The local reader trained for 9,600 updates on 800 of them. The two groups ran sequentially, '
+                    f'with 42 updates per attempt and 84 in sequence. GH200, batch 16, {ms} ms per maze including selection.</p>'
+                    '<a href="#mix1">Paired results and cost →</a>')
+            values = {key:f"{r[key]['percent']:.2f}%" for key in ('exact','strict','shortest')}
+            board.append(score_row(arm,title,note,values,(8,42),ms,arm=='mix'))
         rows.append(f"""<tr><th scope="row">{name}</th><td><strong>{r['exact']['percent']:.2f}%</strong></td>
           <td>{rates['available']['exact']['percent']:.2f}%</td><td>{r['exact']['overlooked']} / {n:,}</td>
           <td>{r['strict']['percent']:.2f}%</td><td>{r['shortest']['percent']:.2f}%</td>
@@ -82,6 +96,16 @@ def matched(root, a3, require, interval):
                 else 'no between-maze variation for an interval')
     verdict = 'met' if passed else 'missed'
     changes = ', '.join(f'{v:+.2f}' for v in d['by_anchor_pp'])
+    movement = ''
+    transition = result['contrasts']['mix_vs_split']['local'].get('transitions')
+    if transition:
+        require(result['transition_order'] == ['failure','other_strict','exact']
+                and sum(map(sum,transition)) == d['n']
+                and transition[0][2]+transition[1][2] == d['gains']
+                and transition[2][0]+transition[2][1] == d['losses'], 'MIX1 route changes')
+        movement = (f'<p>In {transition[0][2]} paired decisions, a failed route became an exact answer. '
+                    f'The reverse happened {transition[2][0]} times. Among routes that were already valid, '
+                    f'{transition[1][2]} switched to the reference and {transition[2][1]} switched away.</p>')
     nav = ('<div class="subnav"><a href="#mix1">Returned answer</a>'
            '<a href="#cooperative/coverage">Earlier availability replay</a></div>')
     html = f"""<section data-page id="matched" hidden>{nav}
@@ -99,7 +123,7 @@ def matched(root, a3, require, interval):
     <div class="columns equal">
       <div><h3>The result {verdict} the planned threshold</h3>
         <p>A + B gained {d['gains']} and lost {d['losses']} exact matches relative to A + A over six ordered pairs on the same 1,000 public test mazes.
-        We required a positive lower interval bound and improvement for each A. Changes by training seed 17, 53 and 107 were {changes} points.</p></div>
+        We required a positive lower interval bound and improvement for each A. Changes by training seed 17, 53 and 107 were {changes} points.</p>{movement}</div>
       <div><h3>What each comparison costs</h3>
         <p>Each solver trained for 50,000 updates on all 1,000 original training mazes. Two solvers double that training cost and the weights stored. Each A uses its own reader trained for 9,600 updates. GH200 times include selection at batch 16. The two groups ran sequentially.</p></div>
     </div>
@@ -115,6 +139,13 @@ def matched(root, a3, require, interval):
       We resampled whole mazes 50,000 times keeping all pairs together. These intervals describe these three fits.
       The public test has been inspected before, so we still need independent replication.</p>
     </details></section>"""
-    return dict(MATCHED=html, MIXNAV=nav, MIXPATH='#mix1',
+    note = (f'<div class="eyebrow">Two solvers vs one</div>'
+            f'<div class="number">{d["change_pp"]:+.2f} <span>points</span></div>'
+            f'<p>Changing which model supplied four attempts moved exact accuracy from '
+            f'{rates["split"]["local"]["exact"]["percent"]:.2f}% to {rates["mix"]["local"]["exact"]["percent"]:.2f}%. '
+            f'Both used the same reader and 336 solver steps. The second model doubles solver training and storage.</p>'
+            f'<p class="small">We used the same 1,000 test mazes for all six pairs. The change has {estimate}. '
+            '<a href="#mix1">See the comparison →</a></p>')
+    return dict(MATCHED=html, MIXROWS=''.join(board), MIXNOTE=note, MIXNAV=nav, MIXPATH='#mix1',
                 MIXCTA='<a class="nextlink" href="#mix1">See the returned answers →</a>',
                 MIXNEXT='<a href="#mix1">Read the matched result →</a>')

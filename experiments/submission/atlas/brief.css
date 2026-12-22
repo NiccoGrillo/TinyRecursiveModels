@@ -172,3 +172,5 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   aside {margin-top: 15px}
   details, tr {break-inside: avoid}
 }
+
+.columns aside p + .eyebrow { margin-top: 1.4rem; border-top: 1px solid #d5e0dc; padding-top: 1rem; }

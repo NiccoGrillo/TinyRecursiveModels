@@ -1,5 +1,11 @@
 # Status
 
+## 22 December 2026 · More exact answers with two frozen solvers
+
+[MIX1](../experiments/normalized/evidence/mix.json) passed its [planned comparison](../experiments/normalized/MIX_LOCK.md). Replacing four of the eight 42-step starts with attempts from a second independently trained EBR raised returned exact accuracy from 88.90% to 89.97%. The change was +1.07 points with a paired 95% interval of +0.43 to +1.70. Strict success rose from 95.03% to 96.25%. Timings were 46.29 and 46.33 ms per maze on a GH200 including the same local reader. A second trained solver doubles training and solver weight storage. The six pairs reuse 1,000 previously examined layouts and three trained models.
+
+All four auxiliary models completed 50,000 updates. Joint correction training 9836422 passed the gradient and parity checks. After the submission connection closed, evaluation 9844006 was submitted separately with a successful-training dependency. The [queue snapshot](../experiments/normalized/evidence/c7.json) tracks progress. The two-model score is separate from the pending C7 result.
+
 ## 22 December 2026 · Original Maze-Hard training and a shorter notebook
 
 [MIX1](../experiments/normalized/MIX_LOCK.md) and [C7](../experiments/normalized/C7_ROLES.md) use the original Maze-Hard split. Our strongest measured reader averaged 89.00% exact match on 24 outputs from eight 168-step attempts. Its direct comparison is 85.73% for lowest energy on those same outputs. The published five-start EBR scores 88.27% at 336 steps per start. Extra reader training and different inference schedules limit direct attribution.

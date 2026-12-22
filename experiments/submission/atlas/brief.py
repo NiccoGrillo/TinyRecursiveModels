@@ -260,7 +260,7 @@ def render(root: Path, stamp: str) -> str:
                   PGAP=f'{-p["change_pp"]:.2f}', PCI=interval(p['paired_ci95_pp'],3),
                   FIRST=f'{counts[0]:,}', LAST=f'{counts[-1]:,}', ADDED=str(counts[-1]-counts[0]),
                   MIXTURE=mixture(audit['public'],a3,opp), STATUS=fit_status(root),
-                  **correction(c6,audit['development']), **matched(root,a3,require,interval))
+                  **correction(c6,audit['development']), **matched(root,a3,require,interval,score_row))
     for k, label in [('log','Dated studies'), ('program/reader','Training curves'),
                      ('papers','Papers'), ('reference','Definitions'), ('cooperative/c6','Full C6 analysis')]:
         fields[k.upper().replace('/','_')] = archive(k, label)
@@ -271,6 +271,8 @@ def render(root: Path, stamp: str) -> str:
     fields.update(LOCALRATE=f'{local:.2f}%', PAPERFIVE=reference, GAP=f'{gap:.2f}')
     fields['ARCHIVE'] = ARCHIVE
     fields['NEXTTITLE'] = 'Runs &amp; plans' if fields['STATUS'] else 'Next tests'
+    if fields['MIXROWS']:
+        fields['DATE'] = '21–22 Dec 2026'
     for name, value in fields.items():
         html = html.replace('{{' + name + '}}', value)
     require('{{' not in html and '/Users/' not in html and '/lus/' not in html, 'unresolved template')

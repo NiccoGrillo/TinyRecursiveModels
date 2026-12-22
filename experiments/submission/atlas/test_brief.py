@@ -100,6 +100,13 @@ class BriefTests(unittest.TestCase):
         for rate in ('89.00%', '85.73%', '87.37%', '88.27%', '94.98%', '97.68%', '99.709%'):
             self.assertIn(rate,doc)
         self.assertIn('+3.27',doc)
+        self.assertIn('89.97%',doc)
+        self.assertIn('88.90%',doc)
+        self.assertIn('46.33',doc)
+        self.assertIn('46.29',doc)
+        self.assertIn('+1.07',doc)
+        self.assertIn('id="row-mix"',doc)
+        self.assertIn('id="row-split"',doc)
         self.assertIn('145</td>',doc)
         self.assertIn('90</td><td>272',doc)
         self.assertIn('26 repeats became valid routes',doc)

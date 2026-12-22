@@ -178,6 +178,8 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   aside {margin-top: 15px}
   details, tr {break-inside: avoid}
 }
+
+.columns aside p + .eyebrow { margin-top: 1.4rem; border-top: 1px solid #d5e0dc; padding-top: 1rem; }
 </style>
 </head>
 <body>
@@ -192,31 +194,39 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
         <g fill="#ce552d"><circle cx="37" cy="5" r="3"/><circle cx="37" cy="16" r="3"/><circle cx="37" cy="27" r="3"/></g>
       </svg>Parallel Hypotheses
     </a>
-    <div class="stamp">22 Dec 2026 · 12:50 UTC</div>
+    <div class="stamp">22 Dec 2026 · 15:25 UTC</div>
     <a class="archive" href="Parallel-Hypotheses-Archive.html">Archive ↗</a>
   </div>
   <nav aria-label="Notebook">
     <a href="#benchmark" aria-current="page">Scoreboard</a>
-    <a href="#cooperative/coverage">Mixed solvers</a>
+    <a href="#mix1">Mixed solvers</a>
     <a href="#cooperative/c6">Eighth attempt</a>
     <a href="#next">Runs &amp; plans</a>
   </nav>
 </div></header>
 <main class="wrap" id="content" tabindex="-1">
   <section id="benchmark" data-page>
-    <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Original data &nbsp;·&nbsp; 21 Dec 2026</div>
+    <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Original data &nbsp;·&nbsp; 21–22 Dec 2026</div>
     <h1>Which answer should the solver return?</h1>
     <p class="lead">We trained three Energy-Based Reasoners (EBR) independently on the same 1,000 original mazes, then froze their weights.
       On 1,000 separate test mazes, each solver tries several routes. A <b>reader</b> ranks the completed grids and picks one. It cannot change a route.</p>
     <div class="columns">
       <div>
         <div class="byline"><h2>One answer per maze</h2><span class="muted">Open a row for details</span></div>
-        <p class="small"><strong>Exact</strong> requires the supplied route. Strict accepts any shortest route with all other cells unchanged. Shortest uses the paper’s more permissive check. Each score averages three training runs.</p>
+        <p class="small"><strong>Exact</strong> requires the supplied route. Strict accepts any shortest route with all other cells unchanged. Shortest uses the paper’s more permissive check. We average over three solver fits, using six ordered pairs when combining two models.</p>
         <div class="board">
           <div class="line labels"><span>Decision rule</span><strong>Exact</strong><span>Strict</span>
             <span class="shortest">Shortest</span><span class="effort">Starts × depth</span><span class="effort">Steps</span>
             <span>ms<span class="unit"> / maze</span></span></div>
-          <h3 class="group">Same 24 proposals · our frozen EBR</h3><details class="score featured" id="row-local">
+          <h3 class="group">Eight attempts · frozen local reader · 336 total steps</h3><details class="score" id="row-split">
+      <summary class="line"><span class="method">One EBR model</span><span class="exact">88.90%</span><span class="strict">95.03%</span><span class="shortest">95.03%</span>
+        <span class="effort">8 × 42</span><span class="effort">336</span>
+        <span class="latency">46.29</span></summary>
+      <div class="expanded"><p>We ran the same EBR twice with four starts each. Its reader selected one grid. We averaged results for the three independently trained EBRs.</p><p>Each solver trained for 50,000 updates on all 1,000 training mazes. The local reader trained for 9,600 updates on 800 of them. The two groups ran sequentially, with 42 updates per attempt and 84 in sequence. GH200, batch 16, 46.29 ms per maze including selection.</p><a href="#mix1">Paired results and cost →</a></div></details><details class="score featured" id="row-mix">
+      <summary class="line"><span class="method">Two EBR models</span><span class="exact">89.97%</span><span class="strict">96.25%</span><span class="shortest">96.27%</span>
+        <span class="effort">8 × 42</span><span class="effort">336</span>
+        <span class="latency">46.33</span></summary>
+      <div class="expanded"><p>Two independently trained EBRs each supplied four attempts. The first model’s reader selected one grid. We averaged the six ordered pairs. Deployment needs two sets of solver weights.</p><p>Each solver trained for 50,000 updates on all 1,000 training mazes. The local reader trained for 9,600 updates on 800 of them. The two groups ran sequentially, with 42 updates per attempt and 84 in sequence. GH200, batch 16, 46.33 ms per maze including selection.</p><a href="#mix1">Paired results and cost →</a></div></details><h3 class="group">Same 24 proposals · our frozen EBR</h3><details class="score featured" id="row-local">
       <summary class="line"><span class="method">Local reader</span><span class="exact">89.00%</span><span class="strict">94.97%</span><span class="shortest">95.00%</span>
         <span class="effort">8 × 168</span><span class="effort">1,344</span>
         <span class="latency">178.49*</span></summary>
@@ -272,7 +282,7 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
                   <p>1,000 held-out 30 × 30 mazes. Mean across three training seeds. Standard deviation 0.32 percentage points. The authors report no separate strict score or comparable per-maze latency.
                   <a href="https://arxiv.org/html/2611.08977v1#A4">Paper, Table D.1 ↗</a></p></div></details>
         </div>
-        <p class="caption">Steps count all solver updates. Timings use a GH200. * adds separately measured generation and scoring times. Batch size was 16 for the first group and 1,000 for our reproduction. A dash means unreported.</p>
+        <p class="caption">Steps count all solver updates. Timings use a GH200. * adds separately measured generation and scoring times. Batch size was 16 for the reader studies and 1,000 for the EBR reproduction. A dash means unreported.</p>
         <details class="fold"><summary>Training cost, timing and scoring</summary>
           <p>Each solver starts from random weights and trains for 50,000 updates with batches of 64, without augmentation. We used the released fast recipe with adaptive gradient clipping. Each update advances one segment, up to six per maze. Only the last seven steps receive gradients. Test uses the final moving average.</p>
           <p>To teach a reader to distinguish errors, we saved the solver every 5,000 updates and used all ten versions to generate training choices. Each learned rule trained for 9,600 updates on the same 800 original training mazes. The other 200 were reserved for reader diagnostics. The solver saw all 1,000. Only reference matches supplied labels.</p>
@@ -282,22 +292,73 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
         </details>
       </div>
       <aside>
+        <div class="eyebrow">Two solvers vs one</div><div class="number">+1.07 <span>points</span></div><p>Changing which model supplied four attempts moved exact accuracy from 88.90% to 89.97%. Both used the same reader and 336 solver steps. The second model doubles solver training and storage.</p><p class="small">We used the same 1,000 test mazes for all six pairs. The change has a 95% paired interval of +0.43 to +1.70 percentage points. <a href="#mix1">See the comparison →</a></p>
         <div class="eyebrow">Local reader vs lowest energy</div>
         <div class="number">+3.27 <span>points</span></div>
         <p>For each of three solvers, we saved the same eight attempts at steps 42, 84 and 168. Giving a learned local reader those 24 grids improved exact accuracy over picking the grid with the lowest solver energy.</p>
         <p class="small">The reader gained 108 and lost 10 exact matches over 3,000 decisions. The 95% paired interval is +2.50 to +4.07 percentage points. This comparison was exploratory.</p>
-        <h3>How does this compare with published EBR?</h3>
-        <p class="small">Both use the same test and exact scoring. The local reader’s 89.00% is 0.73 points above the paper’s 88.27%. Our reader gets extra training and picks among 24 grids saved along eight attempts. The paper picks among five final grids. The cleanest test of the reader is the first group in the table, where everyone gets identical choices.</p>
+        <h3>How does the 24-grid reader compare with published EBR?</h3>
+        <p class="small">Both use the same test and exact scoring. At 168 steps per attempt, the local reader’s 89.00% is 0.73 points above the paper’s 88.27%. Our reader gets extra training and picks among 24 grids saved along eight attempts. The paper picks among five final grids. The 24-proposal group isolates the reader’s effect by giving every rule identical choices.</p>
         <details class="fold"><summary>Did a wider view help the reader?</summary>
         <p class="small">We expected broader spatial context to help. The multiscale reader trailed the local reader by 0.47 points. The paired interval was −0.900 to −0.033. Both intervals resample mazes, keeping all three runs together.</p></details>
-        <a class="nextlink" href="#cooperative/coverage">Can we generate better choices? →</a>
+        <a class="nextlink" href="#mix1">Can we generate better choices? →</a>
       </aside>
     </div>
   </section>
 
-
+  <section data-page id="matched" hidden><div class="subnav"><a href="#mix1">Returned answer</a><a href="#cooperative/coverage">Earlier availability replay</a></div>
+    <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Original data &nbsp;·&nbsp; MIX1 &nbsp;·&nbsp; Job 9834358</div>
+    <h1>Does mixing solvers improve the final answer?</h1>
+    <p class="lead">Two groups of four attempts use either the same solver twice (A + A) or two independent solvers (A + B).
+    We kept each attempt’s initial state and noise fixed. A’s frozen local reader chooses one of the eight answers.
+    The change in exact accuracy was <strong>+1.07 points</strong>, with a 95% paired interval of +0.43 to +1.70 percentage points.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="MIX1 returned results">
+      <table class="wide"><thead><tr><th>Solver mix</th><th>Exact</th><th>Exact available</th><th>Reader misses</th>
+      <th>Strict</th><th>Shortest</th><th>Starts × depth</th><th>Serial depth</th><th>ms / maze</th></tr></thead>
+      <tbody><tr><th scope="row">A + A</th><td><strong>88.90%</strong></td>
+          <td>92.63%</td><td>112 / 3,000</td>
+          <td>95.03%</td><td>95.03%</td>
+          <td>8 × 42</td><td>84</td><td>46.29</td></tr><tr><th scope="row">A + B</th><td><strong>89.97%</strong></td>
+          <td>95.20%</td><td>314 / 6,000</td>
+          <td>96.25%</td><td>96.27%</td>
+          <td>8 × 42</td><td>84</td><td>46.33</td></tr><tr><th scope="row">A in one batch</th><td><strong>88.90%</strong></td>
+          <td>92.63%</td><td>112 / 3,000</td>
+          <td>95.03%</td><td>95.03%</td>
+          <td>8 × 42</td><td>42</td><td>44.43</td></tr><tr><th scope="row">A, deeper</th><td><strong>88.60%</strong></td>
+          <td>91.43%</td><td>85 / 3,000</td>
+          <td>94.63%</td><td>94.63%</td>
+          <td>4 × 84</td><td>84</td><td>46.55</td></tr><tr><th scope="row">A + one from B</th><td><strong>89.62%</strong></td>
+          <td>94.38%</td><td>286 / 6,000</td>
+          <td>95.82%</td><td>95.82%</td>
+          <td>8 × 42</td><td>—</td><td>—</td></tr></tbody></table>
+    </div>
+    <p class="caption">Exact counts returned reference matches. Available means at least one choice matched. Reader misses count cases where a matching option was passed over. Strict preserves the rest of the maze. Shortest follows the paper’s path check. Each method uses 336 solver steps. The seven-plus-one replay has no live timing.</p>
+    <div class="columns equal">
+      <div><h3>The result met the planned threshold</h3>
+        <p>A + B gained 170 and lost 106 exact matches relative to A + A over six ordered pairs on the same 1,000 public test mazes.
+        We required a positive lower interval bound and improvement for each A. Changes by training seed 17, 53 and 107 were +1.10, +1.75, +0.35 points.</p><p>In 100 paired decisions, a failed route became an exact answer. The reverse happened 31 times. Among routes that were already valid, 70 switched to the reference and 75 switched away.</p></div>
+      <div><h3>What each comparison costs</h3>
+        <p>Each solver trained for 50,000 updates on all 1,000 original training mazes. Two solvers double that training cost and the weights stored. Each A uses its own reader trained for 9,600 updates. GH200 times include selection at batch 16. The two groups ran sequentially.</p></div>
+    </div>
+    <details class="fold"><summary>Voting, energy and individual training runs</summary>
+      <p>The extra columns show how often a vote or lowest-energy decision matched the reference on those same proposals.
+      The last column gives correct local-reader decisions out of 1,000, in seed order 17, 53, 107, or pair order
+      17/53, 17/107, 53/107, 53/17, 107/17, 107/53.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="MIX1 controls"><table class="wide"><thead><tr>
+      <th>Solver mix</th><th>Vote</th><th>Lowest energy</th><th>Exact matches by run</th></tr></thead>
+      <tbody><tr><th scope="row">A + A</th><td>86.43%</td>
+          <td>85.67%</td><td>884 · 870 · 913</td></tr><tr><th scope="row">A + B</th><td>87.58%</td>
+          <td>85.37%</td><td>894 · 896 · 884 · 891 · 917 · 916</td></tr><tr><th scope="row">A in one batch</th><td>86.43%</td>
+          <td>85.63%</td><td>884 · 870 · 913</td></tr><tr><th scope="row">A, deeper</th><td>86.70%</td>
+          <td>86.20%</td><td>878 · 873 · 907</td></tr><tr><th scope="row">A + one from B</th><td>86.93%</td>
+          <td>85.68%</td><td>887 · 891 · 877 · 883 · 917 · 922</td></tr></tbody></table></div>
+      <p>The first two rows keep how the starts are grouped fixed. A in one batch runs all eight starts together.
+      The deeper version supplies four grids at step 42 and four at step 84. Each single-model decision counts twice in paired comparisons.
+      We resampled whole mazes 50,000 times keeping all pairs together. These intervals describe these three fits.
+      The public test has been inspected before, so we still need independent replication.</p>
+    </details></section>
   <section data-page id="mix" hidden>
-
+    <div class="subnav"><a href="#mix1">Returned answer</a><a href="#cooperative/coverage">Earlier availability replay</a></div>
     <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Exploratory replay &nbsp;·&nbsp; 22 Dec 2026</div>
     <h1>Do different solvers miss different mazes?</h1>
     <p class="lead">At step 42, eight starts from one solver already included the exact answer in 2,779 of 3,000 decisions across three training seeds. Running to step 168 added just 8 more. We checked whether replacing some starts with a second solver could fill the gaps.</p>
@@ -355,7 +416,7 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
         <p>A and B use different learned weights. Two sets of weights require twice the solver training, even at the same inference step count.</p>
         <h3>The matched test</h3>
         <p class="small">Use the same reader and starting noise. Compare two groups of four starts from A with four each from A and B. Score the single answer actually returned, and time the full decision. The replay alone gives no score for that test.</p>
-        <a class="nextlink" href="#next">See the test plan →</a>
+        <a class="nextlink" href="#mix1">See the returned answers →</a>
       </aside>
     </div>
   </section>
@@ -421,20 +482,20 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   </section>
 
   <section data-page id="next" hidden>
-    <div class="eyebrow">Research plan &nbsp;/&nbsp; 22 Dec 2026 · 12:50 UTC</div>
+    <div class="eyebrow">Research plan &nbsp;/&nbsp; 22 Dec 2026 · 15:25 UTC</div>
     <h1>Can one solver learn to cover its own misses?</h1>
     <p class="lead">First measure what two independent models can achieve. Then try to recover the same benefit with a small learned change to a single frozen model. Both use the original Maze-Hard training set.</p>
     <div class="status">
-      <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">2026-12-22 12:50:28 UTC</span></div>
+      <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">2026-12-22 15:25:00 UTC</span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Isambard job status">
       <table><thead><tr><th>Experiment</th><th>Job</th><th>State</th><th>Progress</th>
-      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">Auxiliary solver 1 · seed 701</th><td>9834158</td><td>Running</td><td><progress aria-label="Auxiliary solver 1 · seed 701" max="50000" value="3800"></progress>3,800 / 50,000 updates</td><td>12 / 540</td><td>≈ 140 min</td></tr><tr><th scope="row">Auxiliary solver 2 · seed 709</th><td>9834255</td><td>Running</td><td><progress aria-label="Auxiliary solver 2 · seed 709" max="50000" value="2200"></progress>2,200 / 50,000 updates</td><td>7 / 540</td><td>≈ 148 min</td></tr><tr><th scope="row">Auxiliary solver 3 · seed 719</th><td>9834261</td><td>Running</td><td><progress aria-label="Auxiliary solver 3 · seed 719" max="50000" value="2000"></progress>2,000 / 50,000 updates</td><td>6 / 540</td><td>≈ 149 min</td></tr><tr><th scope="row">Auxiliary solver 4 · seed 727</th><td>9834265</td><td>Running</td><td><progress aria-label="Auxiliary solver 4 · seed 727" max="50000" value="1900"></progress>1,900 / 50,000 updates</td><td>6 / 540</td><td>≈ 153 min</td></tr><tr><th scope="row">MIX1 · solver mix</th><td>9834358</td><td>Running</td><td><progress aria-label="MIX1 · solver mix" max="3" value="0"></progress>0 / 3 solvers</td><td>2 / 120</td><td>—</td></tr></tbody></table>
+      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">Auxiliary solver 1 · seed 701</th><td>9834158</td><td>Completed</td><td><progress aria-label="Auxiliary solver 1 · seed 701" max="50000" value="50000"></progress>50,000 / 50,000 updates</td><td>145 / 540</td><td>—</td></tr><tr><th scope="row">Auxiliary solver 2 · seed 709</th><td>9834255</td><td>Completed</td><td><progress aria-label="Auxiliary solver 2 · seed 709" max="50000" value="50000"></progress>50,000 / 50,000 updates</td><td>146 / 540</td><td>—</td></tr><tr><th scope="row">Auxiliary solver 3 · seed 719</th><td>9834261</td><td>Completed</td><td><progress aria-label="Auxiliary solver 3 · seed 719" max="50000" value="50000"></progress>50,000 / 50,000 updates</td><td>143 / 540</td><td>—</td></tr><tr><th scope="row">Auxiliary solver 4 · seed 727</th><td>9834265</td><td>Completed</td><td><progress aria-label="Auxiliary solver 4 · seed 727" max="50000" value="50000"></progress>50,000 / 50,000 updates</td><td>146 / 540</td><td>—</td></tr><tr><th scope="row">MIX1 · solver mix</th><td>9834358</td><td>Completed</td><td><progress aria-label="MIX1 · solver mix" max="3" value="3"></progress>3 / 3 solvers</td><td>13 / 120</td><td>—</td></tr><tr><th scope="row">C7 · corrections</th><td>9836422</td><td>Running</td><td><progress aria-label="C7 · corrections" max="2400" value="400"></progress>400 / 2,400 updates</td><td>15 / 540</td><td>≈ 60 min</td></tr><tr><th scope="row">C7 · evaluation</th><td>9844006</td><td>Pending</td><td><progress aria-label="C7 · evaluation" max="3" value="0"></progress>0 / 3 solvers</td><td>0 / 120</td><td>—</td></tr></tbody></table>
       </div>
       <p class="caption">Remaining time is an estimate at the last check. This saved notebook updates when rebuilt. Training progress alone tells us nothing about test accuracy.</p></div>
     <div class="steps">
       <article><span>01</span><div><h2>Measure the answer returned by two solvers</h2>
         <p>Use the three existing 50,000-update models trained on all 1,000 mazes. Compare eight attempts from one solver with four each from two solvers. Keep the local reader, noise per attempt and 336 solver steps fixed. Measure exact matches first, then strict success, available answers, reader misses and elapsed time.</p>
-        <a href="#cooperative/coverage">Why test this mix? →</a></div></article>
+        <a href="#mix1">Read the matched result →</a></div></article>
       <article><span>02</span><div><h2>C7 · Help a single solver recover missed answers</h2>
         <p>The final solvers already find every training answer somewhere in eight attempts. To collect realistic errors, leave out a different quarter of the training set for each of four auxiliary solvers. Train each on 750 mazes for 50,000 updates, then predict the 250 it never saw. Together they cover all 1,000 training mazes. No generated training examples enter this test.</p>
         <p>Keep four attempts unchanged. In four others, a small network reads the puzzle and that attempt’s own predictions at steps 7, 14 and 21. It adjusts the solver’s state after steps 21 and 35. A frozen local reader chooses one of the eight grids at step 42.</p>
