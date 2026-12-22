@@ -1,6 +1,12 @@
 # Maze-Hard · selection, computation and revision
 
-[Open the HTML research notebook](../../docs/parallel_hypotheses/results.html) and select the green panel for the current study. The notebook is a dated snapshot. [Training records](evidence/jobs.json) report optimizer steps and loss, separate from test accuracy.
+[Open the results notebook](../../docs/parallel_hypotheses/results.html) · [Current jobs](../../docs/parallel_hypotheses/results.html#next) · [Technical archive](../../docs/parallel_hypotheses/Parallel-Hypotheses-Archive.html#program). The notebook records a dated snapshot. [Original solver training records](evidence/jobs.json) report optimizer steps and loss, separate from test accuracy.
+
+## Current experiments on the original split
+
+The [reader comparison](A3_RESULTS.md) found that learned selection helps when the offered grids stay fixed. [MIX1](MIX_LOCK.md) asks if changing which weights supply four of eight attempts improves the answer actually returned. [C7](C7_ROLES.md) tests a smaller correction to a single frozen model. The correction gets no peer inputs at deployment. We use [four additional fits](C7_FOLDS.md) so each correction example comes from a solver that never trained on that maze. All four use only the original training split.
+
+For execution and resumption see [C7 run instructions](C7_RUN.md). The [queue snapshot](evidence/c7.json) includes pending work. Scores require completed jobs with verified outputs.
 
 ## What we are trying to establish
 

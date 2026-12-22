@@ -1,5 +1,13 @@
 # Status
 
+## 22 December 2026 · Original Maze-Hard training and a shorter notebook
+
+[MIX1](../experiments/normalized/MIX_LOCK.md) and [C7](../experiments/normalized/C7_ROLES.md) use the original Maze-Hard split. Our strongest measured reader averaged 89.00% exact match on 24 outputs from eight 168-step attempts. Its direct comparison is 85.73% for lowest energy on those same outputs. The published five-start EBR scores 88.27% at 336 steps per start. Extra reader training and different inference schedules limit direct attribution.
+
+Four [training-only solvers](../experiments/normalized/C7_FOLDS.md) and a matched checkpoint evaluation are running on Isambard. The four live held-out partitions are disjoint and cover all 1,000 training layouts. Three correction fits share a future job, followed by a separate evaluation. The [dispatcher](../experiments/normalized/C7_RUN.md) requires available slots and successful parents. See the [dated job ledger](../experiments/normalized/evidence/c7.json). There is no new C7 test score yet.
+
+The interactive notebook now opens on the original benchmark. A separate offline archive preserves the earlier study pages, training plots and exports. The generated C6 confirmation sample remains closed.
+
 ## 22 December 2026 · Complementarity review and public Maze-Hard coverage
 
 [Two rounds of review](../experiments/cooperative/COVERAGE_REVIEW.md) and a [new offline replay](../experiments/cooperative/evidence/c6_coverage.json) shift priority to original-data inference. On the 272 uncovered C6 development mazes, the original eighth solver repeated an earlier wrong grid 145 times and private did so 106 times. Changes between repeated mistakes and valid answers yielded +21 net rescues. Other changes cost three net. Private sees only its own trajectory, and its loss never penalizes duplicate predictions. The team-level benefit does not establish awareness of previous answers.

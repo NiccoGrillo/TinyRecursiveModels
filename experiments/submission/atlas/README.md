@@ -1,8 +1,8 @@
 # Interactive results notebook
 
-[Download or open the HTML](../../../docs/parallel_hypotheses/results.html) in a browser. On GitHub choose **Download raw file** and open the downloaded copy. All tables, curves, search and exports work offline. Local evidence and the archived PDFs link to the research branch. The HTML is the active notebook. Paper entries also link to primary sources and author code. The timestamp records the last accounting check. The file makes no network requests on opening.
+Save the [notebook](../../../docs/parallel_hypotheses/results.html) and the [archive](../../../docs/parallel_hypotheses/Parallel-Hypotheses-Archive.html) together. The notebook starts with original Maze-Hard scores, then explains checkpoint mixing, the earlier generated-data experiment and the next training jobs. The archive retains the complete experiment history, definitions, charts and exports. Both work offline. On GitHub choose **Download raw file** for each. The timestamp is the latest accounting check. Earlier experiments retain their own evaluation dates.
 
-## What to read
+## What the archive contains
 
 - **Main results** focuses on selecting a route, allocating additional solver steps, transferring to FPRM and revising a failed attempt. Each table labels the cohort and its own comparator. **Earlier results** retains the interactive comparison chart, confidence intervals and editor examples.
 - **Current study** separates [the original-data comparison](../../normalized/README.md) from extra-data studies and published baselines. Select the green status panel for the training records, test protocol and proposed revision architecture. Progress is a dated snapshot. The ledger export contains per-seed updates, elapsed time, losses and peak allocation.
@@ -17,7 +17,7 @@ Select a method to see its counts, settings, individual fits where recorded and 
 
 ## Refreshing a snapshot
 
-From the repository root, reconcile the allocation receipts with the jobs recorded by each study. Generate the complete study reports with the registered analysis programs. Then run the following commands with the UTC timestamp of the last accounting check.
+For the latest standardized experiments, refresh `experiments/normalized/evidence/c7.json` with `experiments/normalized/c7_snapshot.py` from the normalized study root on Isambard. Add `mix.json` only from a completed and verified aggregate. The build always produces both HTML files. From the repository root, reconcile the allocation receipts with the jobs recorded by each study. Generate the complete study reports with the registered analysis programs. Then run the following commands with the UTC timestamp of the last accounting check.
 
 ```sh
 python -m experiments.replication.accounting --out experiments/replication/evidence/budget.json
@@ -28,6 +28,8 @@ python -m experiments.submission.atlas.build --stamp "2026-12-21 07:05"
 The build uses the Python standard library. It checks paths, glossary references, scores against counts, changes against method rates, training steps and the job ledger. It replaces the output atomically after validation. Run without Python optimization so that integrity assertions are enabled. Keep the aggregate evidence and rebuilt HTML together in the same revision. Opening an older copy preserves that snapshot. To check a different snapshot use `--out /path/to/preview.html`.
 
 ## Adding a study
+
+Keep the short notebook focused on the main comparison and the experiments that could change the decision. Put full diagnostics in the archive. Keep a direct link between the two where useful. The short view is in `brief.py` and `brief.html`. The steps below describe the archive.
 
 1. Give the study a stable ID. Register its source folder in `build.PROJECTS`. Add a reader for its saved aggregates and include it in `build.collect`. The current examples live in `current.py`, `earlier.py`, `frontier.py` and `generation.py`. Include the actual UTC evaluation date, the unique puzzle count, and any repeated fit and reader counts. Keep prospective entries in `ongoing.py` with empty rows until all required receipts are present.
 2. Use percentages for rates, percentage points for paired differences, and milliseconds per puzzle for comparable end-to-end times. Keep per-selector timing in row details. Report missing values explicitly. Each study has one featured pair of method IDs and any number of secondary comparisons. Use the actual registered interval level. Never pool separate cohorts when presenting a change.

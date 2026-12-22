@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maze-Hard scoreboard · Parallel Hypotheses</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to results</a>
+<header><div class="wrap">
+  <div class="mast">
+    <a class="brand" href="#benchmark">
+      <svg viewBox="0 0 42 32" width="40" height="31" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round">
+        <path d="M3 16h6c5 0 6-11 12-11h16M3 16h34M3 16h6c5 0 6 11 12 11h16"/></g>
+        <circle fill="currentColor" cx="4" cy="16" r="3.5"/>
+        <g fill="#ce552d"><circle cx="37" cy="5" r="3"/><circle cx="37" cy="16" r="3"/><circle cx="37" cy="27" r="3"/></g>
+      </svg>Parallel Hypotheses
+    </a>
+    <div class="stamp">{{WHEN}}</div>
+    <a class="archive" href="{{ARCHIVE}}">Archive ↗</a>
+  </div>
+  <nav aria-label="Notebook">
+    <a href="#benchmark" aria-current="page">Scoreboard</a>
+    <a href="{{MIXPATH}}">Mixed solvers</a>
+    <a href="#cooperative/c6">Eighth attempt</a>
+    <a href="#next">{{NEXTTITLE}}</a>
+  </nav>
+</div></header>
+<main class="wrap" id="content" tabindex="-1">
+  <section id="benchmark" data-page>
+    <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Original data &nbsp;·&nbsp; {{DATE}}</div>
+    <h1>Which answer should the solver return?</h1>
+    <p class="lead">We trained three Energy-Based Reasoners (EBR) independently on the same 1,000 original mazes, then froze their weights.
+      On 1,000 separate test mazes, each solver tries several routes. A <b>reader</b> ranks the completed grids and picks one. It cannot change a route.</p>
+    <div class="columns">
+      <div>
+        <div class="byline"><h2>One answer per maze</h2><span class="muted">Open a row for details</span></div>
+        <p class="small"><strong>Exact</strong> requires the supplied route. Strict accepts any shortest route with all other cells unchanged. Shortest uses the paper’s more permissive check. Each score averages three training runs.</p>
+        <div class="board">
+          <div class="line labels"><span>Decision rule</span><strong>Exact</strong><span>Strict</span>
+            <span class="shortest">Shortest</span><span class="effort">Starts × depth</span><span class="effort">Steps</span>
+            <span>ms<span class="unit"> / maze</span></span></div>
+          {{SCORES}}
+        </div>
+        <p class="caption">Steps count all solver updates. Timings use a GH200. * adds separately measured generation and scoring times. Batch size was 16 for the first group and 1,000 for our reproduction. A dash means unreported.</p>
+        <details class="fold"><summary>Training cost, timing and scoring</summary>
+          <p>Each solver starts from random weights and trains for 50,000 updates with batches of 64, without augmentation. We used the released fast recipe with adaptive gradient clipping. Each update advances one segment, up to six per maze. Only the last seven steps receive gradients. Test uses the final moving average.</p>
+          <p>To teach a reader to distinguish errors, we saved the solver every 5,000 updates and used all ten versions to generate training choices. Each learned rule trained for 9,600 updates on the same 800 original training mazes. The other 200 were reserved for reader diagnostics. The solver saw all 1,000. Only reference matches supplied labels.</p>
+          <p>Collecting proposals for the three solvers and fitting all nine readers adds compute beyond EBR training. Timing measures the final predictions per maze and excludes training, warmup and offline grading. A smaller depth can still take more total work when several attempts run together.</p>
+          <p>Every original test maze has multiple shortest paths. The paper’s “Shortest” measure allows some changes to other cells that strict rejects. We have repeatedly inspected this public test, so any new conclusion needs a fresh test on separate mazes.</p>
+          {{PROGRAM_READER}} &nbsp;·&nbsp; <a href="{{ARCHIVE}}#program">Protocol and memory checks ↗</a>
+        </details>
+      </div>
+      <aside>
+        <div class="eyebrow">Local reader vs lowest energy</div>
+        <div class="number">{{DELTA}} <span>points</span></div>
+        <p>For each of three solvers, we saved the same eight attempts at steps 42, 84 and 168. Giving a learned local reader those 24 grids improved exact accuracy over picking the grid with the lowest solver energy.</p>
+        <p class="small">The reader gained {{WON}} and lost {{LOST}} exact matches over 3,000 decisions. The 95% paired interval is {{DCI}} percentage points. This comparison was exploratory.</p>
+        <h3>How does this compare with published EBR?</h3>
+        <p class="small">Both use the same test and exact scoring. The local reader’s {{LOCALRATE}} is {{GAP}} points above the paper’s {{PAPERFIVE}}. Our reader gets extra training and picks among 24 grids saved along eight attempts. The paper picks among five final grids. The cleanest test of the reader is the first group in the table, where everyone gets identical choices.</p>
+        <details class="fold"><summary>Did a wider view help the reader?</summary>
+        <p class="small">We expected broader spatial context to help. The multiscale reader trailed the local reader by {{PGAP}} points. The paired interval was {{PCI}}. Both intervals resample mazes, keeping all three runs together.</p></details>
+        <a class="nextlink" href="{{MIXPATH}}">Can we generate better choices? →</a>
+      </aside>
+    </div>
+  </section>
+
+  {{MATCHED}}
+  <section data-page id="mix" hidden>
+    {{MIXNAV}}
+    <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Exploratory replay &nbsp;·&nbsp; 22 Dec 2026</div>
+    <h1>Do different solvers miss different mazes?</h1>
+    <p class="lead">At step 42, eight starts from one solver already included the exact answer in {{FIRST}} of 3,000 decisions across three training seeds. Running to step 168 added just {{ADDED}} more. We checked whether replacing some starts with a second solver could fill the gaps.</p>
+    <div class="columns study">
+      <div>
+        <div class="figure">
+          <div class="byline"><h2>Availability after 42 steps</h2>
+            <label>Target <select id="target"><option value="exact">Exact</option><option value="strict">Strict</option></select></label>
+          </div>
+          <div class="segments" role="group" aria-label="Choose attempt mix">
+            <button type="button" data-choice="4+4" aria-pressed="true">4 + 4 attempts</button>
+            <button type="button" data-choice="7+1" aria-pressed="false">7 + 1 attempts</button>
+          </div>
+          <div aria-live="polite">{{MIXTURE}}</div>
+        </div>
+        <details class="fold"><summary>How the replay works</summary>
+          <p>A and B each trained independently for 50,000 updates on the same 1,000 unaugmented mazes. Each square is one attempt. We kept A’s first four or seven attempts and substituted the remaining positions from B. Each group represents 8 × 42 = 336 solver steps. This retrospective replay did not measure execution time.</p>
+          <p>Three seeds (17, 53 and 107) make six ordered pairs. Each pair uses the same 1,000 public test mazes. We counted all 6,000 decisions equally. Each of 50,000 resamples kept a maze’s six decisions together. Intervals describe these particular solvers and draws. Different training seeds also used different noise streams.</p>
+          <p>Exact means a grid matches the reference. Strict means a shortest path with all other cells unchanged. A group counts as a success whenever any one member qualifies.</p>
+          <a href="{{ARCHIVE}}#cooperative/coverage">Detailed replay and evidence ↗</a>
+        </details>
+      </div>
+      <aside>
+        <div class="eyebrow">A limit on what a reader could return</div>
+        <h2>Finding a route is only half the test.</h2>
+        <p>The archived correctness flags tell us if a solution existed. They cannot tell us which answer the reader would choose from a new mix.</p>
+        <p>A and B use different learned weights. Two sets of weights require twice the solver training, even at the same inference step count.</p>
+        <h3>The matched test</h3>
+        <p class="small">Use the same reader and starting noise. Compare two groups of four starts from A with four each from A and B. Score the single answer actually returned, and time the full decision. The replay alone gives no score for that test.</p>
+        {{MIXCTA}}
+      </aside>
+    </div>
+  </section>
+
+  <section data-page id="c6" hidden>
+    <div class="eyebrow warm">Generated mazes &nbsp;/&nbsp; C6 development test &nbsp;·&nbsp; 22 Dec 2026</div>
+    <h1>When seven attempts fail, can an eighth help?</h1>
+    <p class="lead">This separate experiment used extra generated training data and a checker for supervision. Seven attempts already found a valid route on 65,264 of 65,536 new mazes. We changed how the eighth attempt works on the same mazes and starting noise.</p>
+    <div class="subnav"><a href="#cooperative/c6" aria-current="page">Eighth attempt</a><a href="#cooperative/repeats">Repeated errors</a></div>
+    <div id="rescue">
+      <div class="byline"><h2>Rescues on the 272 unsolved mazes</h2><span class="muted">One training seed · 17</span></div>
+      <p class="small">A rescue is a valid eighth answer on one of those 272. The other columns cover all 65,536 mazes. Subtract the reader’s missed solutions from 65,264 plus rescues to get valid returns. Strict accepts any shortest route with the rest of the grid preserved. Exact requires the reference.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Eighth-attempt comparison. Scroll sideways for all columns.">
+        <table class="wide"><thead><tr><th>Eighth attempt</th><th>Rescues</th><th>Reader misses</th><th>Valid returns</th><th>Strict</th><th>Exact</th><th>Depth</th><th>ms / maze</th></tr></thead>
+          <tbody>{{C6ROWS}}</tbody></table>
+      </div>
+      <p class="caption">Each method ran 8 × 42 = 336 solver steps. Depth counts steps run in sequence in this implementation. Times include selection on a GH200, measured on 32 warmed batches of 16.</p>
+      <div class="columns equal">
+        <div><h3>Peer advice did not clear the threshold</h3>
+          <p>C6 reads the other seven attempts and learns how strongly to change its own trajectory. Compared with unchanged EBR, C6 gained {{GAINS}} rescues and lost {{LOSSES}}. The 95% interval includes zero ({{C6CI}} points). The confirmation set remains reserved.</p></div>
+        <div><h3>The private model did better here</h3>
+          <p>It learned from the same hard mazes but saw only its own early predictions. This follow-up comparison yielded {{NETRETURN}} more valid returns than unchanged EBR. A single training run cannot establish a lasting benefit.</p>
+          <a href="#cooperative/repeats">Inspect the errors that changed →</a></div>
+      </div>
+      <details class="fold"><summary>What changed during training and solving?</summary>
+        <p>The first four attempts used EBR with 12,000 further training updates. Three used a version trained another 6,000 updates with its controller disabled at inference. The eighth began with the public EBR weights. A separate frozen reader chose one grid without checking validity.</p>
+        <p>We screened {{SCREEN}} generated mazes. Each learned correction trained for 3,600 updates on {{RETAIN}} of them, including {{MISSES}} seven-attempt failures and {{COVERED}} other examples. At each update, six failures and two other mazes taught the model to preserve successful predictions or repair failed ones.</p>
+        <p>The eighth attempt reads its own early predictions at step six. With peer access it also sees the first seven attempts at steps 18, 30 and 42. A learned gate sets how strongly a correction will modify the solver at steps 7–30. “Always on” removes the gate. The last 12 updates run normally.</p>{{COOPERATIVE_C6}}
+      </details>
+    </div>
+    <div id="repeats" hidden>
+      <div class="columns study">
+        <div>
+          <h2>Where did the extra rescues come from?</h2>
+          <p>On each of the 272 failures, compare the original eighth answer (rows) with the private correction (columns). A repeat matches one of the first seven grids exactly. Here a repeat is always wrong.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Repeats and changes">
+            <table class="matrix"><thead><tr><th>Original ↓ &nbsp; Private →</th><th>Repeat error</th><th>Other error</th><th>Valid route</th><th>Total</th></tr></thead>
+              <tbody>{{MATRIX}}</tbody></table>
+          </div>
+          <p class="caption">An “other error” differs from all seven attempts but still fails the strict route check. The original and private eighth attempts use the same starting noise.</p>
+        </div>
+        <aside>
+          <div class="eyebrow">Private correction vs original</div>
+          <div class="number">+{{NETREPEAT}} <span>rescues</span></div>
+          <p>{{REPAIRED}} repeats became valid routes and {{REGRESSED}} valid routes became repeats. Changes involving other errors cost {{OTHERLOSS}} net rescues.</p>
+          <p>The private model could not inspect the seven grids. This pattern describes what changed. It does not show that the model learned to detect repeats.</p>
+          <a href="{{ARCHIVE}}#cooperative/repeats">Full error analysis ↗</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section data-page id="next" hidden>
+    <div class="eyebrow">Research plan &nbsp;/&nbsp; {{WHEN}}</div>
+    <h1>Can one solver learn to cover its own misses?</h1>
+    <p class="lead">First measure what two independent models can achieve. Then try to recover the same benefit with a small learned change to a single frozen model. Both use the original Maze-Hard training set.</p>
+    {{STATUS}}
+    <div class="steps">
+      <article><span>01</span><div><h2>Measure the answer returned by two solvers</h2>
+        <p>Use the three existing 50,000-update models trained on all 1,000 mazes. Compare eight attempts from one solver with four each from two solvers. Keep the local reader, noise per attempt and 336 solver steps fixed. Measure exact matches first, then strict success, available answers, reader misses and elapsed time.</p>
+        {{MIXNEXT}}</div></article>
+      <article><span>02</span><div><h2>C7 · Help a single solver recover missed answers</h2>
+        <p>The final solvers already find every training answer somewhere in eight attempts. To collect realistic errors, leave out a different quarter of the training set for each of four auxiliary solvers. Train each on 750 mazes for 50,000 updates, then predict the 250 it never saw. Together they cover all 1,000 training mazes. No generated training examples enter this test.</p>
+        <p>Keep four attempts unchanged. In four others, a small network reads the puzzle and that attempt’s own predictions at steps 7, 14 and 21. It adjusts the solver’s state after steps 21 and 35. A frozen local reader chooses one of the eight grids at step 42.</p>
+        <details class="fold"><summary>How C7 learns from misses and what would count as a win</summary>
+          <p>Each of three corrections trains for 2,400 updates with batches of 12. The targeted version gives eight times as much weight to a maze when four unmodified attempts all miss its reference answer. One control shuffles those same weights among the mazes. Another treats every maze equally.</p>
+          <p>Each network adds 105,750 parameters. Only the original solver and the chosen correction run at test time, followed by the same reader. The four auxiliary solvers add 200,000 training updates. They never run during deployment.</p>
+          <p>For example, if all four attempts miss the supplied answer, training gives that maze extra weight even if one of the proposed routes was valid. At test time each corrected attempt sees only its own progress. A gain would support learning to cover likely mistakes. It would leave open whether the model could detect and avoid a specific duplicate online.</p>
+          <p>We require the targeted correction to beat both controls and the unchanged solver on returned exact accuracy, with a positive effect for every solver seed and a positive lower bound for each paired 95% interval. One shared correction across seeds still needs independent replication.</p>
+        </details><p>All methods use 336 solver steps. We will measure the full runtime, including the correction and reader.</p></div></article>
+      <article><span>03</span><div><h2>Check whether a gain survives on fresh mazes</h2>
+        <p>If extra options reach the final answer, freeze the successful method and repeat it on a separate natural sample. If selection loses the gain, investigate how the reader ranks answers from unfamiliar weights before adding more attempts.</p></div></article>
+    </div>
+  </section>
+  <noscript>Interactive sections require JavaScript. <a href="{{ARCHIVE}}">Open the technical archive</a>.</noscript>
+</main>
+<footer class="wrap"><b>Technical archive</b>{{LOG}} {{PROGRAM_READER}} <a href="{{ARCHIVE}}#scoreboard">Earlier scorecards ↗</a>
+  <a href="{{ARCHIVE}}#scoreboard/hybrid/exact/views">Sudoku scorecard ↗</a> {{PAPERS}} {{REFERENCE}}</footer>
+<script>{{JS}}</script>
+</body></html>

@@ -1,0 +1,156 @@
+"""Portable notebook checks. Fixtures are synthetic and never published."""
+import hashlib
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+from . import brief
+
+
+ROOT = Path(__file__).resolve().parents[3]
+STAMP = '2026-12-22 11:45'
+
+
+class Contents(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids, self.links, self.remote, self.visible = [], [], [], []
+
+    def handle_starttag(self, name, attrs):
+        d = dict(attrs)
+        if 'id' in d:
+            self.ids.append(d['id'])
+        if name == 'a':
+            self.links.append(d['href'])
+        if name in ('link','iframe','script','img') and ('href' in d or 'src' in d):
+            self.remote.append(d)
+        if 'data-page' in d and 'hidden' not in d:
+            self.visible.append(d['id'])
+
+
+def simulated_mix(folder):
+    a3 = json.loads((folder/'score.json').read_text())
+    src = a3['deployment']
+    seeds = a3['seeds']
+    timing = dict(batch=16, per_policy_steps=336, probes=dict(canonical_noise=True,matched_initial=True,
+                  live_replay=True,first_four=True), live={
+                      k:dict(ms_per_layout=dict(total=44.5)) for k in ('split','plain','deep','mix_fwd','mix_rev')})
+    deploy = dict(test=src['test'], train=src['train'], training_sha=src['training_sha'], job='123',
+                  code=hashlib.sha256((folder/'mix1.sha256').read_bytes()).hexdigest(),
+                  fits=[dict(seed=d['seed'], solver=d['solver'], local=d['readers']['local'], timing=timing)
+                        for d in src['fits']])
+    rates = {}
+    for arm in ('mix','split','deep','plain','one'):
+        times = 6 if arm in ('mix','one') else 3
+        rates[arm] = {}
+        for rule in ('local','vote','energy','available'):
+            a = 765 if rule == 'available' else 750 + 10*(arm=='mix')
+            rates[arm][rule] = {m:dict(n=1000*times, percent=a/10, correct=a*times,
+                                      per_fit_or_pair=[a]*times, overlooked=(765-a)*times)
+                                for m in ('exact','shortest','strict')}
+    primary = dict(n=6000, gains=70, losses=10, net=60, change_pp=1, by_anchor_pp=[1,1,1],
+                   paired_ci95_pp=[0.1,1.9])
+    return dict(layouts=1000, draws=50000, anchors=seeds, deployment=deploy, sealed='a'*64, passes=True,
+                ordered_pairs=[[17,53],[17,107],[53,107],[53,17],[107,17],[107,53]],
+                primary='mix_vs_split.local.exact', rates=rates,
+                contrasts=dict(mix_vs_split=dict(local=dict(exact=primary))))
+
+
+class BriefTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        for group, files in [('normalized', ['evaluate.json','score.json','selector.json','opportunity.json',
+                                             'score_job.json','mix1.sha256']),
+                             ('cooperative',['c6_coverage.json','c6_results.json'])]:
+            folder = Path('experiments')/group/'evidence'
+            dst = self.root/folder
+            dst.mkdir(parents=True)
+            for name in files:
+                shutil.copyfile(ROOT/folder/name, dst/name)
+        self.n = self.root/'experiments/normalized/evidence'
+
+    def check_page(self, root):
+        html = brief.render(root,STAMP)
+        doc = Contents()
+        doc.feed(html)
+        self.assertEqual(len(doc.ids),len(set(doc.ids)))
+        self.assertFalse(doc.remote)
+        self.assertEqual(doc.visible,['benchmark'])
+        self.assertIn('row-local',doc.ids)
+        self.assertIn('row-paper-1',doc.ids)
+        self.assertIn('row-paper-5',doc.ids)
+        self.assertIn('https://arxiv.org/html/2611.08977v1#A4',doc.links)
+        self.assertIn(brief.ARCHIVE+'#scoreboard/hybrid/exact/views',doc.links)
+        self.assertIn(brief.ARCHIVE+'#program/reader',doc.links)
+        for route in ['#cooperative/c6','#cooperative/repeats','#cooperative/coverage','#next']:
+            self.assertIn(route,doc.links)
+        self.assertNotIn('{{',html)
+        self.assertNotIn('/Users/',html)
+        self.assertNotIn('/lus/',html)
+        return html
+
+    def test_existing_evidence(self):
+        doc = self.check_page(ROOT)
+        for rate in ('89.00%', '85.73%', '87.37%', '88.27%', '94.98%', '97.68%', '99.709%'):
+            self.assertIn(rate,doc)
+        self.assertIn('+3.27',doc)
+        self.assertIn('145</td>',doc)
+        self.assertIn('90</td><td>272',doc)
+        self.assertIn('26 repeats became valid routes',doc)
+        self.assertIn('5 valid routes became repeats',doc)
+        self.assertIn('Training curves',doc)
+
+    def test_coverage_without_score_and_status(self):
+        doc = self.check_page(self.root)
+        self.assertNotIn('id="matched"',doc)
+        self.assertNotIn('Isambard job snapshot',doc)
+        self.assertEqual(doc.count('data-metric="strict"'),2)
+        self.assertEqual(doc.count('data-metric="exact"'),2)
+        self.assertIn('See the test plan',doc)
+
+    def test_training_is_separate(self):
+        jobs = [dict(arm='fold0', id='789', step=172, target=50000, state='RUNNING',
+                     minutes=540, seconds=100, eta_minutes=188.5),
+                dict(arm='mix', id='456', step=0, target=0, state='PENDING',
+                     minutes=120, seconds=0, eta_minutes=None)]
+        (self.n/'c7.json').write_text(json.dumps(dict(checked=STAMP, jobs=jobs)))
+        doc = self.check_page(self.root)
+        self.assertIn('172 / 50,000', doc)
+        self.assertIn('MIX1 · solver mix', doc)
+        self.assertIn('Pending',doc)
+        self.assertNotIn('id="matched"',doc)
+
+    def test_matched_after_scoring_and_receipt_rejection(self):
+        obj = simulated_mix(self.n)
+        (self.n/'mix.json').write_text(json.dumps(obj))
+        doc = self.check_page(self.root)
+        self.assertIn('id="matched"',doc)
+        self.assertIn('href="#mix1"',doc)
+        self.assertIn('met the planned threshold',doc)
+        self.assertIn('76.00%',doc)
+        self.assertIn('44.50',doc)
+        self.assertNotIn('See the test plan',doc)
+        obj['deployment']['fits'][0]['solver'] = 'mismatched'
+        (self.n/'mix.json').write_text(json.dumps(obj))
+        with self.assertRaisesRegex(ValueError,'weights'):
+            brief.render(self.root,STAMP)
+
+    def test_invalid_frozen_result(self):
+        data = json.loads((self.n/'score.json').read_text())
+        data['rows'][0]['by_seed'][0]['counts']['exact'] += 1
+        (self.n/'score.json').write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,'seed counts'):
+            brief.render(self.root,STAMP)
+
+    @unittest.skipUnless(shutil.which('node'), 'node unavailable')
+    def test_offline_navigation(self):
+        # Exercise the actual inline script using the few DOM methods it needs.
+        program = (brief.HERE/'brief.js').read_text()
+        code = (brief.HERE/'brief_nav_test.js').read_text()
+        subprocess.run(['node','-e',code.replace('/* APP */',program)],check=True)

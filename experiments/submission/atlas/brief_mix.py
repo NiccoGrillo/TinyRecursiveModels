@@ -1,0 +1,120 @@
+"""Read the sealed MIX1 aggregate only once it has been published locally."""
+import hashlib
+import json
+from statistics import mean
+
+
+def matched(root, a3, require, interval):
+    directory = root / 'experiments/normalized/evidence'
+    path = directory / 'mix.json'
+    if not path.exists():
+        return dict(MATCHED='', MIXNAV='', MIXPATH='#cooperative/coverage',
+                    MIXCTA='<a class="nextlink" href="#next">See the test plan →</a>',
+                    MIXNEXT='<a href="#cooperative/coverage">Why test this mix? →</a>')
+    result = json.loads(path.read_text())
+    deploy = result['deployment']
+    status = directory / 'c7.json'
+    if status.exists():
+        jobs = json.loads(status.read_text())['jobs']
+        for job in jobs:
+            if job['arm'] == 'mix' and job['id'] == str(deploy['job']) and 'aggregate' in job:
+                require(job.get('verified') and job['state'] == 'COMPLETED' and
+                        job['code'] == deploy['code'] and
+                        job['aggregate'] == hashlib.sha256(path.read_bytes()).hexdigest(),
+                        'MIX1 aggregate receipt')
+    seeds = a3['seeds']
+    pairs = [[s, b] for i, s in enumerate(seeds) for b in (seeds[(i+1)%3], seeds[i-1])]
+    require(result['layouts'] == 1000 and result['anchors'] == seeds and
+            result['ordered_pairs'] == pairs and result['primary'] == 'mix_vs_split.local.exact' and
+            result['draws'] == 50000 and len(result['sealed']) == 64 and
+            str(deploy['job']).isdigit(), 'incorrect MIX1 protocol')
+    require(all(deploy[k] == a3['deployment'][k] for k in ('training_sha', 'test', 'train')) and
+            deploy['code'] == hashlib.sha256((directory / 'mix1.sha256').read_bytes()).hexdigest(),
+            'MIX1 provenance')
+    require([d['seed'] for d in deploy['fits']] == seeds, 'missing MIX1 runs')
+    times = []
+    for d, ref in zip(deploy['fits'], a3['deployment']['fits']):
+        t = d['timing']
+        require(d['solver'] == ref['solver'] and d['local'] == ref['readers']['local'] and
+                t['batch'] == 16 and t['per_policy_steps'] == 336 and
+                all(t['probes'][key] for key in ('canonical_noise','matched_initial','live_replay','first_four')),
+                'MIX1 weights or replay')
+        times.append(t['live'])
+    rows, extra = [], []
+    policies = [('split','A + A', '8 × 42', '84'), ('mix','A + B', '8 × 42', '84'),
+                ('plain','A in one batch', '8 × 42', '42'), ('deep','A, deeper', '4 × 84', '84'),
+                ('one','A + one from B', '8 × 42', '—')]
+    for arm, name, steps, depth in policies:
+        rates = result['rates'][arm]
+        n = 6000 if arm in ('mix', 'one') else 3000
+        for rule in ('local', 'vote', 'energy', 'available'):
+            for metric in ('exact', 'strict', 'shortest'):
+                s = rates[rule][metric]
+                require(s['n'] == n and s['correct'] == sum(s['per_fit_or_pair']) and
+                        len(s['per_fit_or_pair']) * 1000 == n and
+                        all(0 <= v <= 1000 for v in s['per_fit_or_pair']) and
+                        abs(100*s['correct']/n-s['percent']) < 1e-8 and
+                        s['overlooked'] == rates['available'][metric]['correct'] - s['correct'] >= 0,
+                        'MIX1 inconsistent rates')
+        r = rates['local']
+        ms = '—'
+        if arm != 'one':
+            keys = ('mix_fwd','mix_rev') if arm == 'mix' else (arm,)
+            values = [t[k]['ms_per_layout']['total'] for t in times for k in keys]
+            require(min(values) > 0, 'MIX1 timer')
+            ms = f'{mean(values):.2f}'
+        rows.append(f"""<tr><th scope="row">{name}</th><td><strong>{r['exact']['percent']:.2f}%</strong></td>
+          <td>{rates['available']['exact']['percent']:.2f}%</td><td>{r['exact']['overlooked']} / {n:,}</td>
+          <td>{r['strict']['percent']:.2f}%</td><td>{r['shortest']['percent']:.2f}%</td>
+          <td>{steps}</td><td>{depth}</td><td>{ms}</td></tr>""")
+        exact = ' · '.join(str(v) for v in r['exact']['per_fit_or_pair'])
+        extra.append(f"""<tr><th scope="row">{name}</th><td>{rates['vote']['exact']['percent']:.2f}%</td>
+          <td>{rates['energy']['exact']['percent']:.2f}%</td><td>{exact}</td></tr>""")
+    d = result['contrasts']['mix_vs_split']['local']['exact']
+    rates = result['rates']
+    ci = d['paired_ci95_pp']
+    passed = ci is not None and ci[0] > 0 and min(d['by_anchor_pp']) > 0
+    net = rates['mix']['local']['exact']['correct'] - 2*rates['split']['local']['exact']['correct']
+    require(passed == result['passes'] and d['n'] == 6000 and d['net'] == d['gains']-d['losses'] == net
+            and abs(d['change_pp']-net/60) < 1e-8 and len(d['by_anchor_pp']) == 3 and
+            abs(mean(d['by_anchor_pp'])-d['change_pp']) < 1e-8, 'MIX1 primary comparison')
+    estimate = (f'a 95% paired interval of {interval(ci)} percentage points' if ci is not None
+                else 'no between-maze variation for an interval')
+    verdict = 'met' if passed else 'missed'
+    changes = ', '.join(f'{v:+.2f}' for v in d['by_anchor_pp'])
+    nav = ('<div class="subnav"><a href="#mix1">Returned answer</a>'
+           '<a href="#cooperative/coverage">Earlier availability replay</a></div>')
+    html = f"""<section data-page id="matched" hidden>{nav}
+    <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Original data &nbsp;·&nbsp; MIX1 &nbsp;·&nbsp; Job {deploy['job']}</div>
+    <h1>Does mixing solvers improve the final answer?</h1>
+    <p class="lead">Two groups of four attempts use either the same solver twice (A + A) or two independent solvers (A + B).
+    We kept each attempt’s initial state and noise fixed. A’s frozen local reader chooses one of the eight answers.
+    The change in exact accuracy was <strong>{d['change_pp']:+.2f} points</strong>, with {estimate}.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="MIX1 returned results">
+      <table class="wide"><thead><tr><th>Solver mix</th><th>Exact</th><th>Exact available</th><th>Reader misses</th>
+      <th>Strict</th><th>Shortest</th><th>Starts × depth</th><th>Serial depth</th><th>ms / maze</th></tr></thead>
+      <tbody>{''.join(rows)}</tbody></table>
+    </div>
+    <p class="caption">Exact counts returned reference matches. Available means at least one choice matched. Reader misses count cases where a matching option was passed over. Strict preserves the rest of the maze. Shortest follows the paper’s path check. Each method uses 336 solver steps. The seven-plus-one replay has no live timing.</p>
+    <div class="columns equal">
+      <div><h3>The result {verdict} the planned threshold</h3>
+        <p>A + B gained {d['gains']} and lost {d['losses']} exact matches relative to A + A over six ordered pairs on the same 1,000 public test mazes.
+        We required a positive lower interval bound and improvement for each A. Changes by training seed 17, 53 and 107 were {changes} points.</p></div>
+      <div><h3>What each comparison costs</h3>
+        <p>Each solver trained for 50,000 updates on all 1,000 original training mazes. Two solvers double that training cost and the weights stored. Each A uses its own reader trained for 9,600 updates. GH200 times include selection at batch 16. The two groups ran sequentially.</p></div>
+    </div>
+    <details class="fold"><summary>Voting, energy and individual training runs</summary>
+      <p>The extra columns show how often a vote or lowest-energy decision matched the reference on those same proposals.
+      The last column gives correct local-reader decisions out of 1,000, in seed order 17, 53, 107, or pair order
+      17/53, 17/107, 53/107, 53/17, 107/17, 107/53.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="MIX1 controls"><table class="wide"><thead><tr>
+      <th>Solver mix</th><th>Vote</th><th>Lowest energy</th><th>Exact matches by run</th></tr></thead>
+      <tbody>{''.join(extra)}</tbody></table></div>
+      <p>The first two rows keep how the starts are grouped fixed. A in one batch runs all eight starts together.
+      The deeper version supplies four grids at step 42 and four at step 84. Each single-model decision counts twice in paired comparisons.
+      We resampled whole mazes 50,000 times keeping all pairs together. These intervals describe these three fits.
+      The public test has been inspected before, so we still need independent replication.</p>
+    </details></section>"""
+    return dict(MATCHED=html, MIXNAV=nav, MIXPATH='#mix1',
+                MIXCTA='<a class="nextlink" href="#mix1">See the returned answers →</a>',
+                MIXNEXT='<a href="#mix1">Read the matched result →</a>')

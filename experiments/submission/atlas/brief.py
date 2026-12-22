@@ -1,0 +1,277 @@
+"""Portable short notebook. Rebuild alongside the detailed technical archive."""
+from datetime import datetime
+from html import escape
+import json
+from pathlib import Path
+from statistics import mean
+
+from .papers_ef import papers
+from .brief_mix import matched
+
+HERE = Path(__file__).resolve().parent
+ARCHIVE = 'Parallel-Hypotheses-Archive.html'
+SEEDS = [17, 53, 107]
+METHODS = {
+    'local': ('Local reader', 'A learned filter inspects a 3 × 3 patch around each cell. It pools those features over the whole maze and ranks each complete grid.'),
+    'full': ('Multiscale reader', 'This reader can combine several spatial scales, up to 7 × 7 patches, with additional spatial layers. We matched its projection work to the local reader.'),
+    'scalar': ('Counts reader', 'A small network sees how often each input symbol changes into each output symbol. It cannot see where those changes happen.'),
+    'vote': ('Whole-grid vote', 'Choose the complete grid that occurs most often among all 24 outputs. Break ties with lower solver energy. Repeated answers from one attempt can vote several times.'),
+    'energy': ('Lowest energy', 'Use the solver’s own scalar ranking. Pick the lowest-energy grid across all eight starts and all three readouts. This rule requires no reader training.'),
+    'sample_0': ('First attempt', 'Score the first of five independent draws. A separate single-start deployment supplies the time.'),
+    'minimum_energy_5': ('Best energy of five', 'Use the solver’s own energy to choose one of five final grids. Only that choice earns credit.'),
+}
+
+
+def load(root, folder, name):
+    return json.loads((root / 'experiments' / folder / 'evidence' / (name + '.json')).read_text())
+
+
+def archive(path, label):
+    return f'<a href="{ARCHIVE}#{path}">{label} <span aria-hidden="true">↗</span></a>'
+
+
+def interval(pair, digits=2):
+    return ' to '.join(f'{v:+.{digits}f}'.replace('-', '−') for v in pair)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError('Short notebook consistency check failed. ' + message)
+
+
+def score_row(key, title, note, values, steps, timing='—', featured=False):
+    """Use a native disclosure so all row details work offline without scripts."""
+    starts, depth = steps
+    cells = ''.join(f'<span class="{metric}">{values[metric]}</span>'
+                    for metric in ('exact', 'strict', 'shortest'))
+    return f'''<details class="score{' featured' if featured else ''}" id="row-{key}">
+      <summary class="line"><span class="method">{title}</span>{cells}
+        <span class="effort">{starts} × {depth}</span><span class="effort">{starts*depth:,}</span>
+        <span class="latency">{timing}</span></summary>
+      <div class="expanded">{note}</div></details>'''
+
+
+def scoreboard(a2, a3, selector):
+    require(a2['seeds'] == a3['seeds'] == SEEDS and a3['layouts'] == 1000 and
+            a3['readings'] == [42, 84, 168], 'unexpected test protocol')
+    rows = {r['id']: r for r in a2['rows'] + a3['rows']}
+    trained = selector['fits']
+    paper = {p['id']: p for p in papers() if p['task'] == 'Maze' and p['model'] == 'EBR'}
+    out = []
+    for group, ids in (
+        ('Same 24 proposals · our frozen EBR', ('local', 'full', 'scalar', 'vote', 'energy')),
+        ('Our EBR reproduction · final predictions only', ('sample_0', 'minimum_energy_5')),
+        ('Published EBR · Table D.1', ('paper-1', 'paper-5')),
+    ):
+        out.append(f'<h3 class="group">{group}</h3>')
+        for key in ids:
+            if key.startswith('paper'):
+                n = int(key[-1])
+                p = paper[f'ebr-maze-exact-{n}x16']
+                path = paper[f'ebr-maze-path-{n}x16']
+                values = dict(exact=p['score'], strict='—', shortest=path['score'])
+                note = f'''<p>{escape(p["inference"])} {escape(p["train"])} {escape(p["schedule"])}</p>
+                  <p>{escape(p["test"])} The authors report no separate strict score or comparable per-maze latency.
+                  <a href="{escape(p['url'])}#A4">Paper, Table D.1 ↗</a></p>'''
+                out.append(score_row(key, METHODS[ids_to_policy(n)][0], note, values, (n, 336)))
+                continue
+            r = rows[key]
+            require(r['n'] == 1000 and r['total_steps'] == r['starts'] * r['depth'] and
+                    [s['seed'] for s in r['by_seed']] == SEEDS, 'incorrect row or seed order')
+            title, desc = METHODS[key]
+            metrics = ('exact', 'strict', 'shortest')
+            for metric in metrics:
+                counts = [s['counts'][metric] for s in r['by_seed']]
+                require(abs(sum(counts)/30-r['mean'][metric]) < 1e-8, 'seed counts disagree')
+            values = {k: f"{r['mean'][k]:.2f}%" for k in metrics}
+            note = f'<p>{desc}</p>'
+            if key in a3['ids']:
+                fit = [f for f in trained if f['kind'] == key]
+                if fit:
+                    require([f['seed'] for f in fit] == SEEDS, 'missing reader fits')
+                    note += (f'<p>{fit[0]["parameters"]:,} learned parameters. We trained a reader for each solver '
+                             'for 9,600 updates using whole-grid matches on 800 training mazes. '
+                             'It also sees the solver’s energy and the step number. Duplicate grids compete once.</p>')
+                times = [d['timing'] for d in a3['deployment']['fits']]
+                if key == 'full':
+                    ms = mean(t['full_end_to_end']['ms'] for t in times)
+                else:
+                    ms = mean(t['additive_ms'][key] for t in times)
+                estimated = key != 'full'
+                batch = 16
+                require(r['starts'] == 8 and r['depth'] == 168 and r['candidates'] == 24,
+                        'incorrect proposal count')
+            else:
+                ms, estimated, batch = r['mean']['ms'], False, a2['settings']['batch']
+                note += '<p>Three independent runs used the released fast recipe. Only the final moving-average weights at 50,000 updates enter evaluation.</p>'
+            clock = f'{ms:.2f}' + ('*' if estimated else '')
+            note += (f'<p>GH200 · batch {batch:,} · {r["starts"]} × {r["depth"]} steps '
+                     f'= {r["total_steps"]:,} total · {clock} ms per maze.</p>')
+            seed_rows = ''.join(f'<tr><th scope="row">{s["seed"]}</th>' +
+                                ''.join(f'<td>{s["counts"][k]:,}</td>' for k in metrics) + '</tr>'
+                                for s in r['by_seed'])
+            note += f'''<table><caption>Correct mazes out of 1,000 per training seed</caption>
+              <thead><tr><th>Seed</th><th>Exact</th><th>Strict</th><th>Shortest</th></tr></thead>
+              <tbody>{seed_rows}</tbody></table>'''
+            out.append(score_row(key, title, note, values, (r['starts'], r['depth']), clock, key == 'local'))
+    return ''.join(out)
+
+
+def ids_to_policy(n):
+    return {1: 'sample_0', 5: 'minimum_energy_5'}[n]
+
+
+def mixture(public, a3, opportunity):
+    """Build every combination once. Switching needs no data access or recomputation."""
+    out = []
+    for metric, label in [('exact', 'exact match'), ('strict', 'strict solution')]:
+        flags = public['metrics'][metric]
+        totals = opportunity['opportunity'][metric]['by_time']
+        require(sum(flags['available_at_42_by_prefix']['8']) == totals[0] and
+                sum(flags['available_all']) == totals[-1] == a3['metrics'][metric]['available'],
+                'replayed availability disagrees with scored bank')
+        for mix in ('4+4', '7+1'):
+            s = flags['split_at_42'][mix]
+            require(s['ordered_pairs'] == 6 and s['paired_decisions'] == 6000 and
+                    s['base_hits'] == totals[0] and s['total'] == 3000 and
+                    abs(s['split_pct'] - s['base_pct'] - s['net_pp']) < 1e-8 and
+                    abs((s['gains'] - s['losses'])/60 - s['net_pp']) < 1e-8,
+                    'mixed-solver arithmetic disagrees')
+            n = int(mix[0])
+            def strip(count):
+                return ''.join(f'<i class="slot {k}">{k}</i>' for k in 'A'*count + 'B'*(8-count))
+            hidden = '' if metric == 'exact' and mix == '4+4' else ' hidden'
+            out.append(f'''<div data-mix="{mix}" data-metric="{metric}"{hidden}>
+              <p class="eyebrow">At least one {label} in eight attempts</p>
+              <div class="strip"><span>One solver</span><div>{strip(8)}</div><strong>{s["base_pct"]:.2f}%</strong></div>
+              <div class="strip"><span>Two solvers</span><div>{strip(n)}</div><strong>{s["split_pct"]:.2f}%</strong></div>
+              <div class="delta"><b>{s["net_pp"]:+.2f} points</b><span>95% paired interval<br>{interval(s["ci95_pp"])} points</span></div>
+              <p>Across 6,000 paired decisions, the mix supplied a missing answer {s["gains"]} times and lost one {s["losses"]} times.</p>
+              <p class="muted">Averaging over every way to choose the slots gives {s["all_subsets_pct"]:.2f}% availability.</p>
+            </div>''')
+    return ''.join(out)
+
+
+def correction(c6, replay):
+    require(c6['verified'] and c6['split'] == 'dev' and c6['layouts'] == 65536 and
+            c6['seed'] == 17 and not c6['decision']['development_screen_passed'],
+            'C6 interpretation needs review')
+    methods, bank = c6['methods'], c6['bank']
+    rows = []
+    for k, label in [('release','Original EBR'), ('full','C6 with peers'),
+                     ('private','Private correction'), ('ungated','Peers, always on')]:
+        d, t = methods[k], c6['timing'][k]
+        rescues = d['conditional_worker']['hits']
+        require(d['conditional_worker']['n'] == 272 and
+                d['available']['hits'] == 65264 + rescues and
+                d['returned']['hits'] == d['available']['hits'] - d['reader_miss']['hits'] and
+                t['total_solver_steps'] == 336, 'C6 counts disagree')
+        rows.append(f'''<tr><th scope="row">{label}</th><td>{rescues}</td>
+          <td>{d["reader_miss"]["hits"]}</td><td>{d["returned"]["hits"]:,}</td>
+          <td>{d["returned"]["pct"]:.3f}%</td><td>{d["exact"]["pct"]:.3f}%</td>
+          <td>{t["measured_depth"]}</td><td>{t["ms_per_layout"]:.2f}</td></tr>''')
+    x = replay['missed_transitions']
+    a, b = x['both_wrong']
+    g, l = x['gained'], x['lost']
+    matrix = [a + [g[0][1]], b + [g[1][1]], l[1] + [x['both_right'][1][1]]]
+    for k, totals in [('release', list(map(sum, matrix))), ('private', list(map(sum, zip(*matrix))))]:
+        d = replay['methods'][k]['missed']
+        require(totals == [d['repeat_invalid'], d['new_invalid'], d['new_valid']]
+                and sum(totals) == 272, 'inconsistent duplicate table')
+    names = ('Repeat error', 'Other error', 'Valid route')
+    cells = ''.join(f'<tr><th scope="row">{names[i]}</th>' +
+                    ''.join(f'<td>{v}</td>' for v in row) + f'<td>{sum(row)}</td></tr>'
+                    for i, row in enumerate(matrix))
+    cells += '<tr><th scope="row">Total</th>' + ''.join(f'<td>{v}</td>' for v in totals) + '<td>272</td></tr>'
+    direct = c6['contrasts']['release']['conditional_worker']
+    return dict(C6ROWS=''.join(rows), MATRIX=cells,
+                SCREEN=f'{bank["rows"]:,}', RETAIN=f'{bank["retained"]:,}',
+                MISSES=f'{bank["misses"]:,}', COVERED=f'{bank["covered"]:,}',
+                C6CI=interval(direct['ci95_pp']), GAINS=str(direct['gains']), LOSSES=str(direct['losses']),
+                REPAIRED=str(g[0][1]), REGRESSED=str(l[1][0]),
+                NETREPEAT=str(g[0][1] - l[1][0]), OTHERLOSS=str(l[1][1] - g[1][1]),
+                NETRETURN=str(methods['private']['returned']['hits'] - methods['release']['returned']['hits']))
+
+
+def fit_status(root):
+    """Only show a local snapshot. A finished job never implies a scored method."""
+    path = root / 'experiments/normalized/evidence/c7.json'
+    if not path.is_file():
+        return ''
+    snapshot = json.loads(path.read_text())
+    checked = escape(snapshot['checked'])
+    rows = []
+    labels = {**{f'fold{i}': f'Auxiliary solver {i+1}' for i in range(4)},
+              'mix': 'MIX1 · solver mix', 'role': 'Missing answers',
+              'roles': 'C7 · corrections', 'evaluation': 'C7 · evaluation',
+              'ordinary': 'Ordinary training', 'shuffled': 'Shuffled priorities'}
+    for job in snapshot['jobs']:
+        arm = job['arm']
+        title = escape(labels.get(arm, arm.replace('_',' ').capitalize()))
+        if arm.startswith('fold') and str(job.get('parents', '')).isdigit():
+            title += f' · seed {int(job["parents"])}'
+        state = escape(job['state'].capitalize())
+        if job['state'] == 'COMPLETED' and job.get('verified') is False:
+            state += ' · unverified'
+        number = escape(job['id'])
+        seconds = job['seconds']
+        limit = job['minutes']
+        target, done, eta = job.get('target'), job.get('step'), job.get('eta_minutes')
+        require(job['id'].isdigit() and seconds >= 0 and limit > 0, 'invalid job metadata')
+        progress = '—'
+        if target and done is not None:
+            require(0 <= done <= target, 'invalid progress')
+            progress = (f'<progress aria-label="{title}" max="{target}" value="{done}"></progress>'
+                        f'{done:,} / {target:,}')
+        remaining = f'≈ {eta:.0f} min' if eta is not None and job['state'] == 'RUNNING' else '—'
+        if progress != '—':
+            progress += ' solvers' if arm in ('mix', 'evaluation') else ' updates'
+        rows.append(f'<tr><th scope="row">{title}</th><td>{number}</td><td>{state}</td>'
+                    f'<td>{progress}</td><td>{seconds/60:.0f} / {limit}</td><td>{remaining}</td></tr>')
+    if not rows:
+        return ''
+    return f"""<div class="status">
+      <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">{checked} UTC</span></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Isambard job status">
+      <table><thead><tr><th>Experiment</th><th>Job</th><th>State</th><th>Progress</th>
+      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+      </div>
+      <p class="caption">Remaining time is an estimate at the last check. This saved notebook updates when rebuilt. Training progress alone tells us nothing about test accuracy.</p></div>"""
+
+
+def render(root: Path, stamp: str) -> str:
+    root = Path(root)
+    timestamp = datetime.strptime(stamp, '%Y-%m-%d %H:%M')
+    a2, a3, opp, selector, job = (load(root, 'normalized', name) for name in
+                                  ('evaluate', 'score', 'opportunity', 'selector', 'score_job'))
+    audit, c6 = (load(root, 'cooperative', name) for name in ('c6_coverage','c6_results'))
+    require(opp['verified'] and not a3['passes'] and audit['exploratory'] and
+            a3['primary'] == 'exact' and a3['tested'] == 'full' and a3['baseline'] == 'local'
+            and a3['deployment']['job'] == job['id'] == opp['job'], 'summary needs review')
+    d = opp['exploratory_local']['exact']['energy']
+    p = a3['comparisons']['full-local']['metrics']['exact']
+    counts = opp['opportunity']['exact']['by_time']
+    score_date = datetime.fromisoformat(job['end']).strftime('%d %b %Y')
+    html = (HERE / 'brief.html').read_text()
+    fields = dict(CSS=(HERE / 'brief.css').read_text(), JS=(HERE / 'brief.js').read_text(),
+                  WHEN=timestamp.strftime('%d %b %Y · %H:%M UTC'), DATE=score_date,
+                  SCORES=scoreboard(a2,a3,selector), DELTA=f'{d["change_pp"]:+.2f}',
+                  WON=str(d['gains']), LOST=str(d['losses']), DCI=interval(d['ci95']),
+                  PGAP=f'{-p["change_pp"]:.2f}', PCI=interval(p['paired_ci95_pp'],3),
+                  FIRST=f'{counts[0]:,}', LAST=f'{counts[-1]:,}', ADDED=str(counts[-1]-counts[0]),
+                  MIXTURE=mixture(audit['public'],a3,opp), STATUS=fit_status(root),
+                  **correction(c6,audit['development']), **matched(root,a3,require,interval))
+    for k, label in [('log','Dated studies'), ('program/reader','Training curves'),
+                     ('papers','Papers'), ('reference','Definitions'), ('cooperative/c6','Full C6 analysis')]:
+        fields[k.upper().replace('/','_')] = archive(k, label)
+    local = next(r['mean']['exact'] for r in a3['rows'] if r['id'] == 'local')
+    reference = next(p['score'] for p in papers() if p['id'] == 'ebr-maze-exact-5x16')
+    gap = local - float(reference.rstrip('%'))
+    require(gap > 0, 'review published comparison')
+    fields.update(LOCALRATE=f'{local:.2f}%', PAPERFIVE=reference, GAP=f'{gap:.2f}')
+    fields['ARCHIVE'] = ARCHIVE
+    fields['NEXTTITLE'] = 'Runs &amp; plans' if fields['STATUS'] else 'Next tests'
+    for name, value in fields.items():
+        html = html.replace('{{' + name + '}}', value)
+    require('{{' not in html and '/Users/' not in html and '/lus/' not in html, 'unresolved template')
+    return '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'

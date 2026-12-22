@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 import tempfile
 
+from . import brief
 from .current import current
 from .earlier import earlier
 from .terms import glossary, plans
@@ -185,6 +186,15 @@ def render(data,stamp):
     return html
 
 
+def publish(dest,html):
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w",dir=dest.parent,delete=False,encoding="utf-8") as f:
+        f.write(html)
+        temp=Path(f.name)
+    temp.chmod(0o644)
+    temp.replace(dest)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,default=OUTPUT)
@@ -194,13 +204,13 @@ def main():
     datetime.strptime(stamp,"%Y-%m-%d %H:%M")
     data=collect()
     html=render(data,stamp)
-    dest=args.out
-    dest.parent.mkdir(parents=True,exist_ok=True)
-    with tempfile.NamedTemporaryFile(mode="w",dir=dest.parent,delete=False,encoding="utf-8") as f:
-        f.write(html)
-        temp=Path(f.name)
-    temp.chmod(0o644)
-    temp.replace(dest)
+    front=brief.render(ROOT,stamp)
+    dest=args.out.with_name(brief.ARCHIVE)
+    if dest==args.out:
+        parser.error("Choose an output name distinct from the archive")
+    publish(dest,html)
+    publish(args.out,front)
+    print(f"{args.out.name}  {len(front):,} characters")
     print(f"{dest.name}  {len(data['studies'])} studies, {sum(len(s['rows']) for s in data['studies'])} rows, "
           f"{len(data['terms'])} definitions, {sum(map(len,data['training'].values()))} charts, {len(html):,} characters")
 
