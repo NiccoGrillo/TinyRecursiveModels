@@ -1,5 +1,9 @@
 # Status
 
+## 22 December 2026 · Two specialists complete and both evaluation jobs submitted
+
+At 01:36 UTC, the [training ledger](../experiments/cooperative/evidence/c5.json) shows successful full and private runs with verified checkpoints and the standard-weighting control at 1,200 of 3,600 updates. The [training comparison](../experiments/cooperative/C5_REVIEW.md) shows 126 rescues with histories, 252 for private and 316 for release on 1,363 visits where all seven attempts failed. These counts include repeated mazes and changing weights. C5 jobs 9800391 and 9800480 each cover 32,768 new layouts and await successful completion of the last fit. Both C3 evaluation jobs are running. No C5 test score is available yet.
+
 ## 22 December 2026 · Repeat failures and C5 training
 
 The [corrected bank and training ledger](../experiments/cooperative/evidence/c5.json) shows 160 distinct first-wave failures that defeated the full seven attempts on at least one of two retry draws. Of these, 132 defeated both draws. Bank job 9795401 used 204 seconds. Full 9795429 and private 9795431 passed native replay and terminal gradient checks on the GH200. Standard 9797021 was submitted after collection and is awaiting hardware. The [training-only diagnostic](../experiments/cooperative/C5_REVIEW.md) separates redundant worker improvements from net losses in solutions that mattered to the team. No test cases were used for that analysis. Both C3 evaluations are running.

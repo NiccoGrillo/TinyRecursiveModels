@@ -1,4 +1,8 @@
-# Parallel hypotheses · 21 December 2026
+# Parallel hypotheses · 22 December 2026
+
+## 22 December 2026 · Two specialists complete and both evaluation jobs submitted
+
+At 01:36 UTC, the [training ledger](../../experiments/cooperative/evidence/c5.json) shows successful full and private runs with verified checkpoints and the standard-weighting control at 1,200 of 3,600 updates. The [training comparison](../../experiments/cooperative/C5_REVIEW.md) shows 126 rescues with histories, 252 for private and 316 for release on 1,363 visits where all seven attempts failed. These counts include repeated mazes and changing weights. C5 jobs 9800391 and 9800480 each cover 32,768 new layouts and await successful completion of the last fit. Both C3 evaluation jobs are running. No C5 test score is available yet.
 
 ## 22 December 2026 · Repeat failures and C5 training
 
