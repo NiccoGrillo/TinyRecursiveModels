@@ -151,10 +151,12 @@ route validity outside the standardized Maze-Hard study.
 (+0.30 points, 95\% interval $-0.23$ to $+0.83$). Test $16\times21$ with an early
 reader. Sweep budgets at matched work and at matched wall time.
 
-\lead{Learn complementary attempts.} Freeze the reader and train a correction
-on four of eight starts from one EBR. Compare extra weight on misses with
-uniform and shuffled weights. Replicate on new seeds and mazes before
-tuning the reader on disagreements.
+\lead{Learn complementary trajectories.} C7, a learned correction to four of eight
+starts, changed only 97 of 12,000 final grids. It found the reference in none of the
+221 cases where all eight short restarts missed it. Testing both alternative EBRs
+separately on each miss produced the reference in 185 of 442 comparisons. The
+reader returned it in 94. Our priority is to train one solver to explore distinct
+paths from the first step.
 
 \lead{Test for information loss.} Track when correct cells flip and when errors
 resolve. Probe later states for earlier correct choices, then restore those
@@ -164,5 +166,6 @@ establish information loss.
 \record{official_eval/README.md}{Sudoku-Extreme}\sepmark
 \record{robustness/CONTENT.md}{Second-copy test}\sepmark
 \record{robustness/evidence/content_fresh.json}{Outcomes}\sepmark
-\record{family_transfer/OUTCOMES.md}{FPRM transfer}}
+\record{family_transfer/OUTCOMES.md}{FPRM transfer}\sepmark
+\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/2491c2df62a0eafaa927b82ac843c884aeb929de/experiments/normalized/evidence/roles_overlap.json}{C7 audit}}
 \end{document}

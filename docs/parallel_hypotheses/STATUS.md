@@ -1,5 +1,11 @@
 # Parallel hypotheses · 22 December 2026
 
+## 22 December 2026 · Complementary trajectories in the working paper
+
+Page two of the [two-page draft](../../experiments/submission/paper.pdf) now names learning distinct search strategies within one solver as an architectural priority. The [matched comparison](../../experiments/normalized/evidence/roles_overlap.json) counts recovered references separately from those returned by the reader. Each original miss contributes two partner comparisons. This is exploratory evidence. Which intervention can reproduce that complementarity remains open.
+
+Rebuilt the [LaTeX source](../../experiments/submission/paper.tex), inspected the rendered pages, confirmed page one was unchanged and checked all 11 pinned links and the reported counts. No notebook or experiment changed.
+
 ## 22 December 2026 · C7 results and the W1 scaling experiment
 
 The [C7 score](../../experiments/normalized/evidence/roles.json) for job 9844006 is final. Targeted training gave 2,668 exact returns across 3,000 maze–solver pairs (88.93%), ordinary training also gave 2,668 and the unchanged EBR gave 2,667 (88.90%). Targeted gained ten and lost nine against unchanged. The paired 95% interval spans −0.27 to +0.33 percentage points. Strict shortest-route accuracy went from 95.03% to 95.00%. Targeted missed its planned success criterion.
