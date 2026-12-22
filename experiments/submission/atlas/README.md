@@ -17,7 +17,7 @@ Select a method to see its counts, settings, individual fits where recorded and 
 
 ## Refreshing a snapshot
 
-The front scoreboard uses the verified W1 aggregate and the matching reader audit. Rebuild `width_choices.json` with `experiments/normalized/width_choices.py` at the normalized root on Isambard. Refresh `experiments/normalized/evidence/c8.json` with `experiments/normalized/c8_snapshot.py` for current training status. Keep W1 and the original ensemble study separate because the reader training and draws differ. The build always produces both HTML files. From the repository root, reconcile the allocation receipts with the jobs recorded by each study. Generate the complete study reports with the registered analysis programs. Then run the following commands with the UTC timestamp of the last accounting check.
+The scoreboard opens with C8 and keeps the W1 schedules together below it. Use the verified `c8_results.json` and `c8.json` with the original manifests. Run `c8_audit.py` and `c8_repeat.py` from the normalized root on Isambard to reproduce the exploratory counts. The current job table comes from `c9_snapshot.py` in the same directory. Check for errors and save only its scalar JSON output as `experiments/normalized/evidence/c9.json`. Use its UTC check time for the build. Retain the verified W1 aggregate and `width_choices.json` from `width_choices.py`.
 
 ```sh
 python -m experiments.replication.accounting --out experiments/replication/evidence/budget.json

@@ -1,5 +1,13 @@
 # Parallel hypotheses · 22 December 2026
 
+## 22 December 2026 · Two search roles on Maze-Hard and the C9 generation test
+
+The [scoreboard](results.html) opens with the [C8 pilot](../../experiments/normalized/C8_RESULTS.md). The mixed roles supplied an exact candidate in 95.12% of decisions, versus 91.67% with all A and 92.47% with all B. The frozen reader returned 86.88% exact versus 88.10% for the original solver. Generation passed and the combined criterion failed. Each policy used eight 42-step attempts. One training seed limits the conclusion.
+
+In the exploratory [fresh-noise analysis](../../experiments/normalized/evidence/c8_repeat.json), advantages recurred on the same layouts. Of 494 missed references in mixed decisions, 337 returns were other valid shortest routes. The [error audit](../../experiments/normalized/evidence/c8_audit.json) also exposed endpoint damage in the tied controls.
+
+[C9](../../experiments/normalized/C9_LOCK.md) restores 64 independent rows and ordinary training. Three split fits, one tied control and a dependent evaluation were [submitted to Isambard](../../experiments/normalized/C9_RUN.md). The [snapshot](results.html#next) records Slurm progress. Role comparisons, original solvers and two-solver ensembles use matched starts. The energy replays remain secondary.
+
 ## 22 December 2026 · Reader training and the latest Maze-Hard scoreboard
 
 The [scoreboard](results.html) opens with the W1 schedules. The earlier reader study stays separate because W1 changed the training depths and random draws. At 19:34 UTC all four C8 training jobs were active and evaluation 9851709 was waiting for them.

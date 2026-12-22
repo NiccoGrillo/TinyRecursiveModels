@@ -4,7 +4,9 @@
 
 ## Current experiments on the original split
 
-[C8 · learning two search strategies](C8_LOCK.md) trains four versions of EBR. We vary which weights the two roles share and how we credit each attempt for finding a solution. See the [run instructions](C8_RUN.md) and [recorded jobs](evidence/c8.json).
+[C9 · two roles on the original schedule](C9_LOCK.md) repeats the generation test at three training seeds. See the [run instructions](C9_RUN.md) and [recorded jobs](evidence/c9.json).
+
+[C8 · two roles on paired examples](C8_RESULTS.md) found more reference grids after mixing roles. Its frozen reader did not reliably deliver more exact answers. The report separates the [locked design](C8_LOCK.md) from the analysis of new noise draws, alternative routes and endpoint errors. See the [run instructions](C8_RUN.md) and [recorded jobs](evidence/c8.json).
 
 [W1 · scaling attempts](WIDTH_LOCK.md) compares 16 attempts of 21 steps to eight of 42 on the same three EBR fits. The same newly trained reader serves all schedules within a fit. The earlier reader had never seen a 21-step grid. See the [results and selection audit](WIDTH_RESULTS.md), [run instructions](WIDTH_RUN.md) and [job ledger](evidence/width.json).
 

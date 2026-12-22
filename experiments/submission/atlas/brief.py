@@ -8,6 +8,7 @@ from statistics import mean
 from .papers_ef import papers
 from .brief_mix import matched
 from .brief_roles import roles
+from .brief_c8 import result as c8_result
 from .brief_width import latest_board, width_result
 
 HERE = Path(__file__).resolve().parent
@@ -200,7 +201,9 @@ def fit_status(root):
     base = root / 'experiments/normalized/evidence'
     width = (base/'width.json').is_file()
     c8 = (base/'c8.json').is_file()
-    path = base/('c8.json' if c8 else ('width.json' if width else 'c7.json'))
+    c9 = (base/'c9.json').is_file()
+    study = 'c9' if c9 else 'c8' if c8 else 'width' if width else 'c7'
+    path = base/(study+'.json')
     if not path.is_file():
         return ''
     snapshot = json.loads(path.read_text())
@@ -215,10 +218,14 @@ def fit_status(root):
     stages = {'collect': ('Training predictions','checkpoints'), 'train': ('Reader fit','updates'),
               'bank': ('Test attempts','batches'), 'select': ('Selection','panels'),
               'time': ('Live timing','solvers'), 'grade': ('Grading','draws')}
-    if c8:
-        labels.update(tied_mean='Shared · ordinary', tied_pair='Shared · paired',
-                      split_mean='Two roles · ordinary', split_pair='Two roles · paired',
-                      score='C8 evaluation')
+    if c8 or c9:
+        if c9:
+            labels.update({f'split{s}': f'Two roles · seed {s}' for s in SEEDS},
+                          tied17='Shared control · seed 17', score='C9 evaluation')
+        else:
+            labels.update(tied_mean='Shared · ordinary', tied_pair='Shared · paired',
+                          split_mean='Two roles · ordinary', split_pair='Two roles · paired',
+                          score='C8 evaluation')
         stages.update(train=('Fitting solver','updates'),predict=('Generating','runs'),
                       grade=('Grading','runs'))
     for job in snapshot['jobs']:
@@ -230,9 +237,9 @@ def fit_status(root):
         if job['state'] == 'COMPLETED' and job.get('verified') is False:
             state += ' · unverified'
         stage = job.get('stage')
-        if (width or c8) and job['state']=='RUNNING' and stage in stages:
+        if study != 'c7' and job['state']=='RUNNING' and stage in stages:
             state = stages[stage][0]
-        if (width or c8) and job['state']=='PENDING' and arm=='score':
+        if study != 'c7' and job['state']=='PENDING' and arm=='score':
             state = 'Queued after fits'
         if job.get('error'):
             state += ' · check records'
@@ -242,13 +249,13 @@ def fit_status(root):
         target, done, eta = job.get('target'), job.get('step'), job.get('eta_minutes')
         require(job['id'].isdigit() and seconds >= 0 and limit > 0, 'invalid job metadata')
         progress = '—'
-        if target and done is not None and (not (width or c8) or stage in stages):
+        if target and done is not None and (study == 'c7' or stage in stages):
             require(0 <= done <= target, 'invalid progress')
             progress = (f'<progress aria-label="{title}" max="{target}" value="{done}"></progress>'
                         f'{done:,} / {target:,}')
         remaining = f'≈ {eta:.0f} min' if eta is not None and job['state'] == 'RUNNING' else '—'
         if progress != '—':
-            unit = stages[stage][1] if width or c8 else ('solvers' if arm in ('mix','evaluation') else 'updates')
+            unit = stages[stage][1] if study != 'c7' else ('solvers' if arm in ('mix','evaluation') else 'updates')
             progress += ' ' + unit
         rows.append(f'<tr><th scope="row">{title}</th><td>{number}</td><td>{state}</td>'
                     f'<td>{progress}</td><td>{seconds/60:.0f} / {limit}</td><td>{remaining}</td></tr>')
@@ -258,9 +265,9 @@ def fit_status(root):
                '189 batches of test attempts. Evaluation needs all three jobs. Times cover the current stage only. '
                'This is a saved snapshot.' if width else
                'Remaining time is an estimate at the last check. This saved notebook updates when rebuilt. Training progress alone tells us nothing about test accuracy.')
-    if c8:
-        caption = ('One GH200 per job. Training counts optimizer updates. Evaluation waits for all four final models. '
-                   'Times are estimates for the current stage at the saved timestamp.')
+    if c8 or c9:
+        caption = ('One GH200 per job. Training counts optimizer updates. Evaluation requires four successful exports. '
+                   'Times refer to the current stage at the saved timestamp.')
     return f"""<div class="status">
       <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">{checked} UTC</span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Isambard job status">
@@ -301,17 +308,38 @@ def render(root: Path, stamp: str) -> str:
     require(gap > 0, 'review published comparison')
     fields.update(LOCALRATE=f'{local:.2f}%', PAPERFIVE=reference, GAP=f'{gap:.2f}')
     fields['ARCHIVE'] = ARCHIVE
-    fields['LATEST'] = latest_board(root, score_row)
+    fields['C8_RESULTS'] = c8_result(root)
+    fields['LATEST'] = latest_board(root, score_row, after_c8=bool(fields['C8_RESULTS']))
     fields['EARLIER'] = ('<h2 class="previous">Earlier benchmarks and published results</h2>'
-                         if fields['LATEST'] else '<h1>What changes when we vary the EBR weights?</h1>')
+                         if fields['LATEST'] or fields['C8_RESULTS'] else '<h1>What changes when we vary the EBR weights?</h1>')
     fields['NEXTTITLE'] = 'Scaling &amp; runs' if fields['STATUS'] else 'Next tests'
     if fields['MIXROWS']:
         fields['DATE'] = '21–22 Dec 2026'
-    if (root/'experiments/normalized/evidence/c8.json').is_file() or fields['LATEST']:
+    evidence = root/'experiments/normalized/evidence'
+    c8 = (evidence/'c8.json').is_file()
+    c9 = (evidence/'c9.json').is_file()
+    if c8 or c9 or fields['LATEST']:
         start = html.index('    <h1>How many attempts should share 336 steps?')
         end = html.index('    {{ROLES}}',start)
-        study = ((HERE / 'brief_c8.html').read_text() if (root/'experiments/normalized/evidence/c8.json').is_file()
+        study = ((HERE / 'brief_c8.html').read_text() if c8 or c9
                  else '    {{STATUS}}\n    {{WIDTH}}\n')
+        fields['RUN_TITLE'] = ('C9 · Do two roles help with independent training examples?' if c9
+                               else 'Training and scaling studies')
+        fields['RUN_INTRO'] = ('C9 keeps the two roles from C8 but restores the original EBR training schedule. '
+                               'Each row follows its own maze and stopping decision. Both roles learn from the ordinary loss. '
+                               'We repeat the test with three training seeds and include a shared-weight control.'
+                               if c9 else
+                               'C8 found more reference grids by mixing two roles within one model. '
+                               'The improvement in exact returns remained uncertain. '
+                               '<a href="#benchmark">See the matched comparison →</a>'
+                               if fields['C8_RESULTS'] else
+                               'C8 tests whether two roles in one EBR can find more reference grids. '
+                               'The evaluation needs all four trained models.')
+        fields['RUN_PLAN'] = ('''<details class="fold"><summary>What must C9 demonstrate on Maze-Hard?</summary>
+      <p>Each model starts from scratch on the original 1,000 training mazes. We use 50,000 updates with 64 independent rows. The fourth run shares all weights between roles and uses the same two half-batches to check for implementation effects.</p>
+      <p>Each of the 1,000 public test mazes gets eight attempts of 42 steps. We compare four of each role with eight A, eight B and the original EBR for that seed. We also evaluate a pair of separately trained EBRs. All methods use the frozen reader trained on the original solver for that seed.</p>
+      <p>The main test asks whether the reference appears more often with mixed roles than with each of the three single-model alternatives. Each comparison must improve at all three seeds and have a positive lower 95% bound when resampling whole mazes. We apply the same test to exact answers returned by the reader. Each maze keeps all three draws and both role orders together. <a href="#benchmark">Review the C8 pilot →</a></p>
+    </details>''' if c9 else '')
         completed = width_result(root)
         study = study.replace('{{WIDTH}}',completed or '<p>W1 · The matched depth comparison is awaiting a verified score.</p>')
         html = html[:start]+study+html[end:]

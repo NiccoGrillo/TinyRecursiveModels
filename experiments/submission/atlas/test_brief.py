@@ -141,7 +141,11 @@ class BriefTests(unittest.TestCase):
         actual = self.check_page(ROOT)
         self.assertIn('id="c7-results"',actual)
         self.assertIn('Can one solver learn two search strategies?',actual)
-        self.assertIn('Two roles · paired',actual)
+        self.assertIn('id="c8-results"', actual)
+        self.assertLess(actual.index('id="c8-results"'), actual.index('id="w1-board"'))
+        self.assertIn('C8 missed the full success criterion.', actual)
+        self.assertNotIn('Latest evaluation · W1', actual)
+        self.assertNotIn('Check C8 training progress', actual)
         self.assertIn('32 pairs',actual)
         self.assertIn('href="#w1"', actual)
         self.assertIn('90.38%', actual)
@@ -164,6 +168,19 @@ class BriefTests(unittest.TestCase):
         self.assertIn('3 / 10 checkpoints',doc)
         self.assertIn('Queued after fits',doc)
         self.assertNotIn('id="c7-results"',doc)
+
+    def test_c9_progress_is_separate_from_c8_result(self):
+        jobs = [dict(arm=arm,id=str(100+i),step=50,total=50000,target=50000,state='RUNNING',
+                     minutes=540,seconds=126,eta_minutes=150,stage='train')
+                for i,arm in enumerate(('split17','split53','split107','tied17'))]
+        jobs.append(dict(arm='score',id='111',step=0,total=0,target=0,state='PENDING',
+                         minutes=240,seconds=0,eta_minutes=None,stage='queued'))
+        (self.n/'c9.json').write_text(json.dumps(dict(checked=STAMP, jobs=jobs)))
+        doc = self.check_page(self.root)
+        for label in ('C9 · Do two roles', 'Two roles · seed 107','Shared control · seed 17',
+                      '50 / 50,000 updates','C9 evaluation','Queued after fits','64 independent rows'):
+            self.assertIn(label,doc)
+        self.assertNotIn('id="c8-results"',doc)
 
     def test_matched_after_scoring_and_receipt_rejection(self):
         obj = simulated_mix(self.n)

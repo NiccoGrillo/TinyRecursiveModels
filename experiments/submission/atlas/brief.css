@@ -51,6 +51,16 @@ p + a, .expanded > a {display: inline-block; margin-top: 12px; font-size: 14px}
 .latest {padding-bottom: 30px; border-bottom: 1px solid var(--line); margin-bottom: 32px}
 .previous {font: 500 clamp(29px, 3vw, 40px)/1.1 var(--serif); margin: 10px 0 14px; letter-spacing: -.03em}
 @media(min-width: 711px) { .source.mobile-depth {display: none} }
+.c8-panel .line {grid-template-columns: minmax(0,1.8fr) repeat(5,1fr)}
+.c8-panel .labels {line-height: 1.16}
+.c8-intervals {min-width: 490px}
+#c8-results {padding-bottom: 12px}
+#c8-results .fold {margin-top: 6px; padding-bottom: 0}
+#c8-results .fold[open] {padding-bottom: 12px}
+@media(max-width: 710px) {
+  .c8-panel .line {grid-template-columns: minmax(0,1fr) repeat(3,62px)}
+  .c8-panel .c8-valid, .c8-panel .c8-time {display: none}
+}
 .columns.study {grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr)}
 .columns.equal {grid-template-columns: repeat(2, 1fr); margin-bottom: 24px}
 .byline, .delta {justify-content: space-between; gap: 13px; flex-wrap: wrap}
@@ -75,14 +85,14 @@ summary {cursor: pointer; list-style: none}
 summary::-webkit-details-marker {display: none}
 summary:hover, details[open] > summary {background: #e7f2ef}
 .method {display: flex; gap: 6px; align-items: center; font-weight: 530}
-.method::before, .fold summary::before {content: '+'; color: var(--green); width: .9em; flex: none; font-size: 16px}
-details[open] .method::before, .fold[open] summary::before {content: '−'}
+.method::before, .fold > summary::before {content: '+'; color: var(--green); width: .9em; flex: none; font-size: 16px}
+details[open] > summary .method::before, .fold[open] > summary::before {content: '−'}
 .exact {font-weight: 700}
 .expanded {padding: 14px 20px; background: white; border: 1px solid var(--line); border-top: none}
 .expanded table {max-width: 510px; margin-bottom: 3px}
 .caption {line-height: 1.48; margin: 10px 0}
 .fold {border-top: 1px solid var(--line); padding: 0 0 10px; margin-top: 18px}
-.fold summary {display: flex; align-items: center; gap: 6px; font-weight: 620; padding: 12px 3px; color: var(--green)}
+.fold > summary {display: flex; align-items: center; gap: 6px; font-weight: 620; padding: 12px 3px; color: var(--green)}
 table {width: 100%; border-collapse: collapse; font-size: 14px}
 caption {padding: 15px 0 5px; font-weight: 640; text-align: left}
 td, th {padding: 9px; text-align: right; border-bottom: 1px solid var(--line)}

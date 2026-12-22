@@ -249,7 +249,7 @@ def _reader_audit(folder, d):
     return audit['reader_errors']
 
 
-def latest_board(root, score_row):
+def latest_board(root, score_row, *, after_c8=False):
     """Keep the repeated-draw study separate from the first ensemble study."""
     study = _study(root)
     if not study:
@@ -303,9 +303,11 @@ def latest_board(root, score_row):
     c = d['contrasts']['mix_w8d42_vs_w8d42']['local_exact']
     short = rates['mix_w16d21']
     missed = short['correct']['available'][1]-short['correct']['local'][1]
-    return f"""<div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Latest evaluation · W1 · {date}</div>
-    <h1>How many attempts should we run?</h1>
-    <p class="lead">A and B are independently trained copies of the same Energy-Based Reasoner (EBR). Both trained on the original 1,000 mazes. On each of 1,000 test mazes, <b>8 from A</b> means eight random starts with A. <b>4 A + 4 B</b> gives half to B. A’s reader chooses one final grid in both cases.</p>
+    title = ('<h2 class="previous">How many attempts should we run?</h2>' if after_c8 else
+             '<h1>How many attempts should we run?</h1>')
+    return f"""<div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Independent solvers · W1 · {date}</div>
+    {title}
+    <p class="lead">In this separate study, A and B are independently trained copies of the same Energy-Based Reasoner (EBR). Both trained on the original 1,000 mazes. On each of 1,000 test mazes, <b>8 from A</b> means eight random starts with A. <b>4 A + 4 B</b> gives half to B. A’s reader chooses one final grid in both cases.</p>
     <div class="columns latest">
       <div>
         <div class="byline"><h2>One answer per maze</h2><span class="muted">Open a row for counts and comparisons</span></div>
@@ -331,6 +333,6 @@ def latest_board(root, score_row):
         <h3>Can the reader use shorter attempts?</h3>
         <p>With two solvers at 16 × 21, at least one valid shortest route appeared in <b>{short['percent']['available'][1]:.2f}%</b> of cases. The reader returned one in <b>{short['percent']['local'][1]:.2f}%</b>.</p>
         <p class="small">That leaves {missed:,} missed opportunities in {short['n']:,} decisions. Training the reader on attempts from both solvers could help. We have yet to test it.</p>
-        <a class="nextlink" href="#next">Check C8 training progress →</a>
+        <a class="nextlink" href="#next">Training status and scaling details →</a>
       </aside>
     </div>"""

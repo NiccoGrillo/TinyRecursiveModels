@@ -1,0 +1,261 @@
+{
+  "exploratory": true,
+  "job": "9851709",
+  "aggregate": "ad57ca008e801b60a7b43693979ee6f6332d6ba5dfa9509c67ef6e5136dcb2ce",
+  "test": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+  "receipts": "155c77b7218ef6b20568c85e23dfd0fa81314125c862531db44c0624412e529d",
+  "outcomes": "1e820fe192d9dc3fd5ab94499a72ae479b2c079ecf59dfa42a089c50d129a5ae",
+  "damage": {
+    "original": {
+      "n": 3000,
+      "shortest_slots": 21845,
+      "damaged_slots": 6,
+      "first_slot_damaged": 0,
+      "picked_damaged": 0,
+      "strict_also_available": 0,
+      "one_cell_only": 0,
+      "bad_cells": 0
+    },
+    "tied_mean": {
+      "n": 3000,
+      "shortest_slots": 22217,
+      "damaged_slots": 8253,
+      "first_slot_damaged": 1019,
+      "picked_damaged": 540,
+      "strict_also_available": 375,
+      "one_cell_only": 540,
+      "bad_cells": 540,
+      "start_to_padding": 1,
+      "start_to_path": 539
+    },
+    "tied_pair": {
+      "n": 3000,
+      "shortest_slots": 21922,
+      "damaged_slots": 15217,
+      "first_slot_damaged": 1903,
+      "picked_damaged": 1291,
+      "strict_also_available": 996,
+      "one_cell_only": 1291,
+      "bad_cells": 1291,
+      "start_to_wall": 1,
+      "goal_to_wall": 1290
+    },
+    "split_mean_aa": {
+      "n": 3000,
+      "shortest_slots": 21177,
+      "damaged_slots": 347,
+      "first_slot_damaged": 48,
+      "picked_damaged": 99,
+      "strict_also_available": 99,
+      "one_cell_only": 99,
+      "bad_cells": 99,
+      "start_to_wall": 18,
+      "start_to_blank": 81
+    },
+    "split_mean_mix": {
+      "n": 6000,
+      "shortest_slots": 42517,
+      "damaged_slots": 347,
+      "first_slot_damaged": 48,
+      "picked_damaged": 0,
+      "strict_also_available": 0,
+      "one_cell_only": 0,
+      "bad_cells": 0
+    },
+    "split_mean_bb": {
+      "n": 3000,
+      "shortest_slots": 21340,
+      "damaged_slots": 0,
+      "first_slot_damaged": 0,
+      "picked_damaged": 0,
+      "strict_also_available": 0,
+      "one_cell_only": 0,
+      "bad_cells": 0
+    },
+    "split_pair_aa": {
+      "n": 3000,
+      "shortest_slots": 21149,
+      "damaged_slots": 0,
+      "first_slot_damaged": 0,
+      "picked_damaged": 0,
+      "strict_also_available": 0,
+      "one_cell_only": 0,
+      "bad_cells": 0
+    },
+    "split_pair_mix": {
+      "n": 6000,
+      "shortest_slots": 42344,
+      "damaged_slots": 1,
+      "first_slot_damaged": 0,
+      "picked_damaged": 0,
+      "strict_also_available": 0,
+      "one_cell_only": 0,
+      "bad_cells": 0
+    },
+    "split_pair_bb": {
+      "n": 3000,
+      "shortest_slots": 21195,
+      "damaged_slots": 1,
+      "first_slot_damaged": 0,
+      "picked_damaged": 0,
+      "strict_also_available": 0,
+      "one_cell_only": 0,
+      "bad_cells": 0
+    }
+  },
+  "utility": {
+    "split_pair_mix_vs_aa": {
+      "exact": {
+        "n": 6000,
+        "new": 251,
+        "new_selected": 49,
+        "lost": 44,
+        "lost_selected": 24,
+        "both": 5456,
+        "both_gained": 64,
+        "both_displaced": 72,
+        "net_selected": 17
+      },
+      "strict": {
+        "n": 6000,
+        "new": 146,
+        "new_selected": 50,
+        "lost": 25,
+        "lost_selected": 23,
+        "both": 5729,
+        "both_gained": 22,
+        "both_displaced": 45,
+        "net_selected": 4
+      }
+    },
+    "split_pair_mix_vs_bb": {
+      "exact": {
+        "n": 6000,
+        "new": 201,
+        "new_selected": 165,
+        "lost": 42,
+        "lost_selected": 14,
+        "both": 5506,
+        "both_gained": 244,
+        "both_displaced": 344,
+        "net_selected": 51
+      },
+      "strict": {
+        "n": 6000,
+        "new": 134,
+        "new_selected": 132,
+        "lost": 21,
+        "lost_selected": 8,
+        "both": 5741,
+        "both_gained": 102,
+        "both_displaced": 140,
+        "net_selected": 86
+      }
+    },
+    "split_mean_mix_vs_aa": {
+      "exact": {
+        "n": 6000,
+        "new": 202,
+        "new_selected": 162,
+        "lost": 62,
+        "lost_selected": 33,
+        "both": 5480,
+        "both_gained": 339,
+        "both_displaced": 323,
+        "net_selected": 145
+      },
+      "strict": {
+        "n": 6000,
+        "new": 101,
+        "new_selected": 95,
+        "lost": 31,
+        "lost_selected": 30,
+        "both": 5739,
+        "both_gained": 219,
+        "both_displaced": 203,
+        "net_selected": 81
+      }
+    },
+    "split_mean_mix_vs_bb": {
+      "exact": {
+        "n": 6000,
+        "new": 209,
+        "new_selected": 12,
+        "lost": 39,
+        "lost_selected": 15,
+        "both": 5473,
+        "both_gained": 61,
+        "both_displaced": 67,
+        "net_selected": -9
+      },
+      "strict": {
+        "n": 6000,
+        "new": 127,
+        "new_selected": 13,
+        "lost": 19,
+        "lost_selected": 13,
+        "both": 5713,
+        "both_gained": 18,
+        "both_displaced": 45,
+        "net_selected": -27
+      }
+    }
+  },
+  "preference": {
+    "split_pair": {
+      "n": 6000,
+      "median_energy_by_role": [
+        310.179443359375,
+        355.03338623046875
+      ],
+      "median_paired_min_energy_A_minus_B": -44.34228515625,
+      "chosen_slot_A": 5688,
+      "chosen_grid_shared": 5306,
+      "chosen_grid_A_only": 601,
+      "chosen_grid_B_only": 93,
+      "exact": {
+        "A_only": 297,
+        "B_only": 345,
+        "A_only_selected": 250,
+        "B_only_selected": 76
+      },
+      "strict": {
+        "A_only": 204,
+        "B_only": 220,
+        "A_only_selected": 202,
+        "B_only_selected": 79
+      }
+    },
+    "split_mean": {
+      "n": 6000,
+      "median_energy_by_role": [
+        430.83258056640625,
+        346.5372314453125
+      ],
+      "median_paired_min_energy_A_minus_B": 85.05552673339844,
+      "chosen_slot_A": 25,
+      "chosen_grid_shared": 5441,
+      "chosen_grid_A_only": 25,
+      "chosen_grid_B_only": 534,
+      "exact": {
+        "A_only": 281,
+        "B_only": 304,
+        "A_only_selected": 18,
+        "B_only_selected": 250
+      },
+      "strict": {
+        "A_only": 182,
+        "B_only": 170,
+        "A_only_selected": 19,
+        "B_only_selected": 161
+      }
+    }
+  },
+  "notes": [
+    "Damage counts paper-shortest grids failing strict preservation. Token transitions count changed cells in such reader outputs only.",
+    "Original and tied use AA once. Mix pools AB and BA. Utility compares both orders to each homogeneous role repeated twice.",
+    "A/B are weight roles. Slot counts retain the original lowest-energy representative per repeated grid, first slot on ties.",
+    "Shared means the selected grid occurs in both halves. A_only and B_only count reference or valid route availability in just that half.",
+    "Energy summaries are descriptive. No rescaling, new decision or causal interpretation. All 1000 layouts recur across draws."
+  ]
+}
