@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22 10:31:06",
+  "checked": "2026-12-22 11:45:38",
   "jobs": [
     {
       "id": "9814930",
@@ -6316,21 +6316,22 @@
       "parents": "9816246:9817265:9817438",
       "bank": "2",
       "code": "1ed0731bda42887741d3a982dd0d07a15cba74df525738aba807eb4ef0252f14",
-      "state": "RUNNING",
-      "seconds": 2779,
+      "state": "COMPLETED",
+      "seconds": 7053,
       "minutes": 540,
       "start": "2026-12-22T09:44:47",
       "exit": "0:0",
-      "end": null,
+      "end": "2026-12-22T11:42:20",
       "progress": {
         "job": "9817451",
         "frozen": "74768471aa8e44c117fb51ea12bc6848f2fd26dd68031062543d1238f7225278",
-        "batches": 768,
+        "batches": 2048,
         "total_batches": 2048,
-        "next_global_batch": 768,
-        "seconds": 2703.601309240912,
-        "eta_seconds": 4264.381868059529
-      }
+        "next_global_batch": 2048,
+        "seconds": 6993.663837502943,
+        "eta_seconds": 0
+      },
+      "seal": "8762051ef3a859067154ef220ff647657bc9c77419bc504fc212bc12d0b38d21"
     },
     {
       "id": "9817453",
@@ -6339,21 +6340,22 @@
       "parents": "9816246:9817265:9817438",
       "bank": "2",
       "code": "1ed0731bda42887741d3a982dd0d07a15cba74df525738aba807eb4ef0252f14",
-      "state": "RUNNING",
-      "seconds": 2779,
+      "state": "COMPLETED",
+      "seconds": 6897,
       "minutes": 540,
       "start": "2026-12-22T09:44:47",
       "exit": "0:0",
-      "end": null,
+      "end": "2026-12-22T11:39:44",
       "progress": {
         "job": "9817453",
         "frozen": "dffaa61e26e5c1b538fcd159fee35916f55d66929859da1e4bb60f1e3dfd34f9",
-        "batches": 768,
+        "batches": 2048,
         "total_batches": 2048,
-        "next_global_batch": 2816,
-        "seconds": 2662.015050483984,
-        "eta_seconds": 4197.468053412802
-      }
+        "next_global_batch": 4096,
+        "seconds": 6864.408460092032,
+        "eta_seconds": 0
+      },
+      "seal": "64332850897e9aec0741cab052ac2872a2e5a1a7dbba2274495f0941cd607715"
     }
   ]
 }

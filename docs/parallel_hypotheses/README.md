@@ -4,7 +4,7 @@
 
 [Public Maze-Hard reader benchmark](results.html#program) · [Reader training and checkpoint diagnostics](results.html#program/reader) · [C4 training and results](results.html#cooperative/c4) · [C4 interpretation](../../experiments/cooperative/C4_RESULTS.md) · [C4 architecture](../../experiments/cooperative/C4.md) · [C5 held-out results and replay](results.html#cooperative/c5) · [C3 and C5 interpretation](../../experiments/cooperative/HELD_OUT.md) · [C5 evidence review](../../experiments/cooperative/C5_REVIEW.md). The reader results use the three final EBR solvers trained on the original data. Keep the two-seed generated Maze study separate.
 
-[C6 · Preserving independent solutions](results.html#cooperative/c6) tracks the new training pool, three matched models and the separate validation protocol. [Study design](../../experiments/cooperative/C6_LOCK.md) · [Reproduction steps](../../experiments/cooperative/README.md).
+[C6 · Preserving independent solutions](results.html#cooperative/c6) reports the completed development comparison. The private fit rescued 90 of 272 failures, full C6 rescued 80 and the unchanged release rescued 72. Full C6 missed the prespecified threshold. [Study design](../../experiments/cooperative/C6_LOCK.md) · [Reproduction steps](../../experiments/cooperative/README.md).
 
 ## Archived PDF editions
 

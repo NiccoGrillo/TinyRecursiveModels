@@ -12,7 +12,7 @@ ARMS = ("full", "private", "ungated")
 def read(root):
     folder = root/BASE/"evidence"
     obj = json.loads((folder/"c6.json").read_text())
-    for name in ("training", "dev", "confirm"):
+    for name in ("training", "dev", "confirm", "results", "contrasts"):
         path = folder/("c6_"+name+".json")
         if path.exists():
             obj[name] = json.loads(path.read_text())
@@ -135,4 +135,40 @@ def validate(data, root):
         else:
             assert arm[:-1] in ("dev","confirm") and set(j["parents"].split(":"))<=ids
             assert data[arm[:-1]]["d4_disjoint"]
+    report = data["results"]
+    extra = data["contrasts"]
+    assert extra["registered_sha"]==sha("evidence/c6_results.json")
+    assert extra["source_sha"]==sha("c6_development.py") and extra["exploratory"]
+    sha("evidence/c6_contrasts.json")
+    assert extra["baseline"]=="release" and extra["split"]==report["split"]=="dev"
+    assert report["verified"] and report["seed"]==17 and report["draws"]==1
+    assert report["layouts"]==65536 and report["test"]==data["dev"]["test"]["sha256"]
+    assert report["cohort"]==sha("evidence/c6_dev.json")
+    for f in ("c6_score.py","c5_score.py","c5_analysis.py","C6_LOCK.md","C6_MINE.md"):
+        assert report["adjudication"][f]==sha(f)
+    assert {j["job"]:j["sealed_sha"] for j in report["jobs"]}=={
+        j["id"]:j["seal"] for j in data["jobs"] if j["arm"].startswith("dev")}
+    for j in data["jobs"]:
+        if j["arm"] in ARMS:
+            assert j["done"]["sha256"]==report["models"]["fits"][j["arm"]]["checkpoint"]
+    n=report["layouts"]-report["seven"]["available"]
+    assert n==report["opportunity"]["hits"]==272
+    assert not report["decision"]["development_screen_passed"]
+    methods=report["methods"]
+    for k,m in methods.items():
+        t=report["timing"][k]
+        assert t["total_solver_steps"]==336 and t["timed_layouts"]==512 and t["ms_per_layout"]>0
+        assert m["returned"]["hits"]+m["reader_miss"]["hits"]==m["available"]["hits"]
+        if k!="all_adapted":
+            assert m["conditional_worker"]["n"]==n
+            assert m["conditional_worker"]["hits"]+report["seven"]["available"]==m["available"]["hits"]
+        if k!="full":
+            pair=report["contrasts"][k]["returned"]
+            assert pair["net"]==methods["full"]["returned"]["hits"]-m["returned"]["hits"]
+        if k in ARMS:
+            for field,key in (("rescue","conditional_worker"),("returned","returned")):
+                c=extra["arms"][k][field]
+                assert c["gains"]-c["losses"]==c["net"]==m[key]["hits"]-methods["release"][key]["hits"]
+                if k=="full":
+                    assert c==report["contrasts"]["release"][key]
     return files

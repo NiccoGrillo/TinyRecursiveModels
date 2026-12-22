@@ -64,7 +64,7 @@ const sixArms={full:'C6 · seven histories',private:'Private gate',ungated:'Alwa
 const sixJob=k=>C3.c6.jobs.filter(j=>j.arm===k).at(-1);
 const sixMines=()=>[0,1,2,3].map(i=>sixJob('mine'+i));
 const sixCount=k=>sixMines().reduce((n,j)=>n+((j.done||j.progress)?.[k]||0),0);
-const sixLink=()=>`<a class="nLink" href="#cooperative/c6"><div><span class="kicker">C6 · Generated Maze · ${esc(C3.c6.checked.slice(0,16))} UTC</span><strong>When should a worker keep its own solution?</strong><span>Seven retained attempts · a learned gate at step six · three matched fits</span></div><div><b>${num(sixCount('misses'))} training cases missed by all seven</b><span>Collection and training →</span></div></a>`;
+const sixLink=()=>`<a class="nLink" href="#cooperative/c6"><div><span class="kicker">C6 · Generated Maze · ${esc(C3.c6.checked.slice(0,16))} UTC</span><strong>When should a worker keep its own solution?</strong><span>Seven retained attempts · a learned gate at step six · three matched fits</span></div><div><b>90 private rescues · 80 with peers · 72 original</b><span>Development results →</span></div></a>`;
 function sixTraining(arm){
  const j=sixJob(arm),r=j?.trace||[],p=r.at(-1),state=j?esc(j.state.toLowerCase()):'Awaiting submission';
  const lines={full:'Reads all seven histories. Learns the correction and its strength.',private:'Uses its own early predictions in all seven slots. Same training signal.',ungated:'Reads all seven histories. Applies its full correction without predicting a gate.'};
@@ -82,7 +82,7 @@ function sixLateTraining(){
  const [full,own,always]=summaries;
  return `<div class="callout"><b>Did the gate learn when to intervene?</b>
  <p>During the final third of training (updates 2,401–3,600), the original EBR solved ${num(full.hits)} of ${num(full.visits)} difficult visits. Relative to that total, the net change was ${num(full.net)} for C6 with seven histories, ${num(own.net)} for the private gate and ${num(always.net)} for always applying the correction.</p>
- <p>C6 applied an average strength of ${val(full.keep,4)} when EBR would succeed and ${val(full.need,4)} when it would fail. It closed completely on ${num(full.closed)} of these visits. These averages show little separation. Individual gate values on unseen mazes will tell us more.</p></div>`
+ <p>C6 applied an average strength of ${val(full.keep,4)} when EBR would succeed and ${val(full.need,4)} when it would fail. It closed completely on ${num(full.closed)} of these visits. These averages show little separation. The development results above show the same pattern on unseen mazes.</p></div>`
 }
 function sixTable(){
  const arms=Object.keys(sixArms).filter(k=>sixJob(k)?.trace?.length);
@@ -98,6 +98,54 @@ function sixTable(){
  <div class="nScroll"><table class="nTable"><thead><tr><th>Fit</th><th>Visits</th><th>EBR solves</th><th>Worker solves</th><th>Gains</th><th>Losses</th><th>Net</th><th>Gate if solved</th><th>Gate if failed</th></tr></thead><tbody>${rows}</tbody></table></div>
  <p>Weights change throughout training. Counts reflect the logged batches only. Different loss terms also make the training curves unsuitable for ranking policies. Use the independent development set for that decision.</p>`
 }
+
+const sixLabels={release:'Original EBR',full:'C6 · seven histories',private:'Private gate',ungated:'Always apply',retry:'C3 retry',all_adapted:'Eight adapted',first4:'First four',single:'One repeated',endpoint:'Final only',hide:'Hide all'};
+function sixComparison(key){
+ const {results:r,contrasts:x}=C3.c6;
+ const secondary=key.startsWith('vs-'),arm=key.replace('vs-','');
+ const a=secondary?x.arms[arm].rescue:r.contrasts[arm].conditional_worker;
+ const b=secondary?x.arms[arm].returned:r.contrasts[arm].returned;
+ const show=p=>`${num(p.gains)} gains and ${num(p.losses)} losses on ${num(p.n)} mazes. Difference ${signed(p.change_pp)} percentage points (95% interval ${p.ci95_pp?.map(signed).join(' to ')||'unavailable'}).`;
+ return `<b>${secondary?sixLabels[arm]+' minus original EBR':'C6 with seven histories minus '+sixLabels[arm]}</b>
+ <p>${a?'Eighth attempt when the first seven failed · '+show(a):'Eight adapted starts use different initial attempts, so the rescue counts are incomparable.'}</p>
+ <p>Final answer returned by the reader · ${show(b)}</p>
+ <p>${key==='release'?'This was the first planned comparison. The rescue interval includes zero, so the study stopped at development.':'Exploratory comparison. The first planned comparison failed.'} Intervals use 50,000 paired resamples of whole mazes for one training seed. They do not account for trying several methods.</p>`
+}
+function sixResultRows(){
+ const r=C3.c6.results;
+ return Object.entries(sixLabels).map(([k,name])=>{
+  const m=r.methods[k],t=r.timing[k];
+  return {policy:name,opportunities:m.conditional_worker?.n,rescues:m.conditional_worker?.hits,
+    eighth_pct:m.worker?.pct,available:m.available.hits,missed:m.reader_miss.hits,returned:m.returned.hits,
+    strict_pct:m.returned.pct,exact_pct:m.exact.pct,steps:t.total_solver_steps,depth:t.measured_depth,ms_per_maze:t.ms_per_layout}
+ })
+}
+function sixResults(){
+ const r=C3.c6.results,extra=C3.c6.contrasts.arms;
+ const table=rows=>`<div class="nScroll"><table class="nTable"><thead><tr><th>Policy</th><th>Rescues / 272</th><th>Eighth alone</th><th>Available</th><th>Misses</th><th>Returned</th><th>Strict</th><th>Exact</th><th>Steps</th><th>Depth</th><th>ms / maze</th></tr></thead><tbody>${rows.map(m=>`<tr><th>${m.policy}</th><td>${num(m.rescues)}</td><td>${pct(m.eighth_pct)}</td><td>${num(m.available)}</td><td>${num(m.missed)}</td><td>${num(m.returned)}</td><td>${pct(m.strict_pct)}</td><td>${pct(m.exact_pct)}</td><td>${m.steps}</td><td>${m.depth}</td><td>${val(m.ms_per_maze,2)}</td></tr>`).join('')}</tbody></table></div>`;
+ const rows=sixResultRows();
+ const pairs=Object.entries(sixLabels).filter(([k])=>k!=='full').map(([k,v])=>[k,'C6 vs '+v]).concat([['vs-private','Private gate vs original EBR'],['vs-ungated','Always apply vs original EBR']]);
+ return `<div id="c6Results">
+ <div class="nByline"><h3>Development · 65,536 unseen mazes · one seed</h3><button class="quiet" id="sixScoresCSV">Results ↓</button></div>
+ <div class="callout"><b>The private model found the most missing solutions.</b>
+ <p>Seven attempts already covered 65,264 mazes. On the remaining 272, the unchanged eighth EBR solved 72. Full C6 solved 80 and the private gate solved 90. The reader returned every rescue from these three models. The evidence falls short of the requirement for scaling C6.</p></div>
+ <p>We kept the first seven answers and the eighth starting noise fixed. The baseline uses the original EBR in slot eight. C6 sees seven histories, Private gate sees only its own early predictions and Always apply uses the histories without a gate. All three corrections trained for 3,600 updates on the same 4,252 mazes. Eight adapted replaces the whole team.</p>
+ <p><b>Rescues</b> count valid eighth answers on the 272 failures. <b>Eighth alone</b> uses all 65,536 mazes. <b>Available</b> counts mazes with a valid answer anywhere in the team. Subtract the reader’s <b>misses</b> to get <b>returned</b>. Strict accepts any shortest route. Exact requires the stored route. Both percentages use all mazes.</p>
+ ${table(rows.slice(0,6))}
+ <p>The private model solved fewer mazes on its own than the original EBR. Its solutions were more useful to this team. It added 31 rescues and lost 13, for 18 extra available routes. The reader missed nine available answers versus six for the baseline, leaving 15 extra correct returns.</p>
+ <details><summary>Four changes to what C6 can see at evaluation</summary>
+ <p>Weights stay fixed. Keeping only the first four histories raises rescues from 80 to 88. This suggests the last three histories deserve scrutiny. Hiding all peers at inference differs from training without peers.</p>${table(rows.slice(6))}</details>
+ <p>Times include solving and selection on a GH200. We timed 32 warmed batches of 16 per method across the two jobs. Depth counts serial solver steps in this implementation. Independent attempts can in principle run together.</p>
+ <label class="sub">Compare paired outcomes &nbsp;<select id="sixPair">${options(pairs,'release')}</select></label>
+ <div class="callout" id="sixDifference" aria-live="polite">${sixComparison('release')}</div>
+ <details><summary>How selective was the gate?</summary>
+ <p>A strength of zero leaves the solver untouched. A strength of one applies the full correction. For each fitted gate, the first two means refer only to the 272 difficult cases, grouped by the unchanged solver’s outcome. The middle 90% covers all 65,536 gate values.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Gate</th><th>EBR solved · 72</th><th>EBR failed · 200</th><th>Middle 90%</th><th>Closed / 65,536</th></tr></thead><tbody>
+ ${['full','private'].map(k=>{const g=r.gates[k],x=extra[k].strength;return `<tr><th>${sixLabels[k]}</th><td>${val(g.release_success.mean,5)}</td><td>${val(g.release_failure.mean,5)}</td><td>${val(x.q05,5)} to ${val(x.q95,5)}</td><td>${g.all.closed}</td></tr>`}).join('')}</tbody></table></div>
+ <p>Both gates acted almost like constant multipliers. The correction itself can still vary by maze and cell. A matched fixed-strength fit would isolate the value of the gate.</p></details>
+ <p>${evidenceLink('c6_results','Verified development results')} · ${evidenceLink('c6_contrasts','Exploratory comparisons')} · The 262,144 confirmation mazes remain unscored.</p></div>`
+}
+
 function c6Progress(){
  const study=C3.c6,screened=sixCount('rows'),miss=sixCount('misses'),controls=sixCount('covered'),probe=study.jobs.find(j=>j.version==='p1'),replay=study.jobs.find(j=>j.version==='p2');
  const jobrow=j=>{const p=j.done||j.progress;return `<tr><th>${j.id}</th><td>${esc(j.state.toLowerCase())}</td><td>${num(p?.rows||0)} / 131,072</td><td>${num(p?.original_failed)}</td><td>${num(p?.misses)}</td><td>${num(p?.covered)}</td><td>${val(j.seconds/60,1)}</td></tr>`};
@@ -108,10 +156,11 @@ function c6Progress(){
  <div class="nSeeds"><article class="card nCard"><div class="kicker">1 · Keep seven answers</div><h3>Look for a missing route</h3><p>Four attempts use EBR continued for 12,000 updates. Three use the private C3 solver adapted for another 6,000, with guidance off. Keep the final answers and probability grids at steps 18, 30 and 42.</p></article>
  <article class="card nCard"><div class="kicker">2 · Start independently</div><h3>Choose a strength at step six</h3><p>The eighth attempt starts from the original EBR. A small network reads early predictions and the visible histories. Zero leaves the solver untouched. One applies the entire learned energy correction. Intermediate values reduce its strength.</p></article>
  <article class="card nCard"><div class="kicker">3 · Finish and select</div><h3>Measure what the team gains</h3><p>The correction acts during steps 7–30. The final 12 steps use the original energy. The frozen reader returns one of eight answers. Measure new routes, lost routes and the reader’s decision separately.</p></article></div>
+ ${sixResults()}
  <h3>Building the new training set</h3>
  <p>These are generated 30 × 30 mazes with shortest paths of at least 110 vertices. Several equally short routes can exist. A valid answer marks one shortest route and leaves every other cell unchanged. Exact agreement is stricter because it accepts only the stored route. This experiment is separate from the public Maze benchmark.</p>
  <div class="callout"><b>${num(screened)} / 524,288 layouts screened · ${num(miss)} missed by all seven</b>
- <p>These are training examples. The count measures the supply of difficult cases. No C6 held-out score is available yet.</p></div>
+ <p>These are training examples. The count measures the supply of difficult cases. The development comparison above uses separate layouts.</p></div>
  <p>Run the first four starts for every training maze. If all four fail, run the three adapted attempts. Also run them for a random control chosen in advance from each block of 256 mazes. Retain every seven-failure case and the ${num(controls)} covered controls seen so far. We never use the eighth attempt to decide which examples to keep.</p>
  <div class="nScroll"><table class="nTable"><thead><tr><th>Isambard job</th><th>State</th><th>Screened</th><th>First four failed</th><th>All seven failed</th><th>Covered controls</th><th>Minutes</th></tr></thead><tbody>${sixMines().map(jobrow).join('')}</tbody></table></div>
  <p>${study.training?'The four data files matched an independent reconstruction. Every reference passed a shortest-path check, and no training layout overlapped any of 394,264 earlier layouts under rotations or reflections.':'Before fitting, independently reproduce each file, check reference paths and exclude any overlap with 394,264 prior wall layouts, including rotations and reflections.'}</p>
@@ -426,6 +475,8 @@ function cooperative(id){
  if($('#c4Split')){const update=()=>{$('#c4Compare').innerHTML=c4Rows($('#c4Split').value)};$('#c4Split').onchange=update;update()}
  if($('#c5CSV'))$('#c5CSV').onclick=()=>csv('c5-training',C3.c5.jobs.flatMap(j=>(j.trace||[]).map(r=>({job:j.id,arm:j.arm,...r}))));
  $('#c5Pair').onchange=()=>{$('#c5Difference').innerHTML=compareEighth($('#c5Pair').value)};
+ $('#sixPair').onchange=()=>{$('#sixDifference').innerHTML=sixComparison($('#sixPair').value)};
+ $('#sixScoresCSV').onclick=()=>csv('c6-development',sixResultRows());
  if($('#c6CSV'))$('#c6CSV').onclick=()=>csv('c6-training',C3.c6.jobs.flatMap(j=>(j.trace||[]).map(r=>({job:j.id,arm:j.arm,...r}))));
  if(id==='c6')$('#c6')?.scrollIntoView();
  if(id==='c5')$('#c5')?.scrollIntoView();
@@ -779,13 +830,12 @@ function log(){
 }
 function plan(id){
  content.innerHTML=intro('Research queue','Future tests','The latest generated Maze findings guide the next revision experiment. The public benchmark and earlier proposals remain separate.',statusLink())+
- nLink()+c3link()+`<section class="card nCard wide"><div class="kicker">22 December 2026 · C6 in progress · Generated Maze</div>
- <h2>Scale the supply of failures first</h2>
- <p><b>What to keep.</b> Use the four continued EBR attempts, three adapted C3 attempts and an unchanged release as the baseline. In an exploratory comparison the release in slot eight gained 70 returns and lost eight versus another C3 worker. The reader already found every new solution from both eighth attempts.</p>
- <p><b>In progress.</b> Screen 524,288 training-only mazes for cases where the seven attempts fail. Keep the 65,536-maze development and 262,144-maze confirmation sets separate. <a class="text" href="#cooperative/c6">Open the live study snapshot →</a></p>
- <p><b>Learning signal.</b> Include failures in every training batch. Separate examples where the unchanged release already succeeds from examples where it fails too. Train a gate at step six to leave a successful trajectory alone or permit an energy change. Teach corrections on missing solutions. Give the same training to a private model and compare with an ungated model on the identical examples. Use correctness only as a training signal.</p>
+ nLink()+c3link()+`<section class="card nCard wide"><div class="kicker">22 December 2026 · C6 development complete · Generated Maze</div>
+ <h2>Can an independent correction add more routes?</h2>
+ <p><b>What changed.</b> Training included 2,213 distinct failures. On 272 fresh failures, the private gate rescued 90 against 80 with seven histories and 72 for the unmodified solver. Full C6 missed the first criterion for scaling. <a class="text" href="#cooperative/c6">Explore the development results →</a></p>
+ <p><b>Proposed comparison.</b> Repeat the private fit with a new seed and compare it with a fixed-strength correction near 0.66 and the original EBR at matched noise. Check whether the extra rescues recur, how many existing rescues disappear and how many correct answers the reader returns. Use fresh development data. Keep the confirmation set sealed.</p>
  <p><b>When to add workers.</b> First require positive paired rescue gains over the matched private fit and untouched release on fresh layouts, at least 20 discordant layouts per comparison and positive 95% lower bounds. Check actual returns, exact scores and timing. Replicate on a second fit before claiming generality. For one, two and four specialists use seven fixed attempts plus the extra workers, comparing to equal numbers of independent retries at 336, 378 and 462 solver updates. Count the gain from each additional attempt and its time. Keep public Maze-Hard evaluation separate.</p>
- <a class="text" href="#cooperative/c5">Evidence behind the proposal →</a></section>`+D.plans.map((p,i)=>`<article class="card pad plan" id="plan-${p.id}"><div class="index">${String(i+1).padStart(2,'0')}</div>
+ <a class="text" href="#cooperative/c6">Evidence behind the proposal →</a></section>`+D.plans.map((p,i)=>`<article class="card pad plan" id="plan-${p.id}"><div class="index">${String(i+1).padStart(2,'0')}</div>
  <div><div class="spread"><h2>${esc(p.title)}</h2>${tag(['matchmaze','matchsudoku'].includes(p.id)?'Started':p.id==='forkcontrol'?(ROB.fresh?'Evaluated':'Running'):p.priority)}</div>${['matchmaze','matchsudoku'].includes(p.id)?`<p><a class="text" href="#scoreboard/${p.id==='matchmaze'?'release_five':'serial16'}">First benchmark runs and settings →</a> · The design below also includes follow-up controls.</p>`:p.id==='forkcontrol'?`<p><a class="text" href="#robustness/fresh">Inspect the matched forks →</a> · The new runs cover the random site, archive and unchanged single-view control. A forced top-digit comparison remains open.</p>`:''}<p>${esc(p.why)}</p><div class="bodycols">
  <div><h4>Test design</h4><p>${esc(p.design)}</p></div><div><h4>Strongest control</h4><p>${esc(p.rival)}</p></div></div>
  <div class="callout"><b>Decision rule</b><p>${esc(p.decision)}</p></div><div class="spread flex">${chips(p.terms)}${linkStudy(p.study,'Motivating result')}</div></div></article>`).join('');
