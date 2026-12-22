@@ -129,6 +129,25 @@ function c4Opportunity(part,s){
 const fiveNames={bank:'Shared training examples',full:'C5 · seven histories',private:'Private specialist',standard:'Standard weighting'};
 const fiveJob=k=>C3.c5?.jobs.filter(j=>j.arm===k&&j.state!=='CANCELLED').at(-1);
 const fiveSummary=()=>['full','private','standard'].filter(k=>fiveJob(k)?.done).length+' of 3 fits complete';
+function c5Training(){
+ const trials=['full','private','standard'].map(fiveJob);
+ const ready=trials.filter(j=>j?.trace?.length);
+ if(!ready.length)return '';
+ const last=Math.min(...ready.map(j=>j.trace.at(-1).step));
+ const sums=(j,start,end)=>{
+  const t=(j?.trace||[]).filter(p=>p.step>start&&p.step<=end);
+  if(!t.length)return '';
+  const count=k=>t.reduce((a,p)=>a+p[k],0);
+  const a=count('recoveries'), h=count('gains'), l=count('losses');
+  const w=count('worker_hits')-count('release_hits'),signed=v=>v>0?'+'+num(v):num(v);
+  return `<tr><th>${fiveNames[j.arm]}</th><td>${num(start+1)}–${num(t.at(-1).step)}</td><td>${num(count('rows'))}</td><td>${signed(w)}</td><td>${signed(w-h+l)}</td><td>${signed(h-l)}</td><td>${num(count('misses'))}</td><td>${num(a)}</td><td>${num(a-h+l)}</td><td>+${num(h)} / −${num(l)}</td><td>${num(count('changed'))}</td></tr>`;
+ };
+ return `<details id="c5Online"><summary>During training, how often does a new answer help?</summary>
+ <p>These are the actual training batches through update ${num(last)}, the latest common update for the ${ready.length} fits with records. Each row is counted when encountered, before that update, including repeat visits. We replay the original released solver in the eighth slot using exactly the same noise. A gain or loss counts only if all seven earlier attempts failed. “Changed grids” counts all eighth-grid changes over the entire interval, including redundant changes. These counts mix different stages of learning and cannot measure generalization.</p>
+ <p><b>Read the three net columns together.</b> Subtract the unmodified release’s eighth-attempt wins from the trained worker’s. That difference splits into cases where the other seven already had a solution and cases where they all failed. Only the second part can increase the group’s coverage. A better worker can therefore leave the group worse off.</p>
+ <div class="nScroll"><table class="nTable"><thead><tr><th>Fit</th><th>Updates</th><th>Visits</th><th>Net eighth solves</th><th>Already covered</th><th>Net new solutions</th><th>Seven failed</th><th>New rescues</th><th>Release rescues</th><th>Gain / loss</th><th>Changed grids</th></tr></thead><tbody>
+ ${Array.from({length:Math.ceil(last/600)},(_,i)=>ready.map(j=>sums(j,i*600,Math.min(last,(i+1)*600))).join('')).join('')}</tbody></table></div></details>`
+}
 function c5Progress(){
  const study=C3.c5;if(!study)return '';
  const bank=fiveJob('bank'),g=bank?.done,arms=['full','private','standard'],jobs=arms.map(fiveJob);
@@ -140,7 +159,7 @@ function c5Progress(){
    'Uses copies of its own early predictions in all seven slots. Uses the identical extra weighting.',
    'Reads the same seven histories as C5. Each example in the same enriched batch receives equal weight.'][i]}</p>
    <p><b>${num(p?.step||0)} / 3,600</b> updates · ${val((j?.seconds||0)/60,1)} min</p>
-   ${j?.audit?`<p>First update RMS change ${val(j.audit.projected,4)} at scale ${j.audit.gain}. The terminal loss reached the history encoder and energy projection.</p>`:''}
+   ${j?.audit?`<p>Calibration RMS change ${val(j.audit.projected,4)} at scale ${j.audit.gain}. The terminal loss reached the history encoder and energy projection.</p>`:''}
    ${t.length>1?`<svg width="100%" viewBox="0 0 300 65" role="img" aria-label="Mean terminal negative log likelihood over training updates"><path stroke="#dce4df" d="M4 4H296 M4 60H296"/><polyline fill="none" stroke="#0b6d59" stroke-width="1.7" points="${t.map(v=>(4+292*v.step/3600)+','+(60-55*v.nll/max)).join(' ')}"/></svg><p class="sub">Training loss at step 42 · ${val(p.nll,2)} · ${num(p.unique)} layouts sampled</p>`:''}</article>`
  };
  return `<section class="card nCard wide" id="c5"><div class="kicker">C5 · Generated Maze · seed 17 · ${esc(study.checked)} UTC</div>
@@ -151,13 +170,14 @@ function c5Progress(){
  <article class="card nCard"><h3>3 · Measure new solutions</h3><p>The same frozen reader chooses one of the eight final grids. First measure how often the eighth found a valid route when the other seven failed. Then check whether the reader actually returned it, and how many previously solved mazes were lost.</p></article></div>
  <h3>What each comparison can tell us</h3><p>One seed, three separately trained specialists, identical starting weights and 3,600 batches of eight layouts per fit. Compare C5 with private to test access to other histories. Compare it with standard weighting to test extra attention to failures. The curves track the unweighted loss of the eighth attempt at the end of its solve. We judge gains on separate test mazes.</p>
  <div class="nSeeds">${arms.map(card).join('')}</div>
- <p>Shared examples · ${bank?`job ${bank.id} · ${esc(bank.state.toLowerCase())}`:'waiting'}. We use 4,591 training mazes. Keep four frozen answers per maze, then repeat the three additional C3 attempts with new noise. ${g?`Of the 1,519 mazes where all four failed, all seven failed at least once on <b>${num(g.distinct_misses)}</b> and twice on <b>${num(g.both)}</b>.`:'Both draws train the same specialist. Their failure counts are recorded after collection.'}</p>
+ ${c5Training()}
+ <p>Shared examples · ${bank?`job ${bank.id} · ${esc(bank.state.toLowerCase())}`:'waiting'}. We use 4,591 training mazes. Keep four frozen answers per maze, then repeat the three additional C3 attempts with new noise. ${g?`Of the 1,519 mazes where all four failed, all seven failed at least once on <b>${num(g.distinct_misses)}</b> and twice on <b>${num(g.both)}</b>. Of the ${num(g.misses[0])} first-draw failures, ${pct(100*g.both/g.misses[0])} persisted when only the three retries changed. Because the four original answers stay fixed, this measures repeatability under partial resampling.`:'Both draws train the same specialist. Their failure counts are recorded after collection.'}</p>
  <div class="callout"><b>Independent test · ${num(study.fresh.rows)} new mazes · awaiting paired scores</b><p>Each maze admits multiple shortest paths. We score any valid shortest route preserving all other cells, plus exact agreement with a single stored reference. Wall layouts were checked against ${num(study.fresh.excludes)} earlier layouts including rotations and reflections. This generated dataset is separate from the public 1,000-maze benchmark.</p></div>
  ${study.jobs.filter(j=>j.arm.startsWith('eval')).map(j=>`<p>Evaluation job ${esc(j.id)} · ${esc(j.state.toLowerCase())} · ${num(j.progress?.batches||0)} of ${num(j.progress?.total_batches||4096/Number(j.bank))} batches</p>`).join('')}
  <details><summary>How the specialist changes the energy</summary>
  <p>A lower energy is a state the solver prefers. Ordinary EBR takes a noisy step downhill, then normalizes the state. C5 retrieves four spatial summaries from each earlier trajectory. Each site combines them with local changes in symbol probabilities and the specialist’s readings from steps 2, 4 and 6.</p>
  <p>At step six it produces eight numbers per site. For the next 24 updates those numbers weight eight learned features of the <em>current</em> state. The sum changes the energy and hence the direction of descent. A fixed bonus based only on the seven earlier answers would have zero derivative with respect to the current state. The live features are essential.</p>
- <p>Calibrate the common scale once on training inputs. Aim for a root mean square (RMS) change of 0.05 in the first updated state after rounding and normalization. Keep the underlying solver weights fixed. The private control has the same parameter shapes. Its 18 history-difference inputs are zero, so 576 connections receive no task gradient.</p></details>
+ <p>Each writer and its projection have 61,868 trainable parameters in total. Calibrate the common scale once on training inputs. Aim for a root mean square (RMS) change of 0.05 in the first updated state after rounding and normalization. Keep the underlying solver weights fixed. The private control has the same parameter shapes. Its 18 history-difference inputs are zero, so 576 connections receive no task gradient.</p></details>
  <details><summary>Training examples, loss and controls</summary>
  <p>Sample four layouts where all four original attempts failed, two with mixed outcomes and two where all four succeeded. For each layout choose one of the two sets of three additional retries. C5 and private give weight 1 if both teams succeeded, 5 if only the other team failed, 13 if only the visible team failed and 17 if both failed. The standard model uses weight 1 throughout.</p>
  <p>For supervision choose the nearest verified grid by number of differing cells, considering the reference, the specialist itself, an untouched release using the same noise and the seven prior grids. Minimize summed negative log likelihood at step 42 plus one tenth of the loss at step 30. AdamW warms up for 200 updates to 0.00035 and decays to 0.000035. We evaluate the final moving average with decay 0.995.</p>

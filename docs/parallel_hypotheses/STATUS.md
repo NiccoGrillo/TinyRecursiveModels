@@ -1,5 +1,9 @@
 # Parallel hypotheses · 21 December 2026
 
+## 22 December 2026 · Repeat failures and C5 training
+
+The [corrected bank and training ledger](../../experiments/cooperative/evidence/c5.json) shows 160 distinct first-wave failures that defeated the full seven attempts on at least one of two retry draws. Of these, 132 defeated both draws. Bank job 9795401 used 204 seconds. Full 9795429 and private 9795431 passed native replay and terminal gradient checks on the GH200. Standard 9797021 was submitted after collection and is awaiting hardware. The [training-only diagnostic](../../experiments/cooperative/C5_REVIEW.md) separates redundant worker improvements from net losses in solutions that mattered to the team. No test cases were used for that analysis. Both C3 evaluations are running.
+
 ## 21 December 2026 · C5 research cycle and launch
 
 The [evidence review](../../experiments/cooperative/C5_REVIEW.md) led to a new [energy specialist](../../experiments/cooperative/C5_LOCK.md). Four continued and three C3-private trajectories retain their answers. A released EBR uses their histories to change its energy for steps 7–30 and completes 12 clean steps. The private control measures the value of observations. A third fit tests whether extra weight on complete team failures matters. The [65,536-maze evaluation](../../experiments/cooperative/evidence/c5_fresh.json) excludes the C3 test and all earlier registered wall layouts. This comparison uses additional generated mazes, separate from standardized benchmarks.

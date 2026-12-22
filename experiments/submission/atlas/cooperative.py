@@ -210,9 +210,21 @@ def validate_c3(c,root):
                 step=row["step"]
                 assert row["rows"]==8*row["updates"]
                 assert 0<=row["recoveries"]<=row["misses"]<=row["rows"]
+                assert 0<=row["gains"]<=row["recoveries"]
+                assert 0<=row["losses"]<=row["misses"]-row["recoveries"]
                 assert all(math.isfinite(row[k]) for k in ("loss","nll","grad","shift"))
             if d:
                 assert d["step"]==step==3600 and d["arm"]==arm
+        common_windows={}
+        for job in v["jobs"]:
+            if not job.get("trace") or job["prior"]!="none":
+                continue
+            for record in job["trace"]:
+                # Training objectives differ, the frozen team and untouched reference must match.
+                exposure=tuple(record[k] for k in ("updates","rows","misses","both_miss","release_hits",
+                                                    "unique","max_reuse"))
+                key=(record["step"],record["updates"])
+                assert exposure==common_windows.setdefault(key,exposure)
         for tag in checked|{"j2"}:
             files.add("evidence/"+tag+".sha256")
             renames={"LOCK.md":"C5_LOCK.md","run.slurm":"c5_eval.slurm" if tag.startswith("j") else "c5.slurm",
