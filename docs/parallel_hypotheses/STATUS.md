@@ -1,5 +1,13 @@
 # Parallel hypotheses · 22 December 2026
 
+## 22 December 2026 · C6 fits running and development submitted
+
+All four [collection jobs](../../experiments/cooperative/evidence/c6.json) completed successfully. Of 524,288 generated mazes, 19,256 had no valid route in the first four starts and 2,213 still had none in seven starts. The training pool contains those 2,213 layouts plus 2,039 covered controls. C5 exposed its loss to only 159 distinct seven-attempt failures. The new count measures the supply of training examples. Held-out performance is still unknown.
+
+The full model (9816246), private gate (9817265) and always-apply fit (9817438) all passed the Isambard startup checks with matching training data, initial parameters and calibration gain 0.25. At 08:39 UTC all three logged 20 updates with finite losses and gradients. Their first 20 updates took 21.05–22.39 seconds per fit. One GH200 per fit, six-hour limits, 3,600 updates, seed 17.
+
+[Development](../../experiments/cooperative/evidence/c6_dev.json) jobs 9817451 and 9817453 each cover 32,768 different layouts. Each requires all three trainings to succeed and has a nine-hour ceiling on one GH200. Only verified questions and the manifest were staged. Score the two complete sealed archives together, using the [locked procedure](../../experiments/cooperative/C6_LOCK.md). The [262,144 confirmation layouts](../../experiments/cooperative/evidence/c6_confirm.json) were checked for reference validity and overlap and remain local and unscored. Review development before any further submission.
+
 ## 22 December 2026 · Independent C6 data checks and evaluation replay
 
 [All four training tables](../../experiments/cooperative/evidence/c6_training.json) matched the independently generated checksums on Isambard. Reverse breadth-first search verified the reference paths on 524,288 layouts. The wall patterns were disjoint from one another and 394,264 earlier layouts, allowing rotations and reflections. Job 9816246 is waiting for all four collection jobs to finish successfully.
