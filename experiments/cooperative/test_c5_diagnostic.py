@@ -21,3 +21,17 @@ def test_redundant_wins_and_hidden_recovery():
     keep[2,METHODS.index("full"),7]=False
     with pytest.raises(ValueError):
         diagnose(team,out,keep)
+
+
+def test_release_comparison_tracks_direction_and_denominator():
+    from .c5_diagnostic import release_comparisons
+    team = np.zeros((4, 7), bool)
+    team[0, 0] = True
+    out = np.zeros((4, len(METHODS), 4), bool)
+    out[[0, 1, 2], METHODS.index("release")] = True
+    out[3, METHODS.index("retry")] = True
+    comparisons = release_comparisons(team, out)["comparisons"]
+    row = comparisons["retry"]
+    assert row["returned"]["n"] == 4 and row["returned"]["net"] == 2
+    assert row["rescue"]["n"] == 3 and row["rescue"]["net"] == 1
+    assert "rescue" not in comparisons["all_adapted"]

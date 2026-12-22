@@ -1,0 +1,43 @@
+{
+  "training_only": true,
+  "bank": "9795401",
+  "bank_sha256": "95747ff51a237fa150a191b4d85f84ea5b44035545ac59873be5608d99ddb9fd",
+  "batches": 3600,
+  "visits": 28800,
+  "miss_visits": 1363,
+  "both_miss_visits": 1238,
+  "zero_miss_batches": 2414,
+  "zero_miss_pct": 67.05555555555556,
+  "batches_by_miss_count": [
+    2414,
+    1022,
+    151,
+    13
+  ],
+  "distinct_layouts_seen": 4560,
+  "distinct_misses_seen": 159,
+  "distinct_misses_in_bank": 160,
+  "fits": {
+    "private": {
+      "job": "9795431",
+      "windows_checked": 40,
+      "miss_coefficient_fraction": "68490691/288288000",
+      "miss_coefficient_pct": 23.7577321983572
+    },
+    "full": {
+      "job": "9795429",
+      "windows_checked": 40,
+      "miss_coefficient_fraction": "68490691/288288000",
+      "miss_coefficient_pct": 23.7577321983572
+    },
+    "standard": {
+      "job": "9797021",
+      "windows_checked": 40,
+      "miss_coefficient_fraction": "1363/28800",
+      "miss_coefficient_pct": 4.732638888888889
+    }
+  },
+  "definition": "A miss means all seven earlier attempts failed on the sampled draw. Sum their normalized example weights within each batch, then average across updates. These coefficients do not measure gradient magnitudes.",
+  "validity_sha256": "77b95e3c5b52facd89407d6670a7192e87fcf6947cae37beb8703414e1a14bc0",
+  "objective_sha256": "d09c030aeb693eafb3ffab4ed822dce5a0249e0179c7030227586bc9d3ce0077"
+}

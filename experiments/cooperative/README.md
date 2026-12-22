@@ -1,5 +1,9 @@
 # C3, C4 and C5 · Generated Maze studies
 
+[22 December held-out results, diagnostics and scaling decision](HELD_OUT.md) · [C3 scores](evidence/c3_results.json) · [C5 scores](evidence/c5_results.json)
+
+To reproduce the exploratory C5 analyses, first run the registered scorer below. Run the modules `experiments.cooperative.c5_diagnostic` and `experiments.cooperative.c5_overlap` with positional arguments `CASES REGISTERED_JSON PRIVATE_TRAINING_ROOT EVAL_JOB_0 EVAL_JOB_1`. Each command writes aggregate JSON to standard output after verifying the registered results. For the training-only replay, verify the bank receipt and export the original boolean tensors valid0 and valid1 in row order as two arrays of the same names in a private NumPy archive. Run `python -B -m experiments.cooperative.c5_exposure valid.npz experiments/cooperative/evidence/c5.json --out NEW_REPORT.json`. The masks are private. The replay validates the strata and every recorded training window. Archive packing may affect the file digest.
+
 The [interactive notebook](../../docs/parallel_hypotheses/results.html#cooperative) explains what changes in the solver. The [training and analysis lock](LOCK.md) and [independent review](REVIEW.md) distinguish this extra-data study from the [original-data comparison](../normalized/README.md).
 
 The [C4 design](C4.md) combines the [architecture proposal](ARCHITECT.md) and [independent critique](CRITIC.md). Read the [one-seed protocol](C4_LOCK.md), [results](C4_RESULTS.md), [aggregate measurements](evidence/c4.json) and [reconstructed opportunities](evidence/c4_replay.json). The C3 control comparisons still decide whether the existing architecture improved the outcome. After scoring, run `python3 -B -m experiments.cooperative.flow` with the same verified inputs as step 5 and a separate output file. This [exploratory analysis](flow.py) tracks changes from individual answers to group coverage and selection.

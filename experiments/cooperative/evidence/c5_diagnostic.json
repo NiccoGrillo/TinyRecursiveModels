@@ -1,0 +1,598 @@
+{
+  "panels": 65536,
+  "uncovered": 273,
+  "methods": {
+    "full": {
+      "already_covered": {
+        "n": 65263,
+        "gains": 4072,
+        "losses": 953,
+        "net": 3119,
+        "losing_side_copied_on_gains": 721,
+        "losing_side_copied_on_losses": 728
+      },
+      "need_rescue": {
+        "n": 273,
+        "gains": 4,
+        "losses": 63,
+        "net": -59,
+        "losing_side_copied_on_gains": 1,
+        "losing_side_copied_on_losses": 55
+      },
+      "losses_from_release": {
+        "n": 63,
+        "copied": 55,
+        "hidden_valid": 44,
+        "private_valid": 31,
+        "hidden_valid_and_copied": 39
+      },
+      "gains_over_release": {
+        "n": 4,
+        "copied": 0,
+        "hidden_valid": 1,
+        "private_valid": 0,
+        "hidden_valid_and_copied": 0
+      },
+      "full_vs_arm": {
+        "n": 273,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "losing_side_copied_on_gains": 0,
+        "losing_side_copied_on_losses": 0
+      }
+    },
+    "private": {
+      "already_covered": {
+        "n": 65263,
+        "gains": 2165,
+        "losses": 1443,
+        "net": 722,
+        "losing_side_copied_on_gains": 288,
+        "losing_side_copied_on_losses": 233
+      },
+      "need_rescue": {
+        "n": 273,
+        "gains": 4,
+        "losses": 35,
+        "net": -31,
+        "losing_side_copied_on_gains": 3,
+        "losing_side_copied_on_losses": 23
+      },
+      "losses_from_release": {
+        "n": 35,
+        "copied": 23,
+        "hidden_valid": 21,
+        "private_valid": 0,
+        "hidden_valid_and_copied": 12
+      },
+      "gains_over_release": {
+        "n": 4,
+        "copied": 0,
+        "hidden_valid": 1,
+        "private_valid": 4,
+        "hidden_valid_and_copied": 0
+      },
+      "full_vs_arm": {
+        "n": 273,
+        "gains": 7,
+        "losses": 35,
+        "net": -28,
+        "losing_side_copied_on_gains": 3,
+        "losing_side_copied_on_losses": 32
+      }
+    },
+    "standard": {
+      "already_covered": {
+        "n": 65263,
+        "gains": 4151,
+        "losses": 792,
+        "net": 3359,
+        "losing_side_copied_on_gains": 729,
+        "losing_side_copied_on_losses": 613
+      },
+      "need_rescue": {
+        "n": 273,
+        "gains": 5,
+        "losses": 60,
+        "net": -55,
+        "losing_side_copied_on_gains": 2,
+        "losing_side_copied_on_losses": 55
+      },
+      "losses_from_release": {
+        "n": 60,
+        "copied": 55,
+        "hidden_valid": 43,
+        "private_valid": 29,
+        "hidden_valid_and_copied": 39
+      },
+      "gains_over_release": {
+        "n": 5,
+        "copied": 0,
+        "hidden_valid": 1,
+        "private_valid": 0,
+        "hidden_valid_and_copied": 0
+      },
+      "full_vs_arm": {
+        "n": 273,
+        "gains": 3,
+        "losses": 7,
+        "net": -4,
+        "losing_side_copied_on_gains": 2,
+        "losing_side_copied_on_losses": 5
+      }
+    },
+    "retry": {
+      "already_covered": {
+        "n": 65263,
+        "gains": 4137,
+        "losses": 1448,
+        "net": 2689,
+        "losing_side_copied_on_gains": 797,
+        "losing_side_copied_on_losses": 822
+      },
+      "need_rescue": {
+        "n": 273,
+        "gains": 8,
+        "losses": 70,
+        "net": -62,
+        "losing_side_copied_on_gains": 5,
+        "losing_side_copied_on_losses": 53
+      },
+      "losses_from_release": {
+        "n": 70,
+        "copied": 53,
+        "hidden_valid": 52,
+        "private_valid": 38,
+        "hidden_valid_and_copied": 38
+      },
+      "gains_over_release": {
+        "n": 8,
+        "copied": 0,
+        "hidden_valid": 2,
+        "private_valid": 0,
+        "hidden_valid_and_copied": 0
+      },
+      "full_vs_arm": {
+        "n": 273,
+        "gains": 15,
+        "losses": 12,
+        "net": 3,
+        "losing_side_copied_on_gains": 2,
+        "losing_side_copied_on_losses": 7
+      }
+    },
+    "single": {
+      "already_covered": {
+        "n": 65263,
+        "gains": 3649,
+        "losses": 421,
+        "net": 3228,
+        "losing_side_copied_on_gains": 517,
+        "losing_side_copied_on_losses": 188
+      },
+      "need_rescue": {
+        "n": 273,
+        "gains": 16,
+        "losses": 42,
+        "net": -26,
+        "losing_side_copied_on_gains": 9,
+        "losing_side_copied_on_losses": 34
+      },
+      "losses_from_release": {
+        "n": 42,
+        "copied": 34,
+        "hidden_valid": 29,
+        "private_valid": 19,
+        "hidden_valid_and_copied": 24
+      },
+      "gains_over_release": {
+        "n": 16,
+        "copied": 0,
+        "hidden_valid": 3,
+        "private_valid": 1,
+        "hidden_valid_and_copied": 0
+      },
+      "full_vs_arm": {
+        "n": 273,
+        "gains": 6,
+        "losses": 39,
+        "net": -33,
+        "losing_side_copied_on_gains": 3,
+        "losing_side_copied_on_losses": 34
+      }
+    },
+    "endpoint": {
+      "already_covered": {
+        "n": 65263,
+        "gains": 4100,
+        "losses": 945,
+        "net": 3155,
+        "losing_side_copied_on_gains": 733,
+        "losing_side_copied_on_losses": 730
+      },
+      "need_rescue": {
+        "n": 273,
+        "gains": 3,
+        "losses": 62,
+        "net": -59,
+        "losing_side_copied_on_gains": 0,
+        "losing_side_copied_on_losses": 53
+      },
+      "losses_from_release": {
+        "n": 62,
+        "copied": 53,
+        "hidden_valid": 42,
+        "private_valid": 30,
+        "hidden_valid_and_copied": 37
+      },
+      "gains_over_release": {
+        "n": 3,
+        "copied": 0,
+        "hidden_valid": 1,
+        "private_valid": 0,
+        "hidden_valid_and_copied": 0
+      },
+      "full_vs_arm": {
+        "n": 273,
+        "gains": 2,
+        "losses": 2,
+        "net": 0,
+        "losing_side_copied_on_gains": 1,
+        "losing_side_copied_on_losses": 1
+      }
+    },
+    "first4": {
+      "already_covered": {
+        "n": 65263,
+        "gains": 1274,
+        "losses": 1212,
+        "net": 62,
+        "losing_side_copied_on_gains": 156,
+        "losing_side_copied_on_losses": 136
+      },
+      "need_rescue": {
+        "n": 273,
+        "gains": 10,
+        "losses": 17,
+        "net": -7,
+        "losing_side_copied_on_gains": 6,
+        "losing_side_copied_on_losses": 9
+      },
+      "losses_from_release": {
+        "n": 17,
+        "copied": 9,
+        "hidden_valid": 1,
+        "private_valid": 5,
+        "hidden_valid_and_copied": 0
+      },
+      "gains_over_release": {
+        "n": 10,
+        "copied": 0,
+        "hidden_valid": 8,
+        "private_valid": 1,
+        "hidden_valid_and_copied": 0
+      },
+      "full_vs_arm": {
+        "n": 273,
+        "gains": 5,
+        "losses": 57,
+        "net": -52,
+        "losing_side_copied_on_gains": 2,
+        "losing_side_copied_on_losses": 51
+      }
+    },
+    "hide": {
+      "already_covered": {
+        "n": 65263,
+        "gains": 994,
+        "losses": 1900,
+        "net": -906,
+        "losing_side_copied_on_gains": 148,
+        "losing_side_copied_on_losses": 172
+      },
+      "need_rescue": {
+        "n": 273,
+        "gains": 12,
+        "losses": 21,
+        "net": -9,
+        "losing_side_copied_on_gains": 9,
+        "losing_side_copied_on_losses": 10
+      },
+      "losses_from_release": {
+        "n": 21,
+        "copied": 10,
+        "hidden_valid": 0,
+        "private_valid": 7,
+        "hidden_valid_and_copied": 0
+      },
+      "gains_over_release": {
+        "n": 12,
+        "copied": 0,
+        "hidden_valid": 12,
+        "private_valid": 1,
+        "hidden_valid_and_copied": 0
+      },
+      "full_vs_arm": {
+        "n": 273,
+        "gains": 5,
+        "losses": 55,
+        "net": -50,
+        "losing_side_copied_on_gains": 1,
+        "losing_side_copied_on_losses": 49
+      }
+    }
+  },
+  "caveat": "One fixed fit. Identical wrong grids can arise independently. Hiding histories may be out of distribution.",
+  "mixture": {
+    "direction": "Release minus comparator. Exploratory, after registered scoring.",
+    "comparisons": {
+      "full": {
+        "returned": {
+          "n": 65536,
+          "gains": 65,
+          "losses": 4,
+          "net": 61,
+          "change_pp": 0.09307861328125,
+          "ci95_pp": [
+            0.06866455078125,
+            0.1190185546875
+          ]
+        },
+        "available": {
+          "n": 65536,
+          "gains": 63,
+          "losses": 4,
+          "net": 59,
+          "change_pp": 0.09002685546875,
+          "ci95_pp": [
+            0.06561279296875,
+            0.11444091796875
+          ]
+        },
+        "exact": {
+          "n": 65536,
+          "gains": 300,
+          "losses": 275,
+          "net": 25,
+          "change_pp": 0.03814697265625,
+          "ci95_pp": [
+            -0.0335693359375,
+            0.10986328125
+          ]
+        },
+        "rescue": {
+          "n": 273,
+          "gains": 63,
+          "losses": 4,
+          "net": 59,
+          "change_pp": 21.611721611721613,
+          "ci95_pp": [
+            16.370106761565836,
+            26.923076923076923
+          ]
+        }
+      },
+      "private": {
+        "returned": {
+          "n": 65536,
+          "gains": 37,
+          "losses": 4,
+          "net": 33,
+          "change_pp": 0.05035400390625,
+          "ci95_pp": [
+            0.03204345703125,
+            0.0701904296875
+          ]
+        },
+        "available": {
+          "n": 65536,
+          "gains": 35,
+          "losses": 4,
+          "net": 31,
+          "change_pp": 0.04730224609375,
+          "ci95_pp": [
+            0.02899169921875,
+            0.067138671875
+          ]
+        },
+        "exact": {
+          "n": 65536,
+          "gains": 414,
+          "losses": 109,
+          "net": 305,
+          "change_pp": 0.46539306640625,
+          "ci95_pp": [
+            0.39825439453125,
+            0.5340576171875
+          ]
+        },
+        "rescue": {
+          "n": 273,
+          "gains": 35,
+          "losses": 4,
+          "net": 31,
+          "change_pp": 11.355311355311356,
+          "ci95_pp": [
+            7.116104868913857,
+            15.730337078651685
+          ]
+        }
+      },
+      "retry": {
+        "returned": {
+          "n": 65536,
+          "gains": 70,
+          "losses": 8,
+          "net": 62,
+          "change_pp": 0.0946044921875,
+          "ci95_pp": [
+            0.06866455078125,
+            0.1220703125
+          ]
+        },
+        "available": {
+          "n": 65536,
+          "gains": 70,
+          "losses": 8,
+          "net": 62,
+          "change_pp": 0.0946044921875,
+          "ci95_pp": [
+            0.06866455078125,
+            0.1220703125
+          ]
+        },
+        "exact": {
+          "n": 65536,
+          "gains": 435,
+          "losses": 274,
+          "net": 161,
+          "change_pp": 0.24566650390625,
+          "ci95_pp": [
+            0.16632080078125,
+            0.32501220703125
+          ]
+        },
+        "rescue": {
+          "n": 273,
+          "gains": 70,
+          "losses": 8,
+          "net": 62,
+          "change_pp": 22.71062271062271,
+          "ci95_pp": [
+            16.98841698841699,
+            28.517110266159698
+          ]
+        }
+      },
+      "first4": {
+        "returned": {
+          "n": 65536,
+          "gains": 19,
+          "losses": 10,
+          "net": 9,
+          "change_pp": 0.01373291015625,
+          "ci95_pp": [
+            -0.0030517578125,
+            0.030517578125
+          ]
+        },
+        "available": {
+          "n": 65536,
+          "gains": 17,
+          "losses": 10,
+          "net": 7,
+          "change_pp": 0.01068115234375,
+          "ci95_pp": [
+            -0.00457763671875,
+            0.02593994140625
+          ]
+        },
+        "exact": {
+          "n": 65536,
+          "gains": 314,
+          "losses": 126,
+          "net": 188,
+          "change_pp": 0.286865234375,
+          "ci95_pp": [
+            0.22430419921875,
+            0.34942626953125
+          ]
+        },
+        "rescue": {
+          "n": 273,
+          "gains": 17,
+          "losses": 10,
+          "net": 7,
+          "change_pp": 2.5641025641025643,
+          "ci95_pp": [
+            -1.1363636363636365,
+            6.319702602230484
+          ]
+        }
+      },
+      "hide": {
+        "returned": {
+          "n": 65536,
+          "gains": 25,
+          "losses": 12,
+          "net": 13,
+          "change_pp": 0.01983642578125,
+          "ci95_pp": [
+            0.00152587890625,
+            0.03814697265625
+          ]
+        },
+        "available": {
+          "n": 65536,
+          "gains": 21,
+          "losses": 12,
+          "net": 9,
+          "change_pp": 0.01373291015625,
+          "ci95_pp": [
+            -0.0030517578125,
+            0.030517578125
+          ]
+        },
+        "exact": {
+          "n": 65536,
+          "gains": 391,
+          "losses": 130,
+          "net": 261,
+          "change_pp": 0.39825439453125,
+          "ci95_pp": [
+            0.33111572265625,
+            0.4669189453125
+          ]
+        },
+        "rescue": {
+          "n": 273,
+          "gains": 21,
+          "losses": 12,
+          "net": 9,
+          "change_pp": 3.2967032967032965,
+          "ci95_pp": [
+            -0.7692307692307693,
+            7.451146560319053
+          ]
+        }
+      },
+      "all_adapted": {
+        "returned": {
+          "n": 65536,
+          "gains": 1019,
+          "losses": 32,
+          "net": 987,
+          "change_pp": 1.50604248046875,
+          "ci95_pp": [
+            1.409912109375,
+            1.6021728515625
+          ]
+        },
+        "available": {
+          "n": 65536,
+          "gains": 1014,
+          "losses": 24,
+          "net": 990,
+          "change_pp": 1.5106201171875,
+          "ci95_pp": [
+            1.416015625,
+            1.60675048828125
+          ]
+        },
+        "exact": {
+          "n": 65536,
+          "gains": 3818,
+          "losses": 705,
+          "net": 3113,
+          "change_pp": 4.75006103515625,
+          "ci95_pp": [
+            4.55474853515625,
+            4.949951171875
+          ]
+        }
+      }
+    }
+  },
+  "registered_sha": "147abb6c150f17c65a839273bceef6283446403bc0cf8cbe410de0411067c795"
+}

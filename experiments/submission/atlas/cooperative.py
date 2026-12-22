@@ -21,7 +21,16 @@ def read_c3(root):
     c5 = json.loads((folder/"c5.json").read_text()) if (folder/"c5.json").exists() else None
     if c5:
         c5["fresh"] = json.loads((folder/"c5_fresh.json").read_text())["test"]
-    return dict(**jobs,fresh=manifest["test"],c4=c4,c5=c5)
+    def load(name):
+        return json.loads((folder/(name+".json")).read_text())
+
+    c3score = load("c3_results")
+    flow = load("c3_flow")
+    assert c3score["provenance"]["jobs"] == flow["provenance"]["jobs"]
+    c3score["writes"] = flow["strata"]["all"]["overall"]["comparisons"]["linked-off"]["strict"]
+    c5.update(score=load("c5_results"), diagnostic=load("c5_diagnostic"),
+              overlap=load("c5_overlap"), exposure=load("c5_exposure"))
+    return dict(**jobs,fresh=manifest["test"],c4=c4,c5=c5,score=c3score)
 
 
 def validate_c3(c,root):
@@ -236,4 +245,63 @@ def validate_c3(c,root):
                 src=renames.get(f,f)
                 assert hashlib.sha256((root/BASE/src).read_bytes()).hexdigest()==sha
                 files.add(src)
+    validate_scores(c, root)
+    files.update({"evidence/"+key+".json" for key in ("c3_results", "c3_flow", "c5_results",
+                  "c5_overlap", "c5_diagnostic", "c5_exposure")})
+    files.update({"c5_diagnostic.py", "c5_overlap.py", "c5_exposure.py", "HELD_OUT.md"})
     return {BASE+p for p in files}
+
+
+def validate_scores(c, root):
+    def sha(name):
+        return hashlib.sha256((root/BASE/name).read_bytes()).hexdigest()
+
+    a, study = c["score"], c["c5"]
+    b, exp = study["score"], study["exposure"]
+    diag, overlap = study["diagnostic"], study["overlap"]
+    pv = a["provenance"]
+    assert pv["test_sha"] == c["fresh"]["sha256"] and pv["fit_receipts_checked"]
+    assert pv["scorer_sha"] == sha("score.py") and pv["lock_sha"] == sha("LOCK.md")
+    assert a["layouts"] == 32768 and a["fit_seeds"] == [17, 53]
+    assert [j["job"] for j in pv["jobs"]] == [j["id"] for j in study["c3"]]
+    assert all(j["state"] == "COMPLETED" for j in study["c3"])
+    for k, v in a["methods"].items():
+        by_fit = v["strict"]["by_fit"]
+        row = v["strict"]["overall"]
+        assert row["n"] == 2*a["layouts"] and row["selected"] == sum(x["selected"] for x in by_fit.values())
+        assert row["available"] == row["selected"] + row["missed_available"]
+        if k != "linked":
+            effect = a["contrasts"]["linked-"+k]["strict"]["selected"]
+            assert effect["gains"]-effect["losses"] == a["methods"]["linked"]["strict"]["overall"]["selected"]-row["selected"]
+    assert a["writes"]["returned"]["net"] == a["contrasts"]["linked-off"]["strict"]["selected"]["gains"]-a["contrasts"]["linked-off"]["strict"]["selected"]["losses"]
+    assert b["verified"] and b["test"] == study["fresh"]["sha256"] and b["cohort"] == sha("evidence/c5_fresh.json")
+    assert b["models"]["retry_solver"][1] == pv["models"]["17"]["fits"]["private"]["checkpoint"]
+    for file in ("c5_score.py", "c5_analysis.py", "C5_LOCK.md"):
+        assert b["adjudication"][file] == sha(file)
+    assert {j["job"]:j["sealed_sha"] for j in b["jobs"]} == {
+        j["id"]:j["seal"] for j in study["jobs"] if j["arm"].startswith("eval")}
+    assert diag["registered_sha"] == overlap["registered_sha"] == sha("evidence/c5_results.json")
+    n = b["opportunity"]["hits"]
+    assert n == b["layouts"]-b["seven"]["available"] == diag["uncovered"] == overlap["uncovered"]
+    assert exp["training_only"] and exp["bank_sha256"] == b["bank"]["sha256"]
+    assert exp["objective_sha256"] == sha("c5_objective.py")
+    assert sum(exp["batches_by_miss_count"]) == exp["batches"] == 3600
+    assert sum(i*x for i,x in enumerate(exp["batches_by_miss_count"])) == exp["miss_visits"]
+    for j in study["jobs"]:
+        if j["version"] == "f2":
+            assert j["done"]["sha256"] == b["models"]["fits"][j["arm"]]["checkpoint"]
+            assert exp["miss_visits"] == sum(p["misses"] for p in j["trace"])
+    for k, row in b["methods"].items():
+        hits = row["returned"]["hits"]
+        assert hits+row["reader_miss"]["hits"] == row["available"]["hits"] <= b["layouts"]
+        assert b["timing"][k]["total_solver_steps"] == 336
+        if k != "all_adapted":
+            r = row["conditional_worker"]
+            assert r["n"] == n and r["hits"]+b["seven"]["available"] == row["available"]["hits"]
+            assert r["hits"] == overlap["methods"][k]["valid"]
+        if k != "full":
+            pair = b["contrasts"][k]["returned"]
+            assert pair["gains"]-pair["losses"] == b["methods"]["full"]["returned"]["hits"]-hits
+    assert overlap["lost_release"]["any_match"] == diag["methods"]["full"]["losses_from_release"]["copied"]
+    for k, pair in diag["mixture"]["comparisons"].items():
+        assert pair["returned"]["net"] == b["methods"]["release"]["returned"]["hits"] - b["methods"][k]["returned"]["hits"]

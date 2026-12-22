@@ -1,0 +1,284 @@
+{
+  "uncovered": 273,
+  "methods": {
+    "full": {
+      "n": 273,
+      "valid": 17,
+      "wrong": 256,
+      "first_four_only": 9,
+      "last_three_only": 78,
+      "both": 125,
+      "neither": 44,
+      "any_match": 212,
+      "pct_of_wrong": 82.8125
+    },
+    "private": {
+      "n": 273,
+      "valid": 45,
+      "wrong": 228,
+      "first_four_only": 19,
+      "last_three_only": 43,
+      "both": 95,
+      "neither": 71,
+      "any_match": 157,
+      "pct_of_wrong": 68.85964912280701
+    },
+    "standard": {
+      "n": 273,
+      "valid": 21,
+      "wrong": 252,
+      "first_four_only": 10,
+      "last_three_only": 77,
+      "both": 126,
+      "neither": 39,
+      "any_match": 213,
+      "pct_of_wrong": 84.52380952380952
+    },
+    "release": {
+      "n": 273,
+      "valid": 76,
+      "wrong": 197,
+      "first_four_only": 18,
+      "last_three_only": 31,
+      "both": 89,
+      "neither": 59,
+      "any_match": 138,
+      "pct_of_wrong": 70.05076142131979
+    },
+    "retry": {
+      "n": 273,
+      "valid": 14,
+      "wrong": 259,
+      "first_four_only": 2,
+      "last_three_only": 74,
+      "both": 117,
+      "neither": 66,
+      "any_match": 193,
+      "pct_of_wrong": 74.51737451737452
+    },
+    "single": {
+      "n": 273,
+      "valid": 50,
+      "wrong": 223,
+      "first_four_only": 31,
+      "last_three_only": 23,
+      "both": 120,
+      "neither": 49,
+      "any_match": 174,
+      "pct_of_wrong": 78.02690582959642
+    },
+    "endpoint": {
+      "n": 273,
+      "valid": 17,
+      "wrong": 256,
+      "first_four_only": 8,
+      "last_three_only": 79,
+      "both": 126,
+      "neither": 43,
+      "any_match": 213,
+      "pct_of_wrong": 83.203125
+    },
+    "first4": {
+      "n": 273,
+      "valid": 69,
+      "wrong": 204,
+      "first_four_only": 19,
+      "last_three_only": 33,
+      "both": 89,
+      "neither": 63,
+      "any_match": 141,
+      "pct_of_wrong": 69.11764705882354
+    },
+    "hide": {
+      "n": 273,
+      "valid": 67,
+      "wrong": 206,
+      "first_four_only": 16,
+      "last_three_only": 35,
+      "both": 87,
+      "neither": 68,
+      "any_match": 138,
+      "pct_of_wrong": 66.99029126213593
+    }
+  },
+  "lost_release": {
+    "n": 63,
+    "valid": 0,
+    "wrong": 63,
+    "first_four_only": 0,
+    "last_three_only": 23,
+    "both": 32,
+    "neither": 8,
+    "any_match": 55,
+    "pct_of_wrong": 87.3015873015873
+  },
+  "restored": {
+    "first4": {
+      "n": 48,
+      "valid": 0,
+      "wrong": 48,
+      "first_four_only": 0,
+      "last_three_only": 19,
+      "both": 24,
+      "neither": 5,
+      "any_match": 43,
+      "pct_of_wrong": 89.58333333333333
+    },
+    "hide": {
+      "n": 44,
+      "valid": 0,
+      "wrong": 44,
+      "first_four_only": 0,
+      "last_three_only": 17,
+      "both": 22,
+      "neither": 5,
+      "any_match": 39,
+      "pct_of_wrong": 88.63636363636364
+    },
+    "private": {
+      "n": 31,
+      "valid": 0,
+      "wrong": 31,
+      "first_four_only": 0,
+      "last_three_only": 13,
+      "both": 15,
+      "neither": 3,
+      "any_match": 28,
+      "pct_of_wrong": 90.3225806451613
+    }
+  },
+  "both_wrong": {
+    "private": {
+      "full": {
+        "n": 221,
+        "valid": 0,
+        "wrong": 221,
+        "first_four_only": 9,
+        "last_three_only": 62,
+        "both": 109,
+        "neither": 41,
+        "any_match": 180,
+        "pct_of_wrong": 81.44796380090497
+      },
+      "other": {
+        "n": 221,
+        "valid": 0,
+        "wrong": 221,
+        "first_four_only": 16,
+        "last_three_only": 43,
+        "both": 95,
+        "neither": 67,
+        "any_match": 154,
+        "pct_of_wrong": 69.68325791855203
+      },
+      "full_only": 31,
+      "other_only": 5
+    },
+    "retry": {
+      "full": {
+        "n": 244,
+        "valid": 0,
+        "wrong": 244,
+        "first_four_only": 8,
+        "last_three_only": 75,
+        "both": 122,
+        "neither": 39,
+        "any_match": 205,
+        "pct_of_wrong": 84.01639344262296
+      },
+      "other": {
+        "n": 244,
+        "valid": 0,
+        "wrong": 244,
+        "first_four_only": 2,
+        "last_three_only": 72,
+        "both": 117,
+        "neither": 53,
+        "any_match": 191,
+        "pct_of_wrong": 78.27868852459017
+      },
+      "full_only": 23,
+      "other_only": 9
+    },
+    "release": {
+      "full": {
+        "n": 193,
+        "valid": 0,
+        "wrong": 193,
+        "first_four_only": 9,
+        "last_three_only": 55,
+        "both": 93,
+        "neither": 36,
+        "any_match": 157,
+        "pct_of_wrong": 81.34715025906736
+      },
+      "other": {
+        "n": 193,
+        "valid": 0,
+        "wrong": 193,
+        "first_four_only": 17,
+        "last_three_only": 31,
+        "both": 89,
+        "neither": 56,
+        "any_match": 137,
+        "pct_of_wrong": 70.98445595854922
+      },
+      "full_only": 25,
+      "other_only": 5
+    },
+    "hide": {
+      "full": {
+        "n": 201,
+        "valid": 0,
+        "wrong": 201,
+        "first_four_only": 8,
+        "last_three_only": 57,
+        "both": 98,
+        "neither": 38,
+        "any_match": 163,
+        "pct_of_wrong": 81.09452736318408
+      },
+      "other": {
+        "n": 201,
+        "valid": 0,
+        "wrong": 201,
+        "first_four_only": 15,
+        "last_three_only": 35,
+        "both": 87,
+        "neither": 64,
+        "any_match": 137,
+        "pct_of_wrong": 68.1592039800995
+      },
+      "full_only": 29,
+      "other_only": 3
+    },
+    "first4": {
+      "full": {
+        "n": 199,
+        "valid": 0,
+        "wrong": 199,
+        "first_four_only": 9,
+        "last_three_only": 54,
+        "both": 98,
+        "neither": 38,
+        "any_match": 161,
+        "pct_of_wrong": 80.90452261306532
+      },
+      "other": {
+        "n": 199,
+        "valid": 0,
+        "wrong": 199,
+        "first_four_only": 18,
+        "last_three_only": 32,
+        "both": 89,
+        "neither": 60,
+        "any_match": 139,
+        "pct_of_wrong": 69.84924623115577
+      },
+      "full_only": 25,
+      "other_only": 3
+    }
+  },
+  "interpretation": "First four continued EBR attempts, last three adapted C3 attempts. Within each row the four match categories partition wrong eighth grids. Restored subsets can overlap. Paired comparisons restrict to two wrong eighth attempts on the same layouts. Identical predictions may arise independently. Hiding or replacing histories changes the input distribution. These are exploratory counts for one fit, not a causal attribution.",
+  "registered_sha": "147abb6c150f17c65a839273bceef6283446403bc0cf8cbe410de0411067c795"
+}

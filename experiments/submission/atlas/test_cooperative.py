@@ -42,3 +42,18 @@ def test_c4_replay_matches_registered_counts():
     failed["panels_with_worker_gain"]+=1
     with pytest.raises(AssertionError):
         validate_c3(c,ROOT)
+
+
+def test_held_out_scores_are_paired_and_bound_to_replay():
+    c = read_c3(ROOT)
+    validate_c3(c, ROOT)
+    for row, key in [
+        (c["score"]["methods"]["linked"]["strict"]["overall"], "selected"),
+        (c["c5"]["overlap"]["lost_release"], "any_match"),
+        (c["c5"]["score"]["methods"]["full"]["conditional_worker"], "hits"),
+        (c["c5"]["exposure"], "miss_visits"),
+    ]:
+        row[key] += 1
+        with pytest.raises(AssertionError):
+            validate_c3(c, ROOT)
+        row[key] -= 1

@@ -1,5 +1,11 @@
 # Status
 
+## 22 December 2026 · Sealed C3 and C5 evaluations
+
+[Both registered comparisons](../experiments/cooperative/HELD_OUT.md) failed. Across two fits on 32,768 generated layouts, C3 with four histories returned 99.593% valid routes against 99.612% for one and 99.619% for private. Eight continued solver attempts returned 97.467% with higher reference exact agreement. On the disjoint C5 evaluation of 65,536 layouts, the seven-history specialist rescued 17 of 273 failures against 45 private and 76 for the original EBR. The strongest observed mixture used four continued, three adapted and one original solver. It returned 99.686% strict and 90.790% exact at 52.86 ms per maze in batches of 16. These are separate generated-data results.
+
+[Training exposure](../experiments/cooperative/evidence/c5_exposure.json) gave only 159 distinct sampled failures. [Error overlap](../experiments/cooperative/evidence/c5_overlap.json) and paired replay show excess agreement with the final three attempts. Prioritize a wider training pool and preserving successful independent solutions before growing the number of communicating workers. Jobs 9787148, 9793902, 9797021, 9800391 and 9800480 completed. Offline adjudication checked both private answer tables, all seals, model receipts and reader choices. All 166 relevant tests and the offline mobile and desktop notebook checks passed. No new GPU jobs were submitted.
+
 ## 22 December 2026 · Two specialists complete and both evaluation jobs submitted
 
 At 01:36 UTC, the [training ledger](../experiments/cooperative/evidence/c5.json) shows successful full and private runs with verified checkpoints and the standard-weighting control at 1,200 of 3,600 updates. The [training comparison](../experiments/cooperative/C5_REVIEW.md) shows 126 rescues with histories, 252 for private and 316 for release on 1,363 visits where all seven attempts failed. These counts include repeated mazes and changing weights. C5 jobs 9800391 and 9800480 each cover 32,768 new layouts and await successful completion of the last fit. Both C3 evaluation jobs are running. No C5 test score is available yet.

@@ -45,6 +45,27 @@ def diagnose(team, outcomes, keep):
                        "Hiding histories may be out of distribution.")
 
 
+def release_comparisons(team, outcomes):
+    """Post hoc comparisons against the frozen release, with layout-level pairing."""
+    covered = team.any(1)
+    names = score.METHODS
+    ref = outcomes[:, names.index("release")]
+    result = {}
+    for arm in ("full", "private", "retry", "first4", "hide", "all_adapted"):
+        alt = outcomes[:, names.index(arm)]
+        columns = [("returned", 0), ("available", 1), ("exact", 3)]
+        if arm != "all_adapted":
+            columns.append(("rescue", 2))
+        result[arm] = {}
+        for label, i in columns:
+            mask = ~covered if i == 2 else np.ones_like(covered)
+            pair = score.c5_analysis._contrast(ref[:, i:i+1], alt[:, i:i+1], mask[:, None])
+            result[arm][label] = {k: pair[k] for k in (
+                "n", "gains", "losses", "net", "change_pp", "ci95_pp")}
+    return dict(direction="Release minus comparator. Exploratory, after registered scoring.",
+                comparisons=result)
+
+
 def report(cases,registered,training_root,folders):
     record=json.loads(registered.read_text())
     score.require(record["verified"] and record["decision"] and
@@ -61,6 +82,7 @@ def report(cases,registered,training_root,folders):
     summary=score.summarize(team,outcomes,selected)
     score.require(all(record[k]==v for k,v in summary.items()),"registered report changed")
     result=diagnose(team,outcomes,np.concatenate([p["keep"] for p in headers]))
+    result["mixture"]=release_comparisons(team,outcomes)
     result["registered_sha"]=score.digest(registered)
     return result
 
