@@ -174,3 +174,16 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
 }
 
 .columns aside p + .eyebrow { margin-top: 1.4rem; border-top: 1px solid #d5e0dc; padding-top: 1rem; }
+
+.source {display:block; font-size:12px; color:var(--muted); font-weight:450; margin-top:3px}
+.attempts {border:1px solid var(--line); padding:15px 20px 4px; margin:20px 0; border-radius:6px; background:white}
+.attempt {display:grid; grid-template-columns:145px 1fr 200px; gap:20px; align-items:center; margin:5px 0 10px; font-size:15px}
+.attempt > span {text-align:right}
+.attempt b {color:var(--green); font-variant-numeric:tabular-nums}
+.lanes {display:grid; grid-template-columns:repeat(8,1fr); gap:5px}
+.lanes i {min-height:32px; font-style:normal}
+@media(max-width:750px){
+  .attempts {padding:10px 12px 4px}
+  .attempt {grid-template-columns:1fr auto; gap:7px; font-size:13px; margin-bottom:15px}
+  .lanes {grid-row:2; grid-column:1 / -1}
+}

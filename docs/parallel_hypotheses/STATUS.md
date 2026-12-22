@@ -1,5 +1,9 @@
 # Parallel hypotheses · 22 December 2026
 
+## 22 December 2026 · Separating shorter attempts from independent weights
+
+The scoreboard distinguishes the long and short restart schedules from the 4 + 4 ensemble. Shortening each of eight attempts from 168 to 42 steps accounts for all 1,008 solver updates saved. The [earlier grid audit](../../experiments/normalized/evidence/opportunity.json) found the reference among the first eight grids in 2,779 of 3,000 decisions. Later readouts added eight cases. [MIX1](../../experiments/normalized/evidence/mix.json) then varied only the weights for the last four attempts under the same short schedule. No C6 or C7 correction was used. The C6 specialist ran on generated mazes. [C7](../../experiments/normalized/C7_ROLES.md) tests a learned correction on the original split. At 15:35 UTC its three objectives reached 800 of 2,400 updates. The held-out evaluation was pending.
+
 ## 22 December 2026 · More exact answers with two frozen solvers
 
 [MIX1](../../experiments/normalized/evidence/mix.json) passed its [planned comparison](../../experiments/normalized/MIX_LOCK.md). Replacing four of the eight 42-step starts with attempts from a second independently trained EBR raised returned exact accuracy from 88.90% to 89.97%. The change was +1.07 points with a paired 95% interval of +0.43 to +1.70. Strict success rose from 95.03% to 96.25%. Timings were 46.29 and 46.33 ms per maze on a GH200 including the same local reader. A second trained solver doubles training and solver weight storage. The six pairs reuse 1,000 previously examined layouts and three trained models.

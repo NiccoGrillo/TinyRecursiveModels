@@ -105,6 +105,10 @@ class BriefTests(unittest.TestCase):
         self.assertIn('46.33',doc)
         self.assertIn('46.29',doc)
         self.assertIn('+1.07',doc)
+        for label in ('4 + 4 ensemble', 'Short restarts', 'Long restarts', 'C6 specialist',
+                      'C7 &amp; runs', 'Where the 75% saving comes from'):
+            self.assertIn(label,doc)
+        self.assertNotIn('Two EBR models',doc)
         self.assertIn('id="row-mix"',doc)
         self.assertIn('id="row-split"',doc)
         self.assertIn('145</td>',doc)

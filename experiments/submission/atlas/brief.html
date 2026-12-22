@@ -23,23 +23,22 @@
   </div>
   <nav aria-label="Notebook">
     <a href="#benchmark" aria-current="page">Scoreboard</a>
-    <a href="{{MIXPATH}}">Mixed solvers</a>
-    <a href="#cooperative/c6">Eighth attempt</a>
+    <a href="{{MIXPATH}}">EBR ensemble</a>
+    <a href="#cooperative/c6">C6 specialist</a>
     <a href="#next">{{NEXTTITLE}}</a>
   </nav>
 </div></header>
 <main class="wrap" id="content" tabindex="-1">
   <section id="benchmark" data-page>
     <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Original data &nbsp;·&nbsp; {{DATE}}</div>
-    <h1>Which answer should the solver return?</h1>
-    <p class="lead">We trained three Energy-Based Reasoners (EBR) independently on the same 1,000 original mazes, then froze their weights.
-      On 1,000 separate test mazes, each solver tries several routes. A <b>reader</b> ranks the completed grids and picks one. It cannot change a route.</p>
+    <h1>What changes when we vary the EBR weights?</h1>
+    <p class="lead">We trained the same Energy-Based Reasoner (EBR) architecture three times on 1,000 original mazes. For each of 1,000 test mazes, eight attempts start from different random states. The <b>local reader</b> scores complete grids and returns one. The scores below use no learned corrections from C6 or C7.</p>
     <div class="columns">
       <div>
         <div class="byline"><h2>One answer per maze</h2><span class="muted">Open a row for details</span></div>
         <p class="small"><strong>Exact</strong> requires the supplied route. Strict accepts any shortest route with all other cells unchanged. Shortest uses the paper’s more permissive check. We average over three solver fits, using six ordered pairs when combining two models.</p>
         <div class="board">
-          <div class="line labels"><span>Decision rule</span><strong>Exact</strong><span>Strict</span>
+          <div class="line labels"><span>Method</span><strong>Exact</strong><span>Strict</span>
             <span class="shortest">Shortest</span><span class="effort">Starts × depth</span><span class="effort">Steps</span>
             <span>ms<span class="unit"> / maze</span></span></div>
           {{MIXROWS}}{{SCORES}}
@@ -55,6 +54,11 @@
       </div>
       <aside>
         {{MIXNOTE}}
+        <div class="eyebrow">Where the 75% saving comes from</div>
+        <p>Each of eight attempts stops at 42 updates instead of 168. That cuts total solver work from <b>1,344 to 336</b>. The ensemble costs the same 336 steps as short restarts.</p>
+        <details class="fold"><summary>Why did stopping earlier work?</summary>
+        <p>In the long runs, {{FIRST}} of 3,000 decisions already had an exact answer available at step 42. Saving additional grids at steps 84 and 168 added only {{ADDED}} more. These are three runs on the same 1,000 mazes.</p>
+        <p>The reader also has fewer grids to rank, eight instead of 24. This compares two complete inference schedules. For a test with more difficult paths, extra steps might matter more.</p></details>
         <div class="eyebrow">Local reader vs lowest energy</div>
         <div class="number">{{DELTA}} <span>points</span></div>
         <p>For each of three solvers, we saved the same eight attempts at steps 42, 84 and 168. Giving a learned local reader those 24 grids improved exact accuracy over picking the grid with the lowest solver energy.</p>
@@ -155,16 +159,16 @@
 
   <section data-page id="next" hidden>
     <div class="eyebrow">Research plan &nbsp;/&nbsp; {{WHEN}}</div>
-    <h1>Can one solver learn to cover its own misses?</h1>
-    <p class="lead">First measure what two independent models can achieve. Then try to recover the same benefit with a small learned change to a single frozen model. Both use the original Maze-Hard training set.</p>
+    <h1>Can a learned correction replace the second EBR?</h1>
+    <p class="lead">C7 keeps one set of EBR weights. Four attempts run normally. A small network steers the other four. The same frozen local reader chooses one of eight final grids. The ensemble result belongs to a separate experiment.</p>
     {{STATUS}}
     <div class="steps">
-      <article><span>01</span><div><h2>Measure the answer returned by two solvers</h2>
-        <p>Use the three existing 50,000-update models trained on all 1,000 mazes. Compare eight attempts from one solver with four each from two solvers. Keep the local reader, noise per attempt and 336 solver steps fixed. Measure exact matches first, then strict success, available answers, reader misses and elapsed time.</p>
+      <article><span>01</span><div><h2>The comparison that motivated C7</h2>
+        <p>Short restarts draw all eight attempts from the same trained EBR. The ensemble draws four each from two independently trained EBRs. Both keep the local reader, noise per attempt and 336 solver steps fixed. C6 was a separate study on generated mazes, where one specialist could inspect seven earlier attempts.</p>
         {{MIXNEXT}}</div></article>
       <article><span>02</span><div><h2>C7 · Help a single solver recover missed answers</h2>
         <p>The final solvers already find every training answer somewhere in eight attempts. To collect realistic errors, leave out a different quarter of the training set for each of four auxiliary solvers. Train each on 750 mazes for 50,000 updates, then predict the 250 it never saw. Together they cover all 1,000 training mazes. No generated training examples enter this test.</p>
-        <p>Keep four attempts unchanged. In four others, a small network reads the puzzle and that attempt’s own predictions at steps 7, 14 and 21. It adjusts the solver’s state after steps 21 and 35. A frozen local reader chooses one of the eight grids at step 42.</p>
+        <p>During evaluation the three original, full-data EBRs each get a separate turn with the same correction. On each corrected attempt the network reads the maze and its own predictions at steps 7, 14 and 21. It adjusts the internal state after steps 21 and 35. The last seven steps run normally. The reader chooses at step 42.</p>
         <details class="fold"><summary>How C7 learns from misses and what would count as a win</summary>
           <p>Each of three corrections trains for 2,400 updates with batches of 12. The targeted version gives eight times as much weight to a maze when four unmodified attempts all miss its reference answer. One control shuffles those same weights among the mazes. Another treats every maze equally.</p>
           <p>Each network adds 105,750 parameters. Only the original solver and the chosen correction run at test time, followed by the same reader. The four auxiliary solvers add 200,000 training updates. They never run during deployment.</p>

@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 ARCHIVE = 'Parallel-Hypotheses-Archive.html'
 SEEDS = [17, 53, 107]
 METHODS = {
-    'local': ('Local reader', 'A learned filter inspects a 3 × 3 patch around each cell. It pools those features over the whole maze and ranks each complete grid.'),
+    'local': ('Long restarts + local reader', 'A learned filter inspects a 3 × 3 patch around each cell. It pools those features over the whole maze and ranks each complete grid.'),
     'full': ('Multiscale reader', 'This reader can combine several spatial scales, up to 7 × 7 patches, with additional spatial layers. We matched its projection work to the local reader.'),
     'scalar': ('Counts reader', 'A small network sees how often each input symbol changes into each output symbol. It cannot see where those changes happen.'),
     'vote': ('Whole-grid vote', 'Choose the complete grid that occurs most often among all 24 outputs. Break ties with lower solver energy. Repeated answers from one attempt can vote several times.'),
@@ -59,7 +59,7 @@ def scoreboard(a2, a3, selector):
     paper = {p['id']: p for p in papers() if p['task'] == 'Maze' and p['model'] == 'EBR'}
     out = []
     for group, ids in (
-        ('Same 24 proposals · our frozen EBR', ('local', 'full', 'scalar', 'vote', 'energy')),
+        ('Long restarts · one EBR · 24 grids saved at steps 42, 84 and 168', ('local', 'full', 'scalar', 'vote', 'energy')),
         ('Our EBR reproduction · final predictions only', ('sample_0', 'minimum_energy_5')),
         ('Published EBR · Table D.1', ('paper-1', 'paper-5')),
     ):
@@ -270,7 +270,7 @@ def render(root: Path, stamp: str) -> str:
     require(gap > 0, 'review published comparison')
     fields.update(LOCALRATE=f'{local:.2f}%', PAPERFIVE=reference, GAP=f'{gap:.2f}')
     fields['ARCHIVE'] = ARCHIVE
-    fields['NEXTTITLE'] = 'Runs &amp; plans' if fields['STATUS'] else 'Next tests'
+    fields['NEXTTITLE'] = 'C7 &amp; runs' if fields['STATUS'] else 'Next tests'
     if fields['MIXROWS']:
         fields['DATE'] = '21–22 Dec 2026'
     for name, value in fields.items():

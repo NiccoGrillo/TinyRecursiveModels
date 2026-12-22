@@ -41,10 +41,10 @@ def matched(root, a3, require, interval, score_row):
                 'MIX1 weights or replay')
         times.append(t['live'])
     rows, extra = [], []
-    board = ['<h3 class="group">Eight attempts · frozen local reader · 336 total steps</h3>']
-    policies = [('split','A + A', '8 × 42', '84'), ('mix','A + B', '8 × 42', '84'),
-                ('plain','A in one batch', '8 × 42', '42'), ('deep','A, deeper', '4 × 84', '84'),
-                ('one','A + one from B', '8 × 42', '—')]
+    board = ['<h3 class="group">Short runs · eight final grids at step 42 · same frozen local reader</h3>']
+    policies = [('split','Short restarts · 8 from A', '8 × 42', '84'), ('mix','4 + 4 ensemble · A and B', '8 × 42', '84'),
+                ('plain','Short restarts · one batch', '8 × 42', '42'), ('deep','4 longer starts from A', '4 × 84', '84'),
+                ('one','7 + 1 ensemble · replay', '8 × 42', '—')]
     for arm, name, steps, depth in policies:
         rates = result['rates'][arm]
         n = 6000 if arm in ('mix', 'one') else 3000
@@ -65,7 +65,9 @@ def matched(root, a3, require, interval, score_row):
             require(min(values) > 0, 'MIX1 timer')
             ms = f'{mean(values):.2f}'
         if arm in ('mix', 'split'):
-            title = 'Two EBR models' if arm == 'mix' else 'One EBR model'
+            title = '4 + 4 ensemble' if arm == 'mix' else 'Short restarts'
+            detail = '4 from each trained EBR' if arm == 'mix' else '8 from the same EBR'
+            title = f'<span>{title}<small class="source">{detail}</small></span>'
             note = ('Two independently trained EBRs each supplied four attempts. The first model’s reader selected one grid. '
                     'We averaged the six ordered pairs. Deployment needs two sets of solver weights.'
                     if arm == 'mix' else
@@ -110,10 +112,14 @@ def matched(root, a3, require, interval, score_row):
            '<a href="#cooperative/coverage">Earlier availability replay</a></div>')
     html = f"""<section data-page id="matched" hidden>{nav}
     <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; Original data &nbsp;·&nbsp; MIX1 &nbsp;·&nbsp; Job {deploy['job']}</div>
-    <h1>Does mixing solvers improve the final answer?</h1>
-    <p class="lead">Two groups of four attempts use either the same solver twice (A + A) or two independent solvers (A + B).
-    We kept each attempt’s initial state and noise fixed. A’s frozen local reader chooses one of the eight answers.
-    The change in exact accuracy was <strong>{d['change_pp']:+.2f} points</strong>, with {estimate}.</p>
+    <h1>Can a second set of weights find better answers?</h1>
+    <p class="lead">A and B are independent training runs of the same EBR architecture. Each starts from random weights and trains on the same mazes. No attempt sees another’s work. A’s local reader ranks all eight grids once. Neither C6 nor C7 is active here.</p>
+    <div class="attempts">
+      <div class="attempt"><strong>Short restarts</strong><div class="lanes" aria-label="Eight starts from A">{'<i class="slot A">A</i>'*8}</div><span>Same reader → <b>{rates['split']['local']['exact']['percent']:.2f}%</b></span></div>
+      <div class="attempt"><strong>4 + 4 ensemble</strong><div class="lanes" aria-label="Four starts from A and four from B">{'<i class="slot A">A</i>'*4}{'<i class="slot B">B</i>'*4}</div><span>Same reader → <b>{rates['mix']['local']['exact']['percent']:.2f}%</b></span></div>
+      <p class="caption">One square represents one 42-step attempt. Each column keeps the same initial state and random noise across rows. The last four columns change only the trained weights. The two groups of four run one after the other on one GPU.</p>
+    </div>
+    <p>Returned exact accuracy changed by <strong>{d['change_pp']:+.2f} points</strong>, with {estimate}.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="MIX1 returned results">
       <table class="wide"><thead><tr><th>Solver mix</th><th>Exact</th><th>Exact available</th><th>Reader misses</th>
       <th>Strict</th><th>Shortest</th><th>Starts × depth</th><th>Serial depth</th><th>ms / maze</th></tr></thead>
@@ -122,7 +128,7 @@ def matched(root, a3, require, interval, score_row):
     <p class="caption">Exact counts returned reference matches. Available means at least one choice matched. Reader misses count cases where a matching option was passed over. Strict preserves the rest of the maze. Shortest follows the paper’s path check. Each method uses 336 solver steps. The seven-plus-one replay has no live timing.</p>
     <div class="columns equal">
       <div><h3>The result {verdict} the planned threshold</h3>
-        <p>A + B gained {d['gains']} and lost {d['losses']} exact matches relative to A + A over six ordered pairs on the same 1,000 public test mazes.
+        <p>The ensemble gained {d['gains']} and lost {d['losses']} exact matches relative to short restarts over six ordered pairs on the same 1,000 public test mazes.
         We required a positive lower interval bound and improvement for each A. Changes by training seed 17, 53 and 107 were {changes} points.</p>{movement}</div>
       <div><h3>What each comparison costs</h3>
         <p>Each solver trained for 50,000 updates on all 1,000 original training mazes. Two solvers double that training cost and the weights stored. Each A uses its own reader trained for 9,600 updates. GH200 times include selection at batch 16. The two groups ran sequentially.</p></div>
@@ -134,16 +140,16 @@ def matched(root, a3, require, interval, score_row):
       <div class="scroll" tabindex="0" role="region" aria-label="MIX1 controls"><table class="wide"><thead><tr>
       <th>Solver mix</th><th>Vote</th><th>Lowest energy</th><th>Exact matches by run</th></tr></thead>
       <tbody>{''.join(extra)}</tbody></table></div>
-      <p>The first two rows keep how the starts are grouped fixed. A in one batch runs all eight starts together.
+      <p>The first two rows run two successive groups of four. The one-batch control runs all eight starts together.
       The deeper version supplies four grids at step 42 and four at step 84. Each single-model decision counts twice in paired comparisons.
       We resampled whole mazes 50,000 times keeping all pairs together. These intervals describe these three fits.
       The public test has been inspected before, so we still need independent replication.</p>
     </details></section>"""
-    note = (f'<div class="eyebrow">Two solvers vs one</div>'
+    note = (f'<div class="eyebrow">4 + 4 ensemble vs short restarts</div>'
             f'<div class="number">{d["change_pp"]:+.2f} <span>points</span></div>'
-            f'<p>Changing which model supplied four attempts moved exact accuracy from '
+            f'<p>We kept the first four starts and gave the last four to an independently trained EBR. Exact accuracy moved from '
             f'{rates["split"]["local"]["exact"]["percent"]:.2f}% to {rates["mix"]["local"]["exact"]["percent"]:.2f}%. '
-            f'Both used the same reader and 336 solver steps. The second model doubles solver training and storage.</p>'
+            f'The reader stayed fixed. The ensemble doubles solver training and weight storage.</p>'
             f'<p class="small">We used the same 1,000 test mazes for all six pairs. The change has {estimate}. '
             '<a href="#mix1">See the comparison →</a></p>')
     return dict(MATCHED=html, MIXROWS=''.join(board), MIXNOTE=note, MIXNAV=nav, MIXPATH='#mix1',
