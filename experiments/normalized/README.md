@@ -4,7 +4,9 @@
 
 ## Current experiments on the original split
 
-[W1 · scaling attempts](WIDTH_LOCK.md) compares 16 attempts of 21 steps to eight of 42 on the same three EBR fits. The same newly trained reader serves all schedules within a fit. The earlier reader had never seen a 21-step grid. See [running and verifying W1](WIDTH_RUN.md) and the [job ledger](evidence/width.json).
+[C8 · learning two search strategies](C8_LOCK.md) trains four versions of EBR. We vary which weights the two roles share and how we credit each attempt for finding a solution. See the [run instructions](C8_RUN.md) and [recorded jobs](evidence/c8.json).
+
+[W1 · scaling attempts](WIDTH_LOCK.md) compares 16 attempts of 21 steps to eight of 42 on the same three EBR fits. The same newly trained reader serves all schedules within a fit. The earlier reader had never seen a 21-step grid. See the [results and selection audit](WIDTH_RESULTS.md), [run instructions](WIDTH_RUN.md) and [job ledger](evidence/width.json).
 
 The [reader comparison](A3_RESULTS.md) found that learned selection helps when the offered grids stay fixed. [MIX1](MIX_LOCK.md) asks if changing which weights supply four of eight attempts improves the answer actually returned. [C7](C7_ROLES.md) tests a smaller correction to a single frozen model. The correction gets no peer inputs at deployment. We use [four additional fits](C7_FOLDS.md) so each correction example comes from a solver that never trained on that maze. All four use only the original training split.
 

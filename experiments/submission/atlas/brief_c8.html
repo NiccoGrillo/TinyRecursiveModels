@@ -1,0 +1,14 @@
+    <h1>Can one solver learn two search strategies?</h1>
+    <p class="lead">C8 · Maze-Hard. A second independently trained Energy-Based Reasoner (EBR) found answers the first one missed. We’re testing whether one model can learn two useful ways to solve the same maze.</p>
+    {{STATUS}}
+    <details class="fold"><summary>What changes in these four training runs?</summary>
+      <p><b>Shared or two roles.</b> At each step, the model gathers clues from the maze and its current guess. The shared version combines those clues the same way for every attempt. In the two-role version, A and B learn different weights for combining them, starting at step one. They share the rest of the model. Each attempt keeps its role and sees only its own state.</p>
+      <p>Specifically, each of the two recurrent energy blocks gets a second set of attention and feed-forward output projections. This raises storage from 1.77 to 2.30 million parameters. Each attempt uses 1.77 million.</p>
+      <p><b>Ordinary or paired training.</b> In all four runs two attempts tackle each maze with independent noise. Ordinary training gives them equal credit. Paired training gradually gives more credit to the attempt closer to the supplied solution. Both still learn. A different wrong answer earns no bonus.</p>
+      <p>Each run starts from scratch with seed 17 on the same 1,000 original training mazes. We keep 50,000 updates with 64 trajectories per update, now grouped into 32 pairs. Each pair starts and stops together. The original EBR recipe trained 64 independent rows. The shared controls use the new pairing schedule too.</p>
+    </details>
+    <details class="fold"><summary>How will we know whether the roles help each other?</summary>
+      <p>Each of the 1,000 public test mazes gets eight attempts of 42 steps, or 336 solver steps. Compare eight A, eight B, and four of each in both orders. We repeat three times with matched noise. The same frozen local reader trained for the original seed 17 EBR chooses one completed grid for every method. We will also inspect whole-grid voting and solver energy in case that reader transfers poorly.</p>
+      <p>First check whether any attempt produced the reference, then whether the reader returned it. The primary test requires four of each role to beat both single-role alternatives on both measures for the two-role model with paired training. All four paired 95% intervals must exclude zero in the positive direction. The other models isolate the effects of the two changes. A win would still need replication across seeds and fresh mazes.</p>
+    </details>
+    {{WIDTH}}

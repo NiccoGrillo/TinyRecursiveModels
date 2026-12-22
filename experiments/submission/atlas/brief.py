@@ -8,6 +8,7 @@ from statistics import mean
 from .papers_ef import papers
 from .brief_mix import matched
 from .brief_roles import roles
+from .brief_width import width_result
 
 HERE = Path(__file__).resolve().parent
 ARCHIVE = 'Parallel-Hypotheses-Archive.html'
@@ -198,7 +199,8 @@ def fit_status(root):
     """Only show a local snapshot. A finished job never implies a scored method."""
     base = root / 'experiments/normalized/evidence'
     width = (base/'width.json').is_file()
-    path = base/('width.json' if width else 'c7.json')
+    c8 = (base/'c8.json').is_file()
+    path = base/('c8.json' if c8 else ('width.json' if width else 'c7.json'))
     if not path.is_file():
         return ''
     snapshot = json.loads(path.read_text())
@@ -213,6 +215,12 @@ def fit_status(root):
     stages = {'collect': ('Training predictions','checkpoints'), 'train': ('Reader fit','updates'),
               'bank': ('Test attempts','batches'), 'select': ('Selection','panels'),
               'time': ('Live timing','solvers'), 'grade': ('Grading','draws')}
+    if c8:
+        labels.update(tied_mean='Shared · ordinary', tied_pair='Shared · paired',
+                      split_mean='Two roles · ordinary', split_pair='Two roles · paired',
+                      score='C8 evaluation')
+        stages.update(train=('Fitting solver','updates'),predict=('Generating','runs'),
+                      grade=('Grading','runs'))
     for job in snapshot['jobs']:
         arm = job['arm']
         title = escape(labels.get(arm, arm.replace('_',' ').capitalize()))
@@ -222,9 +230,9 @@ def fit_status(root):
         if job['state'] == 'COMPLETED' and job.get('verified') is False:
             state += ' · unverified'
         stage = job.get('stage')
-        if width and job['state']=='RUNNING' and stage in stages:
+        if (width or c8) and job['state']=='RUNNING' and stage in stages:
             state = stages[stage][0]
-        if width and job['state']=='PENDING' and arm=='score':
+        if (width or c8) and job['state']=='PENDING' and arm=='score':
             state = 'Queued after fits'
         if job.get('error'):
             state += ' · check records'
@@ -234,13 +242,13 @@ def fit_status(root):
         target, done, eta = job.get('target'), job.get('step'), job.get('eta_minutes')
         require(job['id'].isdigit() and seconds >= 0 and limit > 0, 'invalid job metadata')
         progress = '—'
-        if target and done is not None and (not width or stage in stages):
+        if target and done is not None and (not (width or c8) or stage in stages):
             require(0 <= done <= target, 'invalid progress')
             progress = (f'<progress aria-label="{title}" max="{target}" value="{done}"></progress>'
                         f'{done:,} / {target:,}')
         remaining = f'≈ {eta:.0f} min' if eta is not None and job['state'] == 'RUNNING' else '—'
         if progress != '—':
-            unit = stages[stage][1] if width else ('solvers' if arm in ('mix','evaluation') else 'updates')
+            unit = stages[stage][1] if width or c8 else ('solvers' if arm in ('mix','evaluation') else 'updates')
             progress += ' ' + unit
         rows.append(f'<tr><th scope="row">{title}</th><td>{number}</td><td>{state}</td>'
                     f'<td>{progress}</td><td>{seconds/60:.0f} / {limit}</td><td>{remaining}</td></tr>')
@@ -250,6 +258,9 @@ def fit_status(root):
                '189 batches of test attempts. Evaluation needs all three jobs. Times cover the current stage only. '
                'This is a saved snapshot.' if width else
                'Remaining time is an estimate at the last check. This saved notebook updates when rebuilt. Training progress alone tells us nothing about test accuracy.')
+    if c8:
+        caption = ('One GH200 per job. Training counts optimizer updates. Evaluation waits for all four final models. '
+                   'Times are estimates for the current stage at the saved timestamp.')
     return f"""<div class="status">
       <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">{checked} UTC</span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Isambard job status">
@@ -290,9 +301,18 @@ def render(root: Path, stamp: str) -> str:
     require(gap > 0, 'review published comparison')
     fields.update(LOCALRATE=f'{local:.2f}%', PAPERFIVE=reference, GAP=f'{gap:.2f}')
     fields['ARCHIVE'] = ARCHIVE
+    fields['WIDTH_NOTE'] = ''
     fields['NEXTTITLE'] = 'Scaling &amp; runs' if fields['STATUS'] else 'Next tests'
     if fields['MIXROWS']:
         fields['DATE'] = '21–22 Dec 2026'
+    if (root/'experiments/normalized/evidence/c8.json').is_file():
+        start = html.index('    <h1>How many attempts should share 336 steps?')
+        end = html.index('    {{ROLES}}',start)
+        study = (HERE / 'brief_c8.html').read_text()
+        completed = width_result(root)
+        fields['WIDTH_NOTE'] = width_result(root, summary=True)
+        study = study.replace('{{WIDTH}}',completed or '<p>W1 · The matched depth comparison is awaiting a verified score.</p>')
+        html = html[:start]+study+html[end:]
     for name, value in fields.items():
         html = html.replace('{{' + name + '}}', value)
     require('{{' not in html and '/Users/' not in html and '/lus/' not in html, 'unresolved template')

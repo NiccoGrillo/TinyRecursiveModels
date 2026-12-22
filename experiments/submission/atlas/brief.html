@@ -44,6 +44,7 @@
           {{MIXROWS}}{{SCORES}}
         </div>
         <p class="caption">Steps count all solver updates. Timings use a GH200. * adds separately measured generation and scoring times. Batch size was 16 for the reader studies and 1,000 for the EBR reproduction. A dash means unreported.</p>
+        {{WIDTH_NOTE}}
         <details class="fold"><summary>Training cost, timing and scoring</summary>
           <p>Each solver starts from random weights and trains for 50,000 updates with batches of 64, without augmentation. We used the released fast recipe with adaptive gradient clipping. Each update advances one segment, up to six per maze. Only the last seven steps receive gradients. Test uses the final moving average.</p>
           <p>To teach a reader to distinguish errors, we saved the solver every 5,000 updates and used all ten versions to generate training choices. Each learned rule trained for 9,600 updates on the same 800 original training mazes. The other 200 were reserved for reader diagnostics. The solver saw all 1,000. Only reference matches supplied labels.</p>

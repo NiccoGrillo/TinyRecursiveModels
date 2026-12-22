@@ -6,6 +6,8 @@
     ["benchmark","benchmark"], ["main","benchmark"], ["next","next"],
     ["mix1",document.getElementById("matched") ? "matched" : "mix"], ["cooperative/coverage","mix"], ["cooperative/c6","c6"], ["cooperative/repeats","c6"]
   ]);
+  const widthResults = document.getElementById("w1-results");
+  if (widthResults) routes.set("w1", "next");
   let choice = "4+4";
   function updateMix() {
     for (const button of all("[data-choice]"))
@@ -44,6 +46,7 @@
       document.getElementById("content").focus({preventScroll:true});
       window.scrollTo(0,0);
     }
+    if (key === "w1" && widthResults) widthResults.scrollIntoView({block:"start"});
   }
   window.addEventListener("hashchange", route);
   updateMix();

@@ -2,7 +2,7 @@
 
 [Study design](WIDTH_LOCK.md) · [Recorded jobs](evidence/width.json) · [Notebook](../../docs/parallel_hypotheses/results.html#next)
 
-## Active chain
+## Completed jobs
 
 | Job | EBR seed | Source solver | Work |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 | 9847983 | 107 | 9772337 | Same |
 | 9848425 | all three | the three jobs above, in that order | Select, time, grade and compare |
 
-All four requests are already recorded. Each uses one GH200. Parents have a 540-minute wall limit. Evaluation has a 240-minute limit. The launcher checks the entire user queue under the shared submission lock. The dependent request counts toward the five-job limit even before it starts.
+All four completed successfully. See [results](WIDTH_RESULTS.md). Each uses one GH200. Parents have a 540-minute wall limit. Evaluation has a 240-minute limit. The launcher checks the entire user queue under the shared submission lock. The dependent request counts toward the five-job limit even before it starts.
 
 ## Reproduction
 

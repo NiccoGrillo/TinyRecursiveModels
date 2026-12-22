@@ -1,5 +1,13 @@
 # Parallel hypotheses · 22 December 2026
 
+## 22 December 2026 · Shared recurrent roles and the width comparison
+
+The [W1 comparison](../../experiments/normalized/WIDTH_RESULTS.md) on 1,000 public Maze-Hard layouts is complete. At 336 solver steps, 16 × 21 improved returned exact match from 89.04% to 89.44% relative to 8 × 42. The paired 95% interval was +0.07 to +0.74 points. One of three fits regressed, so W1 missed its declared success criterion. Availability improved on all three. Four-at-a-time execution took about 49 ms per maze for either policy on a GH200.
+
+In a secondary comparison, replacing four of eight 42-step attempts with an independently trained solver improved exact returns from 89.04% to 90.38%. At 16 × 21 the same intervention increased availability but gave no clear return gain. A [paired decision audit](../../experiments/normalized/evidence/width_choices.json) separates newly available references from changed selections when both sets already contained the reference. This motivates testing reader transfer separately from search quality. All results condition on these trained solvers and repeated draws.
+
+[C8](../../experiments/normalized/C8_LOCK.md) was fixed before W1 finished. Four [Isambard runs](../../experiments/normalized/C8_RUN.md) train seed 17 from scratch for 50,000 updates with shared or role-specific output projections and ordinary or paired credit. [Accounting](../../experiments/normalized/evidence/c8.json) shows all four training and evaluation 9851709 waiting for their successful exports. All five requests fit the user limit. C8 has no benchmark result yet. The [notebook](results.html#next) includes the scaling results and job snapshot.
+
 ## 22 December 2026 · Complementary trajectories in the working paper
 
 Page two of the [two-page draft](../../experiments/submission/paper.pdf) now names learning distinct search strategies within one solver as an architectural priority. The [matched comparison](../../experiments/normalized/evidence/roles_overlap.json) counts recovered references separately from those returned by the reader. Each original miss contributes two partner comparisons. This is exploratory evidence. Which intervention can reproduce that complementarity remains open.

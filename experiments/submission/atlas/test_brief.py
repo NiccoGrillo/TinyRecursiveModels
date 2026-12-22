@@ -140,8 +140,12 @@ class BriefTests(unittest.TestCase):
     def test_width_progress_and_completed_roles(self):
         actual = self.check_page(ROOT)
         self.assertIn('id="c7-results"',actual)
-        self.assertIn('16 × 21',actual)
-        self.assertIn('EBR seed 107',actual)
+        self.assertIn('Can one solver learn two search strategies?',actual)
+        self.assertIn('Two roles · paired',actual)
+        self.assertIn('32 pairs',actual)
+        self.assertIn('href="#w1"', actual)
+        self.assertIn('90.38%', actual)
+        self.assertIn('90.98%', actual)
         jobs = [dict(arm='seed17',id='101',step=3,total=10,target=10,state='RUNNING',
                      minutes=540,seconds=126,eta_minutes=4.8,stage='collect'),
                 dict(arm='score',id='104',step=0,total=0,target=0,state='PENDING',
