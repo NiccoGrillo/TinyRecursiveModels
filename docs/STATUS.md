@@ -1,5 +1,11 @@
 # Status
 
+## 22 December 2026 · Two-page working paper
+
+[Depth and diversity in recurrent reasoning](../experiments/submission/paper.pdf) now leads with the original Maze-Hard comparison. It separates shorter inference, complementary weights and selection, then identifies the two-copy Sudoku and frozen FPRM transfer checks and the remaining tests. The [LaTeX source](../experiments/submission/paper.tex) links to the frozen evidence. The [21 December draft](https://github.com/NiccoGrillo/TinyRecursiveModels/blob/f4a1ea3f18063cc25a98156ccb6647600795529e/experiments/submission/paper.pdf) retains the longer experimental history.
+
+Rebuilt with Tectonic, inspected both rendered pages, verified all ten linked files at the cited revision and checked the reported values against the saved aggregates. The notebooks and experiment protocols are unchanged.
+
 ## 22 December 2026 · Separating shorter attempts from independent weights
 
 The scoreboard distinguishes the long and short restart schedules from the 4 + 4 ensemble. Shortening each of eight attempts from 168 to 42 steps accounts for all 1,008 solver updates saved. The [earlier grid audit](../experiments/normalized/evidence/opportunity.json) found the reference among the first eight grids in 2,779 of 3,000 decisions. Later readouts added eight cases. [MIX1](../experiments/normalized/evidence/mix.json) then varied only the weights for the last four attempts under the same short schedule. No C6 or C7 correction was used. The C6 specialist ran on generated mazes. [C7](../experiments/normalized/C7_ROLES.md) tests a learned correction on the original split. At 15:35 UTC its three objectives reached 800 of 2,400 updates. The held-out evaluation was pending.

@@ -1,6 +1,6 @@
 # Which wrong answers are worth revisiting?
 
-The [reader's notebook, pages 13–14](../../docs/parallel_hypotheses/notebook.pdf) explains the models. The [live transfer](../live_budget/OUTCOMES.md) separates fixing a single guess from fixing a whole search. The [paper](../submission/paper.pdf) reports results and limitations. The [ledger](evidence/budget.json) includes the parent campaign and its replications from 20 December.
+The [reader's notebook, pages 13–14](../../docs/parallel_hypotheses/notebook.pdf) explains the models. The [live transfer](../live_budget/OUTCOMES.md) separates fixing a single guess from fixing a whole search. The [21 December paper draft](https://github.com/NiccoGrillo/TinyRecursiveModels/blob/f4a1ea3f18063cc25a98156ccb6647600795529e/experiments/submission/paper.pdf) reports results and limitations. The [ledger](evidence/budget.json) includes the parent campaign and its replications from 20 December.
 
 | Question | Strong comparison | What would change the interpretation? |
 |---|---|---|

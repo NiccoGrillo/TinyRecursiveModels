@@ -1,13 +1,13 @@
 % Standalone research draft. Build with XeLaTeX twice or tectonic paper.tex.
-% Historical reader results are frozen at 54b78e0. New studies use the linked research branch.
+% Living two-page draft. Keep page one for the main evidence and page two for scope and open tests.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[margin=22mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
 \usepackage{fontspec}
 \setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
 \setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
 \usepackage{amsmath,amssymb,unicode-math}
 \setmathfont{latinmodern-math.otf}
-\usepackage{xcolor,booktabs,tabularx,fancyhdr,tikz}
+\usepackage{xcolor,booktabs,tabularx,fancyhdr}
 \definecolor{ink}{HTML}{12364B}
 \definecolor{accent}{HTML}{006862}
 \definecolor{slate}{HTML}{526674}
@@ -15,898 +15,154 @@
 \definecolor{miss}{HTML}{D67635}
 \definecolor{light}{HTML}{D8E2E6}
 \usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=ink]{hyperref}
-\hypersetup{pdftitle={When does verification help recurrent puzzle solvers?},
- pdfsubject={Verification, selective continuation and branching on generated mazes and Sudoku},
- pdfauthor={Parallel Hypothesis research project}}
-\newcommand{\record}[2]{\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/54b78e0703fdcc9bd122051883639009acb7ab77/experiments/#1}{#2}}
-\newcommand{\current}[2]{\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/research/parallel-hypotheses/experiments/#1}{#2}}
-\newcommand{\datafile}[2]{\record{history_control/evidence/#1}{#2}}
-\newcommand{\runin}[1]{\textbf{\color{ink}#1.}\enspace}
-\newcommand{\kicker}[1]{{\sffamily\small\bfseries\color{accent}#1}\par}
-\newcommand{\sidenote}[1]{\par{\small\color{slate}#1\par}}
-\newcommand{\Pp}{\mathbb{P}}
-\newcommand{\Ex}{\mathbb{E}}
-\linespread{1.07}
+\hypersetup{pdftitle={Depth and diversity in recurrent reasoning},
+ pdfsubject={How generation and selection shape the value of extra inference on Maze-Hard},
+ pdfauthor={Parallel Hypotheses research project}}
+% Keep the evidence links pinned when revising the text.
+\newcommand{\record}[2]{\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/5b93cbd3a841b9c4a151521a12ed92bd14c220bc/experiments/#1}{#2}}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\sffamily\bfseries\color{ink}\fontsize{15}{18}\selectfont #1\par}\vspace{-2pt}}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont #1\par}}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{accent}#1\par}}
+\newcommand{\aside}[1]{\par{\small\color{slate}#1\par}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\sources}[1]{\vfill\noindent{\color{light}\rule{\linewidth}{0.55pt}}\par\vspace{-2pt}{\sffamily\small\color{slate}Evidence\enspace #1\par}}
+\newcommand{\sepmark}{\enspace{\color{slate}/}\enspace}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt plus 1pt}
-\setlength{\emergencystretch}{2em}
-\renewcommand{\arraystretch}{1.15}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.06}
+\renewcommand{\arraystretch}{1.12}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\small\color{slate}Parallel Hypothesis \enspace / \enspace Research draft}
-\fancyhead[R]{\sffamily\small\color{slate}Maze and Sudoku}
-\fancyfoot[L]{\sffamily\small\color{slate}Evidence through 21 December 2026}
-\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
-\makeatletter
-\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.5ex minus -.2ex}{.55ex}{\Large\sffamily\bfseries\color{ink}}}
-\makeatother
+\fancyhead[L]{\sffamily\small\color{ink}\textbf{Parallel Hypotheses}\sepmark Working paper}
+\fancyhead[R]{\sffamily\small\color{slate}22 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Recurrent reasoning\sepmark Maze-Hard and Sudoku}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage\ / 2}
+\renewcommand{\headrulewidth}{0.35pt}
 \raggedbottom
 \begin{document}
-{\sffamily\bfseries\color{ink}\fontsize{25}{28}\selectfont
-When does verification help\\recurrent puzzle solvers?\par}
-\vspace{2mm}
-\kicker{Abstract}
-A recurrent solver may generate a correct grid and still choose a wrong one.
-We train a 44,260-parameter verifier on candidate correctness labels from two
-fine-tuned Energy-Based Reasoners (EBRs). On 16,384 generated mazes, ranking
-eight guesses at step 42 gives 97.586\% success. Energy ranking at 42, 84 and 168
-gives 96.786\%. The gain is 0.800 points (95\% interval $[0.661,0.943]$) at
-$3.98\times$ the throughput on one GH200. On 8,192 new mazes, extending five
-of sixteen preserves accuracy within 0.10 points at 48.44\% of full solver work.
-On a separate Fixed-Point Reasoning Model test, the energy-free verifier
-selects a shortest path on 99.838\% but matches the reference only 24.673\%.
-On a separate test, a recurrent editor corrects 289 of 806 searches where
-all eight attempts failed, raising accuracy from 97.540\% to 98.422\% for
-1.3\% extra time. Longer training helps on fresh data. Editors with and without
-a peer tie at 98.471\%. On 16,384 generated Sudoku puzzles, branching on an
-uncertain cell beats random sites by 0.116 points and serial reasoning by
-0.256. Serial accuracy exceeds 99\%, limiting extrapolation to harder puzzles.
+% 1. Main evidence. Keep the two interventions separate.
+\tagline{01 \sepmark MAZE-HARD}
+\titleline{Depth and diversity in recurrent reasoning}
 
-\section{Where does the solver lose answers?}
-A maze can admit many shortest routes. Suppose one attempt produces a shortest
-route and another leaves a gap. More computation might close the gap, but
-a better choice can already solve the maze. If neither candidate works, choosing
-between them cannot help. This distinction gives an exact decomposition.
-Let $C$ be the set of whole grids under consideration, $v(y)$ indicate success,
-$A=\max_{y\in C}v(y)$ and $S=v(\hat y)$ for the chosen $\hat y\in C$. Then
-\[
-  \Pp(S=0)=\underbrace{\Pp(A=0)}_{\text{no correct grid}}
-               +\underbrace{\Pp(A=1,S=0)}_{\text{correct grid overlooked}} .
-\]
-\begin{center}
-\begin{tikzpicture}[x=0.00192cm,y=.73cm,every node/.style={font=\small\sffamily,text=ink}]
-\fill[absence] (0,4.35) rectangle (170,4.65);
-\node[anchor=west] at (210,4.5) {No correct grid};
-\fill[miss] (1950,4.35) rectangle (2120,4.65);
-\node[anchor=west] at (2160,4.5) {Correct grid overlooked};
-\foreach \x/\lab in {0/0,1000/{1,000},2000/{2,000},3000/{3,000},4000/{4,000},5000/{5,000}}{
-  \draw[light] (\x,0.13) -- (\x,3.98);
-  \node[anchor=north,font=\sffamily\footnotesize,text=slate] at (\x,.1) {\lab};
-}
-% Each endpoint is an unrounded count from history_control/evidence/report.json.
-\foreach \y/\t/\a/\b/\n in {
-  3.55/{42 \enspace Energy}/3148/5048/{5,048},
-  2.67/{42 \enspace Reader}/3148/3164/{3,164},
-  1.48/{168 \enspace Energy}/1984/4212/{4,212},
-  .60/{168 \enspace Reader}/1984/2004/{2,004}}{
-  \node[anchor=east] at (-65,\y) {\t};
-  \fill[absence] (0,\y-.285) rectangle (\a,\y+.285);
-  \fill[miss] (\a,\y-.285) rectangle (\b,\y+.285);
-  \node[anchor=west,font=\sffamily\bfseries\small] at (\b+20,\y) {\n};
-}
-\end{tikzpicture}
-\end{center}
-\sidenote{\textbf{Figure 1.} Errors in 131,072 decisions per policy. These decisions share
-16,384 layouts across eight solver--reader pairs. Energy choices repeat across readers.
-At 42 steps both selectors lack a correct choice 3,148 times. Of the remaining decisions,
-energy overlooks 1,900 solutions and the reader overlooks 16. At full depth
-(readings at 42, 84 and 168) the
-corresponding counts are 1,984 absent, 2,228 overlooked by energy and 20 by the reader.
-Source data are the \datafile{report.json}{paired results} and
-\datafile{headroom.json}{availability audit}.}
+When is another attempt worth more than a longer one? On Maze-Hard,
+cutting each attempt from 168 to 42 steps cost just 0.10 percentage points
+in exact accuracy. Giving half the attempts to a second trained solver
+then gained 1.07 points at the shorter budget. We hypothesize that inference
+can scale through parallel attempts when their errors differ and a reader
+can recognize which attempt succeeded.
 
-The reader changes the ordering of intact grids. It leaves every solver state untouched.
-For fixed candidates the strict gain from \emph{any} stronger selector is bounded
-by the frequency of overlooked answers. At full depth this leaves just
-$100\cdot20/131{,}072\approx0.0153$ percentage points. Larger gains on this collection
-require a change in which answers are available.
+\heading{One solver architecture, three training runs}
+We trained the same Energy-Based Reasoner (EBR) from three random
+initializations for 50,000 updates each on the original 1,000 training mazes.
+For each run, we trained a separate local reader
+for 9,600 updates on predictions from ten checkpoints on 800 training mazes.
+It ranks complete
+grids using local patches, solver energy and step number, then returns one
+grid unchanged.
 
-\clearpage
-\kicker{Maze study 1 \enspace / \enspace Design fixed before evaluation}
-\section{A separate score for decoded answers}
-\runin{Solver and data}
-We start from the released Maze EBR~\cite{ebr}, which refines a latent state by
-stochastic energy descent. We continue training the solver twice for 12,000 updates
-each (seeds 17 and 53) on a
-\record{prefix_memory/LOCK.md}{pool of 32,768 additional layouts}. Both remain frozen
-throughout reader training and evaluation. Each descent uses step size 250
-and Gaussian noise scale 0.4. Eight random starts per maze produce
-eight grids by taking the most likely token at each cell after 42 descents.
-The longer version keeps these grids and adds eight more at each of 84 and 168
-descents. Its cost is $8\cdot168$, since later readings reuse earlier states.
-Energy selection returns the grid with the lowest associated latent energy.
+\lead{Test.} Each of the 1,000 public test mazes gets eight random starts.
+Restarts use one set of EBR weights throughout. The ensemble draws four
+starts from each of two independently trained EBRs. \emph{Coverage} counts
+mazes where the reference grid appeared among the candidates. \emph{Exact}
+requires returning it. \emph{Strict} accepts any shortest route that preserves
+every other cell.
 
-We \record{maze_transfer/GENERATOR.md}{generate} $30\times30$ grids by drawing a
-wall probability between 0.3 and 0.5, sampling walls independently given that
-probability, and choosing two distinct open cells uniformly without replacement.
-We require a shortest route of at least 110 vertices. \emph{Strict success}
-requires a shortest path and allows only changes of empty cells into path cells.
-\emph{Exact success} requires the particular answer found by breadth-first search,
-with neighbors examined down, left, right, then up. All 16,384
-\datafile{fresh.json}{test layouts} have multiple shortest routes.
-The split (seed 8051249) excludes 168,984 previous wall patterns, including
-those of the official inputs, up to rotation and reflection. This distribution is separate from official Maze-Hard.
-
-\runin{Individual reader}
-Let $x_i,y_i$ be six-dimensional one-hot encodings of the input and candidate at
-cell $i$. Stack $y_i$ with its means in $3\times3$ and $7\times7$ windows.
-An $18\to24\to12$ network with a SiLU activation maps the stack to $u_i$.
-A $3\times3$ convolution on $[x_i,y_i,u_i,\bar u]$, with $\bar u$ the spatial
-mean, feeds three width-32 residual blocks, each applying layer normalization,
-a $3\times3$ convolution, SiLU and a $1\times1$ projection. A final pointwise
-projection gives eight maps. Their spatial means, maxima and minima give
-$f\in\mathbb R^{24}$. Write $c=\sum_i(y_i-x_i)$, $e=(E-600)/40$ for energy
-$E$ and $\tau$ for a three-way reading-time indicator. The
-\record{answer_archive/reader.py}{reader} computes
-\[
- \ell = \mathrm{MLP}_{34\to48\to1}([f,\tau,e,c/30]),\qquad
- s = \ell + w^\top c - \mathrm{softplus}(a)e .
-\]
-Initially the last layer and $w$ are zero and $a=-0.5$, recovering energy order.
-For identical grids keep the lowest-energy occurrence, breaking ties by first
-occurrence. Return the representative with largest $s$. Only this filtering and
-final comparison involve other candidates. The inference code contains no path test.
-
-\runin{Supervision}
-On 16,384 additional layouts, half from each solver, we collect 24 candidates
-per layout and a strict correctness bit for each, giving 393,216 labels before
-deduplication. For positive and negative representatives $P,N$, minimize
-\[
- L=L_{\rm bin}(\ell)+0.6\,\Ex_{p\in P,n\in N}\mathrm{softplus}(1+s_n-s_p)
-   -0.35\log\frac{\sum_{p\in P}\exp s_p}{\sum_{j\in P\cup N}\exp s_j}.
-\]
-The binary term averages each class within layout, then across eligible layouts,
-then across classes. The other terms average over layouts containing both classes.
-Each batch draws eight mixed, two all-correct and two all-wrong sets. Every fourth
-update through 2,400 uses four starts. Other updates use eight. We apply a common
-square symmetry and permute attempts consistently across readings. We fix the
-final exponential average (decay 0.99) after 9,600 AdamW updates, with 150 steps
-of warmup to $10^{-3}$ and cosine decay to $8\%$ of peak.
-
-\clearpage
-\kicker{Maze study 1 \enspace / \enspace Primary result and secondary controls}
-\section{Early verification beats deeper energy ranking}
-We \record{history_control/PLAN.md}{fixed the comparison} after a shorter development
-run. Four reader seeds (17, 53, 79, 107) share training data. Cross each with
-both solvers, seal predictions before grading and average eight paired
-differences per layout. Resample 16,384 layouts 20,000 times for percentile
-95\% intervals conditional on these fits. Require a positive lower bound,
-positive solver and reader seed means and a time saving on each solver.
-
-\begin{center}
-\begin{tabular}{@{}lrrrrr@{}}
+{\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-Selection and step(s) & Descents & Grids & Strict (\%) & Exact (\%) & ms/maze\\
+Generator & Starts $\times$ depth & Steps & Coverage & Exact & Strict & ms/maze\\
 \midrule
-Energy at 42 & 336 & 8 & 96.149 & 92.795 & ---\\
-\textbf{Reader at 42} & 336 & 8 & \textbf{97.586} & 93.771 & \textbf{43.8}\\
-Energy at 168 & 1,344 & 8 & 96.567 & 93.219 & 173.5\\
-\textbf{Energy at 42, 84, 168} & 1,344 & 24 & \textbf{96.786} & 93.289 & \textbf{174.3}\\
-Reader at 42, 84, 168 & 1,344 & 24 & 98.471 & 94.304 & ---\\
+Long restarts & $8\times168$ & 1,344 & 92.90\% & 89.00\% & 94.97\% & 178.49*\\
+Short restarts & $8\times42$ & 336 & 92.63\% & 88.90\% & 95.03\% & 46.29\\
+\textbf{4 + 4 ensemble} & $8\times42$ & 336 & \textbf{95.20\%} & \textbf{89.97\%} & \textbf{96.25\%} & 46.33\\
 \bottomrule
-\end{tabular}
-\end{center}
-\sidenote{\textbf{Table 1.} \datafile{report.json}{Fresh-layout accuracy} and development
-time. Bold rows are primary. Grids count nominations before deduplication.
-Dashes denote untimed policies.}
+\end{tabular*}\par}
+\aside{GH200, batch 16, including selection. *Long-run time sums separately measured generation and scoring. Both short schedules ran two successive groups of four. Packing all eight same-weight attempts together took 44.43 ms at the same accuracy.}
 
-\runin{Paired effects}
-Against energy over three readings the early reader gains 1,509 and loses 461,
-$+0.800$ points $[0.661,0.943]$. All eight effects are positive ($0.745$--$0.854$).
-Exact improves by $0.481$ points $[0.343,0.622]$. On identical early grids the
-reader beats energy by $1.437$ points $[1.303,1.576]$. Holding the reader fixed,
-later grids add $0.885$ points $[0.778,0.993]$. Of 1,169 rescues, 1,160 require
-a correct grid absent at 42.
+\heading{Stopping earlier saves 75\% of solver updates}
+The long runs saved eight grids at each of steps 42, 84 and 168. By step 42,
+the reference was already available in 2,779 of 3,000 decisions across three
+runs. Keeping all 24 grids added just eight cases. Shortening each attempt accounts for all 1,008 updates
+saved per maze.
 
-\runin{Cost}
-Early generation reproduced the long prefix bitwise. We \record{history_control/longscore.py}{timed}
-48 warmed, synchronized batches of 16 end to end on one GH200 per policy.
-Throughput rose $3.98\times$ on both solvers. Fitting the 20 readers took
-\datafile{allocation.psv}{2,174 GPU-seconds} and the 32 controls took 2,113.
+\heading{Changing the weights recovers different answers}
+We kept the first four attempts and their solver's reader fixed. For the
+last four attempts we changed only the EBR weights, preserving initial states
+and noise. Coverage rose by \textbf{2.57 points}, compared with 0.27 from
+saving later grids. The attempts never exchanged states. The ensemble
+requires twice the solver training and weight storage.
 
-\runin{What evidence matters?}
-A \current{reader_challenge/PLAN.md}{diagnostic} reuses the same test layouts
-and early grids. The original choices replay exactly. New fits match training
-labels, draws, transforms and schedule. A $3\times3$ patch reader adds local
-geometry to counts and energy. It beats a model using energy and all 36
-input--output symbol pair counts by $1.015$ points $[0.906,1.127]$.
+Exact accuracy rose for all six ordered pairs of models. The mean gain was
+\textbf{1.07 percentage points} (paired 95\% interval 0.43 to 1.70). Across
+6,000 paired decisions, 100 outputs that failed the strict test became
+exact and 31 went the other way. Switches between valid routes cost five exact matches on balance.
 
-\begin{center}
-\begingroup\small
-\begin{tabular}{@{}lrr@{\hspace{8mm}}lrr@{}}
+\aside{We resampled whole mazes 50,000 times, keeping all six comparisons together. The interval describes these three trained models on a previously examined benchmark.}
+\sources{\record{normalized/LOCK.md}{Training protocol}\sepmark
+\record{normalized/A3_RESULTS.md}{Long runs}\sepmark
+\record{normalized/evidence/opportunity.json}{Coverage by step}\sepmark
+\record{normalized/MIX_LOCK.md}{Paired design}\sepmark
+\record{normalized/evidence/mix.json}{Results}}
+\clearpage
+% 2. Mechanism, external checks and the next decisions.
+\tagline{02 \sepmark INTERPRETATION AND NEXT TESTS}
+\titleline{What makes an alternative useful?}
+
+\heading{A better set of answers still needs a good reader}
+Each rule chose from the same eight grids. Voting selected the most frequent whole grid.
+
+{\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Control & Strict & Misses & Selector & Strict & Misses\\
+Exact match by decision rule & Short restarts & 4 + 4 ensemble & Change in points\\
 \midrule
-Fitted energy & 96.149 & 1,900 & Whole-grid mode & 96.246 & 1,772\\
-Counts & 91.360 & 8,176 & Original reader & 97.586 & 16\\
-Both & 96.158 & 1,888 & Without counts & 96.951 & 849\\
-Both + pair counts & 96.169 & 1,873 & Without energy & 97.595 & 4\\
-Both + patches & 97.184 & 543 & Without either & 97.448 & 197\\
+Lowest energy & 85.67\% & 85.37\% & $-0.30$\\
+Whole-grid vote & 86.43\% & 87.58\% & $+1.15$\\
+\textbf{Local reader} & \textbf{88.90\%} & \textbf{89.97\%} & $\mathbf{+1.07}$\\
 \bottomrule
-\end{tabular}
-\endgroup
-\end{center}
-\sidenote{\textbf{Table 2.} \current{reader_challenge/evidence/report.json}{Strict success (\%)
-and misses} in 131,072 decisions. The last three right-hand rows omit explicit
-features. Energy-free fits keep the first duplicate throughout.}
+\end{tabular*}\par}
+Voting also benefited from different weights. On the ensemble grids,
+the reader returned 143 more exact matches than voting across 6,000
+decisions. It still missed 314 available references. The \textbf{5.23-point
+gap} between coverage and exact accuracy bounds the gain from selection alone.
 
-The reader wins 531 and loses four against patches, $+0.402$ points
-$[0.353,0.454]$. All five lower bounds and both solver means are positive,
-but reader seed 53 loses $0.009$ points to patches. \textbf{The consistency
-criterion fails.} Retraining without energy gains 16 and loses four against
-the original reader ($+0.009$ points $[0.002,0.016]$) while exact falls to
-93.548\%. This motivates independent transfer testing.
+\heading{Two checks beyond the main experiment}
+\lead{Generation in Sudoku.} At rounds 6, 10 and 14, two copies of a
+frozen Tiny Recursive Model (TRM) briefly tried different digits at an
+uncertain blank. At 26 total rounds, choosing among nine boards by
+confidence scored 88.582\% versus 87.056\% for the final serial board on
+422,786 public Sudoku-Extreme puzzles using a third-party checkpoint.
 
-\clearpage
-\kicker{Maze study 2 \enspace / \enspace Live continuation and checkpoint transfer}
-\section{Choosing a grid and choosing where to spend work}
-In a \record{history_control/ALLOCATION.md}{replay} on study 1, extending five
-mazes per batch of 16 by low winning reader score retained 84.7\% of the net
-gain from full depth. Every trajectory in that archive had run to 168 steps.
-We \current{live_budget/PLAN.md}{fixed a live test} on 8,192 new mazes with
-the two fine-tuned EBRs. A separate transfer comparison runs the same four
-readers unchanged on the original checkpoint, using the same new layouts.
+In an exploratory two-view test on 16,384 generated puzzles, only the
+second copy changed. Trying the runner-up digit beat even perfect selection
+over grids from the ordinary continuation control by 0.085 points. The
+intervention made additional solutions available.
 
-\runin{Execution}
-Start eight attempts per maze. At step 42 choose either the five mazes with
-lowest winning reader scores or the five with highest minimum energies.
-Pack their 40 states together and continue to 168 with matched noise.
-The other eleven mazes retain their early answers. Mean solver work is
-$8(42+126\cdot5/16)=651$ descents. The longest dependency chain is 168 steps.
-Both policies use the same reader for final selection, retaining early answers
-alongside the new ones at 84 and 168 where available. Fixed policies also
-retain intermediate readings. Each policy pays for its own scoring.
+\lead{Selection across solvers.} Four frozen readers trained on EBR outputs
+without energy features each ranked eight 400-step attempts by a Fixed-Point
+Reasoning Model (FPRM) under rotations and reflections. On 8,192 generated
+mazes, strict success averaged 99.838\% versus 97.449\% for probability
+consensus. The readers often chose another valid path. Exact match fell
+from 86.475\% for the original view to 24.673\%. This transfer result concerns
+route validity outside the standardized Maze-Hard study.
 
-\begin{center}
-\begingroup\small\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-& & \multicolumn{3}{c}{Fine-tuned EBRs} & \multicolumn{3}{c}{Released EBR}\\
-\cmidrule(lr){3-5}\cmidrule(l){6-8}
-Policy & Descents & Strict & Exact & ms & Strict & Exact & ms\\
-\midrule
-$8\times42$ & 336 & 97.649 & 93.523 & 44.3 & 97.278 & 90.384 & 44.6\\
-$4\times84$ & 336 & 97.525 & 93.562 & 46.3 & 96.396 & 89.798 & 46.2\\
-$8\times84$ & 672 & 98.253 & 94.012 & 89.3 & 97.281 & 90.427 & 89.8\\
-$16\times42$ & 672 & 98.340 & 93.987 & 88.2 & 97.922 & 90.833 & 88.7\\
-Five by energy & 651 & 98.360 & 94.012 & 101.5 & 97.293 & 90.442 & 101.0\\
-\textbf{Five by reader} & 651 & \textbf{98.404} & 93.956 & 102.0 & 97.281 & 90.402 & 101.5\\
-\textbf{All $8\times168$} & 1,344 & \textbf{98.520} & 94.141 & 178.0 & 97.293 & 90.384 & 179.2\\
-\bottomrule
-\end{tabular}
-\endgroup
-\end{center}
-\sidenote{\textbf{Table 3.} \current{live_budget/evidence/report.json}{Live accuracy (\%)
-and batch time per maze}. Fixed policies denote starts by descents. Time averages
-28 synchronized development batches of 16 per solver on a GH200, including
-compaction and selection. Intervals resample 512 complete batches 20,000 times
-with all fits together. The two checkpoint groups are analyzed separately.}
+\heading{What the paper still needs}
+\lead{Scale attempts at fixed cost.} The advantage of $8\times42$ over $4\times84$ was uncertain
+(+0.30 points, 95\% interval $-0.23$ to $+0.83$). Test $16\times21$ with an early
+reader. Sweep budgets at matched work and at matched wall time.
 
-\runin{Primary test}
-On the fine-tuned solvers, routing by reader score uses 48.44\% of full work
-and improves throughput $1.73\times$ and $1.76\times$, meeting the targets
-of at most half the work and at least $1.5\times$ the throughput. It wins
-10 and loses 86 of 65,536 paired decisions, $-0.116$ points $[-0.172,-0.064]$.
-The lower limit must exceed $-0.10$. \textbf{The accuracy criterion fails.}
-The difference from energy routing is $+0.044$ points $[-0.023,0.114]$,
-with opposite signs across solvers. We required a positive lower bound and
-positive means for each solver and reader seed to credit the priority rule.
+\lead{Learn complementary attempts.} Freeze the reader and train a correction
+on four of eight starts from one EBR. Compare extra weight on misses with
+uniform and shuffled weights. Replicate on new seeds and mazes before
+tuning the reader on disagreements.
 
-\runin{What transfers?}
-The early reader again beats lowest energy across three readings on fine-tuned
-EBRs ($+0.890$ points $[0.685,1.099]$). It also wins on the released EBR
-(97.278\% versus 96.179\%, $+1.099$ points $[0.873,1.337]$). With this reader,
-continuing every maze adds just $0.015$ points $[-0.021,0.058]$ on the release.
-Routing five meets the full-depth targets there ($1.77\times$ throughput,
-$-0.012$ points $[-0.037,0.000]$), with little gain from depth to preserve.
-
-\runin{Wider search}
-Sixteen short starts run faster than reader routing on all three checkpoints,
-using about 5.80 versus 2.90\,GB of extra memory. Their difference in strict
-success is uncertain on the fine-tuned solvers ($-0.064$ points $[-0.198,0.070]$).
-They win on the release ($+0.641$ points $[0.473,0.815]$, 210 gains and zero losses
-across 32,768 decisions). These comparisons are secondary.
-
-\clearpage
-\kicker{Maze study 2 \enspace / \enspace Exploratory analysis}
-\section{When should an attempt be restarted?}
-When all eight starts fail at step 42, we \current{replication/evidence/late.json}{count}
-solutions found by extending them or adding eight new starts from the wide run.
-
-{\centering
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Checkpoint & Failed at 42 & First at 84 & First at 168 & Restarts & Both\\
-\midrule
-Released & 222 & 1 & 1 & 54 & 2\\
-Fine-tuned 17 & 201 & 55 & 24 & 65 & 40\\
-Fine-tuned 53 & 180 & 46 & 20 & 49 & 31\\
-\bottomrule
-\end{tabular}
-\par}
-\sidenote{\textbf{Table 4.} Availability before ranking on 8,192 layouts per checkpoint.
-\emph{Both} counts layouts solved by restarting and by extending to 84 or 168.
-Only extension to 84 matches the cost of eight more starts.}
-
-On the release, restarts recover both layouts helped by depth and 52 others.
-For \emph{selected} strict success on all layouts at 672 descents,
-$8\times84$ trails $16\times42$ by 0.641 points on the release and 0.087
-on the fine-tuned solvers. The gap narrows by $0.554$ points $[0.343,0.772]$.
-Different noise streams prevent a causal attribution to training.
-
-\kicker{Maze study 3 \enspace / \enspace New data and learned priorities}
-\section{Should a solver predict error or improvement?}
-A wrong early answer may be hard to repair. Our \current{marginal_value/VALUE.md}{test}
-compares two learned rules for choosing five mazes per batch of 16.
-From 20 early features of scores, energies and grid agreement, estimate
-the risk of error $p$, recovery given error $r$ and harm given success $h$.
-Rank by expected change $g=pr-(1-p)h$ or by the identical $p$ alone.
-Use ridge logistic fits per reader on its 16,384 original training panels.
-With 0--4 harms per reader, all $h$ estimates use smoothed constants.
-
-{\centering
-\begingroup\small
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Policy & Descents & Strict (\%) & Exact (\%) & ms/maze & Strict wins / losses vs. 42\\
-\midrule
-Stop at 42 & 336 & 97.739 & 93.706 & 42.81 & ---\\
-Energy priority & 651 & 98.477 & 94.246 & 99.41 & 489 / 5\\
-Reader priority & 651 & 98.557 & 94.261 & 99.37 & 539 / 3\\
-Error risk & 651 & 98.610 & 94.307 & 99.68 & 577 / 6\\
-Expected gain & 651 & 98.619 & 94.333 & 99.86 & 584 / 7\\
-All to 168 & 1,344 & 98.625 & 94.350 & 171.64 & 588 / 7\\
-\bottomrule
-\end{tabular}
-\endgroup
-\par}
-\sidenote{\textbf{Table 5.} \current{marginal_value/evidence/report.json}{Live allocation}
-on 8,192 new layouts. Every policy uses a fine-tuned solver and a learned reader.
-Timing uses 24 synchronized development batches per solver on a GH200.
-Intervals use the batch bootstrap of study 2.}
-
-\runin{Primary comparison}
-Gain wins seven decisions and loses one against risk, $+0.009$ points
-$[-0.002,0.023]$. Only five layouts differ. The interval includes zero
-and reader seed 53 ties. \textbf{Both primary criteria fail.} Gain beats
-reader priority by $0.063$ points $[0.026,0.104]$ and energy priority by
-$0.142$ $[0.085,0.203]$. It loses four decisions on a single layout to full depth,
-$-0.006$ points $[-0.018,0.000]$, at $1.72\times$ throughput.
-
-\runin{Matched baselines}
-A \current{native_comparison/OUTCOMES.md}{retrospective replay} reproduces
-every short and full answer. Minimum energy over eight final grids solves
-96.191\% using the release and 96.802\% after continued training. On the latter's
-24 grids energy reaches 96.967\% and the most frequent grid reaches 97.406\%,
-best among eight fixed rules. The reader adds 1.219 points $[1.035,1.411]$
-over frequency. Only 17 of its 901 errors have a valid alternative.
-
-\clearpage
-\kicker{Maze study 4 \enspace / \enspace Transfer without fitting on the target solver}
-\section{Can an EBR reader select FPRM solutions?}
-We \current{family_transfer/PLAN.md}{fixed} the four energy-free spatial readers of
-Table 2 after training only on EBR candidates. Each sees the original puzzle and
-a single decoded grid, with the early clock fixed. The reader receives
-neither FPRM logits nor hidden states. No task rule enters its score.
-At each horizon it selects one of eight intact proposals.
-
-\runin{Where the proposals come from}
-Run the \href{https://huggingface.co/fixed-point-reasoners/fprm}{released FPRM}
-from independent initial states on four rotations with and without reflection.
-Undo each transform, including on the logits. Each batch contains all eight
-views of sixteen mazes. No batch met the native stopping criterion before our
-400-step cap, so the two readings cost 800 and 3,200 recurrent updates per
-maze respectively. Each panel contains only its own horizon's proposals.
-
-{\centering\begingroup\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-& \multicolumn{2}{c}{Strict success (\%)} & \multicolumn{2}{c}{At 400 steps}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Selection & 100 & 400 & Overlooked & Gain of reader [95\% interval]\\
-\midrule
-Available & 99.841 & 99.866 & --- & ---\\
-Mean confidence & 96.289 & 96.216 & 299 & 3.622 [3.220, 4.037]\\
-Mean log confidence & 96.277 & 96.216 & 299 & 3.622 [3.220, 4.037]\\
-Weakest confidence & 95.898 & 95.813 & 332 & 4.025 [3.607, 4.453]\\
-Q halt logit & 95.813 & 95.801 & 333 & 4.037 [3.607, 4.486]\\
-Smallest residual & 94.482 & 93.787 & 498 & 6.052 [5.554, 6.552]\\
-Most frequent grid & 97.144 & 97.070 & 229 & 2.768 [2.411, 3.131]\\
-Hamming medoid & 96.802 & 97.180 & 220 & 2.658 [2.325, 3.009]\\
-Probability consensus & 97.144 & 97.449 & 198 & 2.390 [2.072, 2.716]\\
-\midrule
-Learned counts & 94.043 & 95.349 & 370 & 4.489 [4.034, 4.956]\\
-Spatial without counts & 98.108 & 98.141 & 141.25 & 1.697 [1.483, 1.917]\\
-\textbf{Spatial with counts} & \textbf{99.817} & \textbf{99.838} & \textbf{2.25} & ---\\
-\bottomrule
-\end{tabular}
-\endgroup\par}
-\sidenote{\textbf{Table 6.} \current{family_transfer/OUTCOMES.md}{8,192 new generated mazes}.
-Overlooked solutions are means per deployment. Gains are percentage points.
-We resample 512 complete batches jointly over the four fits 20,000 times.
-Generation and overhead took 4,610 seconds on GH200s. All selectors together
-took 24 seconds across both readings. We did not time individual deployments.}
-
-\runin{Same candidates, different choices}
-The reader beats all eight fixed controls at 400 with positive lower bounds and
-positive differences for each fit. Eleven layouts have no correct answer.
-All four fits recover all 198 solutions missed by consensus, the strongest
-fixed control, but lose 4, 4, 0 and 1 other solutions. At 100 the reader already
-beats 400-step consensus by 2.368 points $[2.054,2.692]$ in a secondary comparison.
-
-\runin{Can a switch among fixed rules suffice?}
-In an \current{family_transfer/evidence/selector_union.json}{exploratory check},
-even a perfect chooser among the eight rules' returned answers solves only
-8,136 mazes. All four reader fits recover all 45 available solutions outside
-this set. When exactly one view succeeds, each reader finds it in 29 of 29 cases,
-consensus in one. This leaves open a better combination of the original scores.
-
-\runin{A different answer can be correct}
-Every maze has at least 48 shortest routes. The untransformed view at 400
-solves 92.261\% and matches the supplied route on 86.475\%. The reader raises
-strict success but matches that route only 24.673\% of the time. The
-\current{family_transfer/evidence/report.json}{eight individual views}
-range from 7,509 to 7,558 valid shortest paths and from 0 to 7,084 exact matches.
-The reader transfers across solvers on one distribution. This result cannot
-establish an improvement on FPRM's exact-match benchmark or a benefit of
-communication during generation.
-
-\clearpage
-\kicker{Maze study 5 \enspace / \enspace Editing after search}
-\section{Can an editor add a missing answer?}
-If the reader already returns a solution whenever one exists, improving its
-rankings cannot increase strict success. We keep the original eight attempts
-at step 42 and let each of the first four propose one extra answer.
-A frozen, energy-free reader ranks the resulting twelve grids.
-
-\runin{Four recurrent updates}
-For each of 900 positions the editor sees the input, the attempt's final symbol,
-its probabilities at 42 and their changes since 18 and 30. A proposed alternative
-is the strongest competing symbol in its history. A paired version also sees the
-next attempt in a random cycle. Where they disagree, the other attempt supplies
-the alternative. The private control supplies its own record to both inputs.
-A tied network with 137,768 parameters uses local convolutions and global
-attention to revise 96 features at each position. It assigns probabilities to
-keeping the current answer, using the alternative or generating another token.
-Four rounds feed back soft predictions. Decode the last one.
-
-\runin{Supervision}
-For each training attempt, use the closest complete verified solution in a pool
-of eight solver outputs and the reference. Correct predictions target themselves.
-The \current{answer_revision/LOCK.md}{two editors} share initialization, draws,
-augmentations and 8,000 updates within each seed. This uses additional labels.
-At inference neither model sees correctness, targets or a path checker.
-
-{\centering\small
-\begin{tabular}{@{}lrrrrr@{}}\toprule
-Method & Strict (\%) & Exact (\%) & Added & Missed & ms/maze\\\midrule
-Eight starts & 97.540 & 93.073 & 0 & 0 & 43.19\\
-Twelve starts & 97.937 & 93.173 & 130 & 0 & 64.58\\
-One-site search, own & 94.519 & 89.877 & 121 & 1,111 & 43.82\\
-One-site search, four starts & 97.769 & 93.176 & 76 & 1 & 43.82\\
-Paired revision & 98.270 & 93.433 & 239 & 0 & 43.81\\
-\textbf{Private revision} & \textbf{98.422} & \textbf{93.454} & \textbf{289} & 0 & 43.74\\\bottomrule
-\end{tabular}\par}
-\sidenote{\textbf{Table 7.} \current{answer_revision/OUTCOMES.md}{16,384 new layouts} under two solver fits.
-Added counts rescues available among 806 panels with no valid original.
-Missed counts panels with a valid option overlooked. Twelve starts keep the
-first eight fixed for scoring. We time simultaneous execution. Repacking swaps
-one strict gain for one loss. Each timing uses twelve batches of 16 per fit on a GH200.}
-
-\runin{Primary test}
-The \current{answer_revision/EVALUATION.md}{paired editor} wins 15 and loses 65
-against private, $-0.153$ points $[-0.208,-0.101]$, with both fits negative.
-Intervals resample whole layouts 20,000 times. Substituting its own record
-at test time gives 98.291\%. We find no benefit from adding a peer.
-
-\runin{Secondary comparison}
-Private editing gains 289 and loses zero over eight starts, $+0.882$ points
-$[0.769,0.998]$. Of these rescues, 204 change multiple cells. In 198, the answer
-uses a symbol absent from all first-four endpoints at that location. A simpler
-one-site rival retains one of up to sixteen edits per anchor. A discarded edit
-could also have worked. Relative to twelve starts the
-\current{answer_revision/PRIVATE.md}{exploratory gain} is $0.485$ points
-$[0.378,0.595]$. Exact agreement gains 173 and loses 48 against eight.
-We cannot isolate the value of recurrence or of the earlier readings.
-
-\runin{A matched increase in training}
-On \current{revision_budget/OUTCOMES.md}{16,384 different mazes}, doubling the training
-schedule to 16,000 updates improves returned accuracy by $0.255$ points
-$[0.204,0.307]$ averaged over both editors and solvers. All four estimates
-are positive. Both editors reach 98.471\%, gaining 335 and losing zero against
-the original eight (97.449\%). Each wins 26 against the other. The longer
-cosine schedule changes the learning rates too. We measure no new timings.
-
-\clearpage
-\kicker{Maze study 6 \enspace / \enspace Different checkpoints at fixed width}
-\section{Can a weaker solver add solutions?}
-In the \current{native_comparison/MIXTURES.md}{retrospective replay} of study 3,
-both continued archives lacked any correct answer on 56 layouts. The released
-solver found a solution on 33 of these. At fixed width, could assigning some attempts to the
-original checkpoint fill more gaps?
-
-\runin{A matched change of weights}
-On \current{source_diversity/PLAN.md}{8,192 new mazes}, run four starts from a
-continued solver. Give four more starts to the release, the other continued
-solver or the original continued solver again. Reverse the roles of the
-two continued fits and repeat. Hold the first four starts fixed and match
-all initial states and noise draws in the second half. Within each group of
-four, retain the lowest-energy copy of each grid. Choose by largest
-individual reader score across both groups. We use four separate reader fits.
-There is no exchange between trajectories.
-
-{\centering\small
-\begin{tabular}{@{}lrrrrr@{}}\toprule
-Source of eight starts & Available & Strict & Exact & ms/maze & Peak GB\\\midrule
-One continued, joint & 97.449 & 97.433 & 93.280 & 43.69 & 3.06\\
-One continued, split & 97.449 & 97.433 & 93.280 & 48.03 & 1.81\\
-Two continued & 97.980 & 97.948 & \textbf{93.764} & 47.98 & 1.84\\
-Continued and released & \textbf{98.657} & \textbf{98.590} & 92.668 & 48.14 & 1.84\\\bottomrule
-\end{tabular}\par}
-\sidenote{\textbf{Table 8.} \current{source_diversity/OUTCOMES.md}{New fixed-width study}.
-Available counts any valid route (\%). Strict and exact score the selected answer (\%).
-Every method spends 336 descents. The single joint method processes eight together
-and removes duplicates jointly. Timing uses 16 synchronized batches of 16 on one
-GH200 per anchor. Peak allocated memory includes all three resident solvers.}
-
-\runin{Primary comparison}
-Against the two continued models, the mixture improves by $0.642$ points
-$[0.427,0.858]$. The two anchor effects are $0.711$ and $0.574$.
-We resample 512 complete batches jointly over readers and anchors 20,000
-times. Conditional on primary success, both single-model comparisons pass
-with a gain of $1.157$ points and 97.5\% intervals $[0.906,1.425]$.
-Splitting the same weights changes 44 candidate grids and three selected
-grids, with no change in success.
-
-\runin{Where the release helps}
-The first four attempts failed on 585 layout and anchor pairs. Four attempts
-from the release covered 365 of those gaps, versus 254 from the other continued
-fit. Across 65,536 paired decisions, the mixture gained 711 and lost 290.
-In 703 gains the competing search had no valid candidate. Where both
-offered a solution, the mixture gained eight and lost 35.
-
-\runin{Which route does the reader prefer?}
-Reference availability rose from 95.331\% to 96.155\%, but selection of the
-reference fell by 1.096 points. Of 1,806 lost exact matches, 1,529 returned
-another valid route. A different target for training the reader may be
-appropriate if the particular reference matters. These results concern
-a specific release and its descendants. They give a baseline for methods
-that learn to diversify or share information across attempts.
-
-\clearpage
-\kicker{Maze study 7 \enspace / \enspace A fresh test of selective depth}
-\section{Can half the work preserve accuracy?}
-Study 3 suggested that extra depth matters on a small fraction of mazes.
-Before drawing conclusions we fixed an accuracy tolerance, a throughput
-target and two wider alternatives in a \current{allocation_frontier/PLAN.md}{new protocol}.
-We froze the readers, solvers and forecasts. A new sample excludes 242,712
-earlier layouts. The unit of resampling is a batch because mazes compete
-for the same five continuations.
-
-\runin{Decision at step 42}
-Give each maze eight starts. Rank the 16 mazes by predicted gain and gather
-the states of the first five. Continue those 40 attempts to step 168.
-On each extended maze, the reader chooses among 24 complete grids.
-The remaining eleven keep their early choices. Mean work per maze is
-$8(42+126\cdot5/16)=651$ updates. An alternative ranks by error risk alone.
-The wider policies append independent draws to the first eight and run
-all starts together for 42 steps.
-
-{\centering\small
-\begin{tabular}{@{}lrrrrrr@{}}\toprule
-Policy & Updates & Available & Strict & Exact & ms/maze & Peak GB\\\midrule
-Eight short & 336 & 97.357 & 97.340 & 93.620 & 44.04 & 2.98\\
-Five by gain & 651 & 98.389 & \textbf{98.370} & 94.292 & 101.31 & 2.98\\
-Five by risk & 651 & 98.380 & 98.361 & 94.263 & 100.89 & 2.98\\
-Sixteen short & 672 & 98.120 & 98.090 & 94.054 & 86.50 & 5.89\\
-Eighteen short & 756 & 98.224 & 98.190 & 94.127 & 97.74 & 6.47\\
-Eight full & 1,344 & 98.389 & \textbf{98.372} & 94.298 & 175.55 & 3.04\\\bottomrule
-\end{tabular}\par}
-\sidenote{\textbf{Table 9.} \current{allocation_frontier/OUTCOMES.md}{Live comparison}
-on 8,192 new generated mazes. Rates in percent. Two solvers and four readers
-give eight separate decisions per maze. Standalone timings use 24 paired
-development batches per GH200. We report the larger peak allocation.}
-
-\runin{All three criteria pass}
-Gain repairs 681 early errors and spoils six. Against full depth it gains
-four and loses five. The difference is $-0.0015$ points $[-0.0198,0.0168]$,
-above the $-0.10$ lower margin. We resample 512 batches jointly across fits
-20,000 times. Work is 48.44\% of full depth. Throughput ratios of
-$1.707$ and $1.759$ both exceed the required $1.5$.
-
-\runin{Which alternatives does it beat?}
-We require positive means for every solver and reader and positive lower
-limits after Bonferroni adjustment for three comparisons. Gain beats sixteen
-starts by $0.281$ points $[0.105,0.465]$ and eighteen by $0.180$
-$[0.005,0.363]$. Both wider methods finish sooner and use more memory.
-The difference from risk is $0.009$ $[0.000,0.023]$. Two readers tie.
-A separate \current{allocation_frontier/SLOTS.md}{one-slot replay} also fails
-to separate gain from risk ($0.021$ points, 95\% interval $[-0.023,0.067]$).
-
-\clearpage
-\kicker{Maze study 8 \enspace / \enspace Information for a new attempt}
-\section{Can an earlier attempt help a later one?}
-Keep four ordinary answers at step 42. For each of four new workers, a
-random cycle assigns two of those attempts as potential sources. Each source
-supplies probability maps from steps 18, 30 and 42. One trained generator
-gets both histories and another repeats one source in both slots. Keep the
-same starts, disturbances, frozen solver and individual reader within a fit.
-Each generator produces four more answers. The reader chooses among all eight.
-Two separate tests use 16,384 new mazes each. We average differences over
-two fits per layout and resample whole layouts 20,000 times.
-
-\runin{A change at initialization}
-A \current{paired_generation/OUTCOMES.md}{two-layer transformer} chooses one
-of four changes to the initial hidden state. After 8,000 training updates
-the one- and two-source policies tie at 97.583\%. Two sources gain 65
-decisions and lose 65, a difference of 0.000 points $[-0.067,0.070]$.
-Each solver fit ties. A trained generator with zeroed records reaches
-97.626\%. Ordinary retries reach 97.595\%.
-
-\runin{A temporary hint}
-A \current{recovery_generator/LOCK.md}{second design}, trained for
-6,000 updates, observes the new attempt's first six steps. It can leave the input unchanged or choose one of two fields
-that alter at most 72 cell embeddings. Restore the original input after step
-18. During training we score all $3^4$ combinations of actions to teach the
-four workers which choices help the reader return a correct answer. At
-inference each worker chooses once. The control fills both history slots
-with the worker's own early readings.
-
-{\centering\small
-\begin{tabular}{@{}lrrrrr@{}}\toprule
-Source for new workers & Strict & Available & Exact & Rescued & ms/maze\\\midrule
-Four ordinary retries & 97.400 & 97.412 & 93.506 & 312 & 44.48\\
-Private hints & 98.425 & 98.438 & 93.448 & 649 & 44.71\\
-One earlier attempt & 98.654 & 98.672 & 93.542 & 726 & 44.72\\
-Two earlier attempts & 98.453 & 98.465 & 93.225 & 658 & 44.80\\\bottomrule
-\end{tabular}\par}
-\sidenote{\textbf{Table 10.} \current{recovery_generator/OUTCOMES.md}{Hint study}.
-Rates in percent. Rescues count valid answers among the 1,161 solver-layout
-pairs with four initial failures. The same 336 solver updates use 84 serial
-steps in two waves. In a separate concurrent test, private hints improve
-97.397\% to 98.395\% at 43.78 versus 43.51 ms per maze.}
-
-\runin{Primary comparison}
-Two histories gain 137 decisions and lose 128 against private hints,
-$+0.027$ points $[-0.073,0.128]$. The two effects have opposite signs.
-Against a single history the difference is $-0.201$ points $[-0.299,-0.104]$.
-
-\runin{An exploratory lead}
-The \current{recovery_generator/evidence/one_source.json}{post hoc comparison}
-of one history with private hints yields $+0.229$ points $[0.131,0.330]$.
-Both fits improve, by 0.067 and 0.391 points. All 131,072 single-source
-recipients choose the second field. Its location and content can still vary.
-A fresh comparison against private hints and a single always-active
-field would test whether the worker needs the earlier history or a
-choice of actions. Training presented both histories 70\% of the time,
-one alone 20\% and neither 10\%. The single-source model saw one history
-90\% of the time and neither 10\%.
-
-\clearpage
-\kicker{Sudoku study 1 \enspace / \enspace Transfer of the selection approach with a new fit}
-\section{Branching helps even with simple confidence}
-Does the spatial reader still improve selection if the solver already gives
-useful confidence estimates? We \current{grid_reader/PLAN.md}{test this}
-on Sudoku-Extreme using a frozen Tiny Recursive Model (TRM). The new reader
-uses the architecture from study 1, adapted to $9\times9$ boards and 11 tokens.
-We train new weights for Sudoku, using a single released TRM checkpoint.
-
-\runin{Nine complete boards}
-Run the parent to step 14. At steps 6, 10 and 14, save its prediction and choose
-the originally blank cell with the smallest probability gap between its two
-leading digits. Copy the parent state twice. Insert one of those digits per
-branch for one update, then restore the original puzzle for one more update
-before decoding. Each branch ends there. The three parent predictions and six
-children remain intact, including any violations of the clues. This
-\current{grid_reader/panel.py}{procedure} uses blank and digit encodings but
-no row, column or box checker. Its work is $14+3\cdot2\cdot2=26$ macro updates
-with a longest dependency chain of 16.
-
-\runin{Matched selectors}
-Use the mean over original blanks of each cell's largest predicted probability
-as confidence $c$. The spatial reader replaces energy with $600+400(1-c)$.
-A scalar network receives mean and minimum confidence, halt logit and parent
-time. Both train on 32,768 puzzles with the same labels, digit permutations,
-candidate sets and ranking objective. Use the final moving average after 4,800
-AdamW updates for seeds 17 and 53. Keep 4,096 development puzzles separate.
-
-\begin{center}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Policy & Updates & Solved & Exact (\%) & ms/puzzle\\
-\midrule
-Serial TRM & 16 & 28,446 & 86.810 & 5.25\\
-Serial TRM & 26 & 29,127 & 88.889 & 8.53\\
-Branches, spatial reader & 26 & 29,526 & 90.106 & 8.55\\
-Branches, fitted scalar & 26 & 29,526 & 90.106 & ---\\
-Branches, mean confidence & 26 & 29,526 & 90.106 & ---\\
-Correct board available & 26 & 29,526 & 90.106 & ---\\
-\bottomrule
-\end{tabular}
-\end{center}
-\sidenote{\textbf{Table 11.} \current{grid_reader/evidence/report.json}{Whole-board results}
-on 32,768 puzzles. Times average 12 synchronized calls on the same batch of 64
-development puzzles on one GH200. Children run sequentially. Branch timing
-includes the seed 17 spatial reader. Other selectors were not timed separately.}
-
-\runin{Primary test}
-Both trained selectors and mean confidence solve every puzzle with a correct
-candidate, including all 3,315 mixed sets. With zero discordant outcomes,
-the planned positive-effect test fails. The paired bootstrap is degenerate here and cannot establish
-equivalence on other puzzles. A separate
-\current{grid_reader/evidence/regrade.json}{audit} reproduced the results from
-all 294,912 raw candidates.
-
-\runin{Equal-work comparison}
-Relative to 26 serial steps, branching gains 798 and loses 399 puzzles,
-$+1.218$ points $[1.007,1.425]$, with similar measured time. The interval
-resamples whole puzzles 20,000 times, counting each puzzle once across fits.
-The \current{grid_reader/cohort.json}{held-out puzzles} come from the training
-file. Prior checkpoint exposure is unknown. Official test accuracy remains open.
-
-\runin{Which branches helped?}
-In a \current{grid_reader/OUTCOMES.md}{post hoc breakdown} of the 798 gains,
-348 had a solution only from a first-choice digit, 363 only from a second
-choice and 87 from both. Of the 3,242 unsolved puzzles, 3,234 already had
-distinct predictions. Diversity alone was insufficient. Branches received
-no messages from each other.
-
-\clearpage
-\kicker{Sudoku study 2 \enspace / \enspace Independent confirmation}
-\section{Does choosing an uncertain cell matter?}
-We \current{branch_controls/PLAN.md}{fix} the same branching policy and mean
-confidence selector before scoring 16,384 new, uniquely solvable puzzles.
-Keep all 8,192 ordinary 26-clue puzzles. From 32,768 puzzles with 24 clues,
-retain the quarter requiring the most search nodes for an independent CPU
-enumerator. The \current{branch_controls/cohort.json}{two groups} have equal weight.
-The same released TRM runs throughout without refitting.
-
-\runin{Equal-work controls}
-At each fork, the random control tries the top two digits at a uniform random
-blank. Average three success indicators per puzzle without pooling answers.
-Archive ranks all 26 serial readings. Alternating tries one digit at 6, 8,
-10, 12 and 14, switching between ranks one and two. For two views, run the
-puzzle and one equivalent restatement for 13 steps each, retaining all readings.
-Randomize digits, bands, stacks, rows and columns within groups, and optionally
-transpose. Hybrid uses the same two views. After nine steps each, keep both
-parents and four two-step children ($2(9+2\cdot2)=26$). Map answers back
-before selection.
-
-\begin{center}
-\begingroup\small
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-Policy & Updates & Solved & Overall & 26 clues & Filtered 24 & ms/puzzle\\
-\midrule
-Serial 16 & 16 & 16,248 & 99.170 & 99.597 & 98.743 & 5.252\\
-Serial 26 & 26 & 16,279 & 99.359 & 99.707 & 99.011 & 8.532\\
-Archive & 26 & 16,279 & 99.359 & 99.707 & 99.011 & 8.602\\
-Random blank, mean & 26 & 16,302 & 99.500 & 99.756 & 99.243 & 8.558\\
-Alternating & 26 & 16,313 & 99.567 & 99.805 & 99.329 & 8.567\\
-Two views & 26 & 16,318 & 99.597 & 99.829 & 99.365 & 8.614\\
-Uncertainty & 26 & 16,321 & 99.615 & 99.805 & 99.426 & 8.557\\
-Hybrid & 26 & 16,338 & 99.719 & 99.927 & 99.512 & 8.572\\
-\bottomrule
-\end{tabular}
-\endgroup
-\end{center}
-\sidenote{\textbf{Table 12.} \current{branch_controls/evidence/report.json}{Whole-board accuracy (\%)}
-and time per puzzle on one GH200. Average 12 synchronized development batches
-of 64, timing one random trial. Branches run sequentially. Intervals use
-20,000 paired resamples within groups, keeping repeats together.}
-
-\runin{Both primary tests pass}
-Uncertainty beats random blanks by $0.116$ points $[0.049,0.185]$ and serial
-26 by $0.256$ $[0.171,0.348]$ (48 wins, six losses). Both lower bounds
-exceed zero as required. Secondary intervals are descriptive.
-The intervals against alternating and two views include zero.
-Hybrid beats uncertainty by $0.104$ points $[0.006,0.201]$ (42 wins, 25 losses)
-and two views by $0.122$ $[0.049,0.195]$. The broader superiority test fails.
-
-\runin{What changed?}
-Hybrid supplies 22 additional correct options net but overlooks five, versus
-zero misses for uncertainty. In \current{branch_controls/OUTCOMES.md}{post hoc checks},
-only the transformed view has a solution in 30 of the 42 hybrid wins over
-uncertainty. In 28 of its 29 wins over two views alone, neither nine-step
-parent was correct. Ranking hybrid outputs by the native halt logit loses
-four net successes.
-Its mean sigmoid score is 99.756\% against 99.695\% exact for its own choices.
-
-\runin{Difficulty}
-Median node counts rise from 240 to 1,607, yet serial 26 misses just 24 and
-81 puzzles respectively. In a post hoc comparison, CPU node count ranks a
-failed case above a solved one 82.1\% of the time among ordinary puzzles
-and 54.4\% after filtering (half credit for ties). Filtering restricts the
-range and clue count changes too. These generated puzzles leave little
-room to assess performance on hard Sudoku-Extreme inputs.
-
-\clearpage
-\kicker{Interpretation and scope}
-\section{Relation to prior work}
-\runin{What the comparison adds}
-EBR uses latent energy for progress and selection. Its Appendix D distinguishes
-matching one annotated route from finding any shortest route~\cite{ebr}.
-Probabilistic Tiny Recursive Model (PTRM)~\cite{ptrm} directly reports a Maze-Hard
-gap at 100 attempts, with 95.63\% pass@100, 85.17\% using the best Q score and
-86.73\% by mode. We measure how much solver work a learned selector can save.
-The same learned rule without energy transfers to another solver family.
-Counts alone work poorly. The transfer used additional correctness labels on EBR.
-Spatial models can still count implicitly. Their greater capacity also
-prevents attributing the full gain to geometry.
-
-\runin{Competitive search}
-Input-Conditioned Search (ICS)~\cite{ics} reports 99.1\% Maze-Hard accuracy with
-model-based selection, low-margin assignments and transformed puzzles.
-Its budget, projection and data differ. The official Maze test has prior
-project exposure. Our Sudoku hybrid exploits known symmetries.
-Its high score cannot establish task-independent reasoning.
-
-\runin{Shared evidence and compute}
-Multi-sequence verifiers~\cite{msv} already combine intermediate and terminal
-answers for ranking and stopping. Predicting marginal returns to distribute
-computation across queries also has direct precedent~\cite{alloc}. Dynamic-width
-looped transformers~\cite{width} mix simultaneous latent slots and fuse local
-predictions. Coordinated pass@K training~\cite{cppo} and residual skill
-optimization~\cite{resid} target useful diversity and failure cases.
-In \record{history_control/history.py}{study 1}, linking other attempts' histories
-at full depth gains $0.041$ points $[0.027,0.056]$ over own history plus votes,
-but fails the seed test. Against the individual reader it wins 17 and loses 16.
-
-\runin{What can be changed by verification?}
-In Figure 1 deeper search makes a solution available 1,164 more times.
-But energy at depth overlooks 2,212 more successes than the early reader.
-The balance is 1,048 additional correct decisions for early verification.
-Study 8 tests whether two attempts can jointly guide a new one. On
-4,644 recipients after four initial failures, 49 succeed only with both
-histories compared with repeating either one or using only their own
-readings. In 459 cases at least one such substitution succeeds where the
-pair fails. The paired generator saw single histories during training.
-These interventions leave the benefit of combining records unresolved.
-
-\sidenote{\textbf{Reproducibility.} Study 1 links to
-\record{history_control/README.md}{snapshot \texttt{54b78e0}}. The
-\current{live_budget/report.py}{live Maze} and
-\current{grid_reader/report.py}{Sudoku} analyses use saved flags.
-Regenerating predictions requires weights and inputs.}
-
-\begingroup\linespread{1.00}\small\raggedright
-\begin{thebibliography}{9}
-\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\bibitem{ebr} W.~X. Chen, A. Gladstone, Z.~M. Li, H. Ji and Y. Du.
-\href{https://arxiv.org/html/2611.08977v1\#A4}{Energy-Based Reasoners: Your Recurrent
-Reasoner Should Be an Energy-Based Model}. arXiv:2611.08977v1, \S3.3 and App.~D.
-\bibitem{ptrm} A. Sghaier, A. Parviz and A. Jolicoeur-Martineau.
-\href{https://arxiv.org/html/2605.19943v1\#S5.SS3}{Probabilistic Tiny Recursive
-Model}. arXiv:2605.19943v1, \S\S5.3--5.4.
-\bibitem{ics} H. Shi et al.
-\href{https://arxiv.org/html/2610.18547v2\#S4}{Input-Conditioned Search for Efficient
-Test-Time Scaling of Recursive Reasoners}. arXiv:2610.18547v2, Table~1 and App.~A.
-\bibitem{msv} Y. Kim, S. Lee, C. Jang, H. Lee and J. Lee.
-\href{https://arxiv.org/html/2603.03417v1\#S3}{Parallel Test-Time Scaling with
-Multi-Sequence Verifiers}. arXiv:2603.03417v1, \S3.
-\bibitem{alloc} M. Damani, I. Shenfeld, A. Peng, A. Bobu and J. Andreas.
-\href{https://proceedings.iclr.cc/paper_files/paper/2025/file/ff414825df833edb8b1839e3d5d495e9-Paper-Conference.pdf\#page=3}{Learning
-How Hard to Think: Input-Adaptive Allocation of LM Computation}. ICLR 2025, \S3.
-\bibitem{width} Y. Wu, H. Li and J. Ning.
-\href{https://arxiv.org/html/2612.14915v1\#S3.SS2}{Scaling Latent Width: Dynamic-Width
-Looped Transformers for Non-Monotonic Constraint Satisfaction}.
-arXiv:2612.14915v1, \S\S3.2--3.4.
-\bibitem{cppo} Y. Li, S. Banerjee and T. Che.
-\href{https://arxiv.org/html/2605.27000v1\#S3.SS1}{Cast a Wider Net: Coordinated Pass@K
-Policy Optimization for Code Reasoning}. arXiv:2605.27000v1, \S3.
-\bibitem{resid} J. Zhu et al.
-\href{https://arxiv.org/html/2605.21792v1\#S3.SS2}{Residual Skill Optimization for
-Text-to-SQL Ensembles}. arXiv:2605.21792v1, \S3.
-\end{thebibliography}
-\endgroup
+\lead{Test for information loss.} Track when correct cells flip and when errors
+resolve. Probe later states for earlier correct choices, then restore those
+features to test their effect on the answer. Flat coverage alone cannot
+establish information loss.
+\sources{\record{normalized/evidence/mix.json}{Reader controls}\sepmark
+\record{official_eval/README.md}{Sudoku-Extreme}\sepmark
+\record{robustness/CONTENT.md}{Second-copy test}\sepmark
+\record{robustness/evidence/content_fresh.json}{Outcomes}\sepmark
+\record{family_transfer/OUTCOMES.md}{FPRM transfer}}
 \end{document}
