@@ -1,0 +1,90 @@
+{
+  "job": "9870774",
+  "receipts": "4400cac8708db49206824aa96e3350d36d1fcc9371842da797eee871f6ab247e",
+  "exploratory": true,
+  "seeds": [
+    17,
+    53,
+    107
+  ],
+  "metric": "strict",
+  "steps_per_attempt": 42,
+  "groups": 9000,
+  "attempts": 72000,
+  "missed": 360,
+  "missed_by_seed": [
+    133,
+    128,
+    99
+  ],
+  "distinct_mazes_missed": 97,
+  "solver_maze_pairs_missing_all_draws": 89,
+  "no_reference": 660,
+  "alternative_valid": 300,
+  "same_slot_next_draw": {
+    "all": {
+      "failures": 6634,
+      "recovered": 1902
+    },
+    "another_solved": {
+      "failures": 3754,
+      "recovered": 1806
+    },
+    "all_failed": {
+      "failures": 2880,
+      "recovered": 96
+    }
+  },
+  "all_failed": {
+    "next_draw_first_four": {
+      "attempts": 4,
+      "recovered": 41,
+      "by_seed": [
+        10,
+        14,
+        17
+      ]
+    },
+    "next_draw_last_four": {
+      "attempts": 4,
+      "recovered": 38,
+      "by_seed": [
+        14,
+        15,
+        9
+      ]
+    },
+    "next_draw_eight": {
+      "attempts": 8,
+      "recovered": 65,
+      "by_seed": [
+        21,
+        22,
+        22
+      ]
+    },
+    "next_solver": {
+      "attempts": 4,
+      "recovered": 178,
+      "by_seed": [
+        66,
+        68,
+        44
+      ]
+    },
+    "previous_solver": {
+      "attempts": 4,
+      "recovered": 179,
+      "by_seed": [
+        83,
+        51,
+        45
+      ]
+    }
+  },
+  "notes": [
+    "Draws and solver identities cycle in order. Each group uses eight starts.",
+    "The other solvers rerun slots 5 to 8 at the original noise.",
+    "Eligibility is known in hindsight. Resampling and steering are different interventions."
+  ]
+}
