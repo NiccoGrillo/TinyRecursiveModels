@@ -150,12 +150,15 @@ def _times(run):
 
 def _row(d, times, arm, order, label):
     r = d['original'] if arm == 'original' else d['rates'][arm][order]
+    return score_row(f'c8-{arm}-{order}', label, r, times[arm,order], (arm,order)==('split_pair','mix'))
+
+
+def score_row(key, label, r, timing, highlight):
     p, c = r['percent'], r['correct']
     found, chosen = c['available'], c['local']
     n = r['n']
-    timing = times[arm,order]
-    featured = ' featured' if (arm,order) == ('split_pair','mix') else ''
-    return f"""<details class="score{featured}" id="row-c8-{arm}-{order}">
+    featured = ' featured' if highlight else ''
+    return f"""<details class="score{featured}" id="row-{key}">
       <summary class="line"><span class="method">{label}</span>
         <span class="exact">{p['available'][0]:.2f}%</span><span>{p['local'][0]:.2f}%</span>
         <span class="c8-valid">{p['available'][1]:.2f}%</span><span>{p['local'][1]:.2f}%</span>
@@ -167,12 +170,15 @@ def _row(d, times, arm, order, label):
       </div></details>"""
 
 
-def _board(d, times, rows):
+def score_board(rows):
     return """<div class="board c8-panel">
       <div class="line labels"><span>Attempts</span><span>Exact<br>found</span><span>Exact<br>returned</span>
         <span class="c8-valid">Strict<br>found</span><span>Strict<br>returned</span>
-        <span class="c8-time">ms / maze</span></div>""" + ''.join(
-        _row(d,times,*row) for row in rows) + '</div>'
+        <span class="c8-time">ms / maze</span></div>""" + ''.join(rows) + '</div>'
+
+
+def _board(d, times, rows):
+    return score_board(_row(d,times,*row) for row in rows)
 
 
 def _audit(folder, d):
@@ -255,7 +261,8 @@ def _repeats(folder, d):
     </details>"""
 
 
-def _results(d, times, date, audit, repeats):
+def _results(d, times, date, audit, repeats, after_c9):
+    heading = 'h2 class="previous"' if after_c9 else 'h1'
     missed, damage = audit
     main = _board(d, times, [
         ('original','aa','Original EBR'), ('split_pair','aa','8 from A'),
@@ -282,7 +289,7 @@ def _results(d, times, date, audit, repeats):
     delta = d['contrasts'][PRIMARY[1]]['available_exact']['change_pp']
     return f"""<div class="latest" id="c8-results">
     <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; C8 · One training seed · {date}</div>
-    <h1>Can one solver learn two search strategies?</h1>
+    <{heading}>Can one solver learn two search strategies?</{"h2" if after_c9 else "h1"}>
     <p class="lead">C8 gives a single Energy-Based Reasoner (EBR) two roles, A and B. Each uses different weights to combine the same kinds of features from step one. They share the rest of the model. We gave each maze eight attempts and asked a frozen reader to choose one grid.</p>
     <div class="columns">
       <div>
@@ -323,10 +330,10 @@ def _results(d, times, date, audit, repeats):
     </div>"""
 
 
-def result(root):
+def result(root, after_c9=False):
     folder = root/'experiments/normalized/evidence'
     path = folder/'c8_results.json'
     if not path.is_file():
         return ''
     d, times, date = _verify(folder, path.read_bytes())
-    return _results(d, times, date, _audit(folder, d), _repeats(folder, d))
+    return _results(d, times, date, _audit(folder, d), _repeats(folder, d), after_c9)

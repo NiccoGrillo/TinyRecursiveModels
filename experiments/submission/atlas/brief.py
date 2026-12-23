@@ -9,6 +9,7 @@ from .papers_ef import papers
 from .brief_mix import matched
 from .brief_roles import roles
 from .brief_c8 import result as c8_result
+from .brief_c9 import result as c9_result
 from .brief_width import latest_board, width_result
 
 HERE = Path(__file__).resolve().parent
@@ -308,7 +309,8 @@ def render(root: Path, stamp: str) -> str:
     require(gap > 0, 'review published comparison')
     fields.update(LOCALRATE=f'{local:.2f}%', PAPERFIVE=reference, GAP=f'{gap:.2f}')
     fields['ARCHIVE'] = ARCHIVE
-    fields['C8_RESULTS'] = c8_result(root)
+    fields['C9_RESULTS'] = c9_result(root)
+    fields['C8_RESULTS'] = c8_result(root, after_c9=bool(fields['C9_RESULTS']))
     fields['LATEST'] = latest_board(root, score_row, after_c8=bool(fields['C8_RESULTS']))
     fields['EARLIER'] = ('<h2 class="previous">Earlier benchmarks and published results</h2>'
                          if fields['LATEST'] or fields['C8_RESULTS'] else '<h1>What changes when we vary the EBR weights?</h1>')
@@ -338,7 +340,7 @@ def render(root: Path, stamp: str) -> str:
         fields['RUN_PLAN'] = ('''<details class="fold"><summary>What must C9 demonstrate on Maze-Hard?</summary>
       <p>Each model starts from scratch on the original 1,000 training mazes. We use 50,000 updates with 64 independent rows. The fourth run shares all weights between roles and uses the same two half-batches to check for implementation effects.</p>
       <p>Each of the 1,000 public test mazes gets eight attempts of 42 steps. We compare four of each role with eight A, eight B and the original EBR for that seed. We also evaluate a pair of separately trained EBRs. All methods use the frozen reader trained on the original solver for that seed.</p>
-      <p>The main test asks whether the reference appears more often with mixed roles than with each of the three single-model alternatives. Each comparison must improve at all three seeds and have a positive lower 95% bound when resampling whole mazes. We apply the same test to exact answers returned by the reader. Each maze keeps all three draws and both role orders together. <a href="#benchmark">Review the C8 pilot →</a></p>
+      <p>The main test asks whether the reference appears more often with mixed roles than with each of the three single-model alternatives. Each comparison must improve at all three seeds and have a positive lower 95% bound when resampling whole mazes. We apply the same test to exact answers returned by the reader. Each maze keeps all three draws and both role orders together. <a href="#benchmark">Review the matched results →</a></p>
     </details>''' if c9 else '')
         completed = width_result(root)
         study = study.replace('{{WIDTH}}',completed or '<p>W1 · The matched depth comparison is awaiting a verified score.</p>')

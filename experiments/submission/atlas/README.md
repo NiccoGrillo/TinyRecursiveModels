@@ -17,7 +17,7 @@ Select a method to see its counts, settings, individual fits where recorded and 
 
 ## Refreshing a snapshot
 
-The scoreboard opens with C8 and keeps the W1 schedules together below it. Use the verified `c8_results.json` and `c8.json` with the original manifests. Run `c8_audit.py` and `c8_repeat.py` from the normalized root on Isambard to reproduce the exploratory counts. The current job table comes from `c9_snapshot.py` in the same directory. Check for errors and save only its scalar JSON output as `experiments/normalized/evidence/c9.json`. Use its UTC check time for the build. Retain the verified W1 aggregate and `width_choices.json` from `width_choices.py`.
+The scoreboard opens with C9, then C8 and the W1 schedules. The C9 table checks the completed ledger, manifests and verified `c9_results.json`. Generate `c9_audit.json` with `c9_audit.py` at the normalized root for the cross-draw and goal checks. Use the verified `c8_results.json` and `c8.json` with the original manifests. Run `c8_audit.py` and `c8_repeat.py` from the normalized root on Isambard to reproduce the exploratory counts. The current job table comes from `c9_snapshot.py` in the same directory. Check for errors and save only its scalar JSON output as `experiments/normalized/evidence/c9.json`. Use its UTC check time for the build. Retain the verified W1 aggregate and `width_choices.json` from `width_choices.py`.
 
 ```sh
 python -m experiments.replication.accounting --out experiments/replication/evidence/budget.json

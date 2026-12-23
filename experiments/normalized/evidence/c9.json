@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22 23:22:52",
+  "checked": "2026-12-23 08:31:07",
   "jobs": [
     {
       "id": "9870463",
@@ -10,23 +10,76 @@
       "parents": "17",
       "limit": 540,
       "minutes": 540,
-      "verified": false,
+      "verified": true,
       "aggregate": null,
-      "receipts": null,
+      "receipts": "96c7511ca658adbf47b43e02f43b2c359552124dd75cfe150fe97b70fd1e5f7c",
       "code": "783eaefc9eaecb1690f5bb19dcf51989dbdb17eadc8febaad4c9edc902968c6b",
-      "state": "PENDING",
-      "seconds": 0,
-      "start": "Unknown",
-      "end": null,
+      "state": "COMPLETED",
+      "seconds": 9039,
+      "start": "2026-12-22T23:25:56",
+      "end": "2026-12-23T01:56:35",
       "exit": "0:0",
-      "stage": "queued",
-      "step": 0,
+      "stage": "complete",
+      "step": 50000,
       "total": 50000,
       "target": 50000,
       "eta_minutes": null,
       "eta_scope": "training",
       "seed": 17,
-      "checkpoint_step": 0
+      "roles": {
+        "step": 50000,
+        "window": 100,
+        "halted": [
+          1857,
+          1683
+        ],
+        "solved": [
+          1612,
+          1344
+        ]
+      },
+      "loss": 0.2164493311445811,
+      "lr": 0.0001,
+      "halted_train_exact": 0.8823529411764706,
+      "updates_per_s": 5.54056174256723,
+      "fit_seconds": 9024.35571033496,
+      "peak_bytes": 23935269888,
+      "checkpoint_step": 50000,
+      "identity": {
+        "arm": "split17",
+        "seed": 17,
+        "other_seed": 810017,
+        "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+        "split": true,
+        "schedule": "native",
+        "rows": 64,
+        "steps": 50000,
+        "code": "783eaefc9eaecb1690f5bb19dcf51989dbdb17eadc8febaad4c9edc902968c6b"
+      },
+      "parameters": {
+        "total": 2297352,
+        "native": 1773064,
+        "extra": 524288,
+        "shared": 1248776,
+        "per_role": 524288
+      },
+      "initial_a": "a51814d50a5ccde4198d43905fa9bf02bf9accfa83aaf8545b494b3865127d61",
+      "initial_b": "0b8f481585281067975d3251a0d6642ad0ed3401337f2056a79713ac1f03f5eb",
+      "first_gradient_norms": {
+        "model.inner.level.energy.layers.1.mlp.down_proj.other": 5.980319023132324,
+        "model.inner.level.energy.layers.1.mlp.down_proj.weight": 5.605564594268799,
+        "model.inner.level.energy.layers.1.self_attn.o_proj.other": 5.290533065795898,
+        "model.inner.level.energy.layers.1.self_attn.o_proj.weight": 4.876082420349121,
+        "model.inner.level.energy.layers.0.mlp.down_proj.other": 6.905371189117432,
+        "model.inner.level.energy.layers.0.mlp.down_proj.weight": 6.765674114227295,
+        "model.inner.level.energy.layers.0.self_attn.o_proj.other": 6.537048816680908,
+        "model.inner.level.energy.layers.0.self_attn.o_proj.weight": 6.191175937652588
+      },
+      "weights": "693473735f15db76c56f3c0779f396a5ddcb91bff3a1f48137ae1a72ea57b77a",
+      "final_roles": {
+        "a": "88da09bd1c27c99eec89cded4d7f0c5fa981635b030890d417a7f9a1634f4039",
+        "b": "ff383945bee0ac1c16b8b0016ee5cf599898e7eaf24dd41e598af5599b2e710e"
+      }
     },
     {
       "id": "9870468",
@@ -37,23 +90,76 @@
       "parents": "53",
       "limit": 540,
       "minutes": 540,
-      "verified": false,
+      "verified": true,
       "aggregate": null,
-      "receipts": null,
+      "receipts": "b4e638d36347b717e392357ee46d4e1461666224b8a60ee5c0c4b871799b0a8d",
       "code": "783eaefc9eaecb1690f5bb19dcf51989dbdb17eadc8febaad4c9edc902968c6b",
-      "state": "PENDING",
-      "seconds": 0,
-      "start": "Unknown",
-      "end": null,
+      "state": "COMPLETED",
+      "seconds": 8951,
+      "start": "2026-12-22T23:26:23",
+      "end": "2026-12-23T01:55:34",
       "exit": "0:0",
-      "stage": "queued",
-      "step": 0,
+      "stage": "complete",
+      "step": 50000,
       "total": 50000,
       "target": 50000,
       "eta_minutes": null,
       "eta_scope": "training",
       "seed": 53,
-      "checkpoint_step": 0
+      "roles": {
+        "step": 50000,
+        "window": 100,
+        "halted": [
+          1856,
+          2002
+        ],
+        "solved": [
+          1663,
+          1816
+        ]
+      },
+      "loss": 0.2574580217097136,
+      "lr": 0.0001,
+      "halted_train_exact": 0.84375,
+      "updates_per_s": 5.593178109488606,
+      "fit_seconds": 8939.461433416,
+      "peak_bytes": 23935269888,
+      "checkpoint_step": 50000,
+      "identity": {
+        "arm": "split53",
+        "seed": 53,
+        "other_seed": 810053,
+        "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+        "split": true,
+        "schedule": "native",
+        "rows": 64,
+        "steps": 50000,
+        "code": "783eaefc9eaecb1690f5bb19dcf51989dbdb17eadc8febaad4c9edc902968c6b"
+      },
+      "parameters": {
+        "total": 2297352,
+        "native": 1773064,
+        "extra": 524288,
+        "shared": 1248776,
+        "per_role": 524288
+      },
+      "initial_a": "596aabc6ff49001864fb72c20d765f2e781aea36655ecb637e87627fee978a20",
+      "initial_b": "af297d0554d05b8f6993ebc79175a5c42dd1b11e3addf021e1bc5df37d8ac92d",
+      "first_gradient_norms": {
+        "model.inner.level.energy.layers.1.mlp.down_proj.other": 3.3129611015319824,
+        "model.inner.level.energy.layers.1.mlp.down_proj.weight": 2.7364614009857178,
+        "model.inner.level.energy.layers.1.self_attn.o_proj.other": 2.637287139892578,
+        "model.inner.level.energy.layers.1.self_attn.o_proj.weight": 2.3088953495025635,
+        "model.inner.level.energy.layers.0.mlp.down_proj.other": 3.351963758468628,
+        "model.inner.level.energy.layers.0.mlp.down_proj.weight": 3.0041582584381104,
+        "model.inner.level.energy.layers.0.self_attn.o_proj.other": 3.346236228942871,
+        "model.inner.level.energy.layers.0.self_attn.o_proj.weight": 2.849912643432617
+      },
+      "weights": "b488d24a17d6637cf6ae0db0a4b193718acf96e0d2105060c53fbc308f9a7fff",
+      "final_roles": {
+        "a": "a95aafa885eea216a20cef56128cc4df8ec780f35ee3475a29e8ecaeaaab2995",
+        "b": "5f63faa1595e76ca7b6fc9891fe25a67e045f52cbb6bc13243b7e24295eaab15"
+      }
     },
     {
       "id": "9870472",
@@ -64,23 +170,76 @@
       "parents": "107",
       "limit": 540,
       "minutes": 540,
-      "verified": false,
+      "verified": true,
       "aggregate": null,
-      "receipts": null,
+      "receipts": "10fd10f91e5c7b4bb46a67baa0576d8871efc97d3bcf82f7290d27ecf6f311b7",
       "code": "783eaefc9eaecb1690f5bb19dcf51989dbdb17eadc8febaad4c9edc902968c6b",
-      "state": "PENDING",
-      "seconds": 0,
-      "start": "Unknown",
-      "end": null,
+      "state": "COMPLETED",
+      "seconds": 9020,
+      "start": "2026-12-22T23:26:23",
+      "end": "2026-12-23T01:56:43",
       "exit": "0:0",
-      "stage": "queued",
-      "step": 0,
+      "stage": "complete",
+      "step": 50000,
       "total": 50000,
       "target": 50000,
       "eta_minutes": null,
       "eta_scope": "training",
       "seed": 107,
-      "checkpoint_step": 0
+      "roles": {
+        "step": 50000,
+        "window": 100,
+        "halted": [
+          1493,
+          1615
+        ],
+        "solved": [
+          1258,
+          1385
+        ]
+      },
+      "loss": 0.17509788475228358,
+      "lr": 0.0001,
+      "halted_train_exact": 0.9090909090909091,
+      "updates_per_s": 5.551224431925192,
+      "fit_seconds": 9007.021894566016,
+      "peak_bytes": 23935269888,
+      "checkpoint_step": 50000,
+      "identity": {
+        "arm": "split107",
+        "seed": 107,
+        "other_seed": 810107,
+        "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+        "split": true,
+        "schedule": "native",
+        "rows": 64,
+        "steps": 50000,
+        "code": "783eaefc9eaecb1690f5bb19dcf51989dbdb17eadc8febaad4c9edc902968c6b"
+      },
+      "parameters": {
+        "total": 2297352,
+        "native": 1773064,
+        "extra": 524288,
+        "shared": 1248776,
+        "per_role": 524288
+      },
+      "initial_a": "73ff19ffd98ea765144c71c641c3e9f2fce4bb8cc56da30d44bf8dcf5114212c",
+      "initial_b": "c8cc2ebc3b45c5fc2f84692a776860fe6cdeeef3914f96883e56f41cbc8891d8",
+      "first_gradient_norms": {
+        "model.inner.level.energy.layers.1.mlp.down_proj.other": 2.6150014400482178,
+        "model.inner.level.energy.layers.1.mlp.down_proj.weight": 2.3088455200195312,
+        "model.inner.level.energy.layers.1.self_attn.o_proj.other": 2.3617300987243652,
+        "model.inner.level.energy.layers.1.self_attn.o_proj.weight": 2.1099116802215576,
+        "model.inner.level.energy.layers.0.mlp.down_proj.other": 3.102111577987671,
+        "model.inner.level.energy.layers.0.mlp.down_proj.weight": 2.800971508026123,
+        "model.inner.level.energy.layers.0.self_attn.o_proj.other": 2.8212718963623047,
+        "model.inner.level.energy.layers.0.self_attn.o_proj.weight": 2.4934241771698
+      },
+      "weights": "662ecfa2eedd6d3e2b381e45b8acec0fc1cb0d405534fc576a74f773ded2f0d2",
+      "final_roles": {
+        "a": "81100e46576f1783256b5c005f50e6ae0bd884ae7a3f4f8878a0fc9a9bc6f9e1",
+        "b": "25e5ac241cdfb6058d65bd39f020a1fb3064920b7b276a740a5c3da47ac13425"
+      }
     },
     {
       "id": "9870479",
@@ -91,23 +250,72 @@
       "parents": "17",
       "limit": 540,
       "minutes": 540,
-      "verified": false,
+      "verified": true,
       "aggregate": null,
-      "receipts": null,
+      "receipts": "2e72cff8eca427825703d8e83cb49597309e111c0730205fe61649e696f71367",
       "code": "783eaefc9eaecb1690f5bb19dcf51989dbdb17eadc8febaad4c9edc902968c6b",
-      "state": "PENDING",
-      "seconds": 0,
-      "start": "Unknown",
-      "end": null,
+      "state": "COMPLETED",
+      "seconds": 8946,
+      "start": "2026-12-22T23:26:28",
+      "end": "2026-12-23T01:55:34",
       "exit": "0:0",
-      "stage": "queued",
-      "step": 0,
+      "stage": "complete",
+      "step": 50000,
       "total": 50000,
       "target": 50000,
       "eta_minutes": null,
       "eta_scope": "training",
       "seed": 17,
-      "checkpoint_step": 0
+      "roles": {
+        "step": 50000,
+        "window": 100,
+        "halted": [
+          2400,
+          2370
+        ],
+        "solved": [
+          2277,
+          2264
+        ]
+      },
+      "loss": 0.09477662199700784,
+      "lr": 0.0001,
+      "halted_train_exact": 0.9803921568627451,
+      "updates_per_s": 5.59734215949867,
+      "fit_seconds": 8932.811069116113,
+      "peak_bytes": 23921636352,
+      "checkpoint_step": 50000,
+      "identity": {
+        "arm": "tied17",
+        "seed": 17,
+        "other_seed": 810017,
+        "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+        "split": false,
+        "schedule": "native",
+        "rows": 64,
+        "steps": 50000,
+        "code": "783eaefc9eaecb1690f5bb19dcf51989dbdb17eadc8febaad4c9edc902968c6b"
+      },
+      "parameters": {
+        "total": 1773064,
+        "native": 1773064,
+        "extra": 0,
+        "shared": 1773064,
+        "per_role": 0
+      },
+      "initial_a": "a51814d50a5ccde4198d43905fa9bf02bf9accfa83aaf8545b494b3865127d61",
+      "initial_b": "a51814d50a5ccde4198d43905fa9bf02bf9accfa83aaf8545b494b3865127d61",
+      "first_gradient_norms": {
+        "model.inner.level.energy.layers.1.mlp.down_proj.weight": 8.70300006866455,
+        "model.inner.level.energy.layers.1.self_attn.o_proj.weight": 7.843022346496582,
+        "model.inner.level.energy.layers.0.mlp.down_proj.weight": 10.249903678894043,
+        "model.inner.level.energy.layers.0.self_attn.o_proj.weight": 9.155054092407227
+      },
+      "weights": "3844a6f19b8896fcc8f0ad7091bca7213f1ec2d86dbd17696a4e0a84dcac32dc",
+      "final_roles": {
+        "a": "6ca9c6e3add7c16ffa492e12cc63a0b1a3e0390d4c08eed18a3ceee77bfaed32",
+        "b": "6ca9c6e3add7c16ffa492e12cc63a0b1a3e0390d4c08eed18a3ceee77bfaed32"
+      }
     },
     {
       "id": "9870774",
@@ -118,21 +326,22 @@
       "parents": "9870463:9870468:9870472:9870479",
       "limit": 240,
       "minutes": 240,
-      "verified": false,
-      "aggregate": null,
-      "receipts": null,
+      "verified": true,
+      "aggregate": "136154305a07af64e2af37a35005c647f88e5ff097e62d08d056e1c777319018",
+      "receipts": "4400cac8708db49206824aa96e3350d36d1fcc9371842da797eee871f6ab247e",
       "code": "8c2ebea1e7d9c3b58414f16afc58ed730c6e2acebfa5578eb3a3c5f71209bb60",
-      "state": "PENDING",
-      "seconds": 0,
-      "start": "Unknown",
-      "end": null,
+      "state": "COMPLETED",
+      "seconds": 3172,
+      "start": "2026-12-23T01:56:49",
+      "end": "2026-12-23T02:49:41",
       "exit": "0:0",
-      "stage": "queued",
-      "step": 0,
-      "total": 0,
-      "target": 0,
+      "stage": "complete",
+      "step": 1,
+      "total": 1,
+      "target": 1,
       "eta_minutes": null,
-      "eta_scope": "current stage"
+      "eta_scope": "current stage",
+      "sealed": "964e686a70de71e1e55f0e73b1087510075da948edfe7ebbf83cb4cef8e0039c"
     }
   ]
 }

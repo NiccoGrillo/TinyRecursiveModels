@@ -1,0 +1,612 @@
+{
+  "job": "9870774",
+  "receipts": "4400cac8708db49206824aa96e3350d36d1fcc9371842da797eee871f6ab247e",
+  "aggregate": "136154305a07af64e2af37a35005c647f88e5ff097e62d08d056e1c777319018",
+  "test": "5120d52088fb3f8036e62e90103808a79ba58847d8601f9451f40991b0903a62",
+  "exploratory": true,
+  "metrics": [
+    "exact",
+    "strict",
+    "shortest"
+  ],
+  "readers": [
+    "raw",
+    "constant",
+    "aligned"
+  ],
+  "virtual_orders": [
+    "original-A",
+    "A-original",
+    "original-B",
+    "B-original"
+  ],
+  "by_seed": {
+    "17": {
+      "persistence": {
+        "exact": {
+          "n": 1000,
+          "observed_mix_vs_average_pp": 2.85,
+          "cross_draw_pp": 2.845833,
+          "paired_ci95_pp": [
+            2.258333,
+            3.470833
+          ],
+          "A_only": {
+            "layouts": 141,
+            "events": 370,
+            "fresh_comparisons": 1480,
+            "successes": {
+              "A": 1276,
+              "B": 528
+            }
+          },
+          "B_only": {
+            "layouts": 99,
+            "events": 270,
+            "fresh_comparisons": 1080,
+            "successes": {
+              "A": 280,
+              "B": 898
+            }
+          }
+        },
+        "strict": {
+          "n": 1000,
+          "observed_mix_vs_average_pp": 2.083333,
+          "cross_draw_pp": 2.070833,
+          "paired_ci95_pp": [
+            1.570833,
+            2.608333
+          ],
+          "A_only": {
+            "layouts": 118,
+            "events": 307,
+            "fresh_comparisons": 1228,
+            "successes": {
+              "A": 1067,
+              "B": 467
+            }
+          },
+          "B_only": {
+            "layouts": 62,
+            "events": 174,
+            "fresh_comparisons": 696,
+            "successes": {
+              "A": 206,
+              "B": 600
+            }
+          }
+        },
+        "missed_exact": {
+          "total": 829,
+          "valid_alternative": 247,
+          "strict_failure": 582
+        }
+      },
+      "per_attempt_pct": {
+        "original": [
+          85.495833,
+          90.995833,
+          91.020833
+        ],
+        "A": [
+          82.15,
+          88.995833,
+          89.404167
+        ],
+        "B": [
+          73.183333,
+          78.95,
+          86.7
+        ]
+      },
+      "mixed_returns": [
+        [
+          4798,
+          5210,
+          5565
+        ],
+        [
+          4857,
+          5352,
+          5793
+        ],
+        [
+          4992,
+          5440,
+          5788
+        ]
+      ],
+      "original_plus_role_counts": [
+        [
+          2845,
+          2931,
+          2931
+        ],
+        [
+          2860,
+          2940,
+          2940
+        ],
+        [
+          2846,
+          2916,
+          2916
+        ],
+        [
+          2848,
+          2918,
+          2918
+        ]
+      ],
+      "damage": {
+        "aa": {
+          "n": 3000,
+          "shortest_slots": 21457,
+          "damaged_slots": 98,
+          "first_slot_damaged": 13,
+          "picked_damaged": 9,
+          "strict_also_available": 9,
+          "one_cell_only": 9,
+          "bad_cells": 9,
+          "goal_to_wall": 9
+        },
+        "mix": {
+          "n": 6000,
+          "shortest_slots": 42265,
+          "damaged_slots": 1958,
+          "first_slot_damaged": 231,
+          "picked_damaged": 355,
+          "strict_also_available": 353,
+          "one_cell_only": 355,
+          "bad_cells": 355,
+          "goal_to_wall": 32,
+          "goal_to_blank": 323
+        },
+        "bb": {
+          "n": 3000,
+          "shortest_slots": 20808,
+          "damaged_slots": 1860,
+          "first_slot_damaged": 218,
+          "picked_damaged": 233,
+          "strict_also_available": 224,
+          "one_cell_only": 233,
+          "bad_cells": 233,
+          "goal_to_wall": 26,
+          "goal_to_blank": 207
+        },
+        "original": {
+          "n": 3000,
+          "shortest_slots": 21845,
+          "damaged_slots": 6,
+          "first_slot_damaged": 0,
+          "picked_damaged": 0,
+          "strict_also_available": 0,
+          "one_cell_only": 0,
+          "bad_cells": 0
+        }
+      },
+      "preference": {
+        "n": 6000,
+        "median_energy_by_role": [
+          488.1138610839844,
+          358.8648986816406
+        ],
+        "median_paired_min_energy_A_minus_B": 133.97549438476562,
+        "chosen_slot_A": 43,
+        "chosen_grid_shared": 5080,
+        "chosen_grid_A_only": 43,
+        "chosen_grid_B_only": 877,
+        "exact": {
+          "A_only": 371,
+          "B_only": 271,
+          "A_only_selected": 34,
+          "B_only_selected": 222
+        },
+        "strict": {
+          "A_only": 301,
+          "B_only": 168,
+          "A_only_selected": 35,
+          "B_only_selected": 161
+        }
+      }
+    },
+    "53": {
+      "persistence": {
+        "exact": {
+          "n": 1000,
+          "observed_mix_vs_average_pp": 2.683333,
+          "cross_draw_pp": 2.533333,
+          "paired_ci95_pp": [
+            1.958333,
+            3.145833
+          ],
+          "A_only": {
+            "layouts": 105,
+            "events": 327,
+            "fresh_comparisons": 1308,
+            "successes": {
+              "A": 1148,
+              "B": 333
+            }
+          },
+          "B_only": {
+            "layouts": 79,
+            "events": 201,
+            "fresh_comparisons": 804,
+            "successes": {
+              "A": 275,
+              "B": 676
+            }
+          }
+        },
+        "strict": {
+          "n": 1000,
+          "observed_mix_vs_average_pp": 1.716667,
+          "cross_draw_pp": 1.658333,
+          "paired_ci95_pp": [
+            1.1875,
+            2.170833
+          ],
+          "A_only": {
+            "layouts": 65,
+            "events": 204,
+            "fresh_comparisons": 816,
+            "successes": {
+              "A": 717,
+              "B": 199
+            }
+          },
+          "B_only": {
+            "layouts": 47,
+            "events": 126,
+            "fresh_comparisons": 504,
+            "successes": {
+              "A": 153,
+              "B": 431
+            }
+          }
+        },
+        "missed_exact": {
+          "total": 526,
+          "valid_alternative": 272,
+          "strict_failure": 254
+        }
+      },
+      "per_attempt_pct": {
+        "original": [
+          83.5625,
+          89.7,
+          89.704167
+        ],
+        "A": [
+          85.625,
+          91.1375,
+          91.145833
+        ],
+        "B": [
+          82.758333,
+          89.379167,
+          89.383333
+        ]
+      },
+      "mixed_returns": [
+        [
+          5185,
+          5603,
+          5603
+        ],
+        [
+          5124,
+          5544,
+          5545
+        ],
+        [
+          5322,
+          5730,
+          5731
+        ]
+      ],
+      "original_plus_role_counts": [
+        [
+          2856,
+          2932,
+          2932
+        ],
+        [
+          2864,
+          2934,
+          2934
+        ],
+        [
+          2844,
+          2913,
+          2913
+        ],
+        [
+          2839,
+          2907,
+          2907
+        ]
+      ],
+      "damage": {
+        "aa": {
+          "n": 3000,
+          "shortest_slots": 21875,
+          "damaged_slots": 2,
+          "first_slot_damaged": 0,
+          "picked_damaged": 0,
+          "strict_also_available": 0,
+          "one_cell_only": 0,
+          "bad_cells": 0
+        },
+        "mix": {
+          "n": 6000,
+          "shortest_slots": 43327,
+          "damaged_slots": 3,
+          "first_slot_damaged": 0,
+          "picked_damaged": 0,
+          "strict_also_available": 0,
+          "one_cell_only": 0,
+          "bad_cells": 0
+        },
+        "bb": {
+          "n": 3000,
+          "shortest_slots": 21452,
+          "damaged_slots": 1,
+          "first_slot_damaged": 0,
+          "picked_damaged": 0,
+          "strict_also_available": 0,
+          "one_cell_only": 0,
+          "bad_cells": 0
+        },
+        "original": {
+          "n": 3000,
+          "shortest_slots": 21529,
+          "damaged_slots": 1,
+          "first_slot_damaged": 0,
+          "picked_damaged": 0,
+          "strict_also_available": 0,
+          "one_cell_only": 0,
+          "bad_cells": 0
+        }
+      },
+      "preference": {
+        "n": 6000,
+        "median_energy_by_role": [
+          389.4610595703125,
+          203.57809448242188
+        ],
+        "median_paired_min_energy_A_minus_B": 183.62548828125,
+        "chosen_slot_A": 5,
+        "chosen_grid_shared": 5494,
+        "chosen_grid_A_only": 5,
+        "chosen_grid_B_only": 501,
+        "exact": {
+          "A_only": 328,
+          "B_only": 202,
+          "A_only_selected": 5,
+          "B_only_selected": 162
+        },
+        "strict": {
+          "A_only": 204,
+          "B_only": 126,
+          "A_only_selected": 5,
+          "B_only_selected": 119
+        }
+      }
+    },
+    "107": {
+      "persistence": {
+        "exact": {
+          "n": 1000,
+          "observed_mix_vs_average_pp": 2.766667,
+          "cross_draw_pp": 2.754167,
+          "paired_ci95_pp": [
+            2.170833,
+            3.379167
+          ],
+          "A_only": {
+            "layouts": 117,
+            "events": 296,
+            "fresh_comparisons": 1184,
+            "successes": {
+              "A": 940,
+              "B": 356
+            }
+          },
+          "B_only": {
+            "layouts": 124,
+            "events": 346,
+            "fresh_comparisons": 1384,
+            "successes": {
+              "A": 428,
+              "B": 1166
+            }
+          }
+        },
+        "strict": {
+          "n": 1000,
+          "observed_mix_vs_average_pp": 1.85,
+          "cross_draw_pp": 1.825,
+          "paired_ci95_pp": [
+            1.358333,
+            2.320833
+          ],
+          "A_only": {
+            "layouts": 86,
+            "events": 221,
+            "fresh_comparisons": 884,
+            "successes": {
+              "A": 751,
+              "B": 300
+            }
+          },
+          "B_only": {
+            "layouts": 84,
+            "events": 218,
+            "fresh_comparisons": 872,
+            "successes": {
+              "A": 312,
+              "B": 737
+            }
+          }
+        },
+        "missed_exact": {
+          "total": 255,
+          "valid_alternative": 205,
+          "strict_failure": 50
+        }
+      },
+      "per_attempt_pct": {
+        "original": [
+          86.033333,
+          91.6625,
+          91.670833
+        ],
+        "A": [
+          76.6,
+          83.845833,
+          83.933333
+        ],
+        "B": [
+          79.429167,
+          85.475,
+          85.4875
+        ]
+      },
+      "mixed_returns": [
+        [
+          5292,
+          5705,
+          5705
+        ],
+        [
+          5275,
+          5760,
+          5761
+        ],
+        [
+          5270,
+          5760,
+          5761
+        ]
+      ],
+      "original_plus_role_counts": [
+        [
+          2828,
+          2924,
+          2924
+        ],
+        [
+          2832,
+          2923,
+          2924
+        ],
+        [
+          2825,
+          2917,
+          2917
+        ],
+        [
+          2829,
+          2914,
+          2914
+        ]
+      ],
+      "damage": {
+        "aa": {
+          "n": 3000,
+          "shortest_slots": 20144,
+          "damaged_slots": 21,
+          "first_slot_damaged": 2,
+          "picked_damaged": 1,
+          "strict_also_available": 1,
+          "one_cell_only": 1,
+          "bad_cells": 1,
+          "goal_to_blank": 1
+        },
+        "mix": {
+          "n": 6000,
+          "shortest_slots": 40661,
+          "damaged_slots": 24,
+          "first_slot_damaged": 3,
+          "picked_damaged": 0,
+          "strict_also_available": 0,
+          "one_cell_only": 0,
+          "bad_cells": 0
+        },
+        "bb": {
+          "n": 3000,
+          "shortest_slots": 20517,
+          "damaged_slots": 3,
+          "first_slot_damaged": 1,
+          "picked_damaged": 0,
+          "strict_also_available": 0,
+          "one_cell_only": 0,
+          "bad_cells": 0
+        },
+        "original": {
+          "n": 3000,
+          "shortest_slots": 22001,
+          "damaged_slots": 2,
+          "first_slot_damaged": 1,
+          "picked_damaged": 0,
+          "strict_also_available": 0,
+          "one_cell_only": 0,
+          "bad_cells": 0
+        }
+      },
+      "preference": {
+        "n": 6000,
+        "median_energy_by_role": [
+          362.559326171875,
+          286.16522216796875
+        ],
+        "median_paired_min_energy_A_minus_B": 73.97254943847656,
+        "chosen_slot_A": 184,
+        "chosen_grid_shared": 5366,
+        "chosen_grid_A_only": 180,
+        "chosen_grid_B_only": 454,
+        "exact": {
+          "A_only": 288,
+          "B_only": 338,
+          "A_only_selected": 134,
+          "B_only_selected": 307
+        },
+        "strict": {
+          "A_only": 216,
+          "B_only": 213,
+          "A_only_selected": 154,
+          "B_only_selected": 212
+        }
+      }
+    }
+  },
+  "virtual": {
+    "available_pct": [
+      94.766667,
+      97.413889,
+      97.416667
+    ],
+    "vs_mixed_pp": [
+      0.961111,
+      0.519444,
+      0.494444
+    ],
+    "paired_ci95_pp": [
+      [
+        0.469444,
+        1.469444
+      ],
+      [
+        0.15,
+        0.9
+      ],
+      [
+        0.127778,
+        0.877778
+      ]
+    ]
+  }
+}

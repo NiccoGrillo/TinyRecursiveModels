@@ -1,4 +1,12 @@
-# Parallel hypotheses · 22 December 2026
+# Parallel hypotheses · 23 December 2026
+
+## 23 December 2026 · Complementary roles replicated within C9
+
+All four 50,000-update fits and [evaluation 9870774](../../experiments/normalized/evidence/c9.json) finished and passed verification. The [scoreboard](results.html) explains why the original solver numbers differ between C8, C9 and W1.
+
+The [C9 report](../../experiments/normalized/C9_RESULTS.md) separates availability from returned accuracy. Mixing found the reference more often than either role alone in all three seeds. Against the original EBR with the frozen reader, availability rose 1.14 points on average but fell at seed 107. Exact returns fell 3.73 points. C9 missed both prespecified targets. Equalizing mean energies between roles recovered 1.72 points in a secondary replay.
+
+The [additional checks](../../experiments/normalized/evidence/c9_audit.json) support retaining an intact original trajectory alongside a learned modification. The virtual mixes require two trained models and measure availability only.
 
 ## 22 December 2026 · Two search roles on Maze-Hard and the C9 generation test
 

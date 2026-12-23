@@ -54,9 +54,11 @@ p + a, .expanded > a {display: inline-block; margin-top: 12px; font-size: 14px}
 .c8-panel .line {grid-template-columns: minmax(0,1.8fr) repeat(5,1fr)}
 .c8-panel .labels {line-height: 1.16}
 .c8-intervals {min-width: 490px}
-#c8-results {padding-bottom: 12px}
-#c8-results .fold {margin-top: 6px; padding-bottom: 0}
-#c8-results .fold[open] {padding-bottom: 12px}
+#c9-results .number {color: var(--orange)}
+#c9-results .scroll + p {margin-top: 12px}
+:is(#c8-results, #c9-results) {padding-bottom: 12px}
+:is(#c8-results, #c9-results) .fold {margin-top: 6px; padding-bottom: 0}
+:is(#c8-results, #c9-results) .fold[open] {padding-bottom: 12px}
 @media(max-width: 710px) {
   .c8-panel .line {grid-template-columns: minmax(0,1fr) repeat(3,62px)}
   .c8-panel .c8-valid, .c8-panel .c8-time {display: none}
