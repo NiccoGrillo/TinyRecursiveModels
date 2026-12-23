@@ -120,6 +120,36 @@ def verify(folder,raw):
     return d,times,datetime.fromisoformat(ev["end"]).strftime("%d %b %Y")
 
 
+def rescues(d):
+    """Same first four, then four alternative starts. Both readers see the same grids."""
+    baseline = d["rates"]["original"]["strict"]
+    n, misses = baseline["n"], baseline["first_four"]["misses"]
+    rows = []
+    for key in ("original", "slots", "next", "previous"):
+        q = d["rates"][key]["strict"]
+        first = q["first_four"]
+        found = first["rescued"]
+        check(first["misses"] == misses and first["available"] == n - misses
+              and found == q["available"] - first["available"] and 0 <= found <= misses,
+              "protected group")
+        cells = []
+        for mode in ("local", "constant"):
+            reader = q["readers"][mode]
+            rescued = reader["first_four_miss_returned"]
+            lost = first["available"] - (reader["returned"] - rescued)
+            check(0 <= rescued <= found and 0 <= lost <= first["available"]
+                  and lost + found - rescued == reader["missed"], "rescue breakdown")
+            cells.append(f'<td>{rescued}</td><td>{lost}</td><td>{pct(reader["returned"], n)}</td>')
+        rows.append(f'<tr><th scope="row">{LABELS[key]}</th><td>{found}</td>{"".join(cells)}</tr>')
+    return f"""<p>On <b>{misses:,} decisions</b> the first four unchanged attempts all failed. A rescue means the last four supplied a valid route. We count how often the reader returned one. A miss here means it failed despite a valid route in the first four on the other {n-misses:,} decisions.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Rescues and reader energy control">
+        <table class="wide"><thead><tr><th rowspan="2" scope="col">Eight attempts</th><th rowspan="2" scope="col">Rescues found</th>
+        <th colspan="3" scope="colgroup">Original reader</th><th colspan="3" scope="colgroup">Same reader with constant energy</th></tr>
+        <tr>{('<th scope="col">Rescues returned</th><th scope="col">Misses on first four</th><th scope="col">Overall strict</th>')*2}</tr></thead>
+        <tbody>{''.join(rows)}</tbody></table></div>
+      <p class="caption">Overall strict divides successful returns by all {n:,} decisions. The secondary test fixes every energy at 600 on the same grids. This changes reader inputs and which copy represents duplicate answers. It has no separate live timing.</p>"""
+
+
 def render(d,times,date):
     def board(keys):
         rows=[]
@@ -140,18 +170,19 @@ def render(d,times,date):
     return f"""<div class="latest" id="c10-results">
       <div class="eyebrow">Maze-Hard · C10 · seed 17 · {date}</div>
       <h1>Can learned alternatives help the reader solve more mazes?</h1>
-      <p class="lead">We kept four of eight attempts untouched. Slots lets the maze and a different learned query guide each of the other four. The baseline uses the original EBR for every attempt with identical starts and noise. The same frozen local reader chooses one grid.</p>
+      <p class="lead">We kept four of eight attempts untouched. Slots lets the maze and a different learned query guide each of the other four. The baseline uses the original EBR for every attempt with identical starts and noise. The same frozen local reader chooses one grid. Each EBR trained for 50,000 updates on 1,000 Maze-Hard training mazes. Slots adds 50,000 generator updates with EBR frozen.</p>
       {board(("original","slots","next","previous"))}
-      <p class="caption">Any shortest route preserving all other cells is strict. Found and returned divide by 3,000 decisions per row, from three draws on the same 1,000 test mazes. The last two rows pair four attempts from each of two separately trained solvers. Every row uses 336 solver steps. Time includes the reader.</p>
+      <p class="caption">Any shortest route preserving all other cells is strict. Found and returned divide by 3,000 decisions per row, from three draws on the same 1,000 test mazes. The last two rows pair four attempts from each of two separately trained solvers. Every row uses eight attempts of 42 steps, 336 total. Two groups run in sequence for 84 sequential steps. GH200 time includes the reader at batch size 16.</p>
       <p>Against ordinary EBR, Slots found strict solutions on {found['gains']} additional decisions and lost them on {found['losses']}. Availability changed by <b>{interval(found)}</b>. Strict returns changed by <b>{interval(reader['returned'])}</b>. Intervals resample whole mazes for one training seed.</p>
       <details class="fold"><summary>Did the reader use the extra opportunities?</summary>
         <p>It retrieved {switched['newly_available_returned']} of {switched['newly_available']} newly available solutions. The original reader had returned {switched['lost_available_returned']} of {switched['lost_available']} solutions that disappeared. Where both methods offered a solution, the new panel helped the reader {both['gains']} times and hurt it {both['losses']} times.</p>
+        {rescues(d)}
         <p>On exact reference match, Slots supplied {exact['available']:,} solutions and returned {exact['readers']['local']['returned']:,} of 3,000.</p>
       </details>
       <details class="fold"><summary>Do the maze and different queries help?</summary>
         <p>Static and Codes replace maze input to the generator with a uniform field. Static and Board repeat one query. The solver always sees the real maze. The last row gives only the generator a different maze.</p>
         {board(("static","board","codes","slots","shuffle"))}
-        <p>Regrouping the very same proposals into panels of different queries versus repeating one query changed strict availability by {interval(pool)}. Each decision still receives just eight starts.</p>
+        <p>Grouping four different queries together supplied a strict solution in {pool['current']:,} of {pool['n']:,} decisions. Repeating one query supplied one in {pool['original']:,}. We regrouped the same proposals and kept all draws for each maze together. The difference was {interval(pool)}.</p>
       </details>
       <details class="fold"><summary>Which interventions preserve late solutions?</summary>
         <p>After seven ordinary steps, delayed changes all four extra attempts. The other policies leave one attempt alone and stop modifying a second after step 21, using either the smallest relative movement or random choice.</p>

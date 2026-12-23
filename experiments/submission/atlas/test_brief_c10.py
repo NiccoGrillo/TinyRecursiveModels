@@ -64,6 +64,11 @@ def test_synthetic_verified_render(tmp_path,monkeypatch):
     html=ui.result(tmp_path)
     assert "1,275 / 1,500 (85.00%)" in html and "55.20" in html
     assert "Protect by stability" in html and "returned" in html
+    assert "Rescues found" in html and "Same reader with constant energy" in html
+    assert "<td>0</td><td>225</td><td>42.50%</td>" in html
+    result["rates"]["slots"]["strict"]["readers"]["constant"]["first_four_miss_returned"]=1
+    with pytest.raises(ValueError,match="rescue breakdown"):
+        ui.rescues(result)
     (folder/"c10_results.json").write_bytes(raw+b" ")
     with pytest.raises(ValueError,match="receipt"):
         ui.result(tmp_path)

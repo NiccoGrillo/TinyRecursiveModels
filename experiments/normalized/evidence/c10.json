@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23 10:40:57",
+  "checked": "2026-12-23 13:21:01",
   "jobs": [
     {
       "id": "9898632",
@@ -10,55 +10,54 @@
       "parents": "9772335",
       "limit": 540,
       "minutes": 540,
-      "verified": false,
+      "verified": true,
       "aggregate": null,
-      "receipts": null,
+      "receipts": "744bc89c3f60eced42de962f8e4d66377f8b617cc3df67a518543ea6b238e77a",
       "code": "4050aea9158a09364b41598fcf8d687981a4a4ed9c1402f09255aedf954ad01c",
-      "state": "RUNNING",
-      "seconds": 2965,
+      "state": "COMPLETED",
+      "seconds": 9390,
       "start": "2026-12-23T09:51:31",
-      "end": null,
+      "end": "2026-12-23T12:28:01",
       "exit": "0:0",
-      "stage": "train",
-      "step": 15600,
+      "stage": "complete",
+      "step": 50000,
       "total": 50000,
       "target": 50000,
-      "eta_minutes": 106.73224279162008,
+      "eta_minutes": null,
       "eta_scope": "training",
-      "checkpoint_step": 15000,
+      "checkpoint_step": 50000,
       "latest_checkpoint": {
-        "sha": "c349255b798ea6783139706479d599c30ef1e32e459eef415e431f48980d539c",
-        "anchor": "93280ccfa3f627e1094b562207ec05c3f89c47bc0e5fa1439b51a6ccc7f651a9",
-        "ema": "979df86c1e0283fe5e6ee4f9ca120cba6f7e9226517213390be52211414e7236"
+        "sha": "100cbd2f8d1a2bd5ed4b673d673faa8c6f902da0fe92d11fd03365695cac412f",
+        "anchor": "185526e4c3939804a0cd6a2067a7db0091110c6d2887c9cd2c6c10270af4d43a",
+        "ema": "07ebd7ae04b574f46ae8abdc437451d16afc8d1cc60f644fd7d5f641c888a3dc"
       },
-      "loss": 0.11934332735836506,
-      "lr": 0.00024260818332283598,
-      "grad_norm": 0.2606988643109798,
-      "fit_seconds": 2952.1764488329645,
+      "loss": 0.13876827172935008,
+      "lr": 0.000030000000000000008,
+      "grad_norm": 0.3682927511632442,
+      "fit_seconds": 9371.610840787995,
       "peak_bytes": 25832225792,
-      "updates_per_s": 5.284236992733579,
-      "anchor_step": 20000,
+      "updates_per_s": 5.3352620856155655,
+      "anchor_step": 50000,
       "codes": {
-        "rms": 0.9999999403953552,
+        "rms": 1,
         "between_puzzles": 0,
         "between_codes": 0
       },
       "roles": {
         "window": 100,
         "halted": [
-          1091,
-          1074,
-          1120,
-          1116
+          1392,
+          1414,
+          1422,
+          1402
         ],
         "solved": [
-          1035,
-          1009,
-          1071,
-          1050
+          1286,
+          1293,
+          1291,
+          1283
         ]
       },
-      "recent_seconds_per_update": 0.18616088859003502,
       "identity": {
         "arm": "static",
         "seed": 17,
@@ -82,7 +81,10 @@
       "first_gradient_range": [
         0.003945984877645969,
         0.0693921446800232
-      ]
+      ],
+      "weights": "100cbd2f8d1a2bd5ed4b673d673faa8c6f902da0fe92d11fd03365695cac412f",
+      "ema": "07ebd7ae04b574f46ae8abdc437451d16afc8d1cc60f644fd7d5f641c888a3dc",
+      "final_anchor": "185526e4c3939804a0cd6a2067a7db0091110c6d2887c9cd2c6c10270af4d43a"
     },
     {
       "id": "9898634",
@@ -93,55 +95,54 @@
       "parents": "9772335",
       "limit": 540,
       "minutes": 540,
-      "verified": false,
+      "verified": true,
       "aggregate": null,
-      "receipts": null,
+      "receipts": "22158df1f4ad9681fa79ebfe9944db78b61717af9bb8dab78e7b8d414be6d5d1",
       "code": "4050aea9158a09364b41598fcf8d687981a4a4ed9c1402f09255aedf954ad01c",
-      "state": "RUNNING",
-      "seconds": 2965,
+      "state": "COMPLETED",
+      "seconds": 9319,
       "start": "2026-12-23T09:51:31",
-      "end": null,
+      "end": "2026-12-23T12:26:50",
       "exit": "0:0",
-      "stage": "train",
-      "step": 15700,
+      "stage": "complete",
+      "step": 50000,
       "total": 50000,
       "target": 50000,
-      "eta_minutes": 106.13401571672992,
+      "eta_minutes": null,
       "eta_scope": "training",
-      "checkpoint_step": 15000,
+      "checkpoint_step": 50000,
       "latest_checkpoint": {
-        "sha": "c199e9963eabd735d98e87370856ef886e8ba58d4c1f1e3dc16e5ea230e77606",
-        "anchor": "93280ccfa3f627e1094b562207ec05c3f89c47bc0e5fa1439b51a6ccc7f651a9",
-        "ema": "44e7b365229ba269c2ad7d6620ea6c3a6ae3cfeb4f413dd6da1dedd0717cad15"
+        "sha": "fcd46b35bb26e093389dbac9d34828c3dc0ccb623b24f68f43b6be729a1fd51b",
+        "anchor": "185526e4c3939804a0cd6a2067a7db0091110c6d2887c9cd2c6c10270af4d43a",
+        "ema": "697f83802deb0e63db362e1de7de6f5f4c2a20c5bb1912a1d9c94c786d6e759a"
       },
-      "loss": 0.12796285584568978,
-      "lr": 0.00024190555780725223,
-      "grad_norm": 0.293836021348834,
-      "fit_seconds": 2954.4656416260405,
+      "loss": 0.07297195635735988,
+      "lr": 0.000030000000000000008,
+      "grad_norm": 0.286283650919795,
+      "fit_seconds": 9308.248225838994,
       "peak_bytes": 25832225792,
-      "updates_per_s": 5.313989703856985,
-      "anchor_step": 20000,
+      "updates_per_s": 5.371579999467975,
+      "anchor_step": 50000,
       "codes": {
         "rms": 1,
-        "between_puzzles": 0.0022189065348356962,
+        "between_puzzles": 0.01381625421345234,
         "between_codes": 0
       },
       "roles": {
         "window": 100,
         "halted": [
-          1085,
-          1107,
-          1078,
-          1108
+          1410,
+          1421,
+          1412,
+          1422
         ],
         "solved": [
-          1016,
-          1025,
-          1012,
-          1054
+          1365,
+          1369,
+          1362,
+          1361
         ]
       },
-      "recent_seconds_per_update": 0.18565717034996487,
       "identity": {
         "arm": "board",
         "seed": 17,
@@ -165,7 +166,10 @@
       "first_gradient_range": [
         0.0033874246291816235,
         0.07288849353790283
-      ]
+      ],
+      "weights": "fcd46b35bb26e093389dbac9d34828c3dc0ccb623b24f68f43b6be729a1fd51b",
+      "ema": "697f83802deb0e63db362e1de7de6f5f4c2a20c5bb1912a1d9c94c786d6e759a",
+      "final_anchor": "185526e4c3939804a0cd6a2067a7db0091110c6d2887c9cd2c6c10270af4d43a"
     },
     {
       "id": "9898639",
@@ -176,55 +180,54 @@
       "parents": "9772335",
       "limit": 540,
       "minutes": 540,
-      "verified": false,
+      "verified": true,
       "aggregate": null,
-      "receipts": null,
+      "receipts": "d4a634d702f19c1da0b1ccc8b08c08227a6f501cc6d882b25ef71c0f042dbd50",
       "code": "4050aea9158a09364b41598fcf8d687981a4a4ed9c1402f09255aedf954ad01c",
-      "state": "RUNNING",
-      "seconds": 2965,
+      "state": "COMPLETED",
+      "seconds": 9392,
       "start": "2026-12-23T09:51:31",
-      "end": null,
+      "end": "2026-12-23T12:28:03",
       "exit": "0:0",
-      "stage": "train",
-      "step": 15600,
+      "stage": "complete",
+      "step": 50000,
       "total": 50000,
       "target": 50000,
-      "eta_minutes": 107.0247103308731,
+      "eta_minutes": null,
       "eta_scope": "training",
-      "checkpoint_step": 15000,
+      "checkpoint_step": 50000,
       "latest_checkpoint": {
-        "sha": "482efbb85f4453b6d80c87a59d4a993214205628e6d26f43028f0b993bfc1150",
-        "anchor": "93280ccfa3f627e1094b562207ec05c3f89c47bc0e5fa1439b51a6ccc7f651a9",
-        "ema": "575da2187f6b1b61f6a164108b7dc1138e54a6706f0627fd49abfdf1ed6dfc54"
+        "sha": "58a293073ab010eabcb15698987cf89bdb32d219c4b6f65afda2e9e2435af3c6",
+        "anchor": "185526e4c3939804a0cd6a2067a7db0091110c6d2887c9cd2c6c10270af4d43a",
+        "ema": "f6498a0e3e8ef79f1241d8ad7bf6f6b5656b88ba25c5edc559896535e3681efb"
       },
-      "loss": 0.12606286473572254,
-      "lr": 0.00024260818332283598,
-      "grad_norm": 0.2691136626154184,
-      "fit_seconds": 2954.7781843279954,
+      "loss": 0.16656662859022617,
+      "lr": 0.000030000000000000008,
+      "grad_norm": 0.39673504322767256,
+      "fit_seconds": 9379.273449842003,
       "peak_bytes": 25832225792,
-      "updates_per_s": 5.279584126734679,
-      "anchor_step": 20000,
+      "updates_per_s": 5.330903322883956,
+      "anchor_step": 50000,
       "codes": {
         "rms": 1,
         "between_puzzles": 0,
-        "between_codes": 0.4933444857597351
+        "between_codes": 0.44708889722824097
       },
       "roles": {
         "window": 100,
         "halted": [
-          1113,
-          1069,
-          1130,
-          1115
+          1385,
+          1372,
+          1376,
+          1384
         ],
         "solved": [
-          1050,
-          1000,
-          1059,
-          1074
+          1213,
+          1221,
+          1229,
+          1247
         ]
       },
-      "recent_seconds_per_update": 0.18667100639105774,
       "identity": {
         "arm": "codes",
         "seed": 17,
@@ -248,7 +251,10 @@
       "first_gradient_range": [
         0.0024678187910467386,
         0.03893609344959259
-      ]
+      ],
+      "weights": "58a293073ab010eabcb15698987cf89bdb32d219c4b6f65afda2e9e2435af3c6",
+      "ema": "f6498a0e3e8ef79f1241d8ad7bf6f6b5656b88ba25c5edc559896535e3681efb",
+      "final_anchor": "185526e4c3939804a0cd6a2067a7db0091110c6d2887c9cd2c6c10270af4d43a"
     },
     {
       "id": "9898644",
@@ -259,55 +265,54 @@
       "parents": "9772335",
       "limit": 540,
       "minutes": 540,
-      "verified": false,
+      "verified": true,
       "aggregate": null,
-      "receipts": null,
+      "receipts": "098282833b5e640d55649c694e0d185df95e66a1210596423ce60a2771b6f2ab",
       "code": "4050aea9158a09364b41598fcf8d687981a4a4ed9c1402f09255aedf954ad01c",
-      "state": "RUNNING",
-      "seconds": 2965,
+      "state": "COMPLETED",
+      "seconds": 9320,
       "start": "2026-12-23T09:51:31",
-      "end": null,
+      "end": "2026-12-23T12:26:51",
       "exit": "0:0",
-      "stage": "train",
-      "step": 15700,
+      "stage": "complete",
+      "step": 50000,
       "total": 50000,
       "target": 50000,
-      "eta_minutes": 106.40586867249532,
+      "eta_minutes": null,
       "eta_scope": "training",
-      "checkpoint_step": 15000,
+      "checkpoint_step": 50000,
       "latest_checkpoint": {
-        "sha": "316b9a126e756afcf16c0879d02498f9ad807dd1ac25971f4e496848e0844965",
-        "anchor": "93280ccfa3f627e1094b562207ec05c3f89c47bc0e5fa1439b51a6ccc7f651a9",
-        "ema": "236e0296561d8e1ef5c8c54c7d855ae4649a05f3210d42056d5bedb761b62932"
+        "sha": "2bb6e6d6782e6b12f36426c5f272a196815c9f9627ce6a04bc5d6da6c2a1ec55",
+        "anchor": "185526e4c3939804a0cd6a2067a7db0091110c6d2887c9cd2c6c10270af4d43a",
+        "ema": "aaaaeae52b152a98e243cd934ac2722f23fa50d4a18e185304f514ea60739a65"
       },
-      "loss": 0.1277576930820942,
-      "lr": 0.00024190555780725223,
-      "grad_norm": 0.2559625935554504,
-      "fit_seconds": 2955.6662707410287,
+      "loss": 0.13168083515018225,
+      "lr": 0.000030000000000000008,
+      "grad_norm": 0.3671146968007088,
+      "fit_seconds": 9310.736467990093,
       "peak_bytes": 25832225792,
-      "updates_per_s": 5.311831093861548,
-      "anchor_step": 20000,
+      "updates_per_s": 5.370144474811185,
+      "anchor_step": 50000,
       "codes": {
         "rms": 1,
-        "between_puzzles": 0.0009973535779863596,
-        "between_codes": 0.5119405388832092
+        "between_puzzles": 0.0023042045067995787,
+        "between_codes": 0.45852822065353394
       },
       "roles": {
         "window": 100,
         "halted": [
-          1096,
-          1080,
-          1093,
-          1090
+          1411,
+          1376,
+          1396,
+          1395
         ],
         "solved": [
-          1032,
-          1006,
-          1026,
-          1019
+          1299,
+          1265,
+          1270,
+          1300
         ]
       },
-      "recent_seconds_per_update": 0.18613271487900057,
       "identity": {
         "arm": "slots",
         "seed": 17,
@@ -331,7 +336,10 @@
       "first_gradient_range": [
         0.0022303322330117226,
         0.03725913166999817
-      ]
+      ],
+      "weights": "2bb6e6d6782e6b12f36426c5f272a196815c9f9627ce6a04bc5d6da6c2a1ec55",
+      "ema": "aaaaeae52b152a98e243cd934ac2722f23fa50d4a18e185304f514ea60739a65",
+      "final_anchor": "185526e4c3939804a0cd6a2067a7db0091110c6d2887c9cd2c6c10270af4d43a"
     },
     {
       "id": "9899059",
@@ -342,27 +350,28 @@
       "parents": "9898632:9898634:9898639:9898644",
       "limit": 240,
       "minutes": 240,
-      "verified": false,
-      "aggregate": null,
-      "receipts": null,
+      "verified": true,
+      "aggregate": "248a6566e1d6eb1a0c1426b9933f51930c19aef3aa1fbeb4ae6a8fbc3e672639",
+      "receipts": "2a70e06d8bd1338ef4bddfd7f1790bfc191124aa094fd437f1a59935ab28f470",
       "code": "170aefeecd5171d104b19f6f0bd0e8a4db5ee76d0ceb1b35d1a3d093ba495718",
-      "state": "PENDING",
-      "seconds": 0,
-      "start": "Unknown",
-      "end": null,
+      "state": "COMPLETED",
+      "seconds": 2402,
+      "start": "2026-12-23T12:28:29",
+      "end": "2026-12-23T13:08:31",
       "exit": "0:0",
-      "stage": "queued",
-      "step": 0,
-      "total": 0,
-      "target": 0,
+      "stage": "complete",
+      "step": 1,
+      "total": 1,
+      "target": 1,
       "eta_minutes": null,
-      "eta_scope": "current stage"
+      "eta_scope": "current stage",
+      "sealed": "8f6434f67f8bd7f61ddbc94b4317ff9870cc540dfe801ddf29c6df03103e23d5"
     }
   ],
   "budget": {
-    "elapsed_gpu_hours": 3.2944,
+    "elapsed_gpu_hours": 11.0619,
     "requested_max_hours": 40,
-    "outstanding_max_hours": 36.7056,
-    "active_requests": 5
+    "outstanding_max_hours": 0,
+    "active_requests": 0
   }
 }

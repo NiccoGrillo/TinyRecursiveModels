@@ -1,5 +1,11 @@
 # Status
 
+## 23 December 2026 · C10 evaluation complete
+
+All four 50,000-update fits and [evaluation 9899059](../experiments/normalized/evidence/c10.json) finished and passed verification. The [matched comparison](../experiments/normalized/C10_RESULTS.md) found strict solutions in 96.00% of decisions for Slots versus 95.57% for ordinary EBR. The reader returned 93.47% versus 94.13%. The coverage interval includes zero. Neither swapping maze context nor regrouping the same proposals by query materially changed availability.
+
+The HTML scoreboard reports all arms and the energy control. Rechecked the controls, hashes, protected grids and reader accounting. All 180 C10 and notebook tests passed. Checked offline desktop and mobile layouts. No new jobs submitted.
+
 ## 23 December 2026 · Next milestone in the working paper
 
 Page two of the [working paper](../experiments/submission/paper.pdf) uses the W1 replay to motivate learning which attempts to continue, steer or restart. First test whether the generator can recover more missing solutions than fresh starts at equal cost while protecting existing successes. Rebuilt the [source](../experiments/submission/paper.tex), inspected both pages, checked all 13 pinned evidence links and verified the W1 counts. The first page changed only in date. No runs or protocols changed.
