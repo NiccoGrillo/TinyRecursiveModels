@@ -1,5 +1,9 @@
 # Status
 
+## 23 December 2026 · Next milestone in the working paper
+
+Page two of the [working paper](../experiments/submission/paper.pdf) uses the W1 replay to motivate learning which attempts to continue, steer or restart. First test whether the generator can recover more missing solutions than fresh starts at equal cost while protecting existing successes. Rebuilt the [source](../experiments/submission/paper.tex), inspected both pages, checked all 13 pinned evidence links and verified the W1 counts. The first page changed only in date. No runs or protocols changed.
+
 ## 23 December 2026 · Which attempts deserve more steps?
 
 A [retrospective W1 replay](../experiments/normalized/WIDTH_RESULTS.md#can-an-early-reader-decide-which-attempts-to-continue) saved all eight step-21 answers on Maze-Hard. Continuing the four lowest reader scores recovered 18 missing strict solutions versus two for the top four. Yet the reader switched away from a correct answer 75 times versus seven. Four fresh starts recovered 50 and displaced seven. This suggests testing separate predictions of current quality and the benefit of steering. The replay cannot measure steering itself. C10 remains unchanged.

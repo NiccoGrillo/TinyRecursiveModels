@@ -34,7 +34,7 @@
 \renewcommand{\arraystretch}{1.12}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{ink}\textbf{Parallel Hypotheses}\sepmark Working paper}
-\fancyhead[R]{\sffamily\small\color{slate}22 December 2026}
+\fancyhead[R]{\sffamily\small\color{slate}23 December 2026}
 \fancyfoot[L]{\sffamily\small\color{slate}Recurrent reasoning\sepmark Maze-Hard and Sudoku}
 \fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage\ / 2}
 \renewcommand{\headrulewidth}{0.35pt}
@@ -143,30 +143,30 @@ averaged 99.838\% versus 97.449\% for probability consensus. Readers often
 chose another valid path. Exact match fell from 86.475\% on the original
 view to 24.673\%.
 
-\heading{What the paper still needs}
-\lead{Scale attempts at fixed cost.} In W1, each EBR used a reader trained
-across depths. Switching from $8\times42$ to $16\times21$ raised mean exact
-accuracy by 0.40 points, but only two of three fits improved. Test on fresh mazes.
+\heading{Next milestone \sepmark Learn which trajectories to steer}
+\lead{First, generate useful alternatives.} C7 steering recovered none of 221 missing
+references. Two other EBRs recovered 185 in 442 trials. At equal cost, can a learned
+generator rescue more failures than fresh starts while preserving existing solutions?
 
-\lead{Train the reader on mixed attempts.} With two EBRs at $16\times21$, a valid
-shortest route was available in 98.16\% of cases. The reader trained on one EBR
-returned one in 95.54\%. It passed over a valid route in 470 of 18,000 decisions.
-Test whether training on mixed sets improves exact and strict scores on fixed grids.
+\lead{Early rankings can miss late solutions.} In an exploratory Maze-Hard replay
+(W1), all eight attempts failed at step 21 in 388 cases. Continuing the reader's bottom
+four to step 42 solved 18 of them. The top four solved two. Four fresh 21-step starts solved 50.
 
-\lead{Learn complementary trajectories.} C7 steered four of eight starts, changed
-97 of 12,000 grids and recovered none of 221 missing references. Testing two
-other EBRs separately on each miss recovered 185 references in 442 comparisons.
-The reader returned 94. Train one solver to explore distinct paths from step one.
+\lead{Then, learn how to allocate computation.} Save early answers. Train a controller
+on intermediate reader scores and trajectory histories. At step 21, it predicts whether
+continuing, steering or restarting each attempt will help the group return a valid route.
+Measure routes found and returned separately before adding more decision points.
 
-\lead{Test for information loss.} Track when correct cells flip and when errors
-resolve. Probe later states for earlier correct choices, then restore those
-features to test their effect on the answer. Flat coverage alone cannot
-establish information loss.
+\lead{Further tests.} Replicate W1's $16\times21$ versus $8\times42$ exact gain on fresh mazes
+(+0.40 points, two of three fits improved). With two EBRs at $16\times21$, the reader missed
+470 of 17,668 available solutions in 18,000 decisions. Test mixed training on fixed grids.
+Probe later states and restore earlier correct choices to test for information loss.
 \sources{\record{normalized/evidence/mix.json}{Controls}\sepmark
 \record{official_eval/README.md}{Sudoku}\sepmark
 \record{robustness/CONTENT.md}{Two copies}\sepmark
 \record{robustness/evidence/content_fresh.json}{Outcomes}\sepmark
 \record{family_transfer/OUTCOMES.md}{FPRM}\sepmark
 \href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/2491c2df62a0eafaa927b82ac843c884aeb929de/experiments/normalized/evidence/roles_overlap.json}{C7 audit}\sepmark
-\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/38a09d4b54dca24a05bc59367029727563bb869c/experiments/normalized/evidence/width_results.json}{W1 results}}
+\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/38a09d4b54dca24a05bc59367029727563bb869c/experiments/normalized/evidence/width_results.json}{W1 results}\sepmark
+\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/fcc8c5d35c5e0b3afdef7bc365ffa8aff415b250/experiments/normalized/WIDTH_RESULTS.md\#can-an-early-reader-decide-which-attempts-to-continue}{Step 21 replay}}
 \end{document}
