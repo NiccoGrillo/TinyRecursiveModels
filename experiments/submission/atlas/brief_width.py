@@ -160,7 +160,7 @@ def _summary(d):
     return headline, text
 
 
-def _render(d, date):
+def _render(d, date, prefix=''):
     headline, text = _summary(d)
     rates = d['rates']
     main, controls = [], []
@@ -218,7 +218,7 @@ def _render(d, date):
       <p><b>What a second solver adds.</b> {second}</p>
       {extra}
       <p class="caption">Milliseconds per maze use the timed subset above. For two solvers, we timed three of the six ordered pairs, one partner per first solver. A dash means no matched live timing.</p>
-    </details></div>"""
+    </details>{prefix}</div>"""
 
 
 def _study(root):
@@ -231,7 +231,30 @@ def _study(root):
 
 def width_result(root):
     study = _study(root)
-    return _render(*study) if study else ''
+    if not study:
+        return ''
+    path = Path(root)/'experiments/normalized/evidence/width_prefix.json'
+    if not path.is_file():
+        return _render(*study)
+    raw = path.read_bytes()
+    audit = json.loads(raw)
+    _check(_sha(raw) == 'a3191249acc94ef21dbbfc098ed14f24c58476683943cafc8a60ee073856895c'
+           and audit['exploratory'] and audit['sealed'] == study[0]['sealed'], 'step 21 replay')
+    a = audit['first']
+    rows = []
+    for arm, name in [('high', 'Continue four highest scores'), ('low', 'Continue four lowest scores'),
+                      ('fresh', 'Four new starts')]:
+        found, returned, retrieval = a[arm+'_pct_found_returned_retrieval']
+        rows.append([name, str(a[arm+'_rescues']), f'{found:.2f}%', f'{returned:.2f}%', f'{retrieval:.2f}%'])
+    table = _table('Exploratory W1 replay with 252 solver steps', ['After step 21', 'New solves',
+                   'Strict available', 'Strict returned', 'Retrieved if available'], rows)
+    return _render(*study, prefix=f"""
+    <details class="fold" id="w1-prefix"><summary>Can the reader tell which attempts deserve more steps?</summary>
+      <p>23 December · Exploratory replay of these same 9,000 Maze-Hard decisions. We saved all eight grids at step 21. We then added four grids by spending 21 more steps on each of four attempts, either continuing them or starting again. Each option uses 252 solver steps. We reused recorded scores, so there is no live timing.</p>
+      <p>New solves count cases where all eight saved grids failed the strict test and an added grid passed it. The reader chooses among the twelve grids. We measure how often a solution exists, how often the reader returns one and how often it succeeds when one exists.</p>
+      {table}
+      <p>The lowest four found all {a['late']} late solutions seen when continuing all eight. But adding their grids fixed {a['low_repaired']} wrong selections and displaced {a['low_spoiled']} correct ones. Saving a good grid still leaves the reader to choose it. This replay used the W1 reader trained on early grids. C10 uses a different reader.</p>
+    </details>""")
 
 
 def _reader_audit(folder, d):

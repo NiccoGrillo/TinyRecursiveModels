@@ -1,0 +1,265 @@
+{
+  "job": "9848425",
+  "receipts": "558b65f8f81bd04bfac1ec6358042b4d0c8b597296c76db9efe3f53f454fa9b8",
+  "sealed": "2cb7b83ffa38947a567ae1d2849e2f137a5bdab32349d92f3148417ea46b21e1",
+  "exploratory": true,
+  "changed_returns_at_width_32": {
+    "low": 0,
+    "high": 0,
+    "fresh": 0,
+    "all": 1
+  },
+  "first": {
+    "initial": 8612,
+    "initial_return": 8521,
+    "final": 8628,
+    "late": 18,
+    "late_favorite": 0,
+    "late_lowest": 14,
+    "late_tie": 0,
+    "sole": 12,
+    "preserved": 8508,
+    "high_found": 8614,
+    "high_returned": 8534,
+    "high_rescues": 2,
+    "high_sole": 0,
+    "high_retrieved_rescues": 2,
+    "high_spoiled": 7,
+    "high_repaired": 20,
+    "high_spoiled_by_added_pick": 7,
+    "high_spoiled_by_previous_pick": 0,
+    "low_found": 8630,
+    "low_returned": 8497,
+    "low_rescues": 18,
+    "low_sole": 12,
+    "low_retrieved_rescues": 13,
+    "low_spoiled": 75,
+    "low_repaired": 51,
+    "low_spoiled_by_added_pick": 75,
+    "low_spoiled_by_previous_pick": 0,
+    "fresh_found": 8662,
+    "fresh_returned": 8559,
+    "fresh_rescues": 50,
+    "fresh_sole": 4,
+    "fresh_retrieved_rescues": 30,
+    "fresh_spoiled": 7,
+    "fresh_repaired": 45,
+    "fresh_spoiled_by_added_pick": 7,
+    "fresh_spoiled_by_previous_pick": 0,
+    "all_found": 8630,
+    "all_returned": 8556,
+    "all_rescues": 18,
+    "all_sole": 12,
+    "all_retrieved_rescues": 13,
+    "all_spoiled": 8,
+    "all_repaired": 43,
+    "all_spoiled_by_added_pick": 8,
+    "all_spoiled_by_previous_pick": 0,
+    "n": 9000,
+    "unique_late_mazes": 16,
+    "late_by_seed": [
+      4,
+      5,
+      9
+    ],
+    "low_pct_found_returned_retrieval": [
+      95.88889,
+      94.41111,
+      98.45886
+    ],
+    "high_pct_found_returned_retrieval": [
+      95.71111,
+      94.82222,
+      99.07128
+    ],
+    "fresh_pct_found_returned_retrieval": [
+      96.24444,
+      95.1,
+      98.8109
+    ],
+    "all_pct_found_returned_retrieval": [
+      95.88889,
+      95.06667,
+      99.14253
+    ],
+    "low_vs_high_found": {
+      "gain": 16,
+      "loss": 0,
+      "net_pp": 0.17778,
+      "descriptive_ci95_pp": [
+        0.08889,
+        0.27778
+      ]
+    },
+    "low_vs_high_returned": {
+      "gain": 47,
+      "loss": 84,
+      "net_pp": -0.41111,
+      "descriptive_ci95_pp": [
+        -0.71111,
+        -0.11111
+      ]
+    },
+    "low_vs_fresh_found": {
+      "gain": 11,
+      "loss": 43,
+      "net_pp": -0.35556,
+      "descriptive_ci95_pp": [
+        -0.53333,
+        -0.18889
+      ]
+    },
+    "low_vs_fresh_returned": {
+      "gain": 46,
+      "loss": 108,
+      "net_pp": -0.68889,
+      "descriptive_ci95_pp": [
+        -1.02222,
+        -0.36667
+      ]
+    },
+    "low_vs_all_found": {
+      "gain": 0,
+      "loss": 0,
+      "net_pp": 0.0,
+      "descriptive_ci95_pp": null
+    },
+    "low_vs_all_returned": {
+      "gain": 22,
+      "loss": 81,
+      "net_pp": -0.65556,
+      "descriptive_ci95_pp": [
+        -0.93333,
+        -0.38889
+      ]
+    }
+  },
+  "additional": {
+    "initial": 25849,
+    "initial_return": 25551,
+    "final": 25922,
+    "late": 76,
+    "late_favorite": 2,
+    "late_lowest": 52,
+    "late_tie": 0,
+    "sole": 54,
+    "preserved": 25519,
+    "high_found": 25862,
+    "high_returned": 25650,
+    "high_rescues": 13,
+    "high_sole": 5,
+    "high_retrieved_rescues": 10,
+    "high_spoiled": 9,
+    "high_repaired": 108,
+    "high_spoiled_by_added_pick": 9,
+    "high_spoiled_by_previous_pick": 0,
+    "low_found": 25920,
+    "low_returned": 25472,
+    "low_rescues": 71,
+    "low_sole": 49,
+    "low_retrieved_rescues": 49,
+    "low_spoiled": 247,
+    "low_repaired": 168,
+    "low_spoiled_by_added_pick": 247,
+    "low_spoiled_by_previous_pick": 0,
+    "fresh_found": 25983,
+    "fresh_returned": 25659,
+    "fresh_rescues": 134,
+    "fresh_sole": 18,
+    "fresh_retrieved_rescues": 83,
+    "fresh_spoiled": 29,
+    "fresh_repaired": 137,
+    "fresh_spoiled_by_added_pick": 29,
+    "fresh_spoiled_by_previous_pick": 0,
+    "all_found": 25925,
+    "all_returned": 25705,
+    "all_rescues": 76,
+    "all_sole": 54,
+    "all_retrieved_rescues": 51,
+    "all_spoiled": 19,
+    "all_repaired": 173,
+    "all_spoiled_by_added_pick": 19,
+    "all_spoiled_by_previous_pick": 0,
+    "n": 27000,
+    "unique_late_mazes": 44,
+    "late_by_seed": [
+      12,
+      24,
+      40
+    ],
+    "low_pct_found_returned_retrieval": [
+      96.0,
+      94.34074,
+      98.2716
+    ],
+    "high_pct_found_returned_retrieval": [
+      95.78519,
+      95.0,
+      99.18026
+    ],
+    "fresh_pct_found_returned_retrieval": [
+      96.23333,
+      95.03333,
+      98.75303
+    ],
+    "all_pct_found_returned_retrieval": [
+      96.01852,
+      95.2037,
+      99.1514
+    ],
+    "low_vs_high_found": {
+      "gain": 63,
+      "loss": 5,
+      "net_pp": 0.21481,
+      "descriptive_ci95_pp": [
+        0.12593,
+        0.31111
+      ]
+    },
+    "low_vs_high_returned": {
+      "gain": 106,
+      "loss": 284,
+      "net_pp": -0.65926,
+      "descriptive_ci95_pp": [
+        -0.9037,
+        -0.42593
+      ]
+    },
+    "low_vs_fresh_found": {
+      "gain": 39,
+      "loss": 102,
+      "net_pp": -0.23333,
+      "descriptive_ci95_pp": [
+        -0.34815,
+        -0.12222
+      ]
+    },
+    "low_vs_fresh_returned": {
+      "gain": 145,
+      "loss": 332,
+      "net_pp": -0.69259,
+      "descriptive_ci95_pp": [
+        -0.9963,
+        -0.4037
+      ]
+    },
+    "low_vs_all_found": {
+      "gain": 0,
+      "loss": 5,
+      "net_pp": -0.01852,
+      "descriptive_ci95_pp": [
+        -0.04815,
+        0.0
+      ]
+    },
+    "low_vs_all_returned": {
+      "gain": 37,
+      "loss": 270,
+      "net_pp": -0.86296,
+      "descriptive_ci95_pp": [
+        -1.0963,
+        -0.64444
+      ]
+    }
+  }
+}

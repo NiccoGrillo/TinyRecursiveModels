@@ -1,5 +1,11 @@
 # Status
 
+## 23 December 2026 · Which attempts deserve more steps?
+
+A [retrospective W1 replay](../experiments/normalized/WIDTH_RESULTS.md#can-an-early-reader-decide-which-attempts-to-continue) saved all eight step-21 answers on Maze-Hard. Continuing the four lowest reader scores recovered 18 missing strict solutions versus two for the top four. Yet the reader switched away from a correct answer 75 times versus seven. Four fresh starts recovered 50 and displaced seven. This suggests testing separate predictions of current quality and the benefit of steering. The replay cannot measure steering itself. C10 remains unchanged.
+
+Verified the original W1 decisions, reproduced the [aggregate](../experiments/normalized/evidence/width_prefix.json) from the sealed files, passed 158 tests and checked the W1 disclosure on desktop and mobile. The C10 snapshot at 10:40 UTC shows four active fits at 15,600–15,700 of 50,000 updates with evaluation queued.
+
 ## 23 December 2026 · C10 adds learned alternatives to ordinary Maze-Hard sampling
 
 The [design review and runbook](../experiments/normalized/C10_RUN.md) explain why C10 protects four standard EBR starts and gives four more noisy starts a learned change inside the energy function. Each of four generators adds 46,976 learned parameters to the same frozen seed 17 solver. The [protocol](../experiments/normalized/C10_LOCK.md) crosses one versus four queries with and without maze input. A separate test protects trajectories at steps 7 and 21 and checks late successes against matched random protection. No route rules enter inference.

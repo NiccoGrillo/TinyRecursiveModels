@@ -52,3 +52,20 @@ For the next test, train otherwise identical readers on the same training grids 
 At 1,344 steps, one solver at 32 × 42 beat 8 × 168 by 0.76 points on exact returns, with gains on every fit. Two solvers at 32 × 42 reached 90.98% exact and 97.43% strict, the highest observed rates in this sweep. These are secondary observations on a repeatedly examined test set.
 
 Run [width_choices.py](width_choices.py) in the normalized Isambard root to reproduce the audit from the verified Boolean outcomes. All intervals resample 1,000 layouts 50,000 times keeping fits, donors and draws together. Only the original primary comparison was decisive. [C8](C8_LOCK.md) was fixed before these scores arrived. If its mixed roles improve availability only, test a reader trained on both roles using training predictions before changing the solver again.
+
+## Can an early reader decide which attempts to continue?
+
+23 December · [Exploratory replay](evidence/width_prefix.json) of W1 on the same public layouts. At step 21, the reader selected a strict solution in 8,521 of 9,000 decisions. That same trajectory still passed at step 42 in 8,508 of those cases. In 388 decisions none of the eight grids passed at 21. Continuing all eight produced a solution at 42 in 18 of them, on 16 distinct layouts. The step-21 reader's favorite contributed none of those 18. The four lowest raw scores contained a successful continuation in all 18, the four highest in two. These sets can overlap. We used the strict grader only to analyze outcomes.
+
+Save all eight early grids, then offer four more. Rank the original trajectories by their step-21 scores before duplicate suppression. Use the same frozen private reader to choose among the resulting grids, keeping the lowest energy representative of each identical grid. Fresh starts use the first four attempts of the next eight-start draw. This costs 252 solver steps for each four-grid option, versus 336 for continuing all eight. These are counts of solver updates. We did not time these reassembled panels.
+
+| Added grids | Newly solved / 388 | Newly solved and selected | Strict available / 9,000 | Strict returned / 9,000 | Retrieved when available | Wrong to right / right to wrong vs step 21 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Continue highest four | 2 | 2 | 8,614 | 8,534 | 99.07% | 20 / 7 |
+| Continue lowest four | 18 | 13 | 8,630 | 8,497 | 98.46% | 51 / 75 |
+| Four fresh starts | 50 | 30 | 8,662 | 8,559 | 98.81% | 45 / 7 |
+| Continue all eight | 18 | 13 | 8,630 | 8,556 | 99.14% | 43 / 8 |
+
+In all 75 losses with the lowest four, the reader chose an added grid. The original correct grid remained available. Across three other groups of eight starts on the same mazes, the lowest four retained 71 of 76 late rescues versus 13 for the highest four. Their final returns were 94.34% and 95.00%, respectively. Fresh starts returned 95.03%. These groups reuse the same 1,000 layouts. The data support separating the value of an answer now from the potential of its trajectory. They cannot establish which attempts benefit from steering.
+
+Run [width_prefix.py](width_prefix.py) from the normalized Isambard root with NumPy. It verifies W1 job 9848425, all nine parent panels and decisions, and the original selections and strict outcomes for the four reference schedules. The main replay uses the archived eight-grid scores to rank starts and sixteen-grid scores for selection. Using 32-grid selection scores changes zero strict returns for the three equal-cost comparisons and one for the larger control. The other three groups use 32-grid scores throughout and cycle to the next group for fresh starts. The JSON includes descriptive paired intervals resampling whole mazes. No C10 outputs or timing estimates enter this replay.

@@ -45,6 +45,17 @@ class WidthDisclosure(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'reader error breakdown'):
             latest_board(self.root, None)
 
+    def test_step21_replay(self):
+        for name in (RESULT, 'width_prefix.json'):
+            shutil.copyfile(ROOT/FOLDER/name, self.dir/name)
+        rendered = width_result(self.root)
+        self.assertIn('id="w1-prefix"', rendered)
+        self.assertIn('94.41%', rendered)
+        path = self.dir/'width_prefix.json'
+        path.write_bytes(path.read_bytes() + b'\n')
+        with self.assertRaisesRegex(ValueError, 'step 21 replay'):
+            width_result(self.root)
+
     def test_pairing(self):
         # A timing unit test only. No scored predictions or deployment receipts.
         timing = {}
