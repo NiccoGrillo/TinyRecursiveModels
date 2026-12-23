@@ -1,5 +1,11 @@
 # Status
 
+## 23 December 2026 · Distinguish failed attempts from unsolved groups
+
+Page three of the [working paper](../experiments/submission/paper.pdf) reports a [replay](../experiments/normalized/c9_recovery.py) of the original EBR controls in C9. Fresh starts rescued 96 of 2,880 failed attempts in groups with no valid solution, versus 1,806 of 3,754 when a solution was already present. On 360 failed groups spanning 97 mazes, four attempts from a second EBR rescued 178 or 179 groups depending on the assigned partner. Four fresh starts from the original EBR rescued 41 or 38 depending on the half used. Hindsight defines eligibility and accepts any strict success.
+
+Verified all nine grade files against the archived receipts. An independent count reproduced the [aggregates](../experiments/normalized/evidence/c9_recovery.json). Rebuilt the [LaTeX source](../experiments/submission/paper.tex), inspected all three pages and checked the 18 pinned links. The proposed steering test is separate from the replay. Generator training design awaits verified C11 results. No jobs submitted.
+
 ## 23 December 2026 · C11 tests early changes informed by other attempts
 
 The [design review](../experiments/normalized/C11_RUN.md) and [fixed protocol](../experiments/normalized/C11_LOCK.md) separate seeing four completed attempts from rewarding contributions to the group. Each generator trains on omitted training mazes from the four C7 solvers. Test on three full-data EBRs with their original readers and matched draws. The [notebook](../docs/parallel_hypotheses/results.html#next) keeps C10 as the latest scored comparison.

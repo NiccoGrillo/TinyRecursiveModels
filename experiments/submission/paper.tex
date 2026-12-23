@@ -1,5 +1,5 @@
 % Standalone research draft. Build with XeLaTeX twice or tectonic paper.tex.
-% Living two-page draft. Keep page one for the main evidence and page two for scope and open tests.
+% Three-page working draft. Main evidence, scope, then the recovery diagnostic.
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=22mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
 \usepackage{fontspec}
@@ -20,6 +20,7 @@
  pdfauthor={Parallel Hypotheses research project}}
 % Keep the evidence links pinned when revising the text.
 \newcommand{\record}[2]{\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/5b93cbd3a841b9c4a151521a12ed92bd14c220bc/experiments/#1}{#2}}
+\newcommand{\replay}[2]{\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/e0ee6d6afe7aa5b4e7be2a6c299e9c1ff7188546/experiments/normalized/#1}{#2}}
 \newcommand{\heading}[1]{\par\addvspace{9pt}{\sffamily\bfseries\color{ink}\fontsize{15}{18}\selectfont #1\par}\vspace{-2pt}}
 \newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont #1\par}}
 \newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{accent}#1\par}}
@@ -36,7 +37,7 @@
 \fancyhead[L]{\sffamily\small\color{ink}\textbf{Parallel Hypotheses}\sepmark Working paper}
 \fancyhead[R]{\sffamily\small\color{slate}23 December 2026}
 \fancyfoot[L]{\sffamily\small\color{slate}Recurrent reasoning\sepmark Maze-Hard and Sudoku}
-\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage\ / 2}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage\ / 3}
 \renewcommand{\headrulewidth}{0.35pt}
 \raggedbottom
 \begin{document}
@@ -143,19 +144,19 @@ averaged 99.838\% versus 97.449\% for probability consensus. Readers often
 chose another valid path. Exact match fell from 86.475\% on the original
 view to 24.673\%.
 
-\heading{Next milestone \sepmark Learn which trajectories to steer}
-\lead{First, generate useful alternatives.} C7 steering recovered none of 221 missing
-references. Two other EBRs recovered 185 in 442 trials. At equal cost, can a learned
-generator rescue more failures than fresh starts while preserving existing solutions?
+\heading{Which attempts deserve more computation?}
+\lead{Separate search from selection.} C7 recovered none of 221 missing references.
+Two other EBRs recovered 185 in 442 trials. C10 guided four of eight starts for
+EBR seed 17. In 3,000 runs, it supplied a valid route in 32 new cases and removed
+the last one in 19. The reader returned 20 fewer valid routes.
 
 \lead{Early rankings can miss late solutions.} In an exploratory Maze-Hard replay
 (W1), all eight attempts failed at step 21 in 388 cases. Continuing the reader's bottom
 four to step 42 solved 18 of them. The top four solved two. Four fresh 21-step starts solved 50.
 
-\lead{Then, learn how to allocate computation.} Save early answers. Train a controller
-on intermediate reader scores and trajectory histories. At step 21, it predicts whether
-continuing, steering or restarting each attempt will help the group return a valid route.
-Measure routes found and returned separately before adding more decision points.
+\lead{Next milestone.} Test steering against fresh starts at equal cost (page 3).
+Then use intermediate scores and histories to choose which attempts to continue,
+steer or restart. Save early answers and test the reader on fixed candidates.
 
 \lead{Further tests.} Replicate W1's $16\times21$ versus $8\times42$ exact gain on fresh mazes
 (+0.40 points, two of three fits improved). With two EBRs at $16\times21$, the reader missed
@@ -166,7 +167,72 @@ Probe later states and restore earlier correct choices to test for information l
 \record{robustness/CONTENT.md}{Two copies}\sepmark
 \record{robustness/evidence/content_fresh.json}{Outcomes}\sepmark
 \record{family_transfer/OUTCOMES.md}{FPRM}\sepmark
-\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/2491c2df62a0eafaa927b82ac843c884aeb929de/experiments/normalized/evidence/roles_overlap.json}{C7 audit}\sepmark
-\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/38a09d4b54dca24a05bc59367029727563bb869c/experiments/normalized/evidence/width_results.json}{W1 results}\sepmark
-\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/fcc8c5d35c5e0b3afdef7bc365ffa8aff415b250/experiments/normalized/WIDTH_RESULTS.md\#can-an-early-reader-decide-which-attempts-to-continue}{Step 21 replay}}
+\replay{evidence/roles_overlap.json}{C7}\sepmark
+\replay{C10_RESULTS.md}{C10}\sepmark
+\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/38a09d4b54dca24a05bc59367029727563bb869c/experiments/normalized/evidence/width_results.json}{W1}\sepmark
+\href{https://github.com/NiccoGrillo/TinyRecursiveModels/blob/fcc8c5d35c5e0b3afdef7bc365ffa8aff415b250/experiments/normalized/WIDTH_RESULTS.md\#can-an-early-reader-decide-which-attempts-to-continue}{Step 21}}
+\clearpage
+% 3. Exploratory analysis of the original EBR controls. No learned steering in these tables.
+\tagline{03 \sepmark MAZE-HARD \sepmark EXPLORATORY REPLAY}
+\titleline{Which failures are worth recovering?}
+
+Fresh starts rescued \textbf{28.67\%} of failed attempts overall, but just \textbf{3.33\%}
+when all eight failed. In 1,806 of 1,902 recoveries the group already had a valid route.
+
+\heading{Was a valid route already available?}
+We analyzed stored outcomes from C9. Each of the three EBRs on page 1 ran
+three groups of eight 42-step attempts on each of 1,000 public mazes.
+Across 9,000 groups, 6,634 of 72,000 attempts failed the strict test.
+We paired each failure with the same slot in the next group for that solver
+and maze, cycling from the third group back to the first.
+
+{\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Original group at step 42 & Failed attempts & Fresh successes & Recovery\\
+\midrule
+Another attempt solved the maze & 3,754 & 1,806 & 48.11\%\\
+\textbf{All eight failed} & \textbf{2,880} & \textbf{96} & \textbf{3.33\%}\\
+All groups & 6,634 & 1,902 & 28.67\%\\
+\bottomrule
+\end{tabular*}\par}
+\aside{Strict success accepts any shortest route preserving all other cells. Requiring the supplied reference would flag 660 groups as failures, including 300 with a valid alternative.}
+
+\heading{What rescued the 360 groups where all eight failed?}
+At the same cost in solver steps, \textbf{a second EBR rescued over four times as
+many groups} as four fresh starts. Each group counts once if any alternative
+succeeds. Fresh starts come from the next draw. The other EBRs use the original
+last four starts and noise. We assign partners by cycling through seeds 17, 53
+and 107 in either direction.
+
+{\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Alternatives & Extra solver steps & Groups rescued & Recovery\\
+\midrule
+Same EBR, first four fresh starts & 168 & 41 / 360 & 11.39\%\\
+Same EBR, last four fresh starts & 168 & 38 / 360 & 10.56\%\\
+Same EBR, all eight fresh starts & 336 & 65 / 360 & 18.06\%\\
+Other EBR, four starts (forward order) & 168 & 178 / 360 & \textbf{49.44\%}\\
+Other EBR, four starts (reverse order) & 168 & 179 / 360 & \textbf{49.72\%}\\
+\bottomrule
+\end{tabular*}\par}
+\aside{The 360 groups span 97 mazes. Rows overlap. Steps are in addition to the original 336. We identify failures in hindsight and credit any valid route. A second EBR adds training and storage costs.}
+
+\heading{Proposed test \sepmark Isolate the effect of steering}
+Learn from failed trajectories on training mazes, then freeze the steerer.
+On test mazes, use step 42 outcomes only to identify failures and score
+recoveries. Restore each attempt at a fixed earlier step. The steerer sees
+only the state, history and depth available then. Compare its continuation
+with fresh noise from the same state, a random change of matched size and
+full restarts. At step 21, eight continuations and four restarts each cost 168 steps.
+
+Measure the \textbf{fraction of unsolved groups rescued} at each depth. Count individual
+recoveries and lost successes separately. Resample whole mazes for uncertainty.
+Later, teach a selector when to act and test the reader on fixed candidates.
+
+\sources{\replay{C9_RESULTS.md}{C9 controls}\sepmark
+\replay{evidence/c9_recovery.json}{Recovery counts}\sepmark
+\replay{c9_recovery.py}{Replay code}\sepmark
+\replay{C11_LOCK.md}{C11 protocol}}
 \end{document}
