@@ -1,5 +1,13 @@
 # Status
 
+## 23 December 2026 · C11 tests early changes informed by other attempts
+
+The [design review](../experiments/normalized/C11_RUN.md) and [fixed protocol](../experiments/normalized/C11_LOCK.md) separate seeing four completed attempts from rewarding contributions to the group. Each generator trains on omitted training mazes from the four C7 solvers. Test on three full-data EBRs with their original readers and matched draws. The [notebook](../docs/parallel_hypotheses/results.html#next) keeps C10 as the latest scored comparison.
+
+The [Isambard check](../experiments/normalized/evidence/c11.json) at 13:52 UTC verified the first restart checkpoints of fits 9914524, 9914526, 9914528 and 9914529. Evaluation 9915119 waits for all four. All five slots are in use. During the first 400 updates, one teacher accounted for 350 of Peer Team’s 365 gains on training references. Across the other three it gained 15 and lost 37. These are repeated visits and the public test remains unscored.
+
+Verified the source manifests, paired noise, gradient checks and dependencies. The normalized and notebook suites passed 612 tests. Rechecked 165 C11 and notebook tests after adding the warmup diagnostic and follow-up options. Inspected the notebook offline at desktop and mobile widths.
+
 ## 23 December 2026 · C10 evaluation complete
 
 All four 50,000-update fits and [evaluation 9899059](../experiments/normalized/evidence/c10.json) finished and passed verification. The [matched comparison](../experiments/normalized/C10_RESULTS.md) found strict solutions in 96.00% of decisions for Slots versus 95.57% for ordinary EBR. The reader returned 93.47% versus 94.13%. The coverage interval includes zero. Neither swapping maze context nor regrouping the same proposals by query materially changed availability.

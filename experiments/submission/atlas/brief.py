@@ -226,6 +226,29 @@ C10_PLAN = """<details class="fold" id="c10-plan"><summary>What do the four gene
 </details>"""
 
 
+C11_PLAN = """<details class="fold" id="c11-plan"><summary>What changes in each of the four experiments?</summary>
+  <p>Every version sees the maze. <b>Solo</b> learns to solve it on each attempt. <b>Peer</b> also sees where the first four predictions agree and where each differs from the group. <b>Solo Team</b> and <b>Peer Team</b> use the corresponding inputs and change the training objective. Comparing Peer Team with Solo Team isolates access to the first four grids. Comparing Peer Team with Peer tests the objective.</p>
+  <p>The generator assigns each new attempt a small change to the solver’s input at each cell. A change can be stronger for one attempt and weaker for another. These changes apply for steps 1–39. The last three steps and the final energy score use the original input. Independent noise remains active. All eight final grids go to the same frozen local reader, which selects one. There is no maze checker in either model.</p>
+  <p>In <a href="#benchmark">C10</a> we used a single adjustment across the board per attempt. Its main variant found 13 additional solutions on balance, yet the reader returned 20 fewer across 3,000 decisions with EBR seed 17. C11 can steer different regions separately and respond to actual predictions.</p>
+</details>
+<details class="fold" id="c11-training"><summary>How do we teach a generator to add useful solutions?</summary>
+  <p>We use only the 1,000 original training mazes. Four earlier EBRs trained for 50,000 updates each on 750 mazes. Each supplies attempts for the 250 it never saw. This exposes mistakes that a solver can hide by memorizing the training mazes. Each version trains 105,888 parameters for 8,000 updates on batches of 12, with the same initialization, maze order and noise. The solver and reader stay fixed.</p>
+  <p>During training we replay the four new starts twice, once ordinarily and once with guidance. <b>Team</b> keeps half the ordinary loss. Within each batch, the other half gives four times the weight to cases where the first four missed the supplied answer. If a fresh start would have solved one, we encourage the guided version to preserve it. If all eight ordinary attempts missed, we give more credit to promising whole grids and emphasize cells that the first four got wrong.</p>
+  <p>The training signal uses a single reference. Other equally short valid routes can count as training errors. We score these as successes in the strict test.</p>
+</details>
+<details class="fold" id="c11-metrics"><summary>What would count as progress on Maze-Hard?</summary>
+  <p>We test on the 1,000 public mazes with three different EBRs trained on all 1,000 training mazes for 50,000 updates. Each uses its own local reader trained for 9,600 updates on predictions from ten checkpoints. Three noise draws per model give 9,000 decisions per method. The paired intervals group all nine decisions for a maze together.</p>
+  <p><b>Strict found</b> counts decisions offering at least one shortest route with every other cell intact. <b>Strict returned</b> counts those where the reader selects one. <b>Retrieval</b> divides returned by found. We also count gains, lost sole solutions and successful recoveries when the first four missed.</p>
+  <p>The main comparison is <b>Peer Team against eight ordinary starts</b>. Coverage must improve with all three solvers and the lower 95% bound must exceed zero. We require the same for returns to claim a better system. We also replace the first four predictions shown to the generator with another draw on the same maze to test whether it responds to these particular attempts.</p>
+  <p>Each decision uses 8 × 42 = 336 solver steps. The two groups run successively, giving 84 sequential steps. We time both groups and the reader on a GH200. An independently trained EBR for the second group gives a separate, more expensive comparison in model weights.</p>
+</details>
+<details class="fold" id="c11-next"><summary>Which experiment would follow C11?</summary>
+  <p><b>If useful solutions are missing</b>, briefly steer two attempts toward different plausible answers in the same region and then let EBR continue freely. Measure whether the alternatives survive and add valid routes compared with equally strong random changes. <a href="https://arxiv.org/pdf/2402.10200#page=5">Wang and Zhou’s early branching experiment</a> motivates this test.</p>
+  <p><b>If solutions appear but the reader misses them</b>, freeze the generator and train a small adjustment to the reader on a mix of ordinary and guided attempts from the training set. Compare the readers on identical candidates. Count both newly selected routes and good answers displaced.</p>
+  <p><b>Before training both together</b>, test whether feedback helps beyond this simpler adjustment. A candidate that looks good now and a trajectory worth steering can be different. The <a href="#benchmark">results</a> measure the first. The step-21 replay below illustrates the second.</p>
+</details>"""
+
+
 def fit_status(root):
     """Only show a local snapshot. A finished job never implies a scored method."""
     base = root / 'experiments/normalized/evidence'
@@ -233,7 +256,8 @@ def fit_status(root):
     c8 = (base/'c8.json').is_file()
     c9 = (base/'c9.json').is_file()
     c10 = (base/'c10.json').is_file()
-    study = 'c10' if c10 else 'c9' if c9 else 'c8' if c8 else 'width' if width else 'c7'
+    c11 = (base/'c11.json').is_file()
+    study = 'c11' if c11 else 'c10' if c10 else 'c9' if c9 else 'c8' if c8 else 'width' if width else 'c7'
     path = base/(study+'.json')
     if not path.is_file():
         return ''
@@ -249,8 +273,12 @@ def fit_status(root):
     stages = {'collect': ('Training predictions','checkpoints'), 'train': ('Reader fit','updates'),
               'bank': ('Test attempts','batches'), 'select': ('Selection','panels'),
               'time': ('Live timing','solvers'), 'grade': ('Grading','draws')}
-    if c8 or c9 or c10:
-        if c10:
+    if c8 or c9 or c10 or c11:
+        if c11:
+            labels.update(solo='Solo · maze only', solo_team='Solo Team · maze only',
+                          peer='Peer · maze + predictions', peer_team='Peer Team · maze + predictions',
+                          score='C11 evaluation')
+        elif c10:
             labels.update(static='Static · one query', board='Board · one query + maze',
                           codes='Codes · four queries', slots='Slots · four queries + maze',
                           score='C10 evaluation')
@@ -261,11 +289,14 @@ def fit_status(root):
             labels.update(tied_mean='Shared · ordinary', tied_pair='Shared · paired',
                           split_mean='Two roles · ordinary', split_pair='Two roles · paired',
                           score='C8 evaluation')
-        stages.update(train=('Fitting generator' if c10 else 'Fitting solver','updates'),predict=('Generating','batches' if c10 else 'runs'),
+        stages.update(train=('Fitting generator' if c10 or c11 else 'Fitting solver','updates'),
+                      predict=('Generating','batches' if c10 or c11 else 'runs'),
                       grade=('Grading','runs'))
     for job in snapshot['jobs']:
         arm = job['arm']
-        if c10:
+        if c11:
+            require(arm in ('solo','solo_team','peer','peer_team','score'), 'unknown C11 arm')
+        elif c10:
             require(arm in ('static','board','codes','slots','score'), 'unknown C10 arm')
         title = escape(labels.get(arm, arm.replace('_',' ').capitalize()))
         if arm.startswith('fold') and str(job.get('parents', '')).isdigit():
@@ -302,7 +333,7 @@ def fit_status(root):
                '189 batches of test attempts. Evaluation needs all three jobs. Times cover the current stage only. '
                'This is a saved snapshot.' if width else
                'Remaining time is an estimate at the last check. This saved notebook updates when rebuilt. Training progress alone tells us nothing about test accuracy.')
-    if c8 or c9 or c10:
+    if c8 or c9 or c10 or c11:
         caption = ('One GH200 per job. Training counts optimizer updates. Evaluation requires four successful exports. '
                    'Times refer to the current stage at the saved timestamp.')
     return f"""<div class="status">
@@ -362,10 +393,11 @@ def render(root: Path, stamp: str) -> str:
     c8 = (evidence/'c8.json').is_file()
     c9 = (evidence/'c9.json').is_file()
     c10 = (evidence/'c10.json').is_file()
-    if c8 or c9 or c10 or fields['LATEST']:
+    c11 = (evidence/'c11.json').is_file()
+    if c8 or c9 or c10 or c11 or fields['LATEST']:
         start = html.index('    <h1>How many attempts should share 336 steps?')
         end = html.index('    {{ROLES}}',start)
-        study = ((HERE / 'brief_c8.html').read_text() if c8 or c9 or c10
+        study = ((HERE / 'brief_c8.html').read_text() if c8 or c9 or c10 or c11
                  else '    {{STATUS}}\n    {{WIDTH}}\n')
         fields['RUN_TITLE'] = ('C9 · Do two roles help with independent training examples?' if c9
                                else 'Training and scaling studies')
@@ -392,6 +424,16 @@ def render(root: Path, stamp: str) -> str:
                            'its state. The baseline uses all eight original attempts with the same starts '
                            'and noise. Each attempt runs 42 steps, for 336 solver steps per maze.'),
                 RUN_PLAN=C10_PLAN + brief_c10.reference(root))
+        if c11:
+            previous = ('<details class="fold" id="c10-study"><summary>C10 · Previous design and controls</summary>'
+                        + fields['RUN_PLAN'] + '</details>' if c10 else '')
+            fields.update(
+                RUN_TITLE='C11 · Can four attempts guide the next four?',
+                RUN_INTRO=('On Maze-Hard, four ordinary EBR attempts finish first and keep their answers. '
+                           'A small generator then guides four fresh starts. We compare this with giving '
+                           'the same solver eight ordinary starts using identical noise. '
+                           'The key question is how often we find a valid solution and how often the reader returns it.'),
+                RUN_PLAN=C11_PLAN + previous)
         completed = width_result(root)
         study = study.replace('{{WIDTH}}',completed or '<p>W1 · The matched depth comparison is awaiting a verified score.</p>')
         html = html[:start]+study+html[end:]

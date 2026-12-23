@@ -203,6 +203,25 @@ class BriefTests(unittest.TestCase):
         path.write_text(json.dumps(dict(checked=STAMP, jobs=jobs)))
         self.assertIn('2 / 9 batches',self.check_page(self.root))
 
+    def test_c11_has_own_plan_and_keeps_c10_details(self):
+        jobs = [dict(arm=arm,id=str(i+1),stage='train',step=100,total=8000,target=8000,
+                     state='RUNNING',minutes=540,seconds=140,eta_minutes=155)
+                for i,arm in enumerate(('solo','solo_team','peer','peer_team'))]
+        jobs.append(dict(arm='score',id='5',step=0,target=0,state='PENDING',stage='queued',
+                         minutes=300,seconds=0,eta_minutes=None))
+        (self.n/'c10.json').write_text(json.dumps(dict(checked=STAMP, jobs=[])))
+        path = self.n/'c11.json'
+        path.write_text(json.dumps(dict(checked=STAMP, jobs=jobs)))
+        doc = self.check_page(self.root)
+        for label in ('C11 · Can four attempts', 'Peer Team · maze + predictions', 'Solo Team · maze only',
+                      '100 / 8,000 updates', 'C11 evaluation', 'Queued after fits', '9,000 decisions',
+                      'c11-plan', 'c11-training', 'c11-metrics', 'c11-next', 'c10-study', 'c10-plan'):
+            self.assertIn(label,doc)
+        self.assertNotIn('id="c11-results"',doc)
+        jobs[-1].update(state='RUNNING',stage='predict',step=2,target=567)
+        path.write_text(json.dumps(dict(checked=STAMP, jobs=jobs)))
+        self.assertIn('2 / 567 batches',self.check_page(self.root))
+
     def test_strict_first_and_conditional_reader_rates(self):
         actual = self.check_page(ROOT)
         for study, key, text in [('c9', 'mix', '16,518 of 17,441 (94.71%)'),

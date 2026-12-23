@@ -235,7 +235,7 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
         <g fill="#ce552d"><circle cx="37" cy="5" r="3"/><circle cx="37" cy="16" r="3"/><circle cx="37" cy="27" r="3"/></g>
       </svg>Parallel Hypotheses
     </a>
-    <div class="stamp">23 Dec 2026 · 13:21 UTC</div>
+    <div class="stamp">23 Dec 2026 · 13:52 UTC</div>
     <a class="archive" href="Parallel-Hypotheses-Archive.html">Archive ↗</a>
   </div>
   <nav aria-label="Notebook">
@@ -895,17 +895,37 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   </section>
 
   <section data-page id="next" hidden>
-    <div class="eyebrow">Research plan &nbsp;/&nbsp; 23 Dec 2026 · 13:21 UTC</div>
-    <h1>C10 · Can new attempts help without losing good ones?</h1>
-    <p class="lead">On Maze-Hard we keep four original EBR attempts untouched. Four more start with fresh noise and use a learned generator to change how the solver updates its state. The baseline uses all eight original attempts with the same starts and noise. Each attempt runs 42 steps, for 336 solver steps per maze.</p>
+    <div class="eyebrow">Research plan &nbsp;/&nbsp; 23 Dec 2026 · 13:52 UTC</div>
+    <h1>C11 · Can four attempts guide the next four?</h1>
+    <p class="lead">On Maze-Hard, four ordinary EBR attempts finish first and keep their answers. A small generator then guides four fresh starts. We compare this with giving the same solver eight ordinary starts using identical noise. The key question is how often we find a valid solution and how often the reader returns it.</p>
     <div class="status">
-      <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">2026-12-23 13:21:01 UTC</span></div>
+      <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">2026-12-23 13:52:38 UTC</span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Isambard job status">
       <table><thead><tr><th>Experiment</th><th>Job</th><th>State</th><th>Progress</th>
-      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">Static · one query</th><td>9898632</td><td>Completed</td><td>—</td><td>156 / 540</td><td>—</td></tr><tr><th scope="row">Board · one query + maze</th><td>9898634</td><td>Completed</td><td>—</td><td>155 / 540</td><td>—</td></tr><tr><th scope="row">Codes · four queries</th><td>9898639</td><td>Completed</td><td>—</td><td>157 / 540</td><td>—</td></tr><tr><th scope="row">Slots · four queries + maze</th><td>9898644</td><td>Completed</td><td>—</td><td>155 / 540</td><td>—</td></tr><tr><th scope="row">C10 evaluation</th><td>9899059</td><td>Completed</td><td>—</td><td>40 / 240</td><td>—</td></tr></tbody></table>
+      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">Peer Team · maze + predictions</th><td>9914524</td><td>Fitting generator</td><td><progress aria-label="Peer Team · maze + predictions" max="8000" value="500"></progress>500 / 8,000 updates</td><td>10 / 540</td><td>≈ 143 min left</td></tr><tr><th scope="row">Solo · maze only</th><td>9914526</td><td>Fitting generator</td><td><progress aria-label="Solo · maze only" max="8000" value="400"></progress>400 / 8,000 updates</td><td>10 / 540</td><td>≈ 154 min left</td></tr><tr><th scope="row">Solo Team · maze only</th><td>9914528</td><td>Fitting generator</td><td><progress aria-label="Solo Team · maze only" max="8000" value="400"></progress>400 / 8,000 updates</td><td>10 / 540</td><td>≈ 148 min left</td></tr><tr><th scope="row">Peer · maze + predictions</th><td>9914529</td><td>Fitting generator</td><td><progress aria-label="Peer · maze + predictions" max="8000" value="400"></progress>400 / 8,000 updates</td><td>10 / 540</td><td>≈ 148 min left</td></tr><tr><th scope="row">C11 evaluation</th><td>9915119</td><td>Queued after fits</td><td>—</td><td>0 / 300</td><td>—</td></tr></tbody></table>
       </div>
       <p class="caption">One GH200 per job. Training counts optimizer updates. Evaluation requires four successful exports. Times refer to the current stage at the saved timestamp.</p></div>
-    <details class="fold" id="c10-plan"><summary>What do the four generator variants learn?</summary>
+    <details class="fold" id="c11-plan"><summary>What changes in each of the four experiments?</summary>
+  <p>Every version sees the maze. <b>Solo</b> learns to solve it on each attempt. <b>Peer</b> also sees where the first four predictions agree and where each differs from the group. <b>Solo Team</b> and <b>Peer Team</b> use the corresponding inputs and change the training objective. Comparing Peer Team with Solo Team isolates access to the first four grids. Comparing Peer Team with Peer tests the objective.</p>
+  <p>The generator assigns each new attempt a small change to the solver’s input at each cell. A change can be stronger for one attempt and weaker for another. These changes apply for steps 1–39. The last three steps and the final energy score use the original input. Independent noise remains active. All eight final grids go to the same frozen local reader, which selects one. There is no maze checker in either model.</p>
+  <p>In <a href="#benchmark">C10</a> we used a single adjustment across the board per attempt. Its main variant found 13 additional solutions on balance, yet the reader returned 20 fewer across 3,000 decisions with EBR seed 17. C11 can steer different regions separately and respond to actual predictions.</p>
+</details>
+<details class="fold" id="c11-training"><summary>How do we teach a generator to add useful solutions?</summary>
+  <p>We use only the 1,000 original training mazes. Four earlier EBRs trained for 50,000 updates each on 750 mazes. Each supplies attempts for the 250 it never saw. This exposes mistakes that a solver can hide by memorizing the training mazes. Each version trains 105,888 parameters for 8,000 updates on batches of 12, with the same initialization, maze order and noise. The solver and reader stay fixed.</p>
+  <p>During training we replay the four new starts twice, once ordinarily and once with guidance. <b>Team</b> keeps half the ordinary loss. Within each batch, the other half gives four times the weight to cases where the first four missed the supplied answer. If a fresh start would have solved one, we encourage the guided version to preserve it. If all eight ordinary attempts missed, we give more credit to promising whole grids and emphasize cells that the first four got wrong.</p>
+  <p>The training signal uses a single reference. Other equally short valid routes can count as training errors. We score these as successes in the strict test.</p>
+</details>
+<details class="fold" id="c11-metrics"><summary>What would count as progress on Maze-Hard?</summary>
+  <p>We test on the 1,000 public mazes with three different EBRs trained on all 1,000 training mazes for 50,000 updates. Each uses its own local reader trained for 9,600 updates on predictions from ten checkpoints. Three noise draws per model give 9,000 decisions per method. The paired intervals group all nine decisions for a maze together.</p>
+  <p><b>Strict found</b> counts decisions offering at least one shortest route with every other cell intact. <b>Strict returned</b> counts those where the reader selects one. <b>Retrieval</b> divides returned by found. We also count gains, lost sole solutions and successful recoveries when the first four missed.</p>
+  <p>The main comparison is <b>Peer Team against eight ordinary starts</b>. Coverage must improve with all three solvers and the lower 95% bound must exceed zero. We require the same for returns to claim a better system. We also replace the first four predictions shown to the generator with another draw on the same maze to test whether it responds to these particular attempts.</p>
+  <p>Each decision uses 8 × 42 = 336 solver steps. The two groups run successively, giving 84 sequential steps. We time both groups and the reader on a GH200. An independently trained EBR for the second group gives a separate, more expensive comparison in model weights.</p>
+</details>
+<details class="fold" id="c11-next"><summary>Which experiment would follow C11?</summary>
+  <p><b>If useful solutions are missing</b>, briefly steer two attempts toward different plausible answers in the same region and then let EBR continue freely. Measure whether the alternatives survive and add valid routes compared with equally strong random changes. <a href="https://arxiv.org/pdf/2402.10200#page=5">Wang and Zhou’s early branching experiment</a> motivates this test.</p>
+  <p><b>If solutions appear but the reader misses them</b>, freeze the generator and train a small adjustment to the reader on a mix of ordinary and guided attempts from the training set. Compare the readers on identical candidates. Count both newly selected routes and good answers displaced.</p>
+  <p><b>Before training both together</b>, test whether feedback helps beyond this simpler adjustment. A candidate that looks good now and a trajectory worth steering can be different. The <a href="#benchmark">results</a> measure the first. The step-21 replay below illustrates the second.</p>
+</details><details class="fold" id="c10-study"><summary>C10 · Previous design and controls</summary><details class="fold" id="c10-plan"><summary>What do the four generator variants learn?</summary>
   <p>A query is a learned vector that tells the generator which modification to propose. <b>Static</b> shares one query across all four modified attempts. <b>Codes</b> gives each attempt its own query. For both, the generator sees the same constant input in place of the maze. The solver always sees the real maze. <b>Board</b> and <b>Slots</b> make the corresponding one-query and four-query generators depend on the current maze. At inference the generator computes a small change to four projections in the solver once per attempt. Each step uses that change and fresh noise.</p>
   <p>The generator adds 46,976 learned weights, 2.65% of EBR’s size. It changes how strongly the attention and feed-forward layers pass on different features. We apply the resulting change inside EBR’s energy function, so the next update can take a different direction. The final grids all receive an energy score from the original EBR.</p>
   <p>EBR trained for 50,000 updates with seed 17 on the original 1,000 training mazes. Each generator gets another 50,000 updates on those mazes. We freeze the solver at ten successive checkpoints from 5,000 to 50,000, training the generator for 5,000 updates at each. Earlier checkpoints make more mistakes to learn from. The training loss rewards each attempt for solving the maze. Complementarity is measured afterwards.</p>
@@ -930,7 +950,7 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
       <td>5,745 / 5,856 (98.10%)</td><td>111</td><td>45.59</td></tr></tbody></table></div>
       <p>The first row uses the same EBR for all eight starts. Three noise draws per maze give 3,000 decisions. The second keeps the first four starts and uses a separately trained EBR for four more. It pools two pairings, one with seed 53 and one with 107, giving 6,000 decisions. Each decision still has only eight attempts.</p>
       <p>Found counts any strict solution among the eight. Returned counts the one grid that the seed 17 local reader chose. Both divide by all decisions. Retrieval divides returns by opportunities. Times include selection after 8 × 42 steps on a GH200. C10 reruns both controls.</p>
-    </details>
+    </details></details>
     <div id="w1-results">
     <div class="byline"><h2>W1 · Shorter attempts improved the average, with gains on only some solvers</h2><span class="muted">22 Dec 2026</span></div>
     <p><b>16 × 21 versus 8 × 42.</b> Returned exact accuracy changed by <b>+0.400 percentage points</b> (95% interval +0.067 to +0.744 pp). The changes for seeds 17, 53 and 107 were -0.267, +0.867, +0.600 pp, respectively. A win required all three to improve and the lower interval bound to exceed zero.</p>

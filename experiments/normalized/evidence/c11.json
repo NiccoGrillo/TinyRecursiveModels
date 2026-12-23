@@ -1,0 +1,612 @@
+{
+  "checked": "2026-12-23 13:52:38",
+  "jobs": [
+    {
+      "id": "9914524",
+      "tag": "c11fit1",
+      "version": "c11fit1",
+      "arm": "peer_team",
+      "parent": "9834158:9834255:9834261:9834265",
+      "parents": "9834158:9834255:9834261:9834265",
+      "limit": 540,
+      "minutes": 540,
+      "verified": false,
+      "aggregate": null,
+      "receipts": null,
+      "code": "33f0d99d7069452d501604fd43a391ec8e1a802fdfc825bcd753300678dadec5",
+      "state": "RUNNING",
+      "seconds": 622,
+      "start": "2026-12-23T13:42:16",
+      "end": null,
+      "exit": "0:0",
+      "stage": "train",
+      "step": 500,
+      "total": 8000,
+      "target": 8000,
+      "eta_minutes": 143.35835768436786,
+      "eta_scope": "training",
+      "config": "869c8907384c7d7bf018370512b4ff45b959e90d4c03cdabb497db2308a22892",
+      "initial": "a71f2b62c52fa2372841d8f60e4e1d4bb99dc7f1fc20e18604c58b062f842e66",
+      "params": 105888,
+      "batch": 12,
+      "init_seed": 110017,
+      "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+      "audit": "e23ffd2b38955568fc5cee1f2cc73b5b409afe41b9ce778969a5d8abb4d556ef",
+      "field_grad": 5.467600416864116e-8,
+      "gen_grad": 0.004997395910322666,
+      "preflight_rms": 0.07171029597520828,
+      "initial_shifts": [
+        0.035786889493465424,
+        0.2166317254304886
+      ],
+      "checkpoint_step": 400,
+      "resume": "3e74df5150fa4f3d3fc876c2565e14b406436c379c5aace9c69ee5905a4a8258",
+      "misses": 340,
+      "native_rescues": 43,
+      "rescues": 168,
+      "gains": 147,
+      "losses": 22,
+      "sole": 31,
+      "sole_lost": 12,
+      "hard": 297,
+      "native_hits": 2994,
+      "hits": 3436,
+      "changed": 1331,
+      "ordinary": 0.03410121813416481,
+      "effective": 0.03642570354742929,
+      "weight": 1.85,
+      "mass": 0.36215263217687604,
+      "temperature": 15.32566572189331,
+      "rms": 0.15212035104632377,
+      "unchanged": 0,
+      "active": 3.998068401813507,
+      "peak_share": 0.25608254939317704,
+      "between": 0.018006960032507777,
+      "grad_norm": 0.01038204286713153,
+      "lr": 0.0002998846773822856,
+      "fit_seconds": 573.7222796350252,
+      "peak_bytes": 18000167936,
+      "by_fold": [
+        [
+          249,
+          226,
+          146,
+          4
+        ],
+        [
+          33,
+          25,
+          1,
+          8
+        ],
+        [
+          25,
+          20,
+          0,
+          5
+        ],
+        [
+          33,
+          26,
+          0,
+          5
+        ]
+      ],
+      "distinct_missed": [
+        239,
+        41,
+        33,
+        40
+      ],
+      "rows": 1200,
+      "updates": 100,
+      "warmup_exact": {
+        "through_step": 400,
+        "visits_per_fold": 1200,
+        "teachers": [
+          "9834158",
+          "9834255",
+          "9834261",
+          "9834265"
+        ],
+        "fields": [
+          "misses",
+          "hard",
+          "gains",
+          "losses"
+        ],
+        "by_fold": [
+          [
+            999,
+            900,
+            350,
+            18
+          ],
+          [
+            119,
+            97,
+            4,
+            10
+          ],
+          [
+            119,
+            91,
+            6,
+            16
+          ],
+          [
+            121,
+            99,
+            5,
+            11
+          ]
+        ]
+      },
+      "loss": 0.03642570354742929,
+      "recent_seconds_per_update": 1.1468668614749429
+    },
+    {
+      "id": "9914526",
+      "tag": "c11fit1",
+      "version": "c11fit1",
+      "arm": "solo",
+      "parent": "9834158:9834255:9834261:9834265",
+      "parents": "9834158:9834255:9834261:9834265",
+      "limit": 540,
+      "minutes": 540,
+      "verified": false,
+      "aggregate": null,
+      "receipts": null,
+      "code": "33f0d99d7069452d501604fd43a391ec8e1a802fdfc825bcd753300678dadec5",
+      "state": "RUNNING",
+      "seconds": 620,
+      "start": "2026-12-23T13:42:18",
+      "end": null,
+      "exit": "0:0",
+      "stage": "train",
+      "step": 400,
+      "total": 8000,
+      "target": 8000,
+      "eta_minutes": 154.21212548098993,
+      "eta_scope": "training",
+      "config": "6d1a4dd8a400b963525520726a1c0fb7c4e542e9c58593d2f70e6f7af0f8ca69",
+      "initial": "a71f2b62c52fa2372841d8f60e4e1d4bb99dc7f1fc20e18604c58b062f842e66",
+      "params": 105888,
+      "batch": 12,
+      "init_seed": 110017,
+      "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+      "audit": "e28d5427f0a84f592c7d9408d314eb9e6dd346109b3d3794b176db470ec9b7d4",
+      "field_grad": 1.744475923715072e-7,
+      "gen_grad": 0.011146913282573223,
+      "preflight_rms": 0.07209980487823486,
+      "initial_shifts": [
+        0.03530297428369522,
+        0.2048669010400772
+      ],
+      "checkpoint_step": 400,
+      "resume": "7996ba564d4e8cad41a025fe6bf4ed6602275c096b1f10d047849acefd239fb2",
+      "misses": 335,
+      "native_rescues": 45,
+      "rescues": 177,
+      "gains": 147,
+      "losses": 15,
+      "sole": 38,
+      "sole_lost": 13,
+      "hard": 290,
+      "native_hits": 2975,
+      "hits": 3129,
+      "changed": 1587,
+      "ordinary": 0.042958802855573595,
+      "effective": 0.042958802855573595,
+      "weight": 1,
+      "mass": 0.27916667230427267,
+      "temperature": 15.475684471130371,
+      "rms": 0.14871491342782975,
+      "unchanged": 0,
+      "active": 3.9991510248184206,
+      "peak_share": 0.25407625555992125,
+      "between": 0.01309105908498168,
+      "grad_norm": 0.013896054981742054,
+      "lr": 0.0003,
+      "fit_seconds": 487.3059961439576,
+      "peak_bytes": 18000167936,
+      "by_fold": [
+        [
+          245,
+          221,
+          138,
+          2
+        ],
+        [
+          30,
+          23,
+          1,
+          5
+        ],
+        [
+          30,
+          20,
+          3,
+          6
+        ],
+        [
+          30,
+          26,
+          5,
+          2
+        ]
+      ],
+      "distinct_missed": [
+        239,
+        37,
+        32,
+        36
+      ],
+      "rows": 1200,
+      "updates": 100,
+      "warmup_exact": {
+        "through_step": 400,
+        "visits_per_fold": 1200,
+        "teachers": [
+          "9834158",
+          "9834255",
+          "9834261",
+          "9834265"
+        ],
+        "fields": [
+          "misses",
+          "hard",
+          "gains",
+          "losses"
+        ],
+        "by_fold": [
+          [
+            999,
+            900,
+            379,
+            22
+          ],
+          [
+            119,
+            97,
+            6,
+            11
+          ],
+          [
+            119,
+            91,
+            9,
+            10
+          ],
+          [
+            121,
+            99,
+            10,
+            8
+          ]
+        ]
+      },
+      "loss": 0.042958802855573595,
+      "recent_seconds_per_update": 1.217464148534131
+    },
+    {
+      "id": "9914528",
+      "tag": "c11fit1",
+      "version": "c11fit1",
+      "arm": "solo_team",
+      "parent": "9834158:9834255:9834261:9834265",
+      "parents": "9834158:9834255:9834261:9834265",
+      "limit": 540,
+      "minutes": 540,
+      "verified": false,
+      "aggregate": null,
+      "receipts": null,
+      "code": "33f0d99d7069452d501604fd43a391ec8e1a802fdfc825bcd753300678dadec5",
+      "state": "RUNNING",
+      "seconds": 620,
+      "start": "2026-12-23T13:42:18",
+      "end": null,
+      "exit": "0:0",
+      "stage": "train",
+      "step": 400,
+      "total": 8000,
+      "target": 8000,
+      "eta_minutes": 147.62095098232385,
+      "eta_scope": "training",
+      "config": "734402efd9c4935305cad013f1cf6039430255c5b27fed305050f3acf52aaecb",
+      "initial": "a71f2b62c52fa2372841d8f60e4e1d4bb99dc7f1fc20e18604c58b062f842e66",
+      "params": 105888,
+      "batch": 12,
+      "init_seed": 110017,
+      "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+      "audit": "1305a56c0200fd1c564abba249ad5b582a7d67cc59fc2714077459a5cc6e11b9",
+      "field_grad": 1.6532601421204163e-7,
+      "gen_grad": 0.00994858704507351,
+      "preflight_rms": 0.07209980487823486,
+      "initial_shifts": [
+        0.03530297428369522,
+        0.2048669010400772
+      ],
+      "checkpoint_step": 400,
+      "resume": "20752ac2261b4e1375262ed265b669f452b061fec9016f212ee90be24a632b87",
+      "misses": 335,
+      "native_rescues": 45,
+      "rescues": 174,
+      "gains": 143,
+      "losses": 14,
+      "sole": 38,
+      "sole_lost": 13,
+      "hard": 290,
+      "native_hits": 2975,
+      "hits": 3152,
+      "changed": 1460,
+      "ordinary": 0.0416879355465062,
+      "effective": 0.0388809011108242,
+      "weight": 1.8375,
+      "mass": 0.3569948145747185,
+      "temperature": 15.475684471130371,
+      "rms": 0.13868864566087724,
+      "unchanged": 0,
+      "active": 3.9981437277793885,
+      "peak_share": 0.25693468004465103,
+      "between": 0.020407427009195088,
+      "grad_norm": 0.016214434781577438,
+      "lr": 0.0003,
+      "fit_seconds": 466.2911586710252,
+      "peak_bytes": 18000167936,
+      "by_fold": [
+        [
+          245,
+          221,
+          132,
+          3
+        ],
+        [
+          30,
+          23,
+          3,
+          4
+        ],
+        [
+          30,
+          20,
+          3,
+          6
+        ],
+        [
+          30,
+          26,
+          5,
+          1
+        ]
+      ],
+      "distinct_missed": [
+        239,
+        37,
+        32,
+        36
+      ],
+      "rows": 1200,
+      "updates": 100,
+      "warmup_exact": {
+        "through_step": 400,
+        "visits_per_fold": 1200,
+        "teachers": [
+          "9834158",
+          "9834255",
+          "9834261",
+          "9834265"
+        ],
+        "fields": [
+          "misses",
+          "hard",
+          "gains",
+          "losses"
+        ],
+        "by_fold": [
+          [
+            999,
+            900,
+            374,
+            19
+          ],
+          [
+            119,
+            97,
+            10,
+            9
+          ],
+          [
+            119,
+            91,
+            9,
+            9
+          ],
+          [
+            121,
+            99,
+            12,
+            7
+          ]
+        ]
+      },
+      "loss": 0.0388809011108242,
+      "recent_seconds_per_update": 1.1654285603867671
+    },
+    {
+      "id": "9914529",
+      "tag": "c11fit1",
+      "version": "c11fit1",
+      "arm": "peer",
+      "parent": "9834158:9834255:9834261:9834265",
+      "parents": "9834158:9834255:9834261:9834265",
+      "limit": 540,
+      "minutes": 540,
+      "verified": false,
+      "aggregate": null,
+      "receipts": null,
+      "code": "33f0d99d7069452d501604fd43a391ec8e1a802fdfc825bcd753300678dadec5",
+      "state": "RUNNING",
+      "seconds": 620,
+      "start": "2026-12-23T13:42:18",
+      "end": null,
+      "exit": "0:0",
+      "stage": "train",
+      "step": 400,
+      "total": 8000,
+      "target": 8000,
+      "eta_minutes": 148.4495702746402,
+      "eta_scope": "training",
+      "config": "8e2fba946c2cceee8c5422e22e3117628dab8fb94ccfafc72b00f369259b60fa",
+      "initial": "a71f2b62c52fa2372841d8f60e4e1d4bb99dc7f1fc20e18604c58b062f842e66",
+      "params": 105888,
+      "batch": 12,
+      "init_seed": 110017,
+      "train": "25f9e39b5aee16967da41ba63b2d1d75cf608c2360d8a1419d827f9859dbafa0",
+      "audit": "cd5016c28c7ec23f164f96649f35d0c58e7370dbf30f5d1b08ef49d7b862cc6c",
+      "field_grad": 6.765078808257385e-8,
+      "gen_grad": 0.0054420712403953075,
+      "preflight_rms": 0.07171029597520828,
+      "initial_shifts": [
+        0.035786889493465424,
+        0.2166317254304886
+      ],
+      "checkpoint_step": 400,
+      "resume": "0c2e136a6f7d3854a7ae45142cf828402a1fe874d7dc74d89e9c2a6b16171110",
+      "misses": 335,
+      "native_rescues": 45,
+      "rescues": 158,
+      "gains": 136,
+      "losses": 23,
+      "sole": 38,
+      "sole_lost": 20,
+      "hard": 290,
+      "native_hits": 2975,
+      "hits": 3393,
+      "changed": 1346,
+      "ordinary": 0.03687983036856167,
+      "effective": 0.03687983036856167,
+      "weight": 1,
+      "mass": 0.27916667230427267,
+      "temperature": 15.475684471130371,
+      "rms": 0.156853379458189,
+      "unchanged": 0,
+      "active": 3.9988335180282593,
+      "peak_share": 0.25472001761198043,
+      "between": 0.014376426134258508,
+      "grad_norm": 0.01087511442892719,
+      "lr": 0.0003,
+      "fit_seconds": 469.2236013939837,
+      "peak_bytes": 18000167936,
+      "by_fold": [
+        [
+          245,
+          221,
+          134,
+          6
+        ],
+        [
+          30,
+          23,
+          1,
+          4
+        ],
+        [
+          30,
+          20,
+          1,
+          10
+        ],
+        [
+          30,
+          26,
+          0,
+          3
+        ]
+      ],
+      "distinct_missed": [
+        239,
+        37,
+        32,
+        36
+      ],
+      "rows": 1200,
+      "updates": 100,
+      "warmup_exact": {
+        "through_step": 400,
+        "visits_per_fold": 1200,
+        "teachers": [
+          "9834158",
+          "9834255",
+          "9834261",
+          "9834265"
+        ],
+        "fields": [
+          "misses",
+          "hard",
+          "gains",
+          "losses"
+        ],
+        "by_fold": [
+          [
+            999,
+            900,
+            371,
+            24
+          ],
+          [
+            119,
+            97,
+            1,
+            12
+          ],
+          [
+            119,
+            91,
+            4,
+            19
+          ],
+          [
+            121,
+            99,
+            5,
+            11
+          ]
+        ]
+      },
+      "loss": 0.03687983036856167,
+      "recent_seconds_per_update": 1.1719702916418961
+    },
+    {
+      "id": "9915119",
+      "tag": "c11score1",
+      "version": "c11score1",
+      "arm": "score",
+      "parent": "9914526:9914528:9914529:9914524",
+      "parents": "9914526:9914528:9914529:9914524",
+      "limit": 300,
+      "minutes": 300,
+      "verified": false,
+      "aggregate": null,
+      "receipts": null,
+      "code": "7d7519791ab6e7bec36e2f70ba4176141657458edced004a133cfe2d06d49c61",
+      "state": "PENDING",
+      "seconds": 0,
+      "start": "Unknown",
+      "end": null,
+      "exit": "0:0",
+      "stage": "queued",
+      "step": 0,
+      "total": 0,
+      "target": 0,
+      "eta_minutes": null,
+      "eta_scope": "current stage"
+    }
+  ],
+  "budget": {
+    "elapsed_gpu_hours": 0.6894,
+    "requested_max_hours": 41,
+    "outstanding_max_hours": 40.3106,
+    "active_requests": 5
+  }
+}
