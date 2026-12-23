@@ -1,5 +1,15 @@
 # Status
 
+## 23 December 2026 · C10 adds learned alternatives to ordinary Maze-Hard sampling
+
+The [design review and runbook](../experiments/normalized/C10_RUN.md) explain why C10 protects four standard EBR starts and gives four more noisy starts a learned change inside the energy function. Each of four generators adds 46,976 learned parameters to the same frozen seed 17 solver. The [protocol](../experiments/normalized/C10_LOCK.md) crosses one versus four queries with and without maze input. A separate test protects trajectories at steps 7 and 21 and checks late successes against matched random protection. No route rules enter inference.
+
+The [updated HTML notebook](parallel_hypotheses/results.html#next) distinguishes strict availability, strict returns and conditional retrieval. In the previous seed 17 control, EBR offered a strict solution on 2,867 of 3,000 decisions. Its reader returned 2,824, or 98.50% of opportunities. C10 has no test score yet. We will compare the final generators to ordinary sampling and two independently trained solvers with the same starts and frozen local reader.
+
+The [Isambard snapshot](../experiments/normalized/evidence/c10.json) records fits 9898632, 9898634, 9898639 and 9898644. Evaluation 9899059 depends on successful completion of all four. Confirmed the source hashes, queue dependencies, training gradients and matched initialization. All four passed the first native weight check, saved distinct generator EMAs at 5,000 updates and continued on the 10,000-update EBR checkpoint. The early training probe showed much greater variation by query than by maze. Final precision and mismatched-context tests will check whether conditioning contributes.
+
+All 783 tests passed across the standardized studies, notebook, cooperative experiments and project tests. A synthetic BF16 run using the original EBR layers and local reader passed all 18 deployment checks, including protected trajectories, zero modification and regrouping identical proposals. The GPU scorer will repeat these checks. Verified both desktop and mobile layouts offline.
+
 ## 23 December 2026 · Complementary roles replicated within C9
 
 All four 50,000-update fits and [evaluation 9870774](../experiments/normalized/evidence/c9.json) finished and passed verification. The [scoreboard](parallel_hypotheses/results.html) explains why the original solver numbers differ between C8, C9 and W1.

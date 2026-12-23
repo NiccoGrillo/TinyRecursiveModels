@@ -10,6 +10,7 @@ from .brief_mix import matched
 from .brief_roles import roles
 from .brief_c8 import result as c8_result
 from .brief_c9 import result as c9_result
+from . import brief_c10
 from .brief_width import latest_board, width_result
 
 HERE = Path(__file__).resolve().parent
@@ -197,13 +198,42 @@ def correction(c6, replay):
                 NETRETURN=str(methods['private']['returned']['hits'] - methods['release']['returned']['hits']))
 
 
+def protection_example():
+    body = []
+    for steps,n in (('1–7',8),('8–21',5),('22–42',6)):
+        cells = '<i class="slot A">E</i>'*n + '<i class="slot B">G</i>'*(8-n)
+        body.append(f'<div class="attempt"><strong>Steps {steps}</strong><div class="lanes">{cells}</div>'
+                    f'<span>{n} original · {8-n} modified</span></div>')
+    return ('<div class="attempts"><p class="caption">Illustration · One column per attempt. '
+            'E uses the original EBR update. G uses the learned change.</p>' + ''.join(body) + '</div>')
+
+
+C10_PLAN = """<details class="fold" id="c10-plan"><summary>What do the four generator variants learn?</summary>
+  <p>A query is a learned vector that tells the generator which modification to propose. <b>Static</b> shares one query across all four modified attempts. <b>Codes</b> gives each attempt its own query. For both, the generator sees the same constant input in place of the maze. The solver always sees the real maze. <b>Board</b> and <b>Slots</b> make the corresponding one-query and four-query generators depend on the current maze. At inference the generator computes a small change to four projections in the solver once per attempt. Each step uses that change and fresh noise.</p>
+  <p>The generator adds 46,976 learned weights, 2.65% of EBR’s size. It changes how strongly the attention and feed-forward layers pass on different features. We apply the resulting change inside EBR’s energy function, so the next update can take a different direction. The final grids all receive an energy score from the original EBR.</p>
+  <p>EBR trained for 50,000 updates with seed 17 on the original 1,000 training mazes. Each generator gets another 50,000 updates on those mazes. We freeze the solver at ten successive checkpoints from 5,000 to 50,000, training the generator for 5,000 updates at each. Earlier checkpoints make more mistakes to learn from. The training loss rewards each attempt for solving the maze. Complementarity is measured afterwards.</p>
+  <p>Only the final solver and generator are deployed. The same local reader trained for 9,600 updates on predictions from those ten EBR checkpoints on 800 training mazes. It chooses one final grid among eight without receiving a route checker. The two groups run successively for 84 sequential steps. Times include selection.</p>
+  <p>To check if the generator uses the maze, we give it another maze while the solver still sees the right one. To isolate the effect of mixing queries, we also regroup the same proposals so each group either repeats a query or contains four different ones.</p>
+</details>
+<details class="fold" id="c10-guard"><summary>How can we protect an attempt that will solve the maze later?</summary>
+  <p>The main Slots test leaves four attempts untouched and modifies the other four from step one. In a separate test, all eight start normally. At steps 7 and 21 we protect one more attempt whose hidden state moved least relative to its size. This assumes stability might predict success. We test that assumption against protecting the same number at random.</p>
+  """ + protection_example() + """
+  <p>In this example, attempt 5 stays ordinary throughout. Attempt 6 switches back at step 21 and keeps its current state. Every attempt still runs to step 42. We replay the original paths to count late successes lost by an intervention and how often that leaves the reader without any solution.</p>
+</details>
+<details class="fold" id="c10-metrics"><summary>What counts as a gain for C10?</summary>
+  <p>On 1,000 public test mazes, the main comparison is <b>Slots against eight original attempts</b>. First we check how often the eight grids include a strict solution, any shortest route with every other cell intact. Then we score how often the reader returns one. We count new successes and lost solutions using the same random draws.</p>
+  <p><b>Retrieval when available</b> divides strict returns by the decisions that contained a strict solution. We also compare reader choices on decisions where both methods had a strict solution. Matching the supplied reference exactly is a separate, secondary measure. The earlier C8 and C9 tests used exact match as their main measure.</p>
+</details>"""
+
+
 def fit_status(root):
     """Only show a local snapshot. A finished job never implies a scored method."""
     base = root / 'experiments/normalized/evidence'
     width = (base/'width.json').is_file()
     c8 = (base/'c8.json').is_file()
     c9 = (base/'c9.json').is_file()
-    study = 'c9' if c9 else 'c8' if c8 else 'width' if width else 'c7'
+    c10 = (base/'c10.json').is_file()
+    study = 'c10' if c10 else 'c9' if c9 else 'c8' if c8 else 'width' if width else 'c7'
     path = base/(study+'.json')
     if not path.is_file():
         return ''
@@ -219,18 +249,24 @@ def fit_status(root):
     stages = {'collect': ('Training predictions','checkpoints'), 'train': ('Reader fit','updates'),
               'bank': ('Test attempts','batches'), 'select': ('Selection','panels'),
               'time': ('Live timing','solvers'), 'grade': ('Grading','draws')}
-    if c8 or c9:
-        if c9:
+    if c8 or c9 or c10:
+        if c10:
+            labels.update(static='Static · one query', board='Board · one query + maze',
+                          codes='Codes · four queries', slots='Slots · four queries + maze',
+                          score='C10 evaluation')
+        elif c9:
             labels.update({f'split{s}': f'Two roles · seed {s}' for s in SEEDS},
                           tied17='Shared control · seed 17', score='C9 evaluation')
         else:
             labels.update(tied_mean='Shared · ordinary', tied_pair='Shared · paired',
                           split_mean='Two roles · ordinary', split_pair='Two roles · paired',
                           score='C8 evaluation')
-        stages.update(train=('Fitting solver','updates'),predict=('Generating','runs'),
+        stages.update(train=('Fitting generator' if c10 else 'Fitting solver','updates'),predict=('Generating','batches' if c10 else 'runs'),
                       grade=('Grading','runs'))
     for job in snapshot['jobs']:
         arm = job['arm']
+        if c10:
+            require(arm in ('static','board','codes','slots','score'), 'unknown C10 arm')
         title = escape(labels.get(arm, arm.replace('_',' ').capitalize()))
         if arm.startswith('fold') and str(job.get('parents', '')).isdigit():
             title += f' · seed {int(job["parents"])}'
@@ -254,7 +290,7 @@ def fit_status(root):
             require(0 <= done <= target, 'invalid progress')
             progress = (f'<progress aria-label="{title}" max="{target}" value="{done}"></progress>'
                         f'{done:,} / {target:,}')
-        remaining = f'≈ {eta:.0f} min' if eta is not None and job['state'] == 'RUNNING' else '—'
+        remaining = f'≈ {eta:.0f} min left' if eta is not None and job['state'] == 'RUNNING' else '—'
         if progress != '—':
             unit = stages[stage][1] if study != 'c7' else ('solvers' if arm in ('mix','evaluation') else 'updates')
             progress += ' ' + unit
@@ -266,7 +302,7 @@ def fit_status(root):
                '189 batches of test attempts. Evaluation needs all three jobs. Times cover the current stage only. '
                'This is a saved snapshot.' if width else
                'Remaining time is an estimate at the last check. This saved notebook updates when rebuilt. Training progress alone tells us nothing about test accuracy.')
-    if c8 or c9:
+    if c8 or c9 or c10:
         caption = ('One GH200 per job. Training counts optimizer updates. Evaluation requires four successful exports. '
                    'Times refer to the current stage at the saved timestamp.')
     return f"""<div class="status">
@@ -310,6 +346,11 @@ def render(root: Path, stamp: str) -> str:
     fields.update(LOCALRATE=f'{local:.2f}%', PAPERFIVE=reference, GAP=f'{gap:.2f}')
     fields['ARCHIVE'] = ARCHIVE
     fields['C9_RESULTS'] = c9_result(root)
+    fields['C10_RESULTS'] = brief_c10.result(root)
+    if fields['C10_RESULTS'] and fields['C9_RESULTS']:
+        previous = fields['C9_RESULTS'].replace('<h1>', '<h2>').replace('</h1>', '</h2>')
+        fields['C9_RESULTS'] = ('<details class="fold"><summary>C9 · Two roles within one solver</summary>'
+                                + previous + '</details>')
     fields['C8_RESULTS'] = c8_result(root, after_c9=bool(fields['C9_RESULTS']))
     fields['LATEST'] = latest_board(root, score_row, after_c8=bool(fields['C8_RESULTS']))
     fields['EARLIER'] = ('<h2 class="previous">Earlier benchmarks and published results</h2>'
@@ -320,10 +361,11 @@ def render(root: Path, stamp: str) -> str:
     evidence = root/'experiments/normalized/evidence'
     c8 = (evidence/'c8.json').is_file()
     c9 = (evidence/'c9.json').is_file()
-    if c8 or c9 or fields['LATEST']:
+    c10 = (evidence/'c10.json').is_file()
+    if c8 or c9 or c10 or fields['LATEST']:
         start = html.index('    <h1>How many attempts should share 336 steps?')
         end = html.index('    {{ROLES}}',start)
-        study = ((HERE / 'brief_c8.html').read_text() if c8 or c9
+        study = ((HERE / 'brief_c8.html').read_text() if c8 or c9 or c10
                  else '    {{STATUS}}\n    {{WIDTH}}\n')
         fields['RUN_TITLE'] = ('C9 · Do two roles help with independent training examples?' if c9
                                else 'Training and scaling studies')
@@ -342,6 +384,14 @@ def render(root: Path, stamp: str) -> str:
       <p>Each of the 1,000 public test mazes gets eight attempts of 42 steps. We compare four of each role with eight A, eight B and the original EBR for that seed. We also evaluate a pair of separately trained EBRs. All methods use the frozen reader trained on the original solver for that seed.</p>
       <p>The main test asks whether the reference appears more often with mixed roles than with each of the three single-model alternatives. Each comparison must improve at all three seeds and have a positive lower 95% bound when resampling whole mazes. We apply the same test to exact answers returned by the reader. Each maze keeps all three draws and both role orders together. <a href="#benchmark">Review the matched results →</a></p>
     </details>''' if c9 else '')
+        if c10:
+            fields.update(
+                RUN_TITLE='C10 · Can new attempts help without losing good ones?',
+                RUN_INTRO=('On Maze-Hard we keep four original EBR attempts untouched. Four more start '
+                           'with fresh noise and use a learned generator to change how the solver updates '
+                           'its state. The baseline uses all eight original attempts with the same starts '
+                           'and noise. Each attempt runs 42 steps, for 336 solver steps per maze.'),
+                RUN_PLAN=C10_PLAN + brief_c10.reference(root))
         completed = width_result(root)
         study = study.replace('{{WIDTH}}',completed or '<p>W1 · The matched depth comparison is awaiting a verified score.</p>')
         html = html[:start]+study+html[end:]

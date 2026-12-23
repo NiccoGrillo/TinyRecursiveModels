@@ -232,8 +232,8 @@ def result(root):
     <h1>Can two learned roles match two solvers?</h1>
     <p class="lead">C9 gives one Energy-Based Reasoner (EBR) two sets of weights, A and B, for combining features at every step. Most weights stay shared. We compared eight attempts from one role, four from each, and four each from two independently trained EBRs.</p>
     <div class="columns"><div>
-      <div class="byline"><h2>Eight attempts of 42 steps</h2><span class="muted">Open a row for counts and timing</span></div>
-      <p class="small"><b>Found</b> counts decisions where any attempt succeeded. <b>Returned</b> scores the one grid chosen by the frozen local reader. Exact requires the supplied grid. Strict accepts any shortest route preserving all other cells.</p>
+      <div class="byline"><h2>Eight attempts of 42 steps</h2><span class="muted">Open a row for retrieval and timing</span></div>
+      <p class="small"><b>Found</b> counts decisions where any attempt succeeded. <b>Returned</b> scores the one grid chosen by the frozen local reader. Strict accepts any shortest route preserving all other cells. The original C9 test required the exact reference.</p>
       {board}
       <p class="caption">Every row uses 336 solver steps on the same 1,000 public test mazes. Original EBR is our reproduction with a learned reader. Two trained EBRs double solver storage and training.</p>
     </div><aside>

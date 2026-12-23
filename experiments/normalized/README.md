@@ -4,6 +4,8 @@
 
 ## Current experiments on the original split
 
+[C10 · learned alternatives beside four ordinary attempts](C10_RUN.md) tests whether four small, learned changes to a frozen EBR add strict solutions and whether the same local reader returns them. The [protocol](C10_LOCK.md) keeps the eight random starts fixed and evaluates protection at steps 7 and 21. [Job snapshot](evidence/c10.json).
+
 [C9 · two roles on the original schedule](C9_RESULTS.md) found more reference grids than either role alone on all three seeds. It missed the [prespecified comparison](C9_LOCK.md) with the original EBR. See the [run instructions](C9_RUN.md) and [recorded jobs](evidence/c9.json).
 
 [C8 · two roles on paired examples](C8_RESULTS.md) found more reference grids after mixing roles. Its frozen reader did not reliably deliver more exact answers. The report separates the [locked design](C8_LOCK.md) from the analysis of new noise draws, alternative routes and endpoint errors. See the [run instructions](C8_RUN.md) and [recorded jobs](evidence/c8.json).

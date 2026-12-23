@@ -67,7 +67,7 @@ p + a, .expanded > a {display: inline-block; margin-top: 12px; font-size: 14px}
 :is(#c8-results, #c9-results) .fold[open] {padding-bottom: 12px}
 @media(max-width: 710px) {
   .c8-panel .line {grid-template-columns: minmax(0,1fr) repeat(3,62px)}
-  .c8-panel .c8-valid, .c8-panel .c8-time {display: none}
+  .c8-panel .reference-found, .c8-panel .c8-time {display: none}
 }
 .columns.study {grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr)}
 .columns.equal {grid-template-columns: repeat(2, 1fr); margin-bottom: 24px}
@@ -146,6 +146,19 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   aside {padding: 16px 0; max-width: 74ch}
 }
 @media(max-width: 710px) {
+  .status table {min-width: 0}
+  .status :is(tbody,thead,tr,th,td) {display: block}
+  .status thead {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)}
+  .status tr {display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 5px 8px; padding: 10px 0; border-top: 1px solid var(--line)}
+  .status :is(th,td) {border: none; padding: 0; font-size: 13px}
+  .status td:nth-child(2)::before {content: "#"}
+  .status td:nth-child(3), .status td:nth-child(5) {text-align: left; color: var(--muted)}
+  .status td:nth-child(4) {grid-column: 1 / -1; grid-row: 3; text-align: left}
+  .status td:nth-child(5) {grid-row: 4; grid-column: 1 / -1; font-size: 12px}
+  .status td:nth-child(5)::before {content: "Minutes used / limit   "}
+  .status td:nth-child(6) {grid-column: 2; grid-row: 2}
+  .status progress {width: 28%}
+  .status .scroll {margin-top: 12px}
   .line {grid-template-columns: minmax(0,1fr) 68px 68px 65px; padding-inline: 5px}
   .line .effort, .line .shortest, .stamp {display: none}
   .columns.equal {grid-template-columns: 1fr}
@@ -222,7 +235,7 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
         <g fill="#ce552d"><circle cx="37" cy="5" r="3"/><circle cx="37" cy="16" r="3"/><circle cx="37" cy="27" r="3"/></g>
       </svg>Parallel Hypotheses
     </a>
-    <div class="stamp">23 Dec 2026 · 08:31 UTC</div>
+    <div class="stamp">23 Dec 2026 · 10:08 UTC</div>
     <a class="archive" href="Parallel-Hypotheses-Archive.html">Archive ↗</a>
   </div>
   <nav aria-label="Notebook">
@@ -234,59 +247,65 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
 </div></header>
 <main class="wrap" id="content" tabindex="-1">
   <section id="benchmark" data-page>
+
     <div class="latest" id="c9-results">
     <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; C9 · Three training seeds · 23 Dec 2026</div>
     <h1>Can two learned roles match two solvers?</h1>
     <p class="lead">C9 gives one Energy-Based Reasoner (EBR) two sets of weights, A and B, for combining features at every step. Most weights stay shared. We compared eight attempts from one role, four from each, and four each from two independently trained EBRs.</p>
     <div class="columns"><div>
-      <div class="byline"><h2>Eight attempts of 42 steps</h2><span class="muted">Open a row for counts and timing</span></div>
-      <p class="small"><b>Found</b> counts decisions where any attempt succeeded. <b>Returned</b> scores the one grid chosen by the frozen local reader. Exact requires the supplied grid. Strict accepts any shortest route preserving all other cells.</p>
+      <div class="byline"><h2>Eight attempts of 42 steps</h2><span class="muted">Open a row for retrieval and timing</span></div>
+      <p class="small"><b>Found</b> counts decisions where any attempt succeeded. <b>Returned</b> scores the one grid chosen by the frozen local reader. Strict accepts any shortest route preserving all other cells. The original C9 test required the exact reference.</p>
       <div class="board c8-panel">
-      <div class="line labels"><span>Attempts</span><span>Exact<br>found</span><span>Exact<br>returned</span>
-        <span class="c8-valid">Strict<br>found</span><span>Strict<br>returned</span>
+      <div class="line labels"><span>Attempts</span><span>Strict<br>found</span><span>Strict<br>returned</span>
+        <span class="reference-found">Exact<br>found</span><span>Exact<br>returned</span>
         <span class="c8-time">ms / maze</span></div><details class="score" id="row-c9-original">
       <summary class="line"><span class="method">Original EBR</span>
-        <span class="exact">92.67%</span><span>88.59%</span>
-        <span class="c8-valid">96.00%</span><span>94.86%</span>
+        <span>96.00%</span><span class="exact">94.86%</span>
+        <span class="reference-found">92.67%</span><span>88.59%</span>
         <span class="c8-time">45.62</span></summary>
       <div class="expanded">
-        <p>Across 9,000 decisions, the attempts found the reference 8,340 times and the reader chose it 7,973 times. A strict solution was available 8,640 times (96.00%). The reader chose one 8,537 times and missed 103 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 8,537 of 8,640 (98.81%). The reader missed 103 opportunities. Across all 9,000 decisions, 360 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 8,340 times (92.67%). The reader chose it 7,973 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 94.86% of the reader’s returns. On the same grids, voting gave 86.51% exact and choosing the lowest energy gave 85.30% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 45.62 ms per maze.</p>
       </div></details><details class="score" id="row-c9-aa">
       <summary class="line"><span class="method">C9 · 8 from A</span>
-        <span class="exact">91.38%</span><span>86.87%</span>
-        <span class="c8-valid">95.43%</span><span>94.57%</span>
+        <span>95.43%</span><span class="exact">94.57%</span>
+        <span class="reference-found">91.38%</span><span>86.87%</span>
         <span class="c8-time">45.68</span></summary>
       <div class="expanded">
-        <p>Across 9,000 decisions, the attempts found the reference 8,224 times and the reader chose it 7,818 times. A strict solution was available 8,589 times (95.43%). The reader chose one 8,511 times and missed 78 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 8,511 of 8,589 (99.09%). The reader missed 78 opportunities. Across all 9,000 decisions, 411 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 8,224 times (91.38%). The reader chose it 7,818 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 94.68% of the reader’s returns. On the same grids, voting gave 84.37% exact and choosing the lowest energy gave 84.36% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 45.68 ms per maze.</p>
       </div></details><details class="score" id="row-c9-bb">
       <summary class="line"><span class="method">C9 · 8 from B</span>
-        <span class="exact">90.70%</span><span>84.58%</span>
-        <span class="c8-valid">94.59%</span><span>91.54%</span>
+        <span>94.59%</span><span class="exact">91.54%</span>
+        <span class="reference-found">90.70%</span><span>84.58%</span>
         <span class="c8-time">45.63</span></summary>
       <div class="expanded">
-        <p>Across 9,000 decisions, the attempts found the reference 8,163 times and the reader chose it 7,612 times. A strict solution was available 8,513 times (94.59%). The reader chose one 8,239 times and missed 274 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 8,239 of 8,513 (96.78%). The reader missed 274 opportunities. Across all 9,000 decisions, 487 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 8,163 times (90.70%). The reader chose it 7,612 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 94.13% of the reader’s returns. On the same grids, voting gave 82.31% exact and choosing the lowest energy gave 81.61% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 45.63 ms per maze.</p>
       </div></details><details class="score featured" id="row-c9-mix">
       <summary class="line"><span class="method">C9 · 4 A + 4 B</span>
-        <span class="exact">93.81%</span><span>84.86%</span>
-        <span class="c8-valid">96.89%</span><span>91.77%</span>
+        <span>96.89%</span><span class="exact">91.77%</span>
+        <span class="reference-found">93.81%</span><span>84.86%</span>
         <span class="c8-time">45.62</span></summary>
       <div class="expanded">
-        <p>Across 18,000 decisions, the attempts found the reference 16,885 times and the reader chose it 15,275 times. A strict solution was available 17,441 times (96.89%). The reader chose one 16,518 times and missed 923 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 16,518 of 17,441 (94.71%). The reader missed 923 opportunities. Across all 18,000 decisions, 559 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 16,885 times (93.81%). The reader chose it 15,275 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 93.74% of the reader’s returns. On the same grids, voting gave 85.18% exact and choosing the lowest energy gave 81.37% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 45.62 ms per maze.</p>
       </div></details><details class="score" id="row-c9-ensemble">
       <summary class="line"><span class="method">Two trained EBRs</span>
-        <span class="exact">95.09%</span><span>89.85%</span>
-        <span class="c8-valid">97.64%</span><span>96.13%</span>
+        <span>97.64%</span><span class="exact">96.13%</span>
+        <span class="reference-found">95.09%</span><span>89.85%</span>
         <span class="c8-time">45.62</span></summary>
       <div class="expanded">
-        <p>Across 18,000 decisions, the attempts found the reference 17,117 times and the reader chose it 16,173 times. A strict solution was available 17,576 times (97.64%). The reader chose one 17,304 times and missed 272 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 17,304 of 17,576 (98.45%). The reader missed 272 opportunities. Across all 18,000 decisions, 424 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 17,117 times (95.09%). The reader chose it 16,173 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 96.15% of the reader’s returns. On the same grids, voting gave 87.44% exact and choosing the lowest energy gave 85.46% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 45.62 ms per maze.</p>
       </div></details></div>
@@ -336,45 +355,49 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
     <p class="lead">C8 gives a single Energy-Based Reasoner (EBR) two roles, A and B. Each uses different weights to combine the same kinds of features from step one. They share the rest of the model. We gave each maze eight attempts and asked a frozen reader to choose one grid.</p>
     <div class="columns">
       <div>
-        <div class="byline"><h2>Eight attempts of 42 steps</h2><span class="muted">Open a row for counts and timing</span></div>
-        <p class="small"><b>Found</b> means any attempt succeeded. <b>Returned</b> scores the reader’s choice. Exact requires the supplied route. Strict accepts any shortest route with all other cells intact.</p>
+        <div class="byline"><h2>Eight attempts of 42 steps</h2><span class="muted">Open a row for retrieval and timing</span></div>
+        <p class="small"><b>Found</b> means any attempt succeeded. <b>Returned</b> scores the reader’s choice. Strict accepts any shortest route with all other cells intact. The original C8 test required the exact reference.</p>
         <div class="board c8-panel">
-      <div class="line labels"><span>Attempts</span><span>Exact<br>found</span><span>Exact<br>returned</span>
-        <span class="c8-valid">Strict<br>found</span><span>Strict<br>returned</span>
+      <div class="line labels"><span>Attempts</span><span>Strict<br>found</span><span>Strict<br>returned</span>
+        <span class="reference-found">Exact<br>found</span><span>Exact<br>returned</span>
         <span class="c8-time">ms / maze</span></div><details class="score" id="row-c8-original-aa">
       <summary class="line"><span class="method">Original EBR</span>
-        <span class="exact">92.30%</span><span>88.10%</span>
-        <span class="c8-valid">95.57%</span><span>94.13%</span>
+        <span>95.57%</span><span class="exact">94.13%</span>
+        <span class="reference-found">92.30%</span><span>88.10%</span>
         <span class="c8-time">46.39</span></summary>
       <div class="expanded">
-        <p>Across 3,000 decisions, the attempts found the reference 2,769 times and the reader chose it 2,643 times. A strict solution was available 2,867 times (95.57%). The reader chose one 2,824 times and missed 43 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 2,824 of 2,867 (98.50%). The reader missed 43 opportunities. Across all 3,000 decisions, 133 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 2,769 times (92.30%). The reader chose it 2,643 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 94.13% of the reader’s returns. On the same grids, voting gave 86.57% exact and choosing the lowest energy gave 85.23% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 46.39 ms per maze.</p>
       </div></details><details class="score" id="row-c8-split_pair-aa">
       <summary class="line"><span class="method">8 from A</span>
-        <span class="exact">91.67%</span><span>86.60%</span>
-        <span class="c8-valid">95.90%</span><span>94.97%</span>
+        <span>95.90%</span><span class="exact">94.97%</span>
+        <span class="reference-found">91.67%</span><span>86.60%</span>
         <span class="c8-time">46.47</span></summary>
       <div class="expanded">
-        <p>Across 3,000 decisions, the attempts found the reference 2,750 times and the reader chose it 2,598 times. A strict solution was available 2,877 times (95.90%). The reader chose one 2,849 times and missed 28 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 2,849 of 2,877 (99.03%). The reader missed 28 opportunities. Across all 3,000 decisions, 123 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 2,750 times (91.67%). The reader chose it 2,598 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 94.97% of the reader’s returns. On the same grids, voting gave 83.63% exact and choosing the lowest energy gave 84.13% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 46.47 ms per maze.</p>
       </div></details><details class="score" id="row-c8-split_pair-bb">
       <summary class="line"><span class="method">8 from B</span>
-        <span class="exact">92.47%</span><span>86.03%</span>
-        <span class="c8-valid">96.03%</span><span>93.60%</span>
+        <span>96.03%</span><span class="exact">93.60%</span>
+        <span class="reference-found">92.47%</span><span>86.03%</span>
         <span class="c8-time">46.47</span></summary>
       <div class="expanded">
-        <p>Across 3,000 decisions, the attempts found the reference 2,774 times and the reader chose it 2,581 times. A strict solution was available 2,881 times (96.03%). The reader chose one 2,808 times and missed 73 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 2,808 of 2,881 (97.47%). The reader missed 73 opportunities. Across all 3,000 decisions, 119 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 2,774 times (92.47%). The reader chose it 2,581 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 93.60% of the reader’s returns. On the same grids, voting gave 85.30% exact and choosing the lowest energy gave 82.87% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 46.47 ms per maze.</p>
       </div></details><details class="score featured" id="row-c8-split_pair-mix">
       <summary class="line"><span class="method">4 A + 4 B</span>
-        <span class="exact">95.12%</span><span>86.88%</span>
-        <span class="c8-valid">97.92%</span><span>95.03%</span>
+        <span>97.92%</span><span class="exact">95.03%</span>
+        <span class="reference-found">95.12%</span><span>86.88%</span>
         <span class="c8-time">46.43</span></summary>
       <div class="expanded">
-        <p>Across 6,000 decisions, the attempts found the reference 5,707 times and the reader chose it 5,213 times. A strict solution was available 5,875 times (97.92%). The reader chose one 5,702 times and missed 173 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 5,702 of 5,875 (97.06%). The reader missed 173 opportunities. Across all 6,000 decisions, 125 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 5,707 times (95.12%). The reader chose it 5,213 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 95.03% of the reader’s returns. On the same grids, voting gave 86.35% exact and choosing the lowest energy gave 84.42% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 46.43 ms per maze.</p>
       </div></details></div>
@@ -407,51 +430,56 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
     <details class="fold" id="c8-controls"><summary>Did the paired loss help? What happened with fully shared weights?</summary>
       <p>All four C8 training runs used pairs of attempts on the same maze. <b>Ordinary</b> gives each attempt equal credit. <b>Paired</b> gradually gives more credit to the attempt closer to the supplied grid. <b>Shared</b> uses identical weights for every attempt. The last three rows use the two-role solver with ordinary training.</p>
       <div class="board c8-panel">
-      <div class="line labels"><span>Attempts</span><span>Exact<br>found</span><span>Exact<br>returned</span>
-        <span class="c8-valid">Strict<br>found</span><span>Strict<br>returned</span>
+      <div class="line labels"><span>Attempts</span><span>Strict<br>found</span><span>Strict<br>returned</span>
+        <span class="reference-found">Exact<br>found</span><span>Exact<br>returned</span>
         <span class="c8-time">ms / maze</span></div><details class="score" id="row-c8-tied_mean-aa">
       <summary class="line"><span class="method">Shared · ordinary</span>
-        <span class="exact">87.37%</span><span>72.53%</span>
-        <span class="c8-valid">91.60%</span><span>78.30%</span>
+        <span>91.60%</span><span class="exact">78.30%</span>
+        <span class="reference-found">87.37%</span><span>72.53%</span>
         <span class="c8-time">46.41</span></summary>
       <div class="expanded">
-        <p>Across 3,000 decisions, the attempts found the reference 2,621 times and the reader chose it 2,176 times. A strict solution was available 2,748 times (91.60%). The reader chose one 2,349 times and missed 399 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 2,349 of 2,748 (85.48%). The reader missed 399 opportunities. Across all 3,000 decisions, 252 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 2,621 times (87.37%). The reader chose it 2,176 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 96.30% of the reader’s returns. On the same grids, voting gave 52.30% exact and choosing the lowest energy gave 52.90% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 46.41 ms per maze.</p>
       </div></details><details class="score" id="row-c8-tied_pair-aa">
       <summary class="line"><span class="method">Shared · paired</span>
-        <span class="exact">81.07%</span><span>48.70%</span>
-        <span class="c8-valid">85.60%</span><span>51.93%</span>
+        <span>85.60%</span><span class="exact">51.93%</span>
+        <span class="reference-found">81.07%</span><span>48.70%</span>
         <span class="c8-time">46.49</span></summary>
       <div class="expanded">
-        <p>Across 3,000 decisions, the attempts found the reference 2,432 times and the reader chose it 1,461 times. A strict solution was available 2,568 times (85.60%). The reader chose one 1,558 times and missed 1,010 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 1,558 of 2,568 (60.67%). The reader missed 1,010 opportunities. Across all 3,000 decisions, 432 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 2,432 times (81.07%). The reader chose it 1,461 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 94.97% of the reader’s returns. On the same grids, voting gave 17.73% exact and choosing the lowest energy gave 49.07% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 46.49 ms per maze.</p>
       </div></details><details class="score" id="row-c8-split_mean-aa">
       <summary class="line"><span class="method">Ordinary · 8 A</span>
-        <span class="exact">92.37%</span><span>84.53%</span>
-        <span class="c8-valid">96.17%</span><span>92.33%</span>
+        <span>96.17%</span><span class="exact">92.33%</span>
+        <span class="reference-found">92.37%</span><span>84.53%</span>
         <span class="c8-time">46.50</span></summary>
       <div class="expanded">
-        <p>Across 3,000 decisions, the attempts found the reference 2,771 times and the reader chose it 2,536 times. A strict solution was available 2,885 times (96.17%). The reader chose one 2,770 times and missed 115 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 2,770 of 2,885 (96.01%). The reader missed 115 opportunities. Across all 3,000 decisions, 115 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 2,771 times (92.37%). The reader chose it 2,536 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 95.63% of the reader’s returns. On the same grids, voting gave 82.87% exact and choosing the lowest energy gave 84.67% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 46.50 ms per maze.</p>
       </div></details><details class="score" id="row-c8-split_mean-bb">
       <summary class="line"><span class="method">Ordinary · 8 B</span>
-        <span class="exact">91.87%</span><span>87.10%</span>
-        <span class="c8-valid">95.53%</span><span>94.13%</span>
+        <span>95.53%</span><span class="exact">94.13%</span>
+        <span class="reference-found">91.87%</span><span>87.10%</span>
         <span class="c8-time">46.51</span></summary>
       <div class="expanded">
-        <p>Across 3,000 decisions, the attempts found the reference 2,756 times and the reader chose it 2,613 times. A strict solution was available 2,866 times (95.53%). The reader chose one 2,824 times and missed 42 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 2,824 of 2,866 (98.53%). The reader missed 42 opportunities. Across all 3,000 decisions, 134 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 2,756 times (91.87%). The reader chose it 2,613 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 94.13% of the reader’s returns. On the same grids, voting gave 85.50% exact and choosing the lowest energy gave 83.93% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 46.51 ms per maze.</p>
       </div></details><details class="score" id="row-c8-split_mean-mix">
       <summary class="line"><span class="method">Ordinary · 4 A + 4 B</span>
-        <span class="exact">94.70%</span><span>86.95%</span>
-        <span class="c8-valid">97.33%</span><span>93.68%</span>
+        <span>97.33%</span><span class="exact">93.68%</span>
+        <span class="reference-found">94.70%</span><span>86.95%</span>
         <span class="c8-time">46.49</span></summary>
       <div class="expanded">
-        <p>Across 6,000 decisions, the attempts found the reference 5,682 times and the reader chose it 5,217 times. A strict solution was available 5,840 times (97.33%). The reader chose one 5,621 times and missed 219 opportunities.</p>
+        <p><b>Strict retrieval when available</b> · 5,621 of 5,840 (96.25%). The reader missed 219 opportunities. Across all 6,000 decisions, 160 had no strict solution to choose.</p>
+        <p>The attempts found the exact reference 5,682 times (94.70%). The reader chose it 5,217 times.</p>
         <p>The paper’s more permissive shortest-path check accepted 93.68% of the reader’s returns. On the same grids, voting gave 85.93% exact and choosing the lowest energy gave 84.10% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took 46.49 ms per maze.</p>
       </div></details></div>
@@ -816,20 +844,41 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   </section>
 
   <section data-page id="next" hidden>
-    <div class="eyebrow">Research plan &nbsp;/&nbsp; 23 Dec 2026 · 08:31 UTC</div>
-    <h1>C9 · Do two roles help with independent training examples?</h1>
-    <p class="lead">C9 keeps the two roles from C8 but restores the original EBR training schedule. Each row follows its own maze and stopping decision. Both roles learn from the ordinary loss. We repeat the test with three training seeds and include a shared-weight control.</p>
+    <div class="eyebrow">Research plan &nbsp;/&nbsp; 23 Dec 2026 · 10:08 UTC</div>
+    <h1>C10 · Can new attempts help without losing good ones?</h1>
+    <p class="lead">On Maze-Hard we keep four original EBR attempts untouched. Four more start with fresh noise and use a learned generator to change how the solver updates its state. The baseline uses all eight original attempts with the same starts and noise. Each attempt runs 42 steps, for 336 solver steps per maze.</p>
     <div class="status">
-      <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">2026-12-23 08:31:07 UTC</span></div>
+      <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">2026-12-23 10:08:34 UTC</span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Isambard job status">
       <table><thead><tr><th>Experiment</th><th>Job</th><th>State</th><th>Progress</th>
-      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">Two roles · seed 17</th><td>9870463</td><td>Completed</td><td>—</td><td>151 / 540</td><td>—</td></tr><tr><th scope="row">Two roles · seed 53</th><td>9870468</td><td>Completed</td><td>—</td><td>149 / 540</td><td>—</td></tr><tr><th scope="row">Two roles · seed 107</th><td>9870472</td><td>Completed</td><td>—</td><td>150 / 540</td><td>—</td></tr><tr><th scope="row">Shared control · seed 17</th><td>9870479</td><td>Completed</td><td>—</td><td>149 / 540</td><td>—</td></tr><tr><th scope="row">C9 evaluation</th><td>9870774</td><td>Completed</td><td>—</td><td>53 / 240</td><td>—</td></tr></tbody></table>
+      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">Static · one query</th><td>9898632</td><td>Fitting generator</td><td><progress aria-label="Static · one query" max="50000" value="5200"></progress>5,200 / 50,000 updates</td><td>17 / 540</td><td>≈ 140 min left</td></tr><tr><th scope="row">Board · one query + maze</th><td>9898634</td><td>Fitting generator</td><td><progress aria-label="Board · one query + maze" max="50000" value="5200"></progress>5,200 / 50,000 updates</td><td>17 / 540</td><td>≈ 138 min left</td></tr><tr><th scope="row">Codes · four queries</th><td>9898639</td><td>Fitting generator</td><td><progress aria-label="Codes · four queries" max="50000" value="5100"></progress>5,100 / 50,000 updates</td><td>17 / 540</td><td>≈ 140 min left</td></tr><tr><th scope="row">Slots · four queries + maze</th><td>9898644</td><td>Fitting generator</td><td><progress aria-label="Slots · four queries + maze" max="50000" value="5200"></progress>5,200 / 50,000 updates</td><td>17 / 540</td><td>≈ 138 min left</td></tr><tr><th scope="row">C10 evaluation</th><td>9899059</td><td>Queued after fits</td><td>—</td><td>0 / 240</td><td>—</td></tr></tbody></table>
       </div>
       <p class="caption">One GH200 per job. Training counts optimizer updates. Evaluation requires four successful exports. Times refer to the current stage at the saved timestamp.</p></div>
-    <details class="fold"><summary>What must C9 demonstrate on Maze-Hard?</summary>
-      <p>Each model starts from scratch on the original 1,000 training mazes. We use 50,000 updates with 64 independent rows. The fourth run shares all weights between roles and uses the same two half-batches to check for implementation effects.</p>
-      <p>Each of the 1,000 public test mazes gets eight attempts of 42 steps. We compare four of each role with eight A, eight B and the original EBR for that seed. We also evaluate a pair of separately trained EBRs. All methods use the frozen reader trained on the original solver for that seed.</p>
-      <p>The main test asks whether the reference appears more often with mixed roles than with each of the three single-model alternatives. Each comparison must improve at all three seeds and have a positive lower 95% bound when resampling whole mazes. We apply the same test to exact answers returned by the reader. Each maze keeps all three draws and both role orders together. <a href="#benchmark">Review the matched results →</a></p>
+    <details class="fold" id="c10-plan"><summary>What do the four generator variants learn?</summary>
+  <p>A query is a learned vector that tells the generator which modification to propose. <b>Static</b> shares one query across all four modified attempts. <b>Codes</b> gives each attempt its own query. For both, the generator sees the same constant input in place of the maze. The solver always sees the real maze. <b>Board</b> and <b>Slots</b> make the corresponding one-query and four-query generators depend on the current maze. At inference the generator computes a small change to four projections in the solver once per attempt. Each step uses that change and fresh noise.</p>
+  <p>The generator adds 46,976 learned weights, 2.65% of EBR’s size. It changes how strongly the attention and feed-forward layers pass on different features. We apply the resulting change inside EBR’s energy function, so the next update can take a different direction. The final grids all receive an energy score from the original EBR.</p>
+  <p>EBR trained for 50,000 updates with seed 17 on the original 1,000 training mazes. Each generator gets another 50,000 updates on those mazes. We freeze the solver at ten successive checkpoints from 5,000 to 50,000, training the generator for 5,000 updates at each. Earlier checkpoints make more mistakes to learn from. The training loss rewards each attempt for solving the maze. Complementarity is measured afterwards.</p>
+  <p>Only the final solver and generator are deployed. The same local reader trained for 9,600 updates on predictions from those ten EBR checkpoints on 800 training mazes. It chooses one final grid among eight without receiving a route checker. The two groups run successively for 84 sequential steps. Times include selection.</p>
+  <p>To check if the generator uses the maze, we give it another maze while the solver still sees the right one. To isolate the effect of mixing queries, we also regroup the same proposals so each group either repeats a query or contains four different ones.</p>
+</details>
+<details class="fold" id="c10-guard"><summary>How can we protect an attempt that will solve the maze later?</summary>
+  <p>The main Slots test leaves four attempts untouched and modifies the other four from step one. In a separate test, all eight start normally. At steps 7 and 21 we protect one more attempt whose hidden state moved least relative to its size. This assumes stability might predict success. We test that assumption against protecting the same number at random.</p>
+  <div class="attempts"><p class="caption">Illustration · One column per attempt. E uses the original EBR update. G uses the learned change.</p><div class="attempt"><strong>Steps 1–7</strong><div class="lanes"><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i></div><span>8 original · 0 modified</span></div><div class="attempt"><strong>Steps 8–21</strong><div class="lanes"><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot B">G</i><i class="slot B">G</i><i class="slot B">G</i></div><span>5 original · 3 modified</span></div><div class="attempt"><strong>Steps 22–42</strong><div class="lanes"><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot A">E</i><i class="slot B">G</i><i class="slot B">G</i></div><span>6 original · 2 modified</span></div></div>
+  <p>In this example, attempt 5 stays ordinary throughout. Attempt 6 switches back at step 21 and keeps its current state. Every attempt still runs to step 42. We replay the original paths to count late successes lost by an intervention and how often that leaves the reader without any solution.</p>
+</details>
+<details class="fold" id="c10-metrics"><summary>What counts as a gain for C10?</summary>
+  <p>On 1,000 public test mazes, the main comparison is <b>Slots against eight original attempts</b>. First we check how often the eight grids include a strict solution, any shortest route with every other cell intact. Then we score how often the reader returns one. We count new successes and lost solutions using the same random draws.</p>
+  <p><b>Retrieval when available</b> divides strict returns by the decisions that contained a strict solution. We also compare reader choices on decisions where both methods had a strict solution. Matching the supplied reference exactly is a separate, secondary measure. The earlier C8 and C9 tests used exact match as their main measure.</p>
+</details><details class="fold" id="c10-reference"><summary>Which scores should C10 beat?</summary>
+      <p>These are earlier <b>C9 control runs</b> on the same 1,000 Maze-Hard test mazes. We isolate the original solver trained with seed 17 because that exact solver supplies C10’s weights. The main C9 table averages across three training seeds.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Strict Maze-Hard solutions and retrieval">
+      <table class="wide"><thead><tr><th scope="col">Eight attempts</th><th scope="col">Found</th>
+      <th scope="col">Returned</th><th scope="col">Retrieved when available</th>
+      <th scope="col">Missed</th><th scope="col">ms / maze</th></tr></thead><tbody><tr><th scope="row">EBR seed 17</th><td>95.57%</td><td><b>94.13%</b></td>
+      <td>2,824 / 2,867 (98.50%)</td><td>43</td><td>45.59</td></tr><tr><th scope="row">EBR 17 + a second solver</th><td>97.60%</td><td><b>95.75%</b></td>
+      <td>5,745 / 5,856 (98.10%)</td><td>111</td><td>45.59</td></tr></tbody></table></div>
+      <p>The first row uses the same EBR for all eight starts. Three noise draws per maze give 3,000 decisions. The second keeps the first four starts and uses a separately trained EBR for four more. It pools two pairings, one with seed 53 and one with 107, giving 6,000 decisions. Each decision still has only eight attempts.</p>
+      <p>Found counts any strict solution among the eight. Returned counts the one grid that the seed 17 local reader chose. Both divide by all decisions. Retrieval divides returns by opportunities. Times include selection after 8 × 42 steps on a GH200. C10 reruns both controls.</p>
     </details>
     <div id="w1-results">
     <div class="byline"><h2>W1 · Shorter attempts improved the average, with gains on only some solvers</h2><span class="muted">22 Dec 2026</span></div>

@@ -182,6 +182,37 @@ class BriefTests(unittest.TestCase):
             self.assertIn(label,doc)
         self.assertNotIn('id="c8-results"',doc)
 
+    def test_c10_plan_and_snapshot_take_priority(self):
+        jobs = [dict(arm=arm,id=str(100+i),tag='c10fit1',step=5000,total=50000,target=50000,
+                     state='RUNNING',minutes=540,seconds=126,eta_minutes=150,stage='train')
+                for i,arm in enumerate(('static','board','codes','slots'))]
+        jobs.append(dict(arm='score',tag='c10score1',id='111',step=0,total=0,target=0,state='PENDING',
+                         minutes=240,seconds=0,eta_minutes=None,stage='queued'))
+        (self.n/'c9.json').write_text(json.dumps(dict(checked=STAMP, jobs=[])))
+        path = self.n/'c10.json'
+        path.write_text(json.dumps(dict(checked=STAMP, jobs=jobs)))
+        doc = self.check_page(self.root)
+        for label in ('C10 · Can new attempts', 'Static · one query', 'Codes · four queries',
+                      'Board · one query + maze', 'Slots · four queries + maze',
+                      '5,000 / 50,000 updates', 'Fitting generator', 'C10 evaluation', 'Queued after fits',
+                      'steps 7 and 21', 'seed 17', 'retrieval', 'c10-plan', 'c10-metrics'):
+            self.assertIn(label.lower(),doc.lower())
+        self.assertNotIn('id="c9-results"',doc)
+        self.assertNotIn('id="c10-results"',doc)
+        jobs[-1].update(state='RUNNING',stage='predict',step=2,target=9,total=9)
+        path.write_text(json.dumps(dict(checked=STAMP, jobs=jobs)))
+        self.assertIn('2 / 9 batches',self.check_page(self.root))
+
+    def test_strict_first_and_conditional_reader_rates(self):
+        actual = self.check_page(ROOT)
+        for study, key, text in [('c9', 'mix', '16,518 of 17,441 (94.71%)'),
+                                  ('c8', 'split_pair-mix', '5,702 of 5,875 (97.06%)')]:
+            page = actual.split(f'id="{study}-results"',1)[1]
+            self.assertLess(page.index('Strict<br>found'),page.index('Exact<br>found'))
+            row = page.split(f'id="row-{study}-{key}"',1)[1].split('</details>',1)[0]
+            self.assertIn('Strict retrieval when available',row)
+            self.assertIn(text,row)
+
     def test_matched_after_scoring_and_receipt_rejection(self):
         obj = simulated_mix(self.n)
         (self.n/'mix.json').write_text(json.dumps(obj))

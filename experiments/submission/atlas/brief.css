@@ -61,7 +61,7 @@ p + a, .expanded > a {display: inline-block; margin-top: 12px; font-size: 14px}
 :is(#c8-results, #c9-results) .fold[open] {padding-bottom: 12px}
 @media(max-width: 710px) {
   .c8-panel .line {grid-template-columns: minmax(0,1fr) repeat(3,62px)}
-  .c8-panel .c8-valid, .c8-panel .c8-time {display: none}
+  .c8-panel .reference-found, .c8-panel .c8-time {display: none}
 }
 .columns.study {grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr)}
 .columns.equal {grid-template-columns: repeat(2, 1fr); margin-bottom: 24px}
@@ -140,6 +140,19 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   aside {padding: 16px 0; max-width: 74ch}
 }
 @media(max-width: 710px) {
+  .status table {min-width: 0}
+  .status :is(tbody,thead,tr,th,td) {display: block}
+  .status thead {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)}
+  .status tr {display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 5px 8px; padding: 10px 0; border-top: 1px solid var(--line)}
+  .status :is(th,td) {border: none; padding: 0; font-size: 13px}
+  .status td:nth-child(2)::before {content: "#"}
+  .status td:nth-child(3), .status td:nth-child(5) {text-align: left; color: var(--muted)}
+  .status td:nth-child(4) {grid-column: 1 / -1; grid-row: 3; text-align: left}
+  .status td:nth-child(5) {grid-row: 4; grid-column: 1 / -1; font-size: 12px}
+  .status td:nth-child(5)::before {content: "Minutes used / limit   "}
+  .status td:nth-child(6) {grid-column: 2; grid-row: 2}
+  .status progress {width: 28%}
+  .status .scroll {margin-top: 12px}
   .line {grid-template-columns: minmax(0,1fr) 68px 68px 65px; padding-inline: 5px}
   .line .effort, .line .shortest, .stamp {display: none}
   .columns.equal {grid-template-columns: 1fr}

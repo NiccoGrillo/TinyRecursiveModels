@@ -157,14 +157,16 @@ def score_row(key, label, r, timing, highlight):
     p, c = r['percent'], r['correct']
     found, chosen = c['available'], c['local']
     n = r['n']
+    retrieval = (f'{100*chosen[1]/found[1]:.2f}%' if found[1] else 'undefined')
     featured = ' featured' if highlight else ''
     return f"""<details class="score{featured}" id="row-{key}">
       <summary class="line"><span class="method">{label}</span>
-        <span class="exact">{p['available'][0]:.2f}%</span><span>{p['local'][0]:.2f}%</span>
-        <span class="c8-valid">{p['available'][1]:.2f}%</span><span>{p['local'][1]:.2f}%</span>
+        <span>{p['available'][1]:.2f}%</span><span class="exact">{p['local'][1]:.2f}%</span>
+        <span class="reference-found">{p['available'][0]:.2f}%</span><span>{p['local'][0]:.2f}%</span>
         <span class="c8-time">{timing:.2f}</span></summary>
       <div class="expanded">
-        <p>Across {n:,} decisions, the attempts found the reference {found[0]:,} times and the reader chose it {chosen[0]:,} times. A strict solution was available {found[1]:,} times ({p['available'][1]:.2f}%). The reader chose one {chosen[1]:,} times and missed {found[1]-chosen[1]:,} opportunities.</p>
+        <p><b>Strict retrieval when available</b> · {chosen[1]:,} of {found[1]:,} ({retrieval}). The reader missed {found[1]-chosen[1]:,} opportunities. Across all {n:,} decisions, {n-found[1]:,} had no strict solution to choose.</p>
+        <p>The attempts found the exact reference {found[0]:,} times ({p['available'][0]:.2f}%). The reader chose it {chosen[0]:,} times.</p>
         <p>The paper’s more permissive shortest-path check accepted {p['local'][2]:.2f}% of the reader’s returns. On the same grids, voting gave {p['vote'][0]:.2f}% exact and choosing the lowest energy gave {p['energy'][0]:.2f}% exact.</p>
         <p>8 × 42 = 336 solver steps. Generation and selection took {timing:.2f} ms per maze.</p>
       </div></details>"""
@@ -172,8 +174,8 @@ def score_row(key, label, r, timing, highlight):
 
 def score_board(rows):
     return """<div class="board c8-panel">
-      <div class="line labels"><span>Attempts</span><span>Exact<br>found</span><span>Exact<br>returned</span>
-        <span class="c8-valid">Strict<br>found</span><span>Strict<br>returned</span>
+      <div class="line labels"><span>Attempts</span><span>Strict<br>found</span><span>Strict<br>returned</span>
+        <span class="reference-found">Exact<br>found</span><span>Exact<br>returned</span>
         <span class="c8-time">ms / maze</span></div>""" + ''.join(rows) + '</div>'
 
 
@@ -293,8 +295,8 @@ def _results(d, times, date, audit, repeats, after_c9):
     <p class="lead">C8 gives a single Energy-Based Reasoner (EBR) two roles, A and B. Each uses different weights to combine the same kinds of features from step one. They share the rest of the model. We gave each maze eight attempts and asked a frozen reader to choose one grid.</p>
     <div class="columns">
       <div>
-        <div class="byline"><h2>Eight attempts of 42 steps</h2><span class="muted">Open a row for counts and timing</span></div>
-        <p class="small"><b>Found</b> means any attempt succeeded. <b>Returned</b> scores the reader’s choice. Exact requires the supplied route. Strict accepts any shortest route with all other cells intact.</p>
+        <div class="byline"><h2>Eight attempts of 42 steps</h2><span class="muted">Open a row for retrieval and timing</span></div>
+        <p class="small"><b>Found</b> means any attempt succeeded. <b>Returned</b> scores the reader’s choice. Strict accepts any shortest route with all other cells intact. The original C8 test required the exact reference.</p>
         {main}
         <p class="caption">Original EBR is a separate baseline. All three C8 rows use the same model trained with paired credit. They change only which roles supply the attempts. All rows use 336 solver steps per maze and the original EBR’s reader.</p>
       </div>
