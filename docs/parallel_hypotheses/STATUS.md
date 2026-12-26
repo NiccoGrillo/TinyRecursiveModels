@@ -1,4 +1,10 @@
-# Parallel hypotheses · 23 December 2026
+# Parallel hypotheses · 26 December 2026
+
+## 26 December 2026 · Matched solver comparisons and C11 verification
+
+C9 job 9870774 had 360 groups of eight strict misses on 97 public Maze-Hard layouts. We compared slots 5–8 of the other two draws with the same noise for each retry. The native solver recovered 74 / 720 and the two partners together recovered 704 / 1,440. Whole-layout resampling gave +38.61 points [30.73, 47.27]. Without screening, every pair beat both constituents on observed availability. See `experiments/normalized/C9_MATCHED.md` for the separate 1.64-point unscreened gain, estimated bounds on changing only dependence and their assumptions. This is post hoc evidence on existing grades.
+
+Checked all original grade digests, reproduced `evidence/c9_matched.json` byte for byte and verified 182 tests covering snapshots, statistics, replay and diagnostics. Added the offline `experiments.normalized.c11_review` check for the four fits and score 9915119. The 23 December snapshot correctly returns HOLD. No cluster access, training or new evaluations.
 
 ## 23 December 2026 · Distinguish failed attempts from unsolved groups
 

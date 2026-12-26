@@ -1,0 +1,217 @@
+{
+  "job": "9870774",
+  "receipts": "4400cac8708db49206824aa96e3350d36d1fcc9371842da797eee871f6ab247e",
+  "metric": "strict",
+  "exploratory": true,
+  "seeds": [
+    17,
+    53,
+    107
+  ],
+  "bootstrap": {
+    "unit": "maze",
+    "seed": 261226,
+    "replicates": 50000
+  },
+  "controls_sha256": "25e34ecae8dce9f120ea0273476039a745c82ad839eb7536da37b4be226a047c",
+  "native_misses": 360,
+  "one_screen": {
+    "mazes": 97,
+    "screens_with_target": 720,
+    "comparisons": 1440,
+    "same": 74,
+    "partners": 704,
+    "gains": 605,
+    "losses": 49,
+    "net_pp": 38.6111,
+    "by_seed": [
+      {
+        "comparisons": 532,
+        "same": 29,
+        "next": 125,
+        "previous": 162
+      },
+      {
+        "comparisons": 512,
+        "same": 26,
+        "next": 134,
+        "previous": 101
+      },
+      {
+        "comparisons": 396,
+        "same": 19,
+        "next": 91,
+        "previous": 91
+      }
+    ],
+    "paired_pp_95": [
+      30.7305,
+      47.2656
+    ],
+    "undefined_resamples": 0
+  },
+  "two_screens": {
+    "mazes": 71,
+    "screens_with_target": 295,
+    "comparisons": 590,
+    "same": 14,
+    "partners": 267,
+    "gains": 251,
+    "losses": 12,
+    "net_pp": 40.5085,
+    "by_seed": [
+      {
+        "comparisons": 224,
+        "same": 7,
+        "next": 50,
+        "previous": 69
+      },
+      {
+        "comparisons": 212,
+        "same": 3,
+        "next": 51,
+        "previous": 35
+      },
+      {
+        "comparisons": 154,
+        "same": 4,
+        "next": 30,
+        "previous": 32
+      }
+    ],
+    "paired_pp_95": [
+      31.4815,
+      50.8333
+    ],
+    "undefined_resamples": 0
+  },
+  "all_eight_vs_mixed": {
+    "mazes": 1000,
+    "screens_with_target": 9000,
+    "comparisons": 18000,
+    "same": 8640,
+    "partners": 17576,
+    "gains": 357,
+    "losses": 61,
+    "net_pp": 1.6444,
+    "by_seed": [
+      {
+        "comparisons": 6000,
+        "same": 2867,
+        "next": 2919,
+        "previous": 2937
+      },
+      {
+        "comparisons": 6000,
+        "same": 2872,
+        "next": 2936,
+        "previous": 2914
+      },
+      {
+        "comparisons": 6000,
+        "same": 2901,
+        "next": 2935,
+        "previous": 2935
+      }
+    ],
+    "paired_pp_95": [
+      1.25,
+      2.0667
+    ],
+    "undefined_resamples": 0
+  },
+  "first_four": {
+    "always_missed": {
+      "guard_misses": 318,
+      "native_misses": 295,
+      "same": 23,
+      "partners": 303,
+      "net": 257
+    },
+    "sometimes_missed": {
+      "guard_misses": 133,
+      "native_misses": 65,
+      "same": 68,
+      "partners": 175,
+      "net": 39
+    }
+  },
+  "panel": {
+    "pairs": [
+      {
+        "seeds": [
+          17,
+          53
+        ],
+        "mixed": 5833,
+        "total": 6000,
+        "homogeneous": [
+          2867,
+          2872
+        ]
+      },
+      {
+        "seeds": [
+          53,
+          107
+        ],
+        "mixed": 5871,
+        "total": 6000,
+        "homogeneous": [
+          2872,
+          2901
+        ]
+      },
+      {
+        "seeds": [
+          107,
+          17
+        ],
+        "mixed": 5872,
+        "total": 6000,
+        "homogeneous": [
+          2901,
+          2867
+        ]
+      }
+    ],
+    "discordant_native_halves": 176,
+    "native_miss_with_another_draw_hit": 93,
+    "preserve_four": {
+      "upper_envelope": {
+        "estimate_pp": 0.9778,
+        "paired_pp_95": [
+          0.7722,
+          1.1944
+        ],
+        "undefined_resamples": 0
+      },
+      "mixed_minus_envelope": {
+        "estimate_pp": 0.6667,
+        "paired_pp_95": [
+          0.2667,
+          1.0778
+        ],
+        "undefined_resamples": 0
+      }
+    },
+    "preserve_one": {
+      "upper_envelope": {
+        "estimate_pp": 1.1717,
+        "paired_pp_95": [
+          0.8567,
+          1.5118
+        ],
+        "undefined_resamples": 0
+      },
+      "mixed_minus_envelope": {
+        "estimate_pp": 0.4728,
+        "paired_pp_95": [
+          0.053,
+          0.8963
+        ],
+        "undefined_resamples": 0
+      }
+    }
+  }
+}
