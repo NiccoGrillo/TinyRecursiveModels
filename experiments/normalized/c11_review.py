@@ -92,6 +92,8 @@ def deployment(seal, files, parents):
         swap = t["swap"]
         following = rows[i + 1 if repeat < 2 else i - 2]["timing"]["swap"]
         require(swap["layouts"] == stats.N and swap["donor_repeat"] == (repeat+1) % 3
+                and all(type(swap[k]) is int and 0 <= swap[k] <= stats.N
+                        for k in ("donor_rows_changed", "field_rows_changed", "grid_rows_changed"))
                 and is_digest(swap["swap_donors_sha256"])
                 and swap["swap_donors_sha256"] == following["protected_sha256"], "swap mismatch")
 
@@ -123,16 +125,22 @@ def summary(report, seal):
         times = [r["timing"]["live"][name]["ms_per_layout"]["total"]
                  for r in seal["records"]] if name in LIVE else []
         policies[name] = dict(n=strict["n"], available=strict["available"],
-                              returned=local["returned"], retrieval_pct=local["retrieval_pct"],
+                              available_pct=strict["available_pct"], returned=local["returned"],
+                              returned_pct=local["returned_pct"], retrieval_pct=local["retrieval_pct"],
+                              first_four_misses=strict["first_four"]["misses"],
+                              rescued=strict["first_four"]["rescued"],
                               ms_per_maze=round(sum(times) / len(times), 4) if times else None)
     tests = {key: report[key] for key in ("positive_coverage", "positive_return", "system_passes")}
     main = report["contrasts"][stats.PRIMARY]["strict"]
     diagnostics = {f"peer_team_vs_{key}": report["contrasts"][f"peer_team_vs_{key}"]["strict"]["available"]
                    for key in ("peer", "solo_team", "swap")}
+    swap = {k: sum(row["timing"]["swap"][k] for row in seal["records"])
+            for k in ("donor_rows_changed", "field_rows_changed", "grid_rows_changed")}
     return dict(status="REPLAYED", job=seal["job"], metric="strict", steps=seal["steps"],
                 serial_depth=seal["serial_depth"], reader="local", policies=policies, **tests,
                 availability=main["available"], returns=main["readers"]["local"]["returned"],
-                switches=main["readers"]["local"]["switches"], secondary=diagnostics)
+                switches=main["readers"]["local"]["switches"], secondary=diagnostics,
+                sole_success=main["slots"]["sole_last_four_success"], swap=swap)
 
 
 def review(note, folder):

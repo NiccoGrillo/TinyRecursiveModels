@@ -1,5 +1,13 @@
 # Parallel hypotheses · 26 December 2026
 
+## 26 December 2026 · Research priorities and offline handoff
+
+The branch overview now points to the three-page paper, interactive results and `docs/parallel_hypotheses/RESEARCH.md`. The previous project index lives at `README_STABILITY.md` and earlier parallel-hypothesis guides at `docs/parallel_hypotheses/ARCHIVE.md`. The retired PDF notebooks were untouched. Only reproducible scratch exports, superseded byte-identical copies and temporary build caches were removed locally. All unique archives and frozen protocols were retained.
+
+The review distinguished help on persistent errors from interventions that depend on the precise prefix. A skeptic showed that interchangeable donors on consistently unsolved layouts can hide a useful stable signal. A second objection showed how donor success alone could mimic a prefix effect. The proposed comparison now holds peer evidence fixed and exchanges actions on the same solver, layout, role and clock. The literature review in `docs/parallel_hypotheses/PRIOR_ART.md` records cheaper rivals, a candidate noise signal and its assumptions. The next training decision is deferred until C11 is verified.
+
+Checked all 318 relative input hashes, both source manifests and the public recount against the nine private grade archives. The count-only export reproduces both screens, the full gain, the two estimated bounds and their paired intervals without private inputs. Passed 277 statistics, snapshot, audit and notebook tests. A minimal export passed 30 focused tests. Rebuilt and inspected three paper pages, verified 19 pinned paper paths and 245 local links. Checked the notebook offline at 1,340 and 390 pixels. The saved December 23 job snapshot remains historical. See `experiments/normalized/C11_RETURN.md` for the first check after access resumes and `experiments/submission/READINESS.md` for evidence gaps and the draft disclosure.
+
 ## 26 December 2026 · Matched solver comparisons and C11 verification
 
 C9 job 9870774 had 360 groups of eight strict misses on 97 public Maze-Hard layouts. We compared slots 5–8 of the other two draws with the same noise for each retry. The native solver recovered 74 / 720 and the two partners together recovered 704 / 1,440. Whole-layout resampling gave +38.61 points [30.73, 47.27]. Without screening, every pair beat both constituents on observed availability. See `experiments/normalized/C9_MATCHED.md` for the separate 1.64-point unscreened gain, estimated bounds on changing only dependence and their assumptions. This is post hoc evidence on existing grades.

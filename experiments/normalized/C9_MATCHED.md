@@ -73,9 +73,12 @@ A generator may therefore benefit from seeing a recurring error even when replac
 
 ## Reproduce
 
-From the repository root, using the private directory of nine grade files and their original receipt, run
+From the repository root with NumPy installed, run `python -m experiments.normalized.c9_recount`. It reproduces both screens, the full gain, both estimated ceilings, their differences and paired intervals using only [61 anonymous count patterns](evidence/c9_layout_counts.csv). Each pattern has a frequency in layouts. No private files, models or GPU are needed. The patterns retain the dependence among comparisons within each layout. They cannot verify raw predictions or solver identities.
+
+With access to the private directory of nine grade files and their original receipt, verify the count patterns independently and replay the full analysis.
 
 ```sh
+python -m experiments.normalized.c9_recount --grades "$C9_GRADES"
 python -m experiments.normalized.c9_matched "$C9_GRADES" > /tmp/c9_matched.json
 diff -u experiments/normalized/evidence/c9_matched.json /tmp/c9_matched.json
 ```

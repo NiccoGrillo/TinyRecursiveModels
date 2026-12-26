@@ -222,6 +222,23 @@ class BriefTests(unittest.TestCase):
         path.write_text(json.dumps(dict(checked=STAMP, jobs=jobs)))
         self.assertIn('2 / 567 batches',self.check_page(self.root))
 
+    def test_retry_screen_and_stale_status(self):
+        src = ROOT/'experiments/normalized/evidence'
+        dest = self.n/'c9_matched.json'
+        shutil.copyfile(src/'c9_matched.json', dest)
+        self.assertIn('704 / 1,440', brief.matched_retries(self.root))
+        data = json.loads(dest.read_text())
+        data['one_screen']['same'] += 1
+        dest.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, 'matched retries'):
+            brief.matched_retries(self.root)
+        job = dict(id='1', arm='solo', state='RUNNING', minutes=540, seconds=100,
+                   stage='train', target=8000, step=400, eta_minutes=120)
+        (self.n/'c11.json').write_text(json.dumps(dict(checked=brief.LAST_PRE_BREAK_CHECK, jobs=[job])))
+        archived = brief.fit_status(self.root)
+        self.assertIn('remain unverified', archived)
+        self.assertNotIn('min left', archived)
+
     def test_strict_first_and_conditional_reader_rates(self):
         actual = self.check_page(ROOT)
         for study, key, text in [('c9', 'mix', '16,518 of 17,441 (94.71%)'),

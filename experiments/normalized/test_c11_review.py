@@ -43,6 +43,7 @@ def folder(tmp_path, monkeypatch):
                       per_policy_steps=336, live={n:dict(layouts=1000, ms_per_layout={"total": 42.})
                                                  for n in audit.LIVE},
                       swap=dict(layouts=1000, donor_repeat=(r+1)%3, protected_sha256=digest(100+i),
+                                donor_rows_changed=2, field_rows_changed=1, grid_rows_changed=0,
                                 swap_donors_sha256=digest(100+i+(1 if r<2 else -2))))
         records.append(dict(seed=seed, repeat=r, bank=digest(90+i), timing=timing))
     seal = dict(job=score["id"], code=score["code"], fit_code=fits[0]["code"], fits=fits,
@@ -89,6 +90,8 @@ def test_negative_is_a_result(folder, capsys):
     assert out["policies"]["swap"]["ms_per_maze"] is None
     assert out["policies"]["peer_team"]["ms_per_maze"] == 42
     assert out["policies"]["solo"]["retrieval_pct"] is None
+    assert out["sole_success"]["lost"] == 0
+    assert out["swap"]["donor_rows_changed"] == 18
 
 
 def test_incomplete_or_inconsistent_evidence(folder):

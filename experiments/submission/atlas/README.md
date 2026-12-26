@@ -17,12 +17,13 @@ Select a method to see its counts, settings, individual fits where recorded and 
 
 ## Refreshing a snapshot
 
-The scoreboard opens with C9, then C8 and the W1 schedules. The C9 table checks the completed ledger, manifests and verified `c9_results.json`. Generate `c9_audit.json` with `c9_audit.py` at the normalized root for the cross-draw and goal checks. Use the verified `c8_results.json` and `c8.json` with the original manifests. Run `c8_audit.py` and `c8_repeat.py` from the normalized root on Isambard to reproduce the exploratory counts. The current job table comes from `c9_snapshot.py` in the same directory. Check for errors and save only its scalar JSON output as `experiments/normalized/evidence/c9.json`. Use its UTC check time for the build. Retain the verified W1 aggregate and `width_choices.json` from `width_choices.py`.
+The short notebook combines the [C10 result](../../normalized/C10_RESULTS.md), [matched C9 retries](../../normalized/C9_MATCHED.md), older benchmarks and the saved C11 status. Open `#c9-retries` for the separate hindsight comparison. `#next` uses the latest saved ledger in `experiments/normalized/evidence`. Its clock shows the time of the job check. Keep later offline analyses individually dated.
+
+Follow the [C11 verification procedure](../../normalized/C11_RETURN.md) before publishing any C11 outcome. A verified status alone does not populate a results table. Keep the archived budget and historical manifests stable when only the front page changes. Build both files together using the actual last accounting timestamp. For the pre-break snapshot, run
 
 ```sh
-python -m experiments.replication.accounting --out experiments/replication/evidence/budget.json
 python -m pytest -q experiments/submission/atlas
-python -m experiments.submission.atlas.build --stamp "2026-12-21 07:05"
+python -m experiments.submission.atlas.build --stamp "2026-12-23 13:52"
 ```
 
 The build uses the Python standard library. It checks paths, glossary references, scores against counts, changes against method rates, training steps and the job ledger. It replaces the output atomically after validation. Run without Python optimization so that integrity assertions are enabled. Keep the aggregate evidence and rebuilt HTML together in the same revision. Opening an older copy preserves that snapshot. To check a different snapshot use `--out /path/to/preview.html`.

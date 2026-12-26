@@ -235,7 +235,7 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
         <g fill="#ce552d"><circle cx="37" cy="5" r="3"/><circle cx="37" cy="16" r="3"/><circle cx="37" cy="27" r="3"/></g>
       </svg>Parallel Hypotheses
     </a>
-    <div class="stamp">23 Dec 2026 · 13:52 UTC</div>
+    <div class="stamp">Jobs as of 23 Dec 2026 · 13:52 UTC</div>
     <a class="archive" href="Parallel-Hypotheses-Archive.html">Archive ↗</a>
   </div>
   <nav aria-label="Notebook">
@@ -299,7 +299,16 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
       </details>
       <p class="small"><a href="#next">Generator training, inference and run details →</a></p>
     </div>
-    <details class="fold"><summary>C9 · Two roles within one solver</summary><div class="latest" id="c9-results">
+    <details class="fold" id="c9-retries"><summary>26 Dec · After eight failures, how much does a different solver help?</summary>
+  <p><b>Maze-Hard · saved C9 controls.</b> We trained three separate EBRs on the same 1,000 training mazes for 50,000 updates each. Each ran three draws of eight attempts at 42 steps on 1,000 public test mazes. In 360 of 9,000 groups, none found a shortest path that left every other cell intact. Those failures span 97 mazes.</p>
+  <p>For each failed group, take four fresh starts from each of the two remaining draws. Compare the same solver with each other solver on identical starts and noise. We give both partners equal weight. Each retry costs 168 additional steps and succeeds if any of the four grids passes. No reader chooses an answer here.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Strict recovery after native failures"><table>
+  <thead><tr><th>Original failures</th><th>Same weights</th><th>Different weights</th><th>Gain in points</th></tr></thead>
+  <tbody><tr><th scope="row">One group of eight</th><td>74 / 720 · 10.28%</td><td>704 / 1,440 · 48.89%</td><td>+38.61</td></tr>
+  <tr><th scope="row">Two groups of eight</th><td>14 / 295 · 4.75%</td><td>267 / 590 · 45.25%</td><td>+40.51</td></tr></tbody></table></div>
+  <p>The second row tests only the remaining third draw, on 71 mazes. Rows overlap. The paired 95% intervals for the gains are 30.73 to 47.27 and 31.48 to 50.83 points, resampling whole mazes.</p>
+  <p><b>What can run without hindsight?</b> Always use four attempts from each of two EBRs. With the original eight attempts in total, strict availability rose from 96.00% to 97.64% and the local reader’s strict returns rose from 94.86% to 96.13%. A second solver doubles solver training and storage. We want to learn this ability in one solver.</p>
+</details><details class="fold"><summary>C9 · Two roles within one solver</summary><div class="latest" id="c9-results">
     <div class="eyebrow">Maze-Hard &nbsp;/&nbsp; C9 · Three training seeds · 23 Dec 2026</div>
     <h2>Can two learned roles match two solvers?</h2>
     <p class="lead">C9 gives one Energy-Based Reasoner (EBR) two sets of weights, A and B, for combining features at every step. Most weights stay shared. We compared eight attempts from one role, four from each, and four each from two independently trained EBRs.</p>
@@ -895,16 +904,16 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   </section>
 
   <section data-page id="next" hidden>
-    <div class="eyebrow">Research plan &nbsp;/&nbsp; 23 Dec 2026 · 13:52 UTC</div>
+    <div class="eyebrow">Research plan &nbsp;/&nbsp; Jobs as of 23 Dec 2026 · 13:52 UTC</div>
     <h1>C11 · Can four attempts guide the next four?</h1>
-    <p class="lead">On Maze-Hard, four ordinary EBR attempts finish first and keep their answers. A small generator then guides four fresh starts. We compare this with giving the same solver eight ordinary starts using identical noise. The key question is how often we find a valid solution and how often the reader returns it.</p>
+    <p class="lead"><strong>Awaiting verified results.</strong> On Maze-Hard, four ordinary EBR attempts finish first and keep their answers. A small generator then guides four fresh starts. We compare this with giving the same solver eight ordinary starts using identical noise. The key question is how often we find a valid solution and how often the reader returns it.</p>
     <div class="status">
       <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">2026-12-23 13:52:38 UTC</span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Isambard job status">
       <table><thead><tr><th>Experiment</th><th>Job</th><th>State</th><th>Progress</th>
-      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">Peer Team · maze + predictions</th><td>9914524</td><td>Fitting generator</td><td><progress aria-label="Peer Team · maze + predictions" max="8000" value="500"></progress>500 / 8,000 updates</td><td>10 / 540</td><td>≈ 143 min left</td></tr><tr><th scope="row">Solo · maze only</th><td>9914526</td><td>Fitting generator</td><td><progress aria-label="Solo · maze only" max="8000" value="400"></progress>400 / 8,000 updates</td><td>10 / 540</td><td>≈ 154 min left</td></tr><tr><th scope="row">Solo Team · maze only</th><td>9914528</td><td>Fitting generator</td><td><progress aria-label="Solo Team · maze only" max="8000" value="400"></progress>400 / 8,000 updates</td><td>10 / 540</td><td>≈ 148 min left</td></tr><tr><th scope="row">Peer · maze + predictions</th><td>9914529</td><td>Fitting generator</td><td><progress aria-label="Peer · maze + predictions" max="8000" value="400"></progress>400 / 8,000 updates</td><td>10 / 540</td><td>≈ 148 min left</td></tr><tr><th scope="row">C11 evaluation</th><td>9915119</td><td>Queued after fits</td><td>—</td><td>0 / 300</td><td>—</td></tr></tbody></table>
+      <th>Minutes / limit</th><th>Remaining</th></tr></thead><tbody><tr><th scope="row">Peer Team · maze + predictions</th><td>9914524</td><td>Fitting generator</td><td><progress aria-label="Peer Team · maze + predictions" max="8000" value="500"></progress>500 / 8,000 updates</td><td>10 / 540</td><td>—</td></tr><tr><th scope="row">Solo · maze only</th><td>9914526</td><td>Fitting generator</td><td><progress aria-label="Solo · maze only" max="8000" value="400"></progress>400 / 8,000 updates</td><td>10 / 540</td><td>—</td></tr><tr><th scope="row">Solo Team · maze only</th><td>9914528</td><td>Fitting generator</td><td><progress aria-label="Solo Team · maze only" max="8000" value="400"></progress>400 / 8,000 updates</td><td>10 / 540</td><td>—</td></tr><tr><th scope="row">Peer · maze + predictions</th><td>9914529</td><td>Fitting generator</td><td><progress aria-label="Peer · maze + predictions" max="8000" value="400"></progress>400 / 8,000 updates</td><td>10 / 540</td><td>—</td></tr><tr><th scope="row">C11 evaluation</th><td>9915119</td><td>Queued after fits</td><td>—</td><td>0 / 300</td><td>—</td></tr></tbody></table>
       </div>
-      <p class="caption">One GH200 per job. Training counts optimizer updates. Evaluation requires four successful exports. Times refer to the current stage at the saved timestamp.</p></div>
+      <p class="caption">Archived 23 December snapshot. The table shows progress at that time. Completion and evaluation remain unverified. No current ETA is available.</p></div>
     <details class="fold" id="c11-plan"><summary>What changes in each of the four experiments?</summary>
   <p>Every version sees the maze. <b>Solo</b> learns to solve it on each attempt. <b>Peer</b> also sees where the first four predictions agree and where each differs from the group. <b>Solo Team</b> and <b>Peer Team</b> use the corresponding inputs and change the training objective. Comparing Peer Team with Solo Team isolates access to the first four grids. Comparing Peer Team with Peer tests the objective.</p>
   <p>The generator assigns each new attempt a small change to the solver’s input at each cell. A change can be stronger for one attempt and weaker for another. These changes apply for steps 1–39. The last three steps and the final energy score use the original input. Independent noise remains active. All eight final grids go to the same frozen local reader, which selects one. There is no maze checker in either model.</p>
@@ -922,7 +931,8 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   <p>Each decision uses 8 × 42 = 336 solver steps. The two groups run successively, giving 84 sequential steps. We time both groups and the reader on a GH200. An independently trained EBR for the second group gives a separate, more expensive comparison in model weights.</p>
 </details>
 <details class="fold" id="c11-next"><summary>Which experiment would follow C11?</summary>
-  <p><b>If useful solutions are missing</b>, briefly steer two attempts toward different plausible answers in the same region and then let EBR continue freely. Measure whether the alternatives survive and add valid routes compared with equally strong random changes. <a href="https://arxiv.org/pdf/2402.10200#page=5">Wang and Zhou’s early branching experiment</a> motivates this test.</p>
+  <p><b>First isolate steering.</b> Use the completed C11 comparison to choose what to try. On training mazes, learn to change a stalled attempt. Freeze that component. On separate mazes, restore a prefix from a failed attempt and compare it with an ordinary continuation on the same fresh noise, a random change and equal-cost restarts. At step 21, eight continuations and four 42-step restarts each cost 168 extra steps.</p>
+  <p>Measure rescues when all eight originally missed, then count losses on the previously solved groups. This analysis uses hindsight. A live selector would have to act before the outcome is known. A final reader chooses one answer from the resulting set.</p>
   <p><b>If solutions appear but the reader misses them</b>, freeze the generator and train a small adjustment to the reader on a mix of ordinary and guided attempts from the training set. Compare the readers on identical candidates. Count both newly selected routes and good answers displaced.</p>
   <p><b>Before training both together</b>, test whether feedback helps beyond this simpler adjustment. A candidate that looks good now and a trajectory worth steering can be different. The <a href="#benchmark">results</a> measure the first. The step-21 replay below illustrates the second.</p>
 </details><details class="fold" id="c10-study"><summary>C10 · Previous design and controls</summary><details class="fold" id="c10-plan"><summary>What do the four generator variants learn?</summary>
@@ -1062,6 +1072,8 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
   ]);
   const widthResults = document.getElementById("w1-results");
   if (widthResults) routes.set("w1", "next");
+  const retries = document.getElementById("c9-retries");
+  if (retries) routes.set("c9-retries", "benchmark");
   let choice = "4+4";
   function updateMix() {
     for (const button of all("[data-choice]"))
@@ -1101,6 +1113,10 @@ footer {padding: 19px 0 30px; gap: 9px 22px; flex-wrap: wrap; border-top: 1px so
       window.scrollTo(0,0);
     }
     if (key === "w1" && widthResults) widthResults.scrollIntoView({block:"start"});
+    if (key === "c9-retries" && retries) {
+      retries.open = true;
+      retries.scrollIntoView({block:"start"});
+    }
   }
   window.addEventListener("hashchange", route);
   updateMix();

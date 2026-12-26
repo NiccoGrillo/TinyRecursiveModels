@@ -8,6 +8,8 @@
   ]);
   const widthResults = document.getElementById("w1-results");
   if (widthResults) routes.set("w1", "next");
+  const retries = document.getElementById("c9-retries");
+  if (retries) routes.set("c9-retries", "benchmark");
   let choice = "4+4";
   function updateMix() {
     for (const button of all("[data-choice]"))
@@ -47,6 +49,10 @@
       window.scrollTo(0,0);
     }
     if (key === "w1" && widthResults) widthResults.scrollIntoView({block:"start"});
+    if (key === "c9-retries" && retries) {
+      retries.open = true;
+      retries.scrollIntoView({block:"start"});
+    }
   }
   window.addEventListener("hashchange", route);
   updateMix();

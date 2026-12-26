@@ -16,6 +16,7 @@ from .brief_width import latest_board, width_result
 HERE = Path(__file__).resolve().parent
 ARCHIVE = 'Parallel-Hypotheses-Archive.html'
 SEEDS = [17, 53, 107]
+LAST_PRE_BREAK_CHECK = '2026-12-23 13:52:38'
 METHODS = {
     'local': ('Long restarts + local reader', 'A learned filter inspects a 3 × 3 patch around each cell. It pools those features over the whole maze and ranks each complete grid.'),
     'full': ('Multiscale reader', 'This reader can combine several spatial scales, up to 7 × 7 patches, with additional spatial layers. We matched its projection work to the local reader.'),
@@ -243,9 +244,36 @@ C11_PLAN = """<details class="fold" id="c11-plan"><summary>What changes in each 
   <p>Each decision uses 8 × 42 = 336 solver steps. The two groups run successively, giving 84 sequential steps. We time both groups and the reader on a GH200. An independently trained EBR for the second group gives a separate, more expensive comparison in model weights.</p>
 </details>
 <details class="fold" id="c11-next"><summary>Which experiment would follow C11?</summary>
-  <p><b>If useful solutions are missing</b>, briefly steer two attempts toward different plausible answers in the same region and then let EBR continue freely. Measure whether the alternatives survive and add valid routes compared with equally strong random changes. <a href="https://arxiv.org/pdf/2402.10200#page=5">Wang and Zhou’s early branching experiment</a> motivates this test.</p>
+  <p><b>First isolate steering.</b> Use the completed C11 comparison to choose what to try. On training mazes, learn to change a stalled attempt. Freeze that component. On separate mazes, restore a prefix from a failed attempt and compare it with an ordinary continuation on the same fresh noise, a random change and equal-cost restarts. At step 21, eight continuations and four 42-step restarts each cost 168 extra steps.</p>
+  <p>Measure rescues when all eight originally missed, then count losses on the previously solved groups. This analysis uses hindsight. A live selector would have to act before the outcome is known. A final reader chooses one answer from the resulting set.</p>
   <p><b>If solutions appear but the reader misses them</b>, freeze the generator and train a small adjustment to the reader on a mix of ordinary and guided attempts from the training set. Compare the readers on identical candidates. Count both newly selected routes and good answers displaced.</p>
   <p><b>Before training both together</b>, test whether feedback helps beyond this simpler adjustment. A candidate that looks good now and a trajectory worth steering can be different. The <a href="#benchmark">results</a> measure the first. The step-21 replay below illustrates the second.</p>
+</details>"""
+
+
+def matched_retries(root):
+    """Keep the new diagnostic separate from eight-start scores."""
+    path = root / 'experiments/normalized/evidence/c9_matched.json'
+    if not path.is_file():
+        return ''
+    data = json.loads(path.read_text())
+    a, b = data['one_screen'], data['two_screens']
+    require(data['job'] == '9870774' and data['exploratory'] and data['metric'] == 'strict'
+            and data['seeds'] == [17, 53, 107] and data['native_misses'] == 360
+            and (a['mazes'], a['same'], a['screens_with_target'], a['partners'], a['comparisons'])
+                == (97, 74, 720, 704, 1440)
+            and (b['mazes'], b['same'], b['screens_with_target'], b['partners'], b['comparisons'])
+                == (71, 14, 295, 267, 590)
+            and data['all_eight_vs_mixed']['net_pp'] == 1.6444, 'review C9 matched retries')
+    return """<details class="fold" id="c9-retries"><summary>26 Dec · After eight failures, how much does a different solver help?</summary>
+  <p><b>Maze-Hard · saved C9 controls.</b> We trained three separate EBRs on the same 1,000 training mazes for 50,000 updates each. Each ran three draws of eight attempts at 42 steps on 1,000 public test mazes. In 360 of 9,000 groups, none found a shortest path that left every other cell intact. Those failures span 97 mazes.</p>
+  <p>For each failed group, take four fresh starts from each of the two remaining draws. Compare the same solver with each other solver on identical starts and noise. We give both partners equal weight. Each retry costs 168 additional steps and succeeds if any of the four grids passes. No reader chooses an answer here.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Strict recovery after native failures"><table>
+  <thead><tr><th>Original failures</th><th>Same weights</th><th>Different weights</th><th>Gain in points</th></tr></thead>
+  <tbody><tr><th scope="row">One group of eight</th><td>74 / 720 · 10.28%</td><td>704 / 1,440 · 48.89%</td><td>+38.61</td></tr>
+  <tr><th scope="row">Two groups of eight</th><td>14 / 295 · 4.75%</td><td>267 / 590 · 45.25%</td><td>+40.51</td></tr></tbody></table></div>
+  <p>The second row tests only the remaining third draw, on 71 mazes. Rows overlap. The paired 95% intervals for the gains are 30.73 to 47.27 and 31.48 to 50.83 points, resampling whole mazes.</p>
+  <p><b>What can run without hindsight?</b> Always use four attempts from each of two EBRs. With the original eight attempts in total, strict availability rose from 96.00% to 97.64% and the local reader’s strict returns rose from 94.86% to 96.13%. A second solver doubles solver training and storage. We want to learn this ability in one solver.</p>
 </details>"""
 
 
@@ -263,6 +291,7 @@ def fit_status(root):
         return ''
     snapshot = json.loads(path.read_text())
     checked = escape(snapshot['checked'])
+    archived = c11 and checked == LAST_PRE_BREAK_CHECK
     rows = []
     labels = {**{f'fold{i}': f'Auxiliary solver {i+1}' for i in range(4)},
               'mix': 'MIX1 · solver mix', 'role': 'Missing answers',
@@ -321,7 +350,7 @@ def fit_status(root):
             require(0 <= done <= target, 'invalid progress')
             progress = (f'<progress aria-label="{title}" max="{target}" value="{done}"></progress>'
                         f'{done:,} / {target:,}')
-        remaining = f'≈ {eta:.0f} min left' if eta is not None and job['state'] == 'RUNNING' else '—'
+        remaining = f'≈ {eta:.0f} min left' if not archived and eta is not None and job['state'] == 'RUNNING' else '—'
         if progress != '—':
             unit = stages[stage][1] if study != 'c7' else ('solvers' if arm in ('mix','evaluation') else 'updates')
             progress += ' ' + unit
@@ -336,6 +365,9 @@ def fit_status(root):
     if c8 or c9 or c10 or c11:
         caption = ('One GH200 per job. Training counts optimizer updates. Evaluation requires four successful exports. '
                    'Times refer to the current stage at the saved timestamp.')
+    if archived:
+        caption = ('Archived 23 December snapshot. The table shows progress at that time. '
+                   'Completion and evaluation remain unverified. No current ETA is available.')
     return f"""<div class="status">
       <div class="byline"><h2>Isambard job snapshot</h2><span class="muted">{checked} UTC</span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Isambard job status">
@@ -382,6 +414,7 @@ def render(root: Path, stamp: str) -> str:
         previous = fields['C9_RESULTS'].replace('<h1>', '<h2>').replace('</h1>', '</h2>')
         fields['C9_RESULTS'] = ('<details class="fold"><summary>C9 · Two roles within one solver</summary>'
                                 + previous + '</details>')
+    fields['C9_RESULTS'] = matched_retries(root) + fields['C9_RESULTS']
     fields['C8_RESULTS'] = c8_result(root, after_c9=bool(fields['C9_RESULTS']))
     fields['LATEST'] = latest_board(root, score_row, after_c8=bool(fields['C8_RESULTS']))
     fields['EARLIER'] = ('<h2 class="previous">Earlier benchmarks and published results</h2>'
@@ -434,6 +467,9 @@ def render(root: Path, stamp: str) -> str:
                            'the same solver eight ordinary starts using identical noise. '
                            'The key question is how often we find a valid solution and how often the reader returns it.'),
                 RUN_PLAN=C11_PLAN + previous)
+            if json.loads((evidence/'c11.json').read_text())['checked'] == LAST_PRE_BREAK_CHECK:
+                fields['WHEN'] = 'Jobs as of ' + fields['WHEN']
+                fields['RUN_INTRO'] = ('<strong>Awaiting verified results.</strong> ' + fields['RUN_INTRO'])
         completed = width_result(root)
         study = study.replace('{{WIDTH}}',completed or '<p>W1 · The matched depth comparison is awaiting a verified score.</p>')
         html = html[:start]+study+html[end:]

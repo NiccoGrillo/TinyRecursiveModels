@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from . import c9_matched as replay
+from . import c9_matched as replay, c9_recount as recount
 
 
 def cases():
@@ -55,6 +55,22 @@ def test_no_misses_or_malformed_guards():
     g[1, 2, 0, 1, 1] = True
     with pytest.raises(ValueError):
         replay.describe(g, 50)
+
+
+def test_released_frequencies_and_tamper():
+    recount.main([])
+    patterns = np.loadtxt(recount.HERE / "c9_layout_counts.csv", delimiter=",", skiprows=1, dtype=int)
+    reference = json.loads((recount.HERE / "c9_matched.json").read_text())
+    patterns[2, recount.COLUMNS.index("two_losses")] += 1
+    with pytest.raises(ValueError, match="totals"):
+        recount.verify(patterns, reference)
+
+
+def test_second_count_from_grade_arrays():
+    grades = np.random.default_rng(42).random((3, 3, 1000, 3, 8)) < 0.14
+    grades[..., :4] = grades[..., :1, :4]
+    patterns = recount.tabulate(np.repeat(grades[..., None], 3, axis=-1))
+    recount.verify(patterns, replay.describe(grades))
 
 
 def test_envelope_and_frozen_counts():
